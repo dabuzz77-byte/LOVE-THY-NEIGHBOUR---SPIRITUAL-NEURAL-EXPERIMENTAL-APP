@@ -11,3 +11,18 @@ body>aside #nav button:not(.active):not([data-view="curriculum"]){color:#263b4b!
 @media(forced-colors:active){[data-readability-light]{forced-color-adjust:auto}}
 
 body>aside #nav button[data-view="curriculum"]{color:#f0f7fb!important}
+
+/* Definition pass: match navigation ink to its actual charcoal surface. */
+body.golden-light>aside .sidehint,body.golden-light>aside #nav>label,body.golden-light>aside #nav h3,body.golden-light>aside #nav .navgroup{color:#d0d7dc!important;opacity:1!important}
+body.golden-light>aside .sidefoot,body.golden-light>aside .sidefoot small,body.golden-light>aside .brand small{color:#cbd2d8!important;opacity:1!important}
+body.golden-light>aside .sidebar-faith-symbols{color:#f1e6ca!important}
+body.golden-light>aside>a{color:#ead39b!important}
+body.golden-light>aside #nav button:not(.active):not([data-view="curriculum"]){color:#e1e6eb!important}
+body.golden-light>aside #nav button.active:not([data-view="curriculum"]){color:#19252c!important;background:#f0efec!important;border-left-color:#87652c!important}
+body.golden-light>aside #nav button:not(.active):hover{background:#343b42!important;color:#fff!important}
+.golden-light main .panel{border-color:#aeb8bd}
+.golden-light main input,.golden-light main select,.golden-light main textarea{border-color:#7c8c96}
+.golden-light main input::placeholder,.golden-light main textarea::placeholder{color:#586774;opacity:1}
+.golden-light main button:disabled{opacity:.75;cursor:not-allowed}
+[data-readability-dark]:focus-visible{outline:3px solid #e7c882;outline-offset:3px}
+[data-readability-dark]::placeholder{color:#b8c8d6!important;opacity:1!important}

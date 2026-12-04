@@ -1,0 +1,55 @@
+export function mountFaithWorkshop(host){
+ host.innerHTML=`<section class="panel pad" style="max-width:1060px;margin:auto;color:#193747;line-height:1.8">
+ <div style="font-size:23px;letter-spacing:8px" aria-label="Faith traditions">✝ ✡ ☪ ॐ ☸ ☬ ☯ ⛩ ✦</div>
+ <p class="kicker">PERSONAL TESTIMONY · INNER EXPERIENCE · WORKS OF CARE</p>
+ <h1>The faith workshop · armour offered in love</h1>
+ <blockquote style="border-left:3px solid #ad935c;padding:18px;font:italic 25px/1.6 Georgia">You have a workshop. You make armour. You give.</blockquote>
+ <figure style="margin:24px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-label="Spiritual visualisation: a workshop spans the practitioner's inward and imagined outward space. Luminous ether forms armour; an offered example invites another person's own inward worker to begin." style="width:100%;background:#112c3c;border-radius:20px">
+ <defs><radialGradient id="fwEther"><stop stop-color="#ccecf1" stop-opacity=".5"/><stop offset="1" stop-color="#ccecf1" stop-opacity="0"/></radialGradient><pattern id="fwGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#779daa" stroke-opacity=".18"/></pattern></defs>
+ <style>.fw-ether{animation:fw-breathe 6s ease-in-out infinite}@keyframes fw-breathe{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.fw-ether{animation:none}}</style>
+ <rect x="35" y="58" width="710" height="390" rx="24" fill="url(#fwGrid)" stroke="#719fac" stroke-dasharray="7 7"/>
+ <g class="fw-ether"><ellipse cx="350" cy="280" rx="260" ry="160" fill="url(#fwEther)"/><ellipse cx="590" cy="250" rx="155" ry="170" fill="url(#fwEther)"/></g>
+ <g fill="none" stroke="#b3ced8" stroke-width="3"><circle cx="215" cy="185" r="30"/><path d="M215 216v105m-4-87-48 53m56-53 51 46M215 321l-36 69m36-69 39 69"/><ellipse cx="215" cy="269" rx="56" ry="90" stroke="#e0cca0" stroke-dasharray="4 6"/>
+ <path d="M320 333h330m-300 0v58m268-58v58M355 215l-16 93h275l-18-93" stroke="#7fa8b7"/>
+ <path d="M449 159l-35 43 24 40 4 66h92l5-66 24-40-35-43-22 20h-35z" stroke="#f1dba4" fill="#b8dce4" fill-opacity=".15"/><path d="M489 192v96m-42-75h84" stroke="#e4d7b1"/>
+ <path d="M271 272Q340 110 427 198M269 290Q350 347 437 280" stroke-dasharray="5 8"/>
+ <path d="M655 270q70-60 140 0" stroke="#d5c695" stroke-dasharray="4 8"/>
+ <circle cx="903" cy="189" r="30"/><path d="M903 220v105m0-85-48 48m48-48 46 48m-46 37-35 66m35-66 35 66"/>
+ <circle cx="903" cy="270" r="58" fill="url(#fwEther)" stroke="#d9c795"/><path d="M885 290v-29l18-18 18 18v29m-29-4 11-14 11 14" stroke="#f0d99d"/>
+ </g>
+ <g font-family="system-ui" text-anchor="middle"><g fill="#eef5f6" font-size="17"><text x="390" y="33">THE PROJECTED WORKSHOP · INNER ↔ OUTER</text><text x="215" y="426">THE PRACTITIONER</text><text x="488" y="426">ARMOUR TAKING SHAPE</text><text x="903" y="426">THE OTHER'S OWN WORKER</text></g><g fill="#b9d2db" font-size="14"><text x="215" y="105">Inward space</text><text x="540" y="105">Outward space in the visualisation</text><text x="490" y="356">Luminous ether · intention · careful making</text><text x="772" y="231">Offer / inspire</text><text x="903" y="465">An invitation to create within</text><text x="550" y="513">The author's spiritual account · symbolic diagram, not a measurement of an external field</text></g></g>
+ </svg><figcaption style="font-size:14px;color:#456373">The workshop is pictured as extending through the centre of the practitioner into an outward projected space. The recipient is shown with a workshop of their own: inspiration awakens participation rather than replacing it.</figcaption></figure>
+ <h2>What the words describe from within</h2>
+ <p>The author describes earlier experiences as deeply painful and, at times, like a dreamlike inner war. An outside listener may hear unusual language and assume vanity, desire or a claim of superiority. That can miss what the speaker is trying to communicate: an account of suffering, an effort to understand it, and a wish to create something protective.</p>
+ <p>A fair conversation begins with the experience itself. “What happened for you?” is different from “You only want to be special.” Naming a motive without listening can deepen isolation. The person can be heard and treated with dignity even when the listener is uncertain about how to explain the experience.</p>
+ <h2>The metaphysical workshop · within and beyond the self</h2>
+ <p>In the author’s spiritual account, the practitioner experiences the workshop as more than a figure of speech: a projected space within and outside the self, in which luminous ether is worked into armour. Attention gathers at the centre; the workshop is experienced as extending outward; pieces of protection are imagined, shaped, joined and offered. This describes the practitioner’s reported inner experience and spiritual understanding, rather than an established physical manufacturing process.</p>
+ <p>The image is deliberately concrete: there is a place to work, a material understood as ether, a making process and an intended gift. The armour expresses protection held in love. Its purpose is to support another being, not to establish superiority over them.</p>
+ <h2>Inspiring the worker in the other</h2>
+ <p>The practitioner also aims to inspire the other person’s own inward worker—the part of them that can attend, create, practise and offer care. The gift is therefore both protection and an invitation: “You too can begin your work.” In this spiritual picture, one workshop encourages another to open.</p>
+ <p>That awakening belongs to the other person. Ask how the imagery speaks to them, allow their own interpretation, and let participation be freely chosen. The practitioner offers an example and companionship; the recipient remains an author of their own growth.</p>
+ <h2>From inward struggle to outward care</h2>
+ <p>The workshop image makes the intention concrete: prepare, make something useful, offer it. Alongside the author’s account of an etheric construction, the faith suit and armour also carry practical meanings: courage, patient practice, boundaries, companionship and the capacity to keep caring after pain. They do not require another person to accept a teaching or submit to its maker.</p>
+ <p>To give well, ask what protection the recipient actually wants. Offer a prayer, a lesson, practical help or simply company. Let the other person choose. The quality of the gift is expressed in the care it provides, rather than the authority claimed for it.</p>
+ <h2>When the work meets other people</h2>
+ <p>Mockery can hurt. Misunderstanding can obstruct a conversation. Jealousy is one possible human response, but it is not something we can reliably infer from disagreement alone. Concern, unfamiliarity, different beliefs and poor communication may also be present. Look at the particular words and actions before deciding what another person intends.</p>
+ <p>The author uses the demiurge as an image of jealous closure: a constricting pattern that tries to make growth, love and generous work impossible. Here that image is used for reflection on the pattern, not to identify neighbours, relatives or clinicians as agents of a supernatural enemy. The people involved retain their dignity and may themselves be frightened, mistaken or struggling.</p>
+ <h2>Let jealousy lose its fuel</h2>
+ <p>In the symbolic language of the lesson, jealousy is consumed when it no longer governs the work. The “lake of fire” can be read here as an image of relinquishing envy, domination and retaliatory anger—not a wish for any person to suffer. The workshop remains devoted to protection rather than punishment.</p>
+ <p>The same examination applies inwardly: can I keep making and giving without needing everyone to recognise me? Can I set a boundary without humiliating someone? Can I hear a sincere question without turning the questioner into an enemy?</p>
+ <h2>The reported hazard · suffering experienced beyond the self</h2>
+ <p>The author describes the making of faith armour as immensely painful at times. In this account, the practitioner experiences trauma understood to belong to distant beings, rather than only recalling personal wounds. The author calls this karma channeling through the practitioner: an experience of suffering encountered within the work of protection.</p>
+ <p>This distinction matters to the testimony. The practitioner is describing an encounter experienced as coming from beyond their own life, not seeking pain for its own sake or merely choosing to revisit a memory. The lesson preserves the author’s account of experiencing this connection across distance, in their own spiritual framework.</p>
+ <h2>Seek the centre · expression toward the edges</h2>
+ <p>Within the author’s workshop imagery, the centre is the place from which the practitioner attends, discerns and creates. “Express toward the edges” describes allowing the experience to take form across that inward and projected space, rather than leaving it compressed at the centre. Words, drawing and prayer can also give the experience a communicable form.</p>
+ <p>The armour represents protection made with care amid that difficult experience. Pain is neither a measure of spiritual rank nor an obligation owed to another being. The image should not become a demand that the practitioner remain in distress or carry responsibility for every suffering life.</p>
+ <h2>The true teacher · awakening another’s own mastery</h2>
+ <p>A true teacher of self-mastery seeks to inspire the other to master themselves. In this lesson’s language, the maker hopes to awaken the worker within the other: their own capacity to attend, discern, create and offer care. Guidance supports the learner’s agency rather than making them dependent on the teacher’s authority.</p>
+ <p>The teacher therefore listens to what the learner actually experiences, avoids imposing motives, and leaves room for the learner to question, choose their pace and decide when to stop. The workshop’s gift is an invitation to growing capability, not a claim of ownership over another person’s inner life.</p>
+ <h2>The trial of the maker and the listener</h2>
+ <ul><li><strong>For the maker:</strong> describe the experience without having to prove your worth. Work at a manageable pace; preserve rest and ordinary relationships.</li><li><strong>For the listener:</strong> avoid mockery and labels. Ask about the pain, the intended gift and what support would help.</li><li><strong>For both:</strong> distinguish experience, interpretation and observable conduct. Seek a conversation in which neither person must surrender dignity.</li></ul>
+ <blockquote style="border-left:3px solid #ad935c;padding:18px;font:italic 23px/1.6 Georgia">Let the armour protect tenderness. Let the workshop serve love. Let the gift leave its receiver free.</blockquote>
+ <p><a href="#wolfmanfaith">Related lesson: The trial of the mustard seed</a> · <a href="#mustardseed">Mustard seed · faith and growth</a></p>
+ </section>`;
+ return ()=>host.replaceChildren();
+}

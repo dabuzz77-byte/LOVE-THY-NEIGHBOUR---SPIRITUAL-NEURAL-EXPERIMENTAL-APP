@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 790" role="img" aria-labelledby="title description">
+<title id="title">The trial of the mustard seed</title><desc id="description">An original symbolic auditorium scene. A restrained figure faces a lecturing doctor and a watching crowd. Inward arrows show the stress of public dismissal. An illuminated seed represents vulnerable hope. A second panel contrasts this with listening at equal height. Movement is gentle and can be disabled by reduced-motion settings.</desc>
+<defs>
+<linearGradient id="bg" x2="0" y2="1"><stop stop-color="#183446"/><stop offset="1" stop-color="#081d29"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffe7af" stop-opacity=".65"/><stop offset="1" stop-color="#ffe7af" stop-opacity="0"/></radialGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10" fill="#dba6a4"/></marker>
+<g id="observer"><path d="M-17 30q0-25 17-25t17 25" fill="#58717e"/><circle r="10" cy="-6" fill="#93a4ad"/></g>
+<style>text{font-family:Arial,sans-serif}.pressure{animation:pressure 4s ease-in-out infinite}.seed{animation:shine 4s ease-in-out infinite}.listen{animation:shine 6s ease-in-out infinite}@keyframes pressure{50%{opacity:.35;stroke-dashoffset:16}}@keyframes shine{50%{opacity:.5}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+</defs>
+<rect width="1120" height="790" rx="22" fill="url(#bg)"/>
+<text x="42" y="42" fill="#b9ced8" font-size="12" letter-spacing="3">FILM PARALLEL · PUBLIC JUDGMENT · INNER EXPERIENCE</text>
+<text x="42" y="84" fill="#fff0cb" font-size="32" font-family="Georgia,serif">The trial of the mustard seed</text>
+<text x="42" y="115" fill="#c5d6df" font-size="16">When a fragile beginning is placed before a confident audience.</text>
+<rect x="28" y="143" width="704" height="468" rx="16" fill="#203a49" stroke="#708b9c"/>
+<text x="53" y="177" fill="#ecf3f6" font-size="17" letter-spacing="1">THE AUDITORIUM · A SCENE OF MISRECOGNITION</text>
+<path d="M50 305Q380 65 710 305M50 353Q380 115 710 353M50 400Q380 160 710 400" fill="none" stroke="#8296a1" stroke-width="2" opacity=".55"/>
+<use href="#observer" x="220" y="238"/><use href="#observer" x="275" y="238"/><use href="#observer" x="330" y="238"/><use href="#observer" x="385" y="238"/><use href="#observer" x="440" y="238"/><use href="#observer" x="495" y="238"/><use href="#observer" x="550" y="238"/><use href="#observer" x="135" y="278"/><use href="#observer" x="190" y="278"/><use href="#observer" x="245" y="278"/><use href="#observer" x="300" y="278"/><use href="#observer" x="355" y="278"/><use href="#observer" x="410" y="278"/><use href="#observer" x="465" y="278"/><use href="#observer" x="520" y="278"/><use href="#observer" x="575" y="278"/><use href="#observer" x="630" y="278"/><rect x="74" y="321" width="205" height="51" rx="12" fill="#132935" stroke="#93abb7"/>
+<text x="90" y="342" fill="#e8c0bd" font-size="13">“We already know.”</text><text x="90" y="360" fill="#a8becb" font-size="11">Illustrative attitude, not film dialogue</text>
+<ellipse cx="386" cy="531" rx="205" ry="37" fill="#071b27" opacity=".6"/>
+<!-- Restrained seated figure, drawn with dignity rather than as a spectacle. -->
+<path d="M289 391l25 128h104M321 520v28M405 520v28" fill="none" stroke="#a9b6bc" stroke-width="9" stroke-linecap="round"/>
+<path d="M320 415q19-18 42 0l18 64 48 12 28 39M352 480l34 19 9 35M325 427l-20 40M358 428l39 34" fill="none" stroke="#b4c5cf" stroke-width="15" stroke-linecap="round"/>
+<circle cx="337" cy="390" r="23" fill="#c1d0d8"/><path d="M321 382q18-25 36 0" fill="#364f60"/>
+<path d="M304 452l23-5M370 463l28-7" stroke="#c7ac8b" stroke-width="7"/>
+<!-- Lecturer leaning close, with an explanatory gesture. -->
+<circle cx="500" cy="371" r="21" fill="#b7b8b5"/>
+<path d="M502 396l30 64-9 75M524 454l41 78M500 409l-41 32-44-12M511 410l42 21" fill="none" stroke="#8d9fa9" stroke-width="15" stroke-linecap="round"/>
+<path d="M486 396l21 34 4-33" fill="#d6d7ce"/><path d="M509 402l1 27" stroke="#304d62" stroke-width="5"/>
+<g class="pressure" fill="none" stroke="#dba6a4" stroke-width="2.5" stroke-dasharray="7 8" marker-end="url(#arrow)"><path d="M199 299Q245 343 306 398"/><path d="M380 295Q370 337 355 362"/><path d="M602 306Q485 329 371 391"/><path d="M458 426L380 435"/></g>
+<circle class="seed" cx="343" cy="439" r="62" fill="url(#glow)"/><ellipse cx="343" cy="440" rx="6" ry="9" fill="#ffe7a0"/><path d="M343 436q-11-18-14-11 0 8 14 8" fill="none" stroke="#dce4af" stroke-width="2"/>
+<path d="M343 455v107h-96" fill="none" stroke="#e3d7b0"/>
+<text x="61" y="561" fill="#ffe3a3" font-size="14">VULNERABLE INNER HOPE</text>
+<text x="61" y="584" fill="#bdcfd9" font-size="12">The seed is a spiritual symbol; the scene is a film analogy.</text>
+<text x="459" y="564" fill="#e6bcb7" font-size="13">Exposure · shame · alarm</text>
+<text x="459" y="585" fill="#bdcfd9" font-size="12">Possible experiences, not a diagnosis</text>
+<rect x="752" y="143" width="340" height="468" rx="16" fill="#dce8e8"/>
+<text x="776" y="179" fill="#224554" font-size="16">A DIFFERENT INTERACTION</text>
+<text x="776" y="209" fill="#43616d" font-size="14">Same dignity. Room to speak.</text>
+<circle class="listen" cx="921" cy="350" r="106" fill="url(#glow)"/>
+<g fill="none" stroke="#456a7b" stroke-width="12" stroke-linecap="round"><circle cx="836" cy="302" r="19" fill="#7899a5"/><path d="M835 333v73l34 31v39M833 359l34 16M817 407l-9 67"/><circle cx="1000" cy="302" r="19" fill="#7899a5"/><path d="M999 333v73l-35 31v39M997 359l-33 16M1016 407l10 67"/></g>
+<path d="M879 363q40-24 79 0M879 385q40 24 79 0" fill="none" stroke="#8aa58c" stroke-width="2"/>
+<text x="922" y="261" text-anchor="middle" fill="#224554" font-size="17">“Help me understand.”</text>
+<text x="776" y="522" fill="#244957" font-size="14">Listen before explaining.</text><text x="776" y="548" fill="#244957" font-size="14">Question without humiliation.</text><text x="776" y="574" fill="#244957" font-size="14">Leave room for reflection.</text>
+<rect x="28" y="633" width="1064" height="129" rx="16" fill="#edf1ec"/>
+<text x="51" y="668" fill="#2e4b53" font-size="19">THE TRIAL IS NOT TO PERFORM A MIRACLE FOR AN AUDIENCE.</text>
+<text x="51" y="701" fill="#395962" font-size="17">It is to preserve hope and dignity under judgment—and let growth bear good fruit.</text>
+<text x="51" y="735" fill="#5a6e73" font-size="13">Original symbolic illustration · restraint and lecturer refer to the fictional scene · gentle animation</text>
+</svg>

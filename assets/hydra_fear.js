@@ -1,6 +1,6 @@
 import {heroicHydra,fieldConnections} from './hydra_hero.js';
 const stages=[
- ['The many heads','The world presents uncertainty, vulnerability and competing demands. The hydra gives the experience of many fears a visible form. Each head represents a concern; its appearance on the map does not establish an external danger.'],
+ ['The many heads','The world presents uncertainty, vulnerability and competing demands. The hydra gives the experience of many fears a visible form. Each head represents a concern to understand; check the situation so protective wisdom can guide the response.'],
  ['Find the common root','Turn inward without contempt for yourself. Name the fear beneath the many concerns: loss, helplessness, separation or uncertainty. Faith, prayer and discernment can give attention a steadier centre.'],
  ['Faith into conduct','The author describes faith activating an actual outward influence that counters the perceived threat through emanation and displacement. That intended meaning extends beyond calming oneself or changing behaviour. The diagram represents this spiritual account; it does not measure an effect on distant people. Practical protection and discernment remain part of responding to an actual danger.']
 ];
