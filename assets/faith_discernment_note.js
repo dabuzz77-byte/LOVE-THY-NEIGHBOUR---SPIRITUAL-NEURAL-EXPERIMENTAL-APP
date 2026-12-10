@@ -5,5 +5,5 @@ export function installFaithDiscernmentNote(){
  const title=document.createElement('summary');title.textContent='Side note · faith, testimony, strength and judgment';box.append(title);
  for(const text of ['Hear a person’s testimony before assigning motives. Faith can sustain practice, courage and hope; ridicule can obstruct participation. Respectful questions can also support discernment.','Compassion includes protective strength and accountability. The lion and John Coffey illustrate difficult questions about suffering and justice; fictional supernatural acts are not instructions for real-world punishment.','In the author’s theology, ultimate punishment belongs to God. Do not infer another person’s guilt, spiritual rank or fate from a sensation, disagreement or religious identity. Address actual harmful conduct while preserving dignity.']){const p=document.createElement('p');p.textContent=text;box.append(p);}
  const link=document.createElement('a');link.href='#mustardtrial';link.textContent='Read: The growing mustard seed · when testimony meets disbelief';box.append(link);
- const footer=main.querySelector('footer');main.insertBefore(box,footer||null);
+ const footer=Array.from(main.children).find(el=>el.tagName==='FOOTER');main.insertBefore(box,footer||null);
 }
