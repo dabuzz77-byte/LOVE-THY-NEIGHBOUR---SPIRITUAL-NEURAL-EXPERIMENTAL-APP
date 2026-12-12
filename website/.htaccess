@@ -1,6 +1,6 @@
 # Revalidate entry pages and the shared route catalogue after publication.
 <IfModule mod_headers.c>
- <FilesMatch "\.(html?|json)$">
+ <FilesMatch "\.(html?|json|js)$">
   Header set Cache-Control "no-cache, must-revalidate"
  </FilesMatch>
 </IfModule>

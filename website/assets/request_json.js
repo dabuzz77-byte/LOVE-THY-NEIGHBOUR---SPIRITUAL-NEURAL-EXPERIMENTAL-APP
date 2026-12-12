@@ -6,12 +6,13 @@ export async function requestJSON(input,options={}){
   const abort=()=>controller.abort();init.signal?.addEventListener('abort',abort,{once:true});if(init.signal?.aborted)controller.abort();
   const timer=setTimeout(()=>{expired=true;controller.abort();},timeoutMs);
   try{
-   const response=await fetcher(input,{...init,signal:controller.signal});
+   const response=await fetcher(input,{...init,...(read?{cache:attempt?'reload':(init.cache||'no-cache')}:{}),signal:controller.signal});
    if(read&&[502,503,504].includes(response.status)&&attempt<retries)continue;
-   const type=response.headers.get('content-type')||'';
    if(!response.ok)throw Error('The server could not load this resource (HTTP '+response.status+'). Please retry.');
-   if(!type.includes('json'))throw Error('The server returned a page instead of the expected data. Please retry; hosting may be temporarily unavailable.');
-   return await response.json();
+   const type=response.headers.get('content-type')||'';
+   if(!type.includes('json')){if(read&&attempt<retries)continue;throw Error('The server returned a page instead of the expected data. Please retry; hosting may be temporarily unavailable.');}
+   let value;try{value=await response.json();}catch(error){if(error instanceof SyntaxError){if(read&&attempt<retries)continue;throw Error('The server returned an invalid data response instead of the expected JSON. Please retry; hosting may be temporarily unavailable.',{cause:error});}throw error;}
+   return value;
   }catch(error){
    if(init.signal?.aborted)throw error;
    if(read&&attempt<retries&&(expired||error instanceof TypeError))continue;
