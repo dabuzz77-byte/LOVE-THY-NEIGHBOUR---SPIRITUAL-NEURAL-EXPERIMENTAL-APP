@@ -82,7 +82,7 @@ if(view==='faithalchemy'){c.innerHTML='';let m=await loadWebsiteModule('./faith_
 if(view==='runinplace'){c.innerHTML='';let m=await loadWebsiteModule('./runinplace.js?v=20261202-2');await retainSection(m.mountRunInPlace(c,api),view);return;}
 if(view==='economymesh'){const m=await loadWebsiteModule('./x4_economy.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountEconomy(c,api),view);return;}
 if(view==='iching'){const m=await loadWebsiteModule('./iching.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountChanges(c,api),view);return;}
-if(view==='discipline'){const m=await loadWebsiteModule('./discipline.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountDiscipline(c,api),view);return;}
+if(view==='discipline'){const m=await loadWebsiteModule('./discipline.js?v=20261212-tibet-redemption');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountDiscipline(c,api),view);return;}
 if(view==='causal'){c.innerHTML='<div id="activeLessonHost"></div>';const lesson=await loadWebsiteModule('./active_lesson.js?v=20261212-redemption-text');await retainSection(lesson.mountActiveLesson($('#activeLessonHost'),api),view);return;}
 if(view==='wattsunity'){const m=await loadWebsiteModule('./assets/watts_unity.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountWattsUnity(c,api),view);return;}
 if(view==='mustardseed'){const m=await loadWebsiteModule('./assets/mustard_seed.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountMustardSeed(c,api),view);return;}
@@ -95,8 +95,8 @@ if(view==='ambientstudy'){const m=await loadWebsiteModule('./assets/ambient_fiel
 
 
 if(view==='zhuan'){const m=await loadWebsiteModule('./zhuan_falun.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountZhuan(c,api),view);return;}
-if(view==='tibetstudy'){const m=await loadWebsiteModule('./discipline.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountTibetStudy(c,api),view);return;}
-if(view==='zeitgeiststudy'){const m=await loadWebsiteModule('./discipline.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountZeitgeistStudy(c,api),view);return;}
+if(view==='tibetstudy'){const m=await loadWebsiteModule('./discipline.js?v=20261212-tibet-redemption');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountTibetStudy(c,api),view);return;}
+if(view==='zeitgeiststudy'){const m=await loadWebsiteModule('./discipline.js?v=20261212-tibet-redemption');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountZeitgeistStudy(c,api),view);return;}
 if(view==='focusstudy'){c.innerHTML='';let m=await loadWebsiteModule('./focus_study.js?v=20261202-2');await retainSection(m.mountFocus(c,api),view);return;}
 if(view==='wattsstudy'){const m=await loadWebsiteModule('./watts_study.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountWatts(c,api),view);return;}
 if(view==='intentchannel'){const m=await loadWebsiteModule('./intent_channel.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountIntentChannel(c,api),view);return;}
