@@ -1,8 +1,8 @@
 {
-  "revision": "20261213-complete-curriculum",
-  "readingLessons": 98,
-  "publicLessonEntries": 100,
-  "entryPages": 103,
+  "revision": "20261213-gravity-of-sin",
+  "readingLessons": 99,
+  "publicLessonEntries": 101,
+  "entryPages": 104,
   "missing": [],
   "duplicates": [],
   "includesAcademy": true,
@@ -13,7 +13,7 @@
     "shamegenie"
   ],
   "sharedFileSHA256": {
-    "assets/guided_curriculum.js": "dd7c6d4c64a88d35959dbd6957290bd6147e04f6f13a90d1738e8eaf405492ea",
-    "assets/learning_support.js": "85331d49200dc50e59cc89bf6fa366cf51fc193650a51762c5dfdfea6bbe5182"
+    "assets/guided_curriculum.js": "79c65eb6589b4f75a51a60ddd94b15c0e373ac8b3a8de5e599b78e33fd1f23b6",
+    "assets/learning_support.js": "0183624e3d3fa80d7d4f0d69d9abae61144667ef3bdc0261345745470e694c6d"
   }
 }
