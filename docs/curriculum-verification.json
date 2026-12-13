@@ -1,0 +1,19 @@
+{
+  "revision": "20261213-complete-curriculum",
+  "readingLessons": 98,
+  "publicLessonEntries": 100,
+  "entryPages": 103,
+  "missing": [],
+  "duplicates": [],
+  "includesAcademy": true,
+  "recommendedNewOrder": [
+    "christbuddha",
+    "brahmacharya",
+    "khaybarzaynab",
+    "shamegenie"
+  ],
+  "sharedFileSHA256": {
+    "assets/guided_curriculum.js": "dd7c6d4c64a88d35959dbd6957290bd6147e04f6f13a90d1738e8eaf405492ea",
+    "assets/learning_support.js": "85331d49200dc50e59cc89bf6fa366cf51fc193650a51762c5dfdfea6bbe5182"
+  }
+}
