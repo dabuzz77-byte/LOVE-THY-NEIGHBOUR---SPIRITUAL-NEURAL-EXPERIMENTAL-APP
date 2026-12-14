@@ -1,4 +1,4 @@
-import {mountAppActivity} from './app-activity-view.js?v=20261212-live-link';
+import {mountAppActivity} from './app-activity-view.js?v=20261214-engine-screen';
 import {requestJSON} from './request_json.js?v=20261212-fetch-recovery';
 import {PublicSignalEngine} from './public-signal-core.js?v=20261205';
 let shared;

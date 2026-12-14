@@ -12,8 +12,8 @@ if($method==='GET'){
  $age=$now-($r['received']??0);answer(['source'=>$id==='owner'?'shared-owner':'paired-app','online'=>isset($r['snapshot'])&&$age<20,'age_seconds'=>isset($r['snapshot'])?$age:null,'snapshot'=>$r['snapshot']??null,'status'=>isset($r['snapshot'])?($age<20?'Live app activity':'App disconnected · last received snapshot'):'Waiting for app connection']);
 }
 if($method!=='POST')answer(['error'=>'Use GET or POST'],405);
-if((int)($_SERVER['CONTENT_LENGTH']??0)>20000)answer(['error'=>'Activity packet too large'],413);
-try{$p=json_decode(file_get_contents('php://input',false,null,0,20001),true,20,JSON_THROW_ON_ERROR);}catch(Throwable $e){answer(['error'=>'JSON required'],400);}
+if((int)($_SERVER['CONTENT_LENGTH']??0)>220000)answer(['error'=>'Activity packet too large'],413);
+try{$p=json_decode(file_get_contents('php://input',false,null,0,220001),true,20,JSON_THROW_ON_ERROR);}catch(Throwable $e){answer(['error'=>'JSON required'],400);}
 if(!is_array($p))answer(['error'=>'JSON object required'],400);
 if(($p['action']??'')==='pair'){
  $origin=parse_url($_SERVER['HTTP_ORIGIN']??'',PHP_URL_HOST);if($origin!==explode(':',$_SERVER['HTTP_HOST'])[0])answer(['error'=>'Open pairing on this website'],403);
@@ -36,4 +36,9 @@ $clean=['captured'=>$now,'stages'=>[],'backbone'=>[],'bus'=>['sequence'=>n($s['b
 foreach(['recursive_sequence','recursive_manifest_sequence','expression_sequence','workbench_events','training_sequence','bit_command_operations','process_grid_sequence','vector_grid_sequence','native_matrix_sequence','potential_sphere_sequence','reasoning_events','tesseract_sequence','omni_cube_sequence','sequence'] as $k)$clean['backbone'][$k]=n($s['backbone'][$k]??0);
 foreach(['weather_sequence','router_sequence','rail_sequence'] as $k)$clean['environment'][$k]=n($s['environment'][$k]??0);
 foreach(['process_grid_sequence'=>'ASCII processing','native_matrix_sequence'=>'Native matrix','potential_sphere_sequence'=>'Potential sphere','tesseract_sequence'=>'Tesseracts','omni_cube_sequence'=>'Omni cube','recursive_sequence'=>'Recursive cores'] as $k=>$label)$clean['stages'][]=['name'=>$label,'status'=>$clean['backbone'][$k].' recorded'];
+$v=$s['visual']??null;
+if(is_array($v)&&is_string($v['image']??null)&&strlen($v['image'])<=180000&&preg_match('/^data:image\/jpeg;base64,([A-Za-z0-9+\/=]+)$/D',$v['image'],$match)){
+ $bytes=base64_decode($match[1],true);$info=$bytes!==false?@getimagesizefromstring($bytes):false;
+ if($info&&$info[2]===IMAGETYPE_JPEG&&$info[0]<=1440&&$info[1]<=1000)$clean['visual']=['image'=>$v['image'],'width'=>$info[0],'height'=>$info[1],'captured'=>$now];
+}
 $r['snapshot']=$clean;$r['received']=$now;if(file_put_contents($path,json_encode($r),LOCK_EX)===false)answer(['error'=>'Cannot save update'],503);flock($lock,LOCK_UN);fclose($lock);answer(['ok'=>true,'received'=>$now]);
