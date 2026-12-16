@@ -1,4 +1,4 @@
-export const CURRICULUM_REVISION='20261215-six-conscience-lessons';
+export const CURRICULUM_REVISION='20261216-elephant-friend';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=(id,title,why,goal,practice,question,routes)=>({id,title,why,goal,practice,question,routes:routes.split(' ')});
 export const curriculumStages=[
@@ -8,7 +8,7 @@ export const curriculumStages=[
  stage("texts","Read the traditions and their stories","Read source traditions before making comparisons.","Identify source teaching, interpretation and personal testimony.","Read two linked sources and note convergence and difference.","Whose voice am I reading?","originals fourvoices theology gnosisempire christbuddha polytheism goldenbridge zhuan tibetstudy wattsstudy nde"),
  stage("practice","Attention, teaching and contemplative practice","Apply the groundwork through attentive practice and the responsibility of a teacher.","Connect inward learning with outward kindness.","Choose a comfortable reflective exercise and a helpful action.","What does this cultivate in daily life?","mysticforest frithinner aughralesson faithalchemy discipline intentchannel iching shepherdtools focusstudy academy"),
  stage("field","Matter, connection and the language of the field","Study the diagrams before combining their physical and spiritual interpretations.","Describe the mechanisms pictured and the author’s spiritual vocabulary.","Compare the phone, water and matter diagrams.","What is measured, modelled or narrated here?","matterspirit chnofaith breathcycle lucyemergence ambientstudy phonefield sphereintent livingcircuit fluxgrid"),
- stage("life","Kinship, the Internal Ark and the vulnerable","Extend regard from oneself to other beings and their needs.","Explain why vulnerability calls for protection.","Learn one species’ needs and identify an appropriate act of care.","How can love improve a being’s circumstances?","animalkinship robinscourt ark internalark breadcycle rhinoonemoment dinosaurfaith primality"),
+ stage("life","Kinship, the Internal Ark and the vulnerable","Extend regard from oneself to other beings and their needs.","Explain why vulnerability calls for protection.","Learn one species’ needs and identify an appropriate act of care.","How can love improve a being’s circumstances?","animalkinship robinscourt elephantfriend ark internalark breadcycle rhinoonemoment dinosaurfaith primality"),
  stage("renewal","The garden, release and forgiveness","Return to renewal after studying suffering and need.","Relate the garden, compassion and forgiveness without requiring pain as proof of growth.","Reflect on forgiveness and one constructive repair.","What can I release, and what responsibility remains?","edentrial serpentlesson toruslesson mothrelease springrelease oceanmercy mindtree"),
  stage("testimony","The trial of the mustard seed: testimony and response","Explore difficult personal accounts after establishing discernment, compassion and sources.","Hear testimony respectfully and choose peaceful, accountable responses.","Compare a supportive response with ridicule or coercion.","How do I preserve dignity while considering consequences?","inwardappearance wolfmanfaith randiseed mustardtrial faithworkshop painfeeder gloomdiscernment demiurgerelease psychiatryrights freudjung"),
  stage("peace","Devotion, disagreement and responsibility","Approach religious critique after learning empathy and context.","Discuss conscience, persecution and mercy without assigning collective guilt.","Consider action, inaction, alternatives and repair in a hypothetical conflict.","How can firm conviction protect life and freedom of conscience?","firmdialogue prayersislam peacebeyondwords causal problemsislam lovewithconscience brahmacharya khaybarzaynab shamegenie inheritedandchosen gravityofsin hearingsuffering dyingwish paradiselove urgentprotection"),
@@ -22,6 +22,8 @@ export const curriculumStages=[
  stage('apply','Bring the learning into life','Return to the opening purpose with a concrete contribution. Completing pages matters less than understanding, reflection and a useful outcome.','Combine spiritual reflection, practical constraints and inspectable computation in a small project.','Choose a manageable project: habitat care, an accessible lesson, a community resource comparison, or a voluntary learning exchange. State the need, method, resources, expected benefit and review date.','What changed for someone? What did I learn? What should I revise before extending the project?','')
 ];
 const prompts={
+elephantfriend:["A loving inward reflection, a mother and calf, piano among elephants, and the joy of a young elephant with familiar carers.", "Picture the elephant with affection, then choose one real act that supports elephant wellbeing."],
+
 lovewithconscience:["You can love your family, friends and community while examining the claims of a religious authority.", "Write two sentences: “What I cherish about my people is…” and “What my conscience requires me to question is…”. Practise saying both without contempt."],
 unboughtconscience:["What would an attractive reward cost if accepting it meant abandoning the people you hoped to help?", "List the benefit, the conditions and the people affected by a hypothetical offer. Rewrite it into terms you could accept with a clear conscience."],
 robinscourt:["A small bird becomes the imagined centre of a moral inquiry: what does our conduct mean for the life before us?", "Observe one animal without disturbing it. Record its surroundings and one practical way those surroundings could be improved."],
@@ -137,6 +139,8 @@ hearingsuffering:["A person’s pain must remain visible when a cherished explan
  receipts:['Inspect a result and its input trail before recording useful feedback.','Explain what your feedback labels and which learner receives it.']
 };
 const topicIndex={
+elephantfriend:["An intention of friendship", "A loving inward reflection", "Music, play and elephant-led encounters"],
+
 lovewithconscience:["The distinction at the heart of the comments", "Belonging that can bear a question", "Put the person before the reputation"],
 unboughtconscience:["The author’s account of temptation", "Follow the bargain to the life affected", "Refusal with a constructive destination"],
 robinscourt:["A court made of attention", "Ask from the creature’s place", "Let affection become appropriate care"],
