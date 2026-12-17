@@ -10,6 +10,10 @@ export function mountWhereTheHarmReturns(host) {
       .harm-return li{border:1px solid #ac967d;border-top:3px solid #8e5239;border-radius:9px;padding:14px;background:#fffaf0}
       .harm-return li strong{display:block}
       .harm-return a{color:#17546a}
+      .whale-scene{margin:1rem 0 1.5rem}
+      .whale-scene canvas{display:block;width:100%;height:auto;border-radius:12px;background:#103943}
+      .whale-scene button{margin:.65rem 0;color:#173e48;background:#fffaf0;border:1px solid #806e57;border-radius:6px;padding:7px 12px;cursor:pointer}
+      .whale-scene figcaption{font-size:16px}
     </style>
     <header>
       <p aria-label="Faith symbols">✝ · ✡ · ☪ · ॐ · ☸ · ☬ · ☯ · ⛩</p>
@@ -39,6 +43,11 @@ export function mountWhereTheHarmReturns(host) {
     </section>
     <section>
       <h3>The ocean is beautiful, and the whale can suffer</h3>
+      <figure class="whale-scene">
+        <canvas width="1000" height="490" role="img" aria-label="Sunlight pierces turquoise water above a whale while three orcas approach through darker water."></canvas>
+        <button type="button">Pause ocean motion</button>
+        <figcaption>Sunlight above her, orcas drawing near. Both belong to the same moment.</figcaption>
+      </figure>
       <p>Picture a whale in open water with orcas closing in. Sunlight still moves across the surface. Below it, a living being is trying to survive. The ocean’s beauty and the whale’s suffering belong to the same moment. The orcas are living beings too, hunting to live. A human being has a further choice about whether to cause harm and what to invoke in order to excuse it.</p>
       <p>In the author’s theology, this is the test of an image of God as forever blissful. Where is God in the moment of the whale’s terror? The author finds God alongside the creature that bears it. The same question drives his critique of Muhammad’s actions and of violence later justified in his name. What does a claim to divine favour look like from the life made to pay for it?</p>
       <p>The beauty we see in an ocean, a forest or a rainforest gives us a way to picture the beauty carried within a single life. When a person is harmed, stay with the particular life before turning to doctrines or explanations. That is where the moral weight of the act becomes visible.</p>
@@ -54,5 +63,116 @@ export function mountWhereTheHarmReturns(host) {
       <p><a href="#gravityofsin">The gravity of sin</a> · <a href="#hearingsuffering">Hear the suffering</a> · <a href="#curriculum">Guided Curriculum</a></p>
     </section>
   </article>`;
-  return () => host.replaceChildren();
+  const scene = host.querySelector('.whale-scene');
+  const canvas = scene.querySelector('canvas');
+  const toggle = scene.querySelector('button');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    toggle.hidden = true;
+    return () => host.replaceChildren();
+  }
+  const water = ctx.createLinearGradient(0, 0, 620, 490);
+  water.addColorStop(0, '#499b9b');
+  water.addColorStop(.42, '#226572');
+  water.addColorStop(1, '#071d34');
+  const sun = ctx.createRadialGradient(250, 2, 8, 250, 2, 400);
+  sun.addColorStop(0, '#fff8ce');
+  sun.addColorStop(.24, '#b9f2de88');
+  sun.addColorStop(1, '#9cdece00');
+  const whale = new Path2D('M-180 0 C-206 22 -228 17 -251 7 C-233 4 -225 -5 -218 -18 C-206 -17 -192 -13 -180 -9 C-122 -30 -88 -54 -31 -57 C13 -60 55 -51 96 -29 C118 -17 143 -14 153 -3 C151 15 127 27 89 30 C42 43 -11 41 -58 30 C-110 20 -153 12 -180 0Z');
+  const fin = new Path2D('M19 24 C-7 44 -34 77 -82 80 C-75 64 -44 36 -25 25Z');
+  const orca = new Path2D('M-78 -1 C-93 -2 -103 -8 -113 -16 C-114 -5 -109 3 -96 7 L-79 10 C-50 20 -19 25 12 21 C46 19 69 11 71 0 C66 -20 24 -29 1 -26 C-7 -34 -13 -61 -24 -69 C-30 -56 -28 -38 -35 -21 C-54 -16 -65 -8 -78 -1Z');
+  const dust = Array.from({length:84}, (_, i) => [((i * 137.51) % 1000), ((i * 79.33) % 490), .4 + i % 5 * .23]);
+  let elapsed = 2000;
+  let previous;
+  let frame;
+  let visible = true;
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paint() {
+    const t = elapsed / 1000;
+    ctx.fillStyle = water;
+    ctx.fillRect(0, 0, 1000, 490);
+    ctx.fillStyle = sun;
+    ctx.fillRect(0, 0, 1000, 490);
+    for (let i = 0; i < 8; i++) {
+      const drift = Math.sin(t * .25 + i) * 28;
+      const ray = ctx.createLinearGradient(0, 0, 0, 440);
+      ray.addColorStop(0, '#fff3bb37');
+      ray.addColorStop(1, '#c2ffe700');
+      ctx.fillStyle = ray;
+      ctx.beginPath();
+      ctx.moveTo(150 + i * 27, 0);
+      ctx.lineTo(168 + i * 27, 0);
+      ctx.lineTo(400 + i * 36 + drift, 440);
+      ctx.lineTo(342 + i * 31 + drift, 440);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#dbfff158';
+    for (const [x, y, r] of dust) {
+      ctx.beginPath();
+      ctx.arc((x + t * (2 + r)) % 1000, y + Math.sin(t + x) * 3, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.save();
+    ctx.translate(300, 264 + Math.sin(t * .9) * 8);
+    ctx.rotate(Math.sin(t * .7) * .025 - .07);
+    ctx.scale(-1, 1);
+    const skin = ctx.createLinearGradient(0, -60, 0, 43);
+    skin.addColorStop(0, '#9dc8ca');
+    skin.addColorStop(.35, '#557e91');
+    skin.addColorStop(1, '#263e58');
+    ctx.fillStyle = '#567c8e';
+    ctx.fill(fin);
+    ctx.fillStyle = skin;
+    ctx.fill(whale);
+    ctx.strokeStyle = '#b7dddc55';
+    ctx.stroke(whale);
+    ctx.fillStyle = '#142d3a';
+    ctx.beginPath();
+    ctx.ellipse(113, 1, 4, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    for (const [x, y, scale, phase] of [[861, 157, .65, 1], [914, 340, .84, 2], [747, 253, .72, 3]]) {
+      ctx.save();
+      ctx.translate(x - 37 * (1 - Math.cos(t * .32 + phase)), y + Math.sin(t * 1.3 + phase) * 6);
+      ctx.scale(-scale, scale);
+      ctx.rotate(Math.sin(t + phase) * .04);
+      ctx.fillStyle = '#122734';
+      ctx.fill(orca);
+      ctx.fillStyle = '#d4e1d8';
+      ctx.beginPath();
+      ctx.ellipse(35, -10, 15, 5, .14, 0, Math.PI * 2);
+      ctx.ellipse(24, 13, 25, 4, -.05, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  function tick(now) {
+    if (previous !== undefined) elapsed += Math.min(45, now - previous);
+    previous = now;
+    paint();
+    frame = requestAnimationFrame(tick);
+  }
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    previous = undefined;
+    toggle.textContent = paused ? 'Play ocean motion' : 'Pause ocean motion';
+    if (!paused && visible) frame = requestAnimationFrame(tick);
+  }
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    syncMotion();
+  });
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncMotion();
+  });
+  observer.observe(canvas);
+  paint();
+  syncMotion();
+  return () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    host.replaceChildren();
+  };
 }
