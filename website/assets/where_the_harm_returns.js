@@ -79,9 +79,11 @@ export function mountWhereTheHarmReturns(host) {
   sun.addColorStop(0, '#fff8ce');
   sun.addColorStop(.24, '#b9f2de88');
   sun.addColorStop(1, '#9cdece00');
-  const whale = new Path2D('M-180 0 C-206 22 -228 17 -251 7 C-233 4 -225 -5 -218 -18 C-206 -17 -192 -13 -180 -9 C-122 -30 -88 -54 -31 -57 C13 -60 55 -51 96 -29 C118 -17 143 -14 153 -3 C151 15 127 27 89 30 C42 43 -11 41 -58 30 C-110 20 -153 12 -180 0Z');
-  const fin = new Path2D('M19 24 C-7 44 -34 77 -82 80 C-75 64 -44 36 -25 25Z');
-  const orca = new Path2D('M-78 -1 C-93 -2 -103 -8 -113 -16 C-114 -5 -109 3 -96 7 L-79 10 C-50 20 -19 25 12 21 C46 19 69 11 71 0 C66 -20 24 -29 1 -26 C-7 -34 -13 -61 -24 -69 C-30 -56 -28 -38 -35 -21 C-54 -16 -65 -8 -78 -1Z');
+  const whale = new Path2D('M-178 -4 C-195 -6 -216 -28 -248 -30 C-245 -18 -233 -6 -219 3 C-231 5 -241 16 -250 26 C-223 28 -199 17 -179 7 C-147 11 -111 27 -66 35 C-18 44 27 40 67 31 C107 28 143 17 151 4 C154 -6 141 -17 120 -23 C91 -36 42 -50 -6 -54 C-44 -57 -77 -51 -101 -40 Q-111 -45 -121 -38 L-129 -28 C-144 -17 -162 -10 -178 -4Z');
+  const fin = new Path2D('M27 24 C9 52 -25 86 -77 104 Q-90 102 -81 92 C-52 76 -32 39 -18 24Z');
+  const orca = new Path2D('M-81 0 Q-93 -3 -115 -18 Q-113 -4 -101 5 Q-111 10 -120 22 Q-99 22 -81 10 C-56 17 -30 26 7 23 C31 22 58 13 70 6 Q82 1 73 -10 C61 -24 27 -29 3 -27 C-3 -43 -13 -61 -27 -75 Q-30 -57 -28 -34 L-35 -22 Q-59 -13 -81 0Z');
+  const orcaJaw = new Path2D('M77 -1 C67 12 35 23 5 22 Q-20 23 -37 15 C-15 14 4 16 19 11 C37 6 58 9 77 -1Z');
+  const orcaFlipper = new Path2D('M16 12 Q3 41 -25 43 Q-30 39 -25 32 L-7 13Z');
   const dust = Array.from({length:84}, (_, i) => [((i * 137.51) % 1000), ((i * 79.33) % 490), .4 + i % 5 * .23]);
   let elapsed = 2000;
   let previous;
@@ -121,28 +123,53 @@ export function mountWhereTheHarmReturns(host) {
     skin.addColorStop(0, '#9dc8ca');
     skin.addColorStop(.35, '#557e91');
     skin.addColorStop(1, '#263e58');
-    ctx.fillStyle = '#567c8e';
-    ctx.fill(fin);
     ctx.fillStyle = skin;
     ctx.fill(whale);
     ctx.strokeStyle = '#b7dddc55';
     ctx.stroke(whale);
+    ctx.strokeStyle = '#c2d9d677';
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.moveTo(129 - i * 5, 12 + i * 3);
+      ctx.quadraticCurveTo(91 - i * 6, 32 + i * 2, 41 - i * 8, 29 + i * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#557c8c';
+    ctx.fill(fin);
+    ctx.strokeStyle = '#a9cecf90';
+    ctx.stroke(fin);
     ctx.fillStyle = '#142d3a';
     ctx.beginPath();
     ctx.ellipse(113, 1, 4, 2.5, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    for (const [x, y, scale, phase] of [[861, 157, .65, 1], [914, 340, .84, 2], [747, 253, .72, 3]]) {
+    const approach = (1 - Math.cos(t * .38)) / 2;
+    for (const [x, y, scale, phase] of [[865, 151, .67, 1], [914, 351, .87, 2], [769, 246, .9, 3]]) {
       ctx.save();
-      ctx.translate(x - 37 * (1 - Math.cos(t * .32 + phase)), y + Math.sin(t * 1.3 + phase) * 6);
-      ctx.scale(-scale, scale);
+      ctx.translate(x - 112 * approach, y + Math.sin(t * 1.3 + phase) * 6);
+      const apparentSize = scale * (1 + .12 * approach);
+      ctx.scale(-apparentSize, apparentSize);
       ctx.rotate(Math.sin(t + phase) * .04);
-      ctx.fillStyle = '#122734';
+      const black = ctx.createLinearGradient(0, -70, 0, 24);
+      black.addColorStop(0, '#517d88');
+      black.addColorStop(.57, '#2b4b5e');
+      black.addColorStop(1, '#101c2b');
+      ctx.fillStyle = black;
       ctx.fill(orca);
-      ctx.fillStyle = '#d4e1d8';
+      ctx.strokeStyle = '#b0d7de92';
+      ctx.lineWidth = 1.25;
+      ctx.stroke(orca);
+      ctx.fillStyle = '#d9eee9';
+      ctx.fill(orcaJaw);
       ctx.beginPath();
-      ctx.ellipse(35, -10, 15, 5, .14, 0, Math.PI * 2);
-      ctx.ellipse(24, 13, 25, 4, -.05, 0, Math.PI * 2);
+      ctx.ellipse(32, -12, 14, 5.8, -.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#284858';
+      ctx.fill(orcaFlipper);
+      ctx.stroke(orcaFlipper);
+      ctx.fillStyle = '#081a23';
+      ctx.beginPath();
+      ctx.arc(53, -8, 1.8, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
