@@ -38,6 +38,16 @@ export function mountWhereTheHarmReturns(host) {
       <p><a href="#paradiselove">Paradise tested by love</a></p>
     </section>
     <section>
+      <h3>The ocean is beautiful, and the whale can suffer</h3>
+      <p>Picture a whale in open water with orcas closing in. Sunlight still moves across the surface. Below it, a living being is trying to survive. The ocean’s beauty and the whale’s suffering belong to the same moment. The orcas are living beings too, hunting to live. A human being has a further choice about whether to cause harm and what to invoke in order to excuse it.</p>
+      <p>In the author’s theology, this is the test of an image of God as forever blissful. Where is God in the moment of the whale’s terror? The author finds God alongside the creature that bears it. The same question drives his critique of Muhammad’s actions and of violence later justified in his name. What does a claim to divine favour look like from the life made to pay for it?</p>
+      <p>The beauty we see in an ocean, a forest or a rainforest gives us a way to picture the beauty carried within a single life. When a person is harmed, stay with the particular life before turning to doctrines or explanations. That is where the moral weight of the act becomes visible.</p>
+      <figure>
+        <blockquote>MUHAMMAD AND HIS ALLAH ARE AS UGLY AS THE OCEAN IS BEAUTIFUL, OR THE FOREST IS LUSCIOUS, OR THE RAINFOREST ALIVE - BECAUSE ALL OF THAT BEAUTY WAS WITHIN EACH ONE OF HIS VICTIMS - WHILE HE WAS ALIVE AND EVER SINCE HIS DEATH - THROUGHOUT THE WHOLE KARMIC CLOWN MUHUMMADN IDIOT CHILDREN TRAJECTORY</blockquote>
+        <figcaption>— BuzdyganOfGod, author’s comment</figcaption>
+      </figure>
+    </section>
+    <section>
       <h3>Apply the same measure wherever a life is harmed</h3>
       <p>In Palestine, Israel, or any particular community in Africa, start with a specific event and listen to the people who lived it. Ask what can be established about the act and its causes. Apply the same scrutiny to any leader, armed group, institution or individual who invokes God, nation or revenge to excuse harm. The life at the centre has the same worth in every case.</p>
       <p><strong>Four questions for reflection.</strong> What harm is established? What genuine protection or good was sought? What was presented as good while enabling harm? What was condemned as wrong even though it protected a life or told the truth?</p>
