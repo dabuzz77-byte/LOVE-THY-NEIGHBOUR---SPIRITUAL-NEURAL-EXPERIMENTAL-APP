@@ -3,7 +3,7 @@ const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const stage=(id,title,why,goal,practice,question,routes)=>({id,title,why,goal,practice,question,routes:routes.split(' ')});
 export const curriculumStages=[
  stage("ground","Begin with friendship, dignity and care","Start with the author’s purpose and the worth of every life before introducing difficult experiences or power.","Explain the shared ethical foundation.","Choose one small act of care.","Whose needs can I meet today?","beginnerpath glossary friendteacher authormace swanlove souls woodencup userintent care faithlistening"),
- stage("self","Belonging, the mustard seed and growth","Build belonging and hope before exploring challenge.","Connect the Flower Monkey, shared experience and growing faith.","Write an intention and one action expressing it.","How does growth affect how I treat another being?","flowermonkey flowerheart onemany sharedbeing mustardseed ladderfaith potentiallesson celestialladder thekey beliefkarma faithpractice wattsunity emergentmoment"),
+ stage("self","Belonging, the mustard seed and growth","Build belonging and hope before exploring challenge.","Connect the Flower Monkey, shared experience and growing faith.","Write an intention and one action expressing it.","How does growth affect how I treat another being?","flowermonkey flowerheart onemany sharedbeing mustardseed ladderfaith potentiallesson celestialladder thekey faithemanation beliefkarma faithpractice wattsunity emergentmoment"),
  stage("discern","Protective fear, wise bravery and temptation","Learn to recognise protective warnings before working with intense themes.","Distinguish coercion from care and courage from unnecessary risk.","Compare protective wisdom with a bargain that compromises conscience.","What needs protection, and what response helps?","achilles protectivefear hydrafear holdcentre stonesbread unboughtconscience djinnlesson willgoodness sinlesson shamecleansing"),
  stage("texts","Read the traditions and their stories","Read source traditions before making comparisons.","Identify source teaching, interpretation and personal testimony.","Read two linked sources and note convergence and difference.","Whose voice am I reading?","originals fourvoices theology gnosisempire christbuddha polytheism goldenbridge zhuan tibetstudy wattsstudy nde"),
  stage("practice","Attention, teaching and contemplative practice","Apply the groundwork through attentive practice and the responsibility of a teacher.","Connect inward learning with outward kindness.","Choose a comfortable reflective exercise and a helpful action.","What does this cultivate in daily life?","mysticforest frithinner aughralesson faithalchemy discipline intentchannel iching shepherdtools focusstudy academy"),
@@ -22,6 +22,7 @@ export const curriculumStages=[
  stage('apply','Bring the learning into life','Return to the opening purpose with a concrete contribution. Completing pages matters less than understanding, reflection and a useful outcome.','Combine spiritual reflection, practical constraints and inspectable computation in a small project.','Choose a manageable project: habitat care, an accessible lesson, a community resource comparison, or a voluntary learning exchange. State the need, method, resources, expected benefit and review date.','What changed for someone? What did I learn? What should I revise before extending the project?','')
 ];
 const prompts={
+faithemanation:["Follow the seed of faith through resistance, opening and emanation.","Name an opening and choose one action that gives it direction."],
 thekey:["Faith opens the heart to the kingdom of heaven within, a reflection on Madonna’s Frozen.", "Name one place your heart has closed and choose one small, wise act of love."],
 
 elephantfriend:["A loving inward reflection, a mother and calf, piano among elephants, and the joy of a young elephant with familiar carers.", "Picture the elephant with affection, then choose one real act that supports elephant wellbeing."],
@@ -141,6 +142,7 @@ hearingsuffering:["A person’s pain must remain visible when a cherished explan
  receipts:['Inspect a result and its input trail before recording useful feedback.','Explain what your feedback labels and which learner receives it.']
 };
 const topicIndex={
+faithemanation:["The seed and the obstruction", "The opening and the attempted bargain", "Emanation and God’s will"],
 thekey:["The author’s account", "Reading Frozen", "Faith opens the heart"],
 
 elephantfriend:["An intention of friendship", "A loving inward reflection", "Music, play and elephant-led encounters"],
