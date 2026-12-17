@@ -15,6 +15,8 @@ export function mountAngerForLove(host) {
       .anger-shot{background-image:var(--anger-images);background-repeat:no-repeat;background-size:200% 200%}
       .anger-portrait{position:relative;min-width:0;background-position:0 0;border-right:1px solid #e2be8480}
       .anger-scenes{position:relative;min-width:0;background:#152030}
+      .anger-scenes canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .anger-scenes[data-frames="ready"] .anger-shot{opacity:0}
       .anger-shot:not(.anger-portrait){position:absolute;inset:0;opacity:0;transform:scale(1.065);transition:opacity .85s ease,transform 4.8s ease-out}
       .anger-shot[data-response="protection"]{background-position:100% 0}
       .anger-shot[data-response="truth"]{background-position:0 100%}
@@ -52,6 +54,7 @@ export function mountAngerForLove(host) {
             <div class="anger-shot" data-response="protection" role="img" aria-label="At a refuge doorway, a worker welcomes the woman and offers a blanket."></div>
             <div class="anger-shot" data-response="truth" role="img" aria-label="The woman tells her story to an advocate who listens and takes notes."></div>
             <div class="anger-shot" data-response="accountability" role="img" aria-label="A formal review panel studies evidence and discusses its findings."></div>
+            <canvas width="560" height="560" aria-hidden="true" hidden></canvas>
             <strong data-scene-label>Welcomed to safety</strong>
           </div>
         </div>
@@ -82,14 +85,41 @@ export function mountAngerForLove(host) {
   const figure = host.querySelector('.anger-diagram');
   const choices = [...figure.querySelectorAll('[data-choice]')];
   const motion = figure.querySelector('[data-anger-motion]');
+  const scenePanel = figure.querySelector('.anger-scenes');
+  const canvas = scenePanel.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  const sheet = new Image();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let paused = reduced;
   let visible = false;
-  let timer;
+  let frame;
+  let last;
+  let elapsed = 0;
   let selected = 0;
+  let ready = false;
+  let painted = -1;
+  const sceneLength = 4400;
+
+  function draw() {
+    if (!ready) return;
+    const column = elapsed < 800 ? 0 : elapsed < 1700 ? 1 : elapsed < 2650 ? 2 : 3;
+    const cell = selected * 4 + column;
+    if (cell === painted) return;
+    painted = cell;
+    const tileWidth = sheet.naturalWidth / 4;
+    const tileHeight = sheet.naturalHeight / 3;
+    const width = Math.min(tileWidth - 4, (tileHeight - 4) * canvas.width / canvas.height);
+    const height = Math.min(tileHeight - 4, (tileWidth - 4) * canvas.height / canvas.width);
+    context.drawImage(sheet,
+      column * tileWidth + (tileWidth - width) / 2,
+      selected * tileHeight + (tileHeight - height) / 2,
+      width, height, 0, 0, canvas.width, canvas.height);
+    canvas.dataset.frame = String(column + 1);
+  }
 
   function select(index) {
     selected = index;
+    elapsed = 0;
     figure.dataset.focus = choices[index].dataset.choice;
     figure.querySelector('[data-scene-label]').textContent = [
       'Welcomed to safety', 'Testimony heard and recorded', 'Evidence reviewed and responsibility assessed',
@@ -98,15 +128,24 @@ export function mountAngerForLove(host) {
       scene.setAttribute('aria-hidden', String(position !== index));
     });
     choices.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    draw();
+  }
+  function tick(now) {
+    if (last !== undefined) elapsed += Math.min(80, now - last);
+    last = now;
+    if (elapsed >= sceneLength) select((selected + 1) % choices.length);
+    draw();
+    frame = requestAnimationFrame(tick);
   }
   function sync() {
-    clearInterval(timer);
+    cancelAnimationFrame(frame);
+    last = undefined;
     figure.dataset.motion = paused || !visible ? 'paused' : 'playing';
     motion.textContent = paused ? 'Play motion' : 'Pause motion';
-    if (!paused && visible) timer = setInterval(() => select((selected + 1) % choices.length), 3800);
+    if (!paused && visible) frame = requestAnimationFrame(tick);
   }
   choices.forEach((button, index) => button.addEventListener('click', () => {
-    paused = true;
+    paused = reduced;
     select(index);
     sync();
   }));
@@ -121,9 +160,18 @@ export function mountAngerForLove(host) {
   observer.observe(figure.querySelector('.anger-stage'));
   select(0);
   sync();
+  sheet.onload = () => {
+    if (!context) return;
+    ready = true;
+    draw();
+    canvas.hidden = false;
+    scenePanel.dataset.frames = 'ready';
+  };
+  sheet.src = new URL('./anger_response_motion.webp', import.meta.url).href;
   return () => {
+    sheet.onload = null;
     observer.disconnect();
-    clearInterval(timer);
+    cancelAnimationFrame(frame);
     host.replaceChildren();
   };
 }
