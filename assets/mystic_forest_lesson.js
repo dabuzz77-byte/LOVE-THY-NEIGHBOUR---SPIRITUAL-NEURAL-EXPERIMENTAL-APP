@@ -5,9 +5,7 @@ const teachings = [
     description: 'An elderly Mystic rests on a carved stone bed, then leans over the edge to teach Jen and Kira beside a green bowl.',
     steps: [
       ['Come near','The elder is resting','Jen and Kira come to the side of the stone bed. The cave is quiet enough that they can hear the water in the bowl.'],
-      ['Meet his gaze','The Mystic leans toward them','The elder props himself on one arm and looks from Jen to Kira. They come nearer so that he can speak gently.'],
       ['See the circle','A ripple passes between them','The Mystic gestures over the bowl. Together they watch a small disturbance spread into rings. The lesson begins with what they can all see.'],
-      ['Answer together','The next act belongs to them','Jen and Kira bring their hands near the water and look at one another. The Mystic has given them something to consider. The choice of how to act on it is theirs.'],
     ],
   },
 ];
@@ -102,8 +100,8 @@ function selectScene(index) {
   const cellHeight = storyboard.naturalHeight / 2;
   const width = Math.min(cellWidth - 6, (cellHeight - 6) * canvas.width / canvas.height);
   const height = Math.min(cellHeight - 6, (cellWidth - 6) * canvas.height / canvas.width);
-  ctx.drawImage(storyboard, (index % 2) * cellWidth + (cellWidth - width) / 2,
-    Math.floor(index / 2) * cellHeight + (cellHeight - height) / 2,
+  ctx.drawImage(storyboard, (cellWidth - width) / 2,
+    index * cellHeight + (cellHeight - height) / 2,
     width, height, 0, 0, canvas.width, canvas.height);
   painted = true;
 }
