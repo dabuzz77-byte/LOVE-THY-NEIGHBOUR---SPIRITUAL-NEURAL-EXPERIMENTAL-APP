@@ -1,16 +1,5 @@
 const teachings = [
   {
-    title: 'The lesson at the crystal basin',
-    image: 'mystic_teaching_frames.webp',
-    description: 'A robed Mystic teaches Jen and Kira beside a carved basin, using a golden seed and a violet crystal shard.',
-    steps: [
-      ['Listen','The Mystic makes room for a question','Jen and Kira sit beside the basin. The elder lowers an open hand and gives them time to look.'],
-      ['See the seed','A seed small enough to overlook','The Mystic reveals a seed above the stone. Jen leans in. Kira watches the light gather around it.'],
-      ['Hold it in trust','Faith is placed in the learner’s hands','Kira cups the seed while Jen brings the crystal shard closer. What was shown to them is now theirs to tend.'],
-      ['Choose together','The choice they make together','They bring the seed and shard together. The basin brightens as the Mystic opens his hands. Guidance has become a choice they make together.'],
-    ],
-  },
-  {
     title: 'The lesson from the stone bed',
     image: 'mystic_stone_bed_frames.webp',
     description: 'An elderly Mystic rests on a carved stone bed, then leans over the edge to teach Jen and Kira beside a green bowl.',
