@@ -1,3 +1,5 @@
+import {prayerForPetsAndWildKin} from './prayer_for_pets_and_wild_kin.js?v=20261218';
+
 export function mountCatHistory(host) {
   host.innerHTML = `<article class="cat-history">
     <style>
@@ -110,6 +112,7 @@ export function mountCatHistory(host) {
       <p>Let your affection reach their wild cousins by caring about the places they need to live. At home, begin with one patient act: make a resting spot, play a short hunting game with a toy, or sit quietly and let the cat decide how close to come.</p>
       <p><a href="#dogswolfwatch">Learning to Love Dogs and Wolves</a> · <a href="#petswildkin">From Hearth to Wild Kin</a> · <a href="#curriculum">Guided Curriculum</a></p>
     </section>
+    ${prayerForPetsAndWildKin}
   </article>`;
   const tree = host.querySelector('.cat-tree');
   const note = tree.querySelector('.cat-tree-note');
@@ -137,4 +140,3 @@ export function mountCatHistory(host) {
   });
   return () => host.replaceChildren();
 }
-

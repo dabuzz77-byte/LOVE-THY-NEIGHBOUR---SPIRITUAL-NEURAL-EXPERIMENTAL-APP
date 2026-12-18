@@ -1,3 +1,5 @@
+import {prayerForPetsAndWildKin} from './prayer_for_pets_and_wild_kin.js?v=20261218';
+
 export function mountLearningToLoveDogs(host) {
   host.innerHTML = `<article class="watch-dogs">
     <style>
@@ -41,6 +43,7 @@ export function mountLearningToLoveDogs(host) {
       <p><strong>Try this next time you watch.</strong> Pause at one moment when an animal changes its posture or direction. Describe what happened before you explain it. Then ask what would give that animal more room to feel safe. Take that question with you the next time you meet a dog.</p>
       <p><a href="#petswildkin">From Hearth to Wild Kin</a> · <a href="#animalkinship">Kinship across species</a> · <a href="#curriculum">Guided Curriculum</a></p>
     </section>
+    ${prayerForPetsAndWildKin}
   </article>`;
   const player = host.querySelector('.dog-video');
   player.querySelector('button').addEventListener('click', () => {

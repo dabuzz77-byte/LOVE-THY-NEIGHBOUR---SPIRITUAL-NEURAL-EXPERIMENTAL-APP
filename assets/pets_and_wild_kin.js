@@ -1,3 +1,5 @@
+import {prayerForPetsAndWildKin} from './prayer_for_pets_and_wild_kin.js?v=20261218';
+
 const kinship = [
   {
     label:'Rough collie', title:'The collie · attention and guidance',
@@ -33,7 +35,6 @@ export function mountPetsAndWildKin(host) {
       .pet-tabs button[aria-pressed="true"]{background:#274e51!important;color:#fff7dc!important}
       .pet-tabs button:focus-visible{outline:3px solid #89601e;outline-offset:3px}
       .pet-branch{padding:14px 18px;border-left:4px solid #9a7140;background:#e7e1cf}
-      .pet-prayer{margin:0;padding:1.2em 0;border-top:1px solid #a89679;font-style:italic}
     </style>
     <header>
       <p aria-label="Faith symbols">✝ · ✡ · ☪ · ॐ · ☸ · ☬ · ☯ · ⛩</p>
@@ -63,9 +64,9 @@ export function mountPetsAndWildKin(host) {
       <p><strong>Begin with one signal.</strong> Sit quietly near your pet and notice what ease or uncertainty looks like for them. Let them decide whether to come close. Return to this over days and weeks, noticing the small changes that come through patient care.</p>
       <p><strong>Widen the circle.</strong> In prayer, picture one wild relative in its own habitat. Wish it food, shelter and freedom from needless harm. Let that wish guide one real act, such as caring for a patch of habitat or supporting people who protect it.</p>
       <p><strong>Ask what protection looks like today.</strong> Perhaps you need the courage to ask for help. Perhaps your companion needs a quieter walk or a safer place to rest. Over time, the wonderful part of the practice is discovering how many lives you can hold in affection without asking any of them to belong to you.</p>
-      <p class="pet-prayer">God of all living things, bless the animals who share our homes and the ones who live beyond our sight. Teach us to receive their companionship with gratitude, to protect what is vulnerable, and to love wild things in their freedom. Amen.</p>
       <p><a href="#animalkinship">Kinship across species</a> · <a href="#elephantfriend">The Protection of the Elephant</a> · <a href="#curriculum">Guided Curriculum</a></p>
     </section>
+    ${prayerForPetsAndWildKin}
   </article>`;
   const buttons = [...host.querySelectorAll('[data-pet]')];
   const title = host.querySelector('[data-pet-title]');
