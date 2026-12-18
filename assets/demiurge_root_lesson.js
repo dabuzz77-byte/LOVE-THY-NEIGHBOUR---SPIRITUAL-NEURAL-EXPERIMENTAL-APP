@@ -74,6 +74,16 @@ export function mountDemiurgeRoot(host) {
     <p><strong>Reflection.</strong> Where do I excuse harm because it serves an order I trust? Where does fear of loss narrow what I can see? What good becomes possible when I attend to both?</p>
     <h3>Prayer</h3>
     <p>Our Father, help us see the life of each being from its own centre. Where there is hunger, teach us to provide. Where there is fear, give us courage to protect. Where light hardens into certainty, give us humility. Where darkness deepens into despair, give us hope. Let what we come to understand become love in what we do. Amen.</p>
+  </section>
+  <section aria-labelledby="dr-animal-passage">
+    <h3 id="dr-animal-passage">When Animals Were Born</h3>
+    <p>When animals were born, God knew they would be hunted and would hunt. He knew they would endure the world. So as he watched them born from their loving parents, he spoke into them.</p>
+    <blockquote style="border-left:3px solid #c59c60;margin:0;padding-left:20px">
+      <p>“I have birthed you into a world of cruelty. Here, where I am, you are loved, but here in this world you are not. You came from love, and at its source is my love. Just as the sun rises each day, I will always love you, but this world may not.</p>
+      <p>“I will be there when the harshest things happen to you, and I will be there when the darkest day comes. My love yields to you always. Just as your instincts will drive you to survive, I am there with you always, awaiting you, my loved creature, past the tunnel that will lead you to the never-ending peace. Your suffering is my own.”</p>
+    </blockquote>
+  </section>
+  <section>
     <p><a style="color:#f3ce9e" href="#demiurgerelease">Continue with Inward Obstruction and Release</a></p>
   </section>
   </article>`;
