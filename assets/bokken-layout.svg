@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="465" viewBox="0 0 1200 465" role="img" aria-labelledby="title desc">
+  <title id="title">Wooden bokken — component layout</title>
+  <desc id="desc">Side view of a wooden bokken with copper wire along the blade, battery positions at the hilt, middle and tip, a small board below the hilt battery touching the wire, and quartz shards aligned with the wire at either end.</desc>
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#f0c38f"/><stop offset=".56" stop-color="#c88e54"/><stop offset="1" stop-color="#9c6039"/>
+    </linearGradient>
+    <linearGradient id="quartz" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".52" stop-color="#cee4e5"/><stop offset="1" stop-color="#87a7b4"/>
+    </linearGradient>
+    <g id="battery">
+      <rect width="60" height="24" rx="5" fill="#283840" stroke="#0f2531" stroke-width="2"/>
+      <path d="M44 1h11a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H44z" fill="#b87345"/>
+      <path d="M7 5h32" stroke="#91a0a3" opacity=".65"/>
+    </g>
+    <g id="shard">
+      <path d="M0 13 16 0 36 5 46 14 28 24 10 22Z" fill="url(#quartz)" stroke="#527a87" stroke-width="1.6"/>
+      <path d="m16 0 6 13 14-8M0 13h22l24 1M22 13l6 11M10 22l12-9" fill="none" stroke="#668996"/>
+    </g>
+  </defs>
+  <rect width="1200" height="465" rx="18" fill="#fcf8ef"/>
+  <rect x="22" y="22" width="1156" height="421" rx="12" fill="none" stroke="#d4c5ad"/>
+  <g fill="#25383b" font-family="Georgia,serif">
+    <text x="59" y="78" font-size="37">Wooden bokken</text>
+    <text x="61" y="108" font-family="sans-serif" font-size="15" letter-spacing="2.2">SIDE VIEW · COMPONENT PLACEMENT</text>
+  </g>
+  <path d="M100 245Q170 243 278 250C550 253 893 242 1075 203q24-5 38 5l-40 28C842 285 509 294 275 280l-177-5q-14-15 2-30Z" fill="url(#wood)" stroke="#754529" stroke-width="2.4"/>
+  <path d="M106 252q100 0 167 8m9 2c260 9 594-6 805-43M110 268l147 6m50 1c228 8 568-3 750-44" fill="none" stroke="#9b633a" stroke-width="2" opacity=".65"/>
+  <path d="M276 238q8-7 14 0l-1 55q-7 6-15 0Z" fill="#6a4836" stroke="#493126" stroke-width="2"/>
+  <path d="M245 271C455 274 765 262 1026 224" fill="none" stroke="#73391e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M245 270C455 273 765 261 1026 223" fill="none" stroke="#f1a36d" stroke-width="3" stroke-linecap="round"/>
+  <use href="#battery" x="192" y="232"/>
+  <use href="#battery" x="580" y="237"/>
+  <use href="#battery" x="949" y="203"/>
+  <use href="#shard" x="135" y="255"/>
+  <use href="#shard" x="1020" y="205" transform="rotate(-8 1043 217)"/>
+  <g transform="translate(207 263)">
+    <rect width="41" height="18" rx="3" fill="#315d50" stroke="#154439" stroke-width="1.5"/>
+    <rect x="13" y="4" width="13" height="10" rx="1" fill="#1b2d2c"/>
+    <path d="M5 6h6m-6 6h6m18-6h7m-7 6h7" stroke="#d6b77b" stroke-width="1.5"/>
+  </g>
+  <g fill="none" stroke="#627474" stroke-width="1.4">
+    <path d="M221 228v-51h-34M612 233v-58M979 199v-34h-41M156 285v55h-38M227 285v99h41M756 265l42 73h35M1053 230v80h-30"/>
+  </g>
+  <g fill="#25383b" font-family="sans-serif" font-size="18">
+    <text x="67" y="182">Hilt battery</text><text x="548" y="163">Middle battery</text><text x="845" y="170">Tip battery</text>
+    <text x="65" y="346">Hilt quartz</text><text x="277" y="390">Small circuit board</text>
+    <text x="842" y="344">Copper wire</text><text x="934" y="316">Tip quartz</text>
+  </g>
+</svg>
