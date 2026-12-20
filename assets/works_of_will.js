@@ -67,8 +67,8 @@ export function mountWorksOfWill(host) {
       @keyframes will-gather{0%,100%{opacity:.32}50%{opacity:.86}}
     </style>
   </article>`;
-  const figure = host.querySelector('.will-field-scene').parentElement;
-  const motion = figure.querySelector('[data-will-motion]');
+  const motion = host.querySelector('[data-will-motion]');
+  const figure = motion.closest('.will-field');
   function setPaused(paused) {
     figure.toggleAttribute('data-paused', paused);
     motion.textContent = paused ? 'Play animation' : 'Pause animation';
