@@ -2,6 +2,7 @@ export function mountFaithByItsFruits(host) {
   host.innerHTML = `<article class="panel pad" style="max-width:900px;margin:auto;line-height:1.7">
     <p aria-label="Faith symbols">✝ · ✡ · ☪ · ॐ · ☸ · ☬ · ☯ · ⛩</p>
     <h2>Faith by Its Fruits</h2>
+    <figure style="margin:1.5rem 0"><img src="/assets/faith-by-its-fruits.svg" width="960" height="420" style="width:100%;height:auto;border-radius:18px" alt="A seed grows into a tree whose fruit is truthfulness, mercy, and the courage to self-correct."><figcaption>Discernment grows from an inward opening into choices whose effects others can see.</figcaption></figure>
     <p><strong>Discernment when certainty asks for power</strong></p>
     <h3>The first opening</h3>
     <p>Spiritual curiosity can open a real search for God. In the author’s reading of Muhammad’s life, a search that began with religious questions later met the temptations of desire, status, and power. The lesson asks each of us to examine the same temptation in ourselves.</p>
@@ -18,6 +19,7 @@ export function mountCreationBearsTheWound(host) {
   host.innerHTML = `<article class="panel pad" style="max-width:900px;margin:auto;line-height:1.7">
     <p aria-label="Faith symbols">✝ · ✡ · ☪ · ॐ · ☸ · ☬ · ☯ · ⛩</p>
     <h2>Creation Bears the Wound</h2>
+    <figure style="margin:1.5rem 0"><img src="/assets/creation-bears-the-wound.svg" width="960" height="420" style="width:100%;height:auto;border-radius:18px" alt="Ripples from a wounded being reach the surrounding lives and lead toward responsibility, protection, and repair."><figcaption>Begin with the life that bears the wound. Follow the effects outward and bring care back to the centre.</figcaption></figure>
     <p><strong>Karma, Oneness, and the lives that bear the cost</strong></p>
     <h3>Face the lives within creation</h3>
     <p>Imagine turning your attention toward life in the Jurassic and Cretaceous. Picture first a plant-eating animal fleeing for its life and then a hunter struggling to feed. Let both creatures occupy the centre of their own experience. Carry that attention into the present, where people and animals still bear the cost of other beings’ choices.</p>
@@ -34,6 +36,7 @@ export function mountTruthWithoutCruelty(host) {
   host.innerHTML = `<article class="panel pad" style="max-width:900px;margin:auto;line-height:1.7">
     <p aria-label="Faith symbols">✝ · ✡ · ☪ · ॐ · ☸ · ☬ · ☯ · ⛩</p>
     <h2>Truth Without Cruelty</h2>
+    <figure style="margin:1.5rem 0"><img src="/assets/truth-without-cruelty.svg" width="960" height="420" style="width:100%;height:auto;border-radius:18px" alt="Light travels through three lanterns for listening, naming harm, and protecting people."><figcaption>Follow the sequence from listening to naming harm to taking protective action.</figcaption></figure>
     <p><strong>Conscience, honest disagreement, and protection</strong></p>
     <h3>Freedom to ask</h3>
     <p>A person must be free to question a teacher, a tradition, or their own interpretation of an inward experience. The author’s objection to blasphemy punishments starts here. A person who speaks their conscience deserves to be heard in safety.</p>
