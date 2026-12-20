@@ -1,0 +1,22 @@
+export function mountWorksOfWill(host) {
+  host.innerHTML = `<article class="panel pad" style="max-width:880px;margin:auto;line-height:1.75">
+    <p aria-label="Faith symbols">✝ · ✡ · ☪ · ॐ · ☸ · ☬ · ☯ · ⛩</p>
+    <p class="kicker">ADVANCED TEACHING · MAGIC, PRAYER AND DISCERNMENT</p>
+    <h2>The Works of the Will · Begin with Bread</h2>
+    <p>In the author's teaching, God gives his children stories of magic so that wonder can awaken a question. If my will could bring something into the world, what would I bring forth, and for whom?</p>
+    <h3>Offer the will in prayer</h3>
+    <p>The author calls this practice <em>field-active intent</em>. Bring your attention and will together in prayer. Then ask God to direct whatever comes of that prayer toward the greatest need you can help meet. That is what it means here to begin at the most deficient point and work upward. “Thy will be done” governs the desire, the means, and the fruit.</p>
+    <h3>Know good and evil, then choose good</h3>
+    <p>Creation holds chaos and order together. The lamb flees for its life, and the lion hunts to feed her cubs. To understand the lion's need, stay with the lamb's experience too. Mortality and hunger shape the living world. Human discernment asks where necessity ends, where appetite takes over, and where we can spare another being a cost they would otherwise bear.</p>
+    <h3>What the work can cost</h3>
+    <p>The author describes this commitment as demanding, sometimes accompanied by bodily experiences that felt like throes. In this teaching God wants the practitioner to live and receive guidance. Tending to the body and pausing when it hurts are ways to honour the life God has given you.</p>
+    <h3>The first wonder is food</h3>
+    <p>A display of jewels or gold can be staged to draw money and admiration. The Bread of Life brings the question back to what sustains life. Sunlight reaches the wheat. Rain enters the soil. Hands harvest, grind, bake and share. The loaf reaches someone who was hungry. <strong>Begin with food.</strong> Then ask what would make it possible for that person to eat tomorrow too.</p>
+    <h3>Put the teaching into practice</h3>
+    <ol><li>Pray “Thy will be done” and name one need you can help meet.</li><li>Pray “Give us this day our daily bread” and ask who is included in <em>us</em>.</li><li>Make one concrete act of provision, protection or repair.</li></ol>
+    <h3>Closing prayer</h3>
+    <p>Our Father, let thy will guide what I seek to bring forth. Give us this day our daily bread and show me whose place at the table is empty. Teach me to see the hunger of the lion and the worth of the lamb. Lead me through wonder into discernment, and through discernment into love. May the works of my will, yielded to thine, serve the good. Amen.</p>
+    <nav aria-label="Related lessons"><a href="#willgoodness">Previous · Let power answer to love</a> · <a href="#breadcycle">Related · Bread of Life</a></nav>
+  </article>`;
+}
+
