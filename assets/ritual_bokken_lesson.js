@@ -7,6 +7,13 @@ export function mountRitualBokken(host) {
       <img src="/assets/bokken-layout.svg" style="width:100%;height:auto" alt="Side view of a wooden bokken showing a copper line, three battery positions, a small board, and quartz at the hilt and tip.">
       <figcaption>A placement drawing for an unpowered display model.</figcaption>
     </figure>
+    <section aria-label="Ritual Bokken video" style="margin:1.5rem 0">
+      <h3>The Ritual Bokken in 10 seconds</h3>
+      <video controls playsinline preload="metadata" width="960" height="540" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#101e2b" aria-label="The Ritual Bokken · Inner and Outer Study">
+        <source src="/assets/ritual-bokken-film.mp4" type="video/mp4">
+      </video>
+      <p><a href="https://www.youtube.com/watch?v=MJxrcKA7VlQ" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+    </section>
     <h3>Build the display model</h3>
     <ol>
       <li>Use a flat wooden silhouette or a drawing of the bokken. Lay copper-coloured tape along the blade as the visible line of attention.</li>
