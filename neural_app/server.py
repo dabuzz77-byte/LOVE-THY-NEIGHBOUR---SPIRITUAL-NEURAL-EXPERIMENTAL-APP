@@ -521,6 +521,7 @@ def create_server(runtime,port=8797,bus=None):
                     from .public_activity import clean_snapshot
                     with public_activity.lock:config=dict(public_activity.config)
                     return self.send({'connection':config,'snapshot':clean_snapshot(public_activity_provider())})
+                if u.path=='/api/health':return self.send({'ready':not runtime.halt.is_set()})
                 if u.path=='/api/state':return self.send(runtime.snapshot(q.get('visuals',['1'])[0]=='1'))
                 if u.path=='/api/job':return self.send(runtime.result(q['id'][0]))
                 if u.path=='/api/receipts':return self.send(runtime.receipts(int(q['id'][0]) if 'id' in q else None))
