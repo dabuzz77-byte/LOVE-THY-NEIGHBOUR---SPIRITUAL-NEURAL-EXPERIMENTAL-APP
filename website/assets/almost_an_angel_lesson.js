@@ -26,10 +26,11 @@ export function mountAlmostAnAngel(host) {
     <p>I recommend <em>Almost an Angel</em> (1990), a comedy-drama about what one imperfect person can do with a second chance. John Cornell directed it, and Paul Hogan wrote the screenplay and stars alongside Linda Kozlowski and Elias Koteas.</p>
     <figure style="margin:1.5rem 0">
       <div data-trailer style="aspect-ratio:16/9;background:#171d24;display:grid;place-items:center;border-radius:12px;overflow:hidden">
-        <button type="button" data-play>Play the opening 45 seconds of the trailer</button>
+        <button type="button" data-play>Load the television trailer</button>
       </div>
-      <figcaption><a href="https://www.youtube.com/watch?v=wqRwUfRg9_8" target="_blank" rel="noopener noreferrer">Watch the full trailer on YouTube ↗</a> · <a href="https://tv.apple.com/us/movie/almost-an-angel/umc.cmc.7es51gy6zj5nxxoupm8c6t27x" target="_blank" rel="noopener noreferrer">Film and availability ↗</a></figcaption>
+      <figcaption><a href="https://www.youtube.com/watch?v=_5ZGcob1q7s" target="_blank" rel="noopener noreferrer">Watch the full trailer on YouTube ↗</a> · <a href="https://tv.apple.com/us/movie/almost-an-angel/umc.cmc.7es51gy6zj5nxxoupm8c6t27x" target="_blank" rel="noopener noreferrer">Film and availability ↗</a></figcaption>
     </figure>
+    <p>YouTube currently blocks the trailer uploads checked for this lesson. <a href="https://www.rottentomatoes.com/m/almost_an_angel" target="_blank" rel="noopener noreferrer">View the trailer and film details at Rotten Tomatoes ↗</a>.</p>
     <h3>The story</h3>
     <p>Terry Dean, a small-time thief, is struck by a vehicle while saving a child. He wakes convinced that God has given him a second chance as an angel on probation. His friendship with Steve and Steve’s sister Rose gives him a place to start. As his attempts to help meet real needs and real complications, Terry finds out what mercy asks of him in everyday life.</p>
     <h3>Faith by its fruits</h3>
@@ -47,8 +48,8 @@ export function mountAlmostAnAngel(host) {
   const player=host.querySelector('[data-trailer]');
   host.querySelector('[data-play]').addEventListener('click',()=>{
     const frame=document.createElement('iframe');
-    frame.src='https://www.youtube.com/embed/wqRwUfRg9_8?autoplay=1&end=45&rel=0';
-    frame.title='Almost an Angel trailer excerpt';
+    frame.src='https://www.youtube.com/embed/_5ZGcob1q7s?autoplay=0&end=45&rel=0';
+    frame.title='Almost an Angel television trailer';
     frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen=true;
