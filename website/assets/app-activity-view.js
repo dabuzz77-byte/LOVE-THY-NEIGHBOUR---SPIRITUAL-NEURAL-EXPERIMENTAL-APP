@@ -1,13 +1,118 @@
 import {mountLiveFlow} from './live_flow_atlas.js';
+
+export function lastUpdate(value){
+ if (value==null || !Number.isFinite(Number(value))) return '';
+ const secs=Math.max(0, Math.floor(Number(value)));
+ if(secs<5)return 'just now';
+ for(const [period,unit] of [[86400,'day'],[3600,'hour'],[60,'minute'],[1,'second']]){
+  if(secs>=period){const n=Math.floor(secs/period);return n+' '+unit+(n===1?'':'s')+' ago';}
+ }
+}
 export function mountAppActivity(host){
- host.innerHTML=`<section class="panel pad"><h2>Your app ↔ website</h2><p>The same live flow renderer used in the desktop app. Connect your app to see its recorded activity here; otherwise this view uses the author's shared app when connected.</p><div class="actions"><button data-pair>Connect my app</button><button data-shared>Use shared app view</button></div><p data-status role="status">Checking for a connected app…</p><div data-pairing hidden><p>Open your desktop app, select <strong>Connect to website</strong>, paste this connection code, then connect. This code permits publishing numerical activity to this browser's channel.</p><textarea data-code readonly aria-label="Desktop connection code" style="width:100%;min-height:90px"></textarea><button data-copy>Copy connection code</button></div><section data-screen-view><h3>Live engine screen</h3><p data-screen-message>No screen broadcast yet. In the running app, open Connect to website, connect, then choose Share live engine screen and select the app tab. The website follows the engine section displayed in that tab.</p><img data-screen-image hidden alt="Live broadcast of the connected app engine section" style="width:100%;height:auto;border:1px solid #b6a879;border-radius:12px"><p>Visual broadcast · view only. Use the app itself to change sections or operate controls. Nothing is generated here to stand in for a disconnected app.</p><button data-fullscreen>Expand engine screen</button></section><details><summary>Activity map and counters</summary><div data-atlas></div></details></section>`;
- const q=s=>host.querySelector(s),atlas=mountLiveFlow(q('[data-atlas]'));let dead=false,timer,busy=false,pair=null;
- try{pair=JSON.parse(localStorage.getItem('neural-activity-pair')||'null');}catch{}
- async function request(url,opts){const r=await fetch(url,{...opts,cache:'no-store',signal:AbortSignal.timeout(10000)});if(!(r.headers.get('content-type')||'').includes('application/json'))throw Error('Website connection is temporarily unavailable.');const d=await r.json();if(!r.ok||d.error)throw Error(d.error||'Connection unavailable');return d;}
- async function poll(){if(dead||busy)return;busy=true;try{const url=new URL('../activity-relay.php',import.meta.url);if(pair){url.searchParams.set('channel',pair.channel);url.searchParams.set('key',pair.view_key);}const r=await request(url);if(dead)return;const label=pair?'Your paired app':'Author’s shared app';q('[data-status]').textContent=label+' · '+r.status+(r.age_seconds!=null?' · '+r.age_seconds+' seconds since update':'');if(r.snapshot)atlas.update(r.snapshot);const image=q('[data-screen-image]'),visual=r.snapshot?.visual;if(visual?.image){image.src=visual.image;image.hidden=false;q('[data-screen-message]').textContent=(r.online?'Live engine screen':'Disconnected · last received engine screen')+' · '+label+' · '+r.age_seconds+' seconds since update';}else{image.removeAttribute('src');image.hidden=true;q('[data-screen-message]').textContent='No visual stream. Connect the app, then choose Share live engine screen in its connection panel.';}}catch(e){if(!dead)q('[data-status]').textContent=e.message;}finally{busy=false;if(!dead)timer=setTimeout(poll,4000);}}
- q('[data-pair]').onclick=async()=>{try{const r=await request(new URL('../activity-relay.php',import.meta.url),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'pair'})});if(dead)return;pair={channel:r.channel,view_key:r.view_key};localStorage.setItem('neural-activity-pair',JSON.stringify(pair));q('[data-code]').value=JSON.stringify({channel:r.channel,publish_key:r.publish_key});q('[data-pairing]').hidden=false;q('[data-status]').textContent='Waiting for your desktop app to connect.';clearTimeout(timer);poll();}catch(e){if(!dead)q('[data-status]').textContent=e.message;}};
- q('[data-copy]').onclick=()=>navigator.clipboard.writeText(q('[data-code]').value).catch(()=>q('[data-code]').select());
- q('[data-shared]').onclick=()=>{pair=null;localStorage.removeItem('neural-activity-pair');q('[data-pairing]').hidden=true;clearTimeout(timer);poll();};
+ host.innerHTML=`<section class="panel pad" data-activity-panel>
+ <div class="kicker">DESKTOP BROADCAST</div>
+ <h2 data-source>Shared app</h2>
+ <p data-status role="status">Checking for activity…</p>
+ <section data-screen-view>
+   <p data-screen-message></p>
+   <img data-screen-image hidden alt="Engine screen received from the connected app" style="max-width:100%;height:auto;border:1px solid #b6a879;border-radius:12px">
+   <button data-fullscreen hidden>Expand engine screen</button>
+ </section>
+ <div class="actions"><button data-pair>Connect my app</button><button data-shared>Use shared app view</button><button data-check>Check again</button></div>
+ <div data-pairing hidden>
+   <p>In your desktop app, open <strong>Connect to website</strong> and paste this private code. Keep it to yourself. It lets a desktop publish activity to this channel. Sharing a screen is a separate choice.</p>
+   <textarea data-code readonly aria-label="Desktop connection code" style="width:100%;min-height:90px"></textarea>
+   <button data-copy>Copy connection code</button><span role="status" data-copy-state></span>
+ </div>
+ <details data-map><summary>Activity map and counters</summary><div data-atlas></div></details>
+ <details><summary>How the screen works</summary>
+  <p>The broadcast follows the section open in the connected desktop app. Choosing a study on this page changes your browser workspace below. The broadcast is view only.</p>
+  <p>For your own screen, connect your app, then choose <strong>Share live engine screen</strong> in its connection panel. Share only a window you want your paired browser to see.</p>
+ </details></section>`;
+ const q=s=>host.querySelector(s), status=q('[data-status]'), image=q('[data-screen-image]'), panel=q('[data-map]');
+ let dead=false,timer,controller,epoch=0,pair=null,atlas=null,snapshot=null;
+ try{const value=JSON.parse(localStorage.getItem('neural-activity-pair')||'null');if(value?.channel&&value?.view_key)pair=value;}catch{}
+ function drawMap(){
+  if(!panel.open||dead||document.hidden||!snapshot){
+   atlas?.dispose();atlas=null;q('[data-atlas]').replaceChildren();
+   if(panel.open&&!snapshot)q('[data-atlas]').textContent='Waiting for the first activity snapshot.';
+   return;
+  }
+  if(!atlas)atlas=mountLiveFlow(q('[data-atlas]'));
+  atlas.update(snapshot);
+ }
+ panel.ontoggle=drawMap;
+ function clearCapture(){
+  snapshot=null;drawMap();image.hidden=true;image.removeAttribute('src');q('[data-fullscreen]').hidden=true;
+  q('[data-screen-message]').textContent='';
+ }
+ function source(){
+  q('[data-source]').textContent=pair?'Your paired app':'Author’s shared app';
+  q('[data-shared]').hidden=!pair;
+ }
+ async function request(url,opts={}){
+  const r=await fetch(url,{...opts,cache:'no-store',referrerPolicy:'no-referrer'});
+  if(!(r.headers.get('content-type')||'').includes('application/json'))throw Error('The broadcast service is unavailable.');
+  const d=await r.json();if(!r.ok||d.error)throw Error(d.error||'Connection unavailable');return d;
+ }
+ function cancel(){epoch++;clearTimeout(timer);controller?.abort();}
+ async function poll(){
+  cancel();if(dead||document.hidden)return;
+  const id=epoch, abort=new AbortController();controller=abort;
+  const expire=setTimeout(()=>abort.abort(),10000);
+  try{
+   const url=new URL('../activity-relay.php',import.meta.url);
+   if(pair){url.searchParams.set('channel',pair.channel);url.searchParams.set('key',pair.view_key);}
+   const r=await request(url,{signal:abort.signal});if(dead||id!==epoch)return;
+   const age=lastUpdate(r.age_seconds), online=!!(r.online&&r.snapshot);
+   status.textContent=(online?'Live':r.snapshot?'Offline':'Waiting for a connection')+(r.snapshot&&age?' · Last update '+age:'');
+   snapshot=r.snapshot;drawMap();
+   const picture=snapshot?.visual?.image,hasImage=typeof picture==='string'&&picture.startsWith('data:image/jpeg;base64,');
+   if(hasImage){if(image.getAttribute('src')!==picture)image.src=picture;}else image.removeAttribute('src');
+   image.hidden=!hasImage;q('[data-fullscreen]').hidden=!hasImage;
+   q('[data-screen-message]').textContent=online
+    ?(hasImage?'Live engine screen':'Counters are live. No screen is being shared.')
+    :(hasImage?'Last received screen. The broadcast has stopped.':'The browser workspace below is ready to use.');
+  }catch{
+   if(!dead&&id===epoch){
+    status.textContent='Broadcast unavailable · checking again automatically';
+    q('[data-screen-message]').textContent=snapshot?'Showing the last received snapshot.':'The browser workspace below is ready to use.';
+   }
+  }finally{
+   clearTimeout(expire);
+   if(!dead&&id===epoch&&!document.hidden)timer=setTimeout(poll,4000);
+  }
+ }
+ const visible=()=>{drawMap();if(document.hidden)cancel();else poll();};
+ document.addEventListener('visibilitychange',visible);
+ q('[data-check]').onclick=poll;
+ const pairing=q('[data-pairing]'),code=q('[data-code]'),pairButton=q('[data-pair]');
+ let pairingGeneration=0;
+ pairButton.onclick=async()=>{
+  if(!pairing.hidden&&code.value){code.focus();code.select();return;}
+  const id=++pairingGeneration;pairButton.disabled=true;cancel();status.textContent='Preparing a connection code…';
+  try{
+   const r=await request(new URL('../activity-relay.php',import.meta.url),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'pair'}),signal:AbortSignal.timeout(12000)});
+   if(dead||id!==pairingGeneration)return;
+   if(!r.channel||!r.view_key||!r.publish_key)throw Error('The host could not create a pairing code.');
+   pair={channel:r.channel,view_key:r.view_key};clearCapture();source();
+   try{localStorage.setItem('neural-activity-pair',JSON.stringify(pair));}catch{}
+   code.value=JSON.stringify({channel:r.channel,publish_key:r.publish_key});
+   pairing.hidden=false;status.textContent='Waiting for your desktop app to connect.';poll();
+  }catch(e){if(!dead&&id===pairingGeneration){status.textContent=e.message;timer=setTimeout(poll,12000);}}
+  finally{if(!dead&&id===pairingGeneration)pairButton.disabled=false;}
+ };
+ q('[data-copy]').onclick=async()=>{
+  try{await navigator.clipboard.writeText(code.value);q('[data-copy-state]').textContent=' Code copied.';}
+  catch{code.select();q('[data-copy-state]').textContent=' Select Copy to copy the code.';}
+ };
+ q('[data-shared]').onclick=()=>{
+  ++pairingGeneration;pairButton.disabled=false;pair=null;
+  try{localStorage.removeItem('neural-activity-pair');}catch{}
+  pairing.hidden=true;code.value='';q('[data-copy-state]').textContent='';
+  clearCapture();source();status.textContent='Checking the shared broadcast…';poll();
+ };
  q('[data-fullscreen]').onclick=()=>q('[data-screen-view]').requestFullscreen?.().catch(()=>{});
- poll();return()=>{dead=true;clearTimeout(timer);atlas.dispose();};
+ source();poll();
+ return()=>{dead=true;++pairingGeneration;cancel();atlas?.dispose();code.value='';document.removeEventListener('visibilitychange',visible);};
 }

@@ -16270,6 +16270,11 @@
     "sha256": "95133467dc048cbe758011cc037e93f9267bfdc17fce89763d7deb9553ae3b18"
   },
   {
+    "path": "tools/test-public-engine.cjs",
+    "bytes": 5574,
+    "sha256": "d4cae8d429fc69281df604cda33f402e821f707d53293c31c9dab95072b03933"
+  },
+  {
     "path": "tools/verify_source.py",
     "bytes": 3394,
     "sha256": "2eb0ffe3a024430d31eace71461a671840a18f758e0709ebd980b12380c57ad4"
@@ -16656,8 +16661,8 @@
   },
   {
     "path": "website/assets/app-activity-view.js",
-    "bytes": 4360,
-    "sha256": "03fa5c456e93cf43bd07b7d4e35361d3c0e20f5bc61094366a93162e31b1b138"
+    "bytes": 7321,
+    "sha256": "73dedf215d2960c5ae810005c2cef278d5c187f0dff6aa93a38502866be1ffd3"
   },
   {
     "path": "website/assets/arc-process-neutral.svg",
@@ -17556,8 +17561,8 @@
   },
   {
     "path": "website/assets/public-engine.js",
-    "bytes": 7696,
-    "sha256": "57be315eb52d53a56ffbd724eb4b548bac34899520f33975168b5ed6e2757c1d"
+    "bytes": 14457,
+    "sha256": "21373c0fc91c04fe99cfff5f47830b2fe7436d070ab7d735df2867dfbbb8c4fc"
   },
   {
     "path": "website/assets/public-signal-core.js",
@@ -18691,8 +18696,8 @@
   },
   {
     "path": "website/website.js",
-    "bytes": 33698,
-    "sha256": "41f0157ef0997a9712746fb7bd0e07dc2aa531340f7ee81d4b45068adbfd5f14"
+    "bytes": 33696,
+    "sha256": "4a471e6d99225397318273ccc01c55e230af8930e4c85da9058c4b0b8c983ac9"
   },
   {
     "path": "website/whereheavenbegins.html",
