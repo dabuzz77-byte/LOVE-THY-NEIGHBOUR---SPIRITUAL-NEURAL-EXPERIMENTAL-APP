@@ -265,6 +265,11 @@
     "sha256": "8337c64e59fb9a5433e309730c4a84d1a5b9bf83f4c33db3719f9979b16debb8"
   },
   {
+    "path": "assets/almost_an_angel_lesson.js",
+    "bytes": 5620,
+    "sha256": "60e19930c33b6b1c6a68f92c1c42180099c72712945fd8578e5d42d5174e21e7"
+  },
+  {
     "path": "assets/ambient2_workbench.js",
     "bytes": 45637,
     "sha256": "5806cc3b569fd768c4d174960e0363d34a97ee846f6d6a964759fa8dae5805f1"
@@ -1046,8 +1051,8 @@
   },
   {
     "path": "assets/lesson-routes.json",
-    "bytes": 6910,
-    "sha256": "082c5940038b9a4dedea862ea08eb8f7990745e7a1edd90ccb5e5bf5ecc56e83"
+    "bytes": 6945,
+    "sha256": "9474f0a331084affc83bb078af1d077a2a228815b96d021fa5b62e0f9d13e8d7"
   },
   {
     "path": "assets/lessons/aughra-official-observatory.jpg",
@@ -16401,8 +16406,8 @@
   },
   {
     "path": "website/assets/almost_an_angel_lesson.js",
-    "bytes": 5328,
-    "sha256": "070cec5c714354108d25b949517cfb691e1557f41442a686352da2bd72861d7b"
+    "bytes": 5620,
+    "sha256": "60e19930c33b6b1c6a68f92c1c42180099c72712945fd8578e5d42d5174e21e7"
   },
   {
     "path": "website/assets/assistant_flux.js",
@@ -16426,8 +16431,8 @@
   },
   {
     "path": "website/assets/lesson-routes.json",
-    "bytes": 6910,
-    "sha256": "082c5940038b9a4dedea862ea08eb8f7990745e7a1edd90ccb5e5bf5ecc56e83"
+    "bytes": 6922,
+    "sha256": "f6388bc3419a6d4cd8635ce75446841b90ad9cac958bdb3dfa1bda9109074cb6"
   },
   {
     "path": "website/assets/provision_public_adapter.js",
