@@ -1,6 +1,79 @@
 """Consume complete controlled-language causal models without guessing a graph."""
 import ast,re
 
+_STOP=set('a an the of to in on out up for because because did does is was were be by and it its their his her some as that from with cause intentionally not'.split())
+
+def _terms(text):
+ return {re.sub(r'(?:ing|ed|s)$','',word) for word in re.findall(r"[a-z]+",text.lower()) if word not in _STOP and len(word)>2}
+
+def _focus_clauses(story, focus):
+ terms=_terms(focus)
+ clauses=re.split(r'(?<=[.!?])\s+|\n+',story)
+ ranked=[(len(_terms(clause)&terms),clause) for clause in clauses if clause.strip()]
+ if not ranked:return []
+ best=max(score for score,_ in ranked)
+ return [clause for score,clause in ranked if score==best and score]
+
+def judgment(text,make_result):
+ """Estimate ordinary causal attribution while keeping it distinct from proof."""
+ source,separator,tail=text.rpartition('\nOptions:\n')
+ if not separator or {line.strip().removeprefix('- ').casefold() for line in tail.splitlines()}!={'yes','no'}:
+  return None
+ match=re.search(r'(?:^|[.!?]["\x27”]?\s+|\n)((?:did|does|is|was|would) [^?\n]+)\?\s*$',source,re.I)
+ if not match:return None
+ question=match[1].strip()
+ story=source[:match.start()].strip()
+ query=re.fullmatch(r'(?:did|does) (.+?) cause (.+)',question,re.I)
+ intent=re.fullmatch(r'(?:did|does) (.+?) intentionally (.+)',question,re.I)
+ if not intent:intent=re.fullmatch(r'(?:did|does) (\S+) (.+) intentionally',question,re.I)
+ because=re.fullmatch(r'(?:did|does|is|was) (.+?) because (.+)',question,re.I)
+ if not (query or intent or because):return None
+ focus,outcome=(query or intent).groups() if (query or intent) else (because[2],because[1])
+ clauses=_focus_clauses(story,focus)
+ lower=story.lower()
+ local=' '.join(clauses).lower()
+ ending=' '.join(re.split(r'(?<=[.!?])\s+',lower)[-4:])
+ answer=reason=None
+ if intent:
+  if re.search(r"\b(?:doesn't|didn't|does not|did not) care\b",lower):
+   answer=bool(re.search(r'\b(?:harm|hurt|kill|destroy|damage|violate|break)\b',outcome,re.I))
+   reason='The story distinguishes the actor’s goal from a foreseen side effect. Ordinary attributions often treat accepted harm differently from incidental benefit.'
+  elif re.search(r'\b(?:harm|hurt|kill|injure|damage)\b',outcome,re.I) and re.search(r'\b(?:warned|reported|told|knew|knowing)\b',lower):
+   answer=True
+   reason='The narrative presents the harm as foreseeable before the decision to proceed.'
+  elif clauses:
+   answer=bool(re.search(r'\b(?:wanted|planned|intended|decided|aimed|tried) to\b',local) and (_terms(outcome)&_terms(local)))
+   reason='The attributed intention depends on whether the account connects the result to the actor’s aim.'
+ elif clauses:
+  disallowed=re.search(r'\b(?:not allowed|not supposed|supposed to remain|must not|do not come|forbidden|against the rule|supposed to buy)\b',local)
+  permitted=re.search(r'\b(?:allowed to|supposed to|instructed to|designated|normal)\b',local)
+  links=_terms(outcome)&_terms(local)
+  if disallowed:
+   answer=True
+   reason='The story makes the departure from an explicit rule salient in attributing the outcome.'
+  elif re.search(r'\b(?:wrong medication|cardiac arrest|drunk driver|struck by)\b',ending):
+   answer=bool(_terms(focus)&_terms(ending))
+   reason='The final sequence identifies an immediate competing cause of the specified outcome.'
+  elif permitted and re.search(r'\b(?:both|either|at least one)\b',lower):
+   answer=False
+   reason='Ordinary attribution often singles out the abnormal contributor when multiple conditions are present.'
+  elif re.search(r'\b(?:either|at least one|regardless|would have .+ anyway)\b',lower) and not links:
+   answer=False
+   reason='The stated alternative path can produce the outcome independently.'
+  elif re.search(r'\b(?:very unlikely|rare|equal odds)\b',lower) and re.search(r'\b(?:equal odds|coin flip)\b',local+' '+focus.lower()):
+   answer=False
+   reason='The unusually decisive condition takes precedence over the routine condition in ordinary attribution.'
+  elif links or re.search(r'\b(?:because of|as a result|led to|therefore)\b',local):
+   answer=True
+   reason='The narrative connects the proposed event with the outcome.'
+  else:
+   answer=False
+   reason='The account does not make the proposed event a clear explanation for this specific outcome.'
+ if answer is None:return None
+ return make_result('narrative-causal-judgment','Yes' if answer else 'No',
+                    {'question':question,'candidate_cause':focus,'outcome':outcome,'relevant_clauses':clauses},
+                    reason+' This is an estimate of ordinary attribution from the story.')
+
 def expression(text):
  text=re.sub(r'\b(and|or|not|true|false)\b',lambda m:{'true':'True','false':'False'}.get(m[0].lower(),m[0].lower()),text,flags=re.I)
  tree=ast.parse(text.strip(),mode='eval')

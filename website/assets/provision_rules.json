@@ -1,0 +1,42 @@
+{
+  "plans": {
+    "food": [
+      "Check a local food bank, community pantry or council food assistance service for same-day collection.",
+      "Ask whether it is open today, whether a referral is needed, and whether you can get there.",
+      "If it is closed or inaccessible, ask a local community service about same-day alternatives."
+    ],
+    "benefits": [
+      "Find the requested action, deadline and contact channel on the letter.",
+      "Write down the deadline and use the issuing agency’s official contact channel to clarify anything unclear.",
+      "If the deadline is close and you cannot get through, ask a local welfare adviser for help as soon as possible."
+    ],
+    "learning": [
+      "Choose one task you can finish using material or tools you already have.",
+      "Define one checkable outcome for this session and save your progress locally.",
+      "If the current tool is unavailable, use your notes and local resources to complete the smallest independent part."
+    ],
+    "other": [
+      "Name the most immediate need and one person or service that could help.",
+      "Write a one-sentence request and identify how to reach the person or service.",
+      "If that route fails, choose the next reachable option and reassess the urgency."
+    ]
+  },
+  "terms": {
+    "food": "\\b(food|hungry|meal|groceries|pantry)\\b",
+    "benefits": "\\b(benefits?|welfare|appeal|deadline|notice)\\b",
+    "learning": "\\b(study|learn(?:ing)?|course|tutorial|credits?|tools?)\\b"
+  },
+  "outcomes": {
+    "pending": "Check whether the next step was available and what happened when you tried it.",
+    "helped": "Ask whether the help met the immediate need and what support is still needed.",
+    "blocked": "Identify the barrier and try the fallback if it is reachable.",
+    "worsened": "Pause the proposed step, identify the new harm, and choose a way to repair or prevent it."
+  },
+  "four_way": {
+    "true_good": "The person receives help they need and retain their choice about what to do.",
+    "false_good": "A plausible referral fails through cost, travel, eligibility or availability.",
+    "false_evil": "A workable option is dismissed before checking the person’s actual circumstances.",
+    "true_evil": "The response knowingly deceives, coerces or exploits someone seeking help."
+  },
+  "orientation": "Daily bread, dignity, voluntary action and repair. Count the effect on the person."
+}

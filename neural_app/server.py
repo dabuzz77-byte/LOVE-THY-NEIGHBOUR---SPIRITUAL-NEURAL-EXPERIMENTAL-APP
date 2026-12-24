@@ -607,6 +607,16 @@ def create_server(runtime,port=8797,bus=None):
                 if path=='/api/sphere-workspace/activity':
                     result=cognitive_circuit.activity_policy.configure(b);cognitive_circuit.wake.set()
                     return self.send(result)
+                if path=='/api/daily-provision':
+                    from .daily_provision import review
+                    receipt=b.get('assistant_receipt')
+                    if type(receipt) is int and receipt>0:
+                        stored=runtime.receipts(receipt)
+                        if not stored or stored.get('section')!='assistant-flux':
+                            raise ValueError('Select a reviewed Assistant Flux receipt.')
+                    result=review(b)
+                    cognitive_circuit.choice_action_study.observe_provision(result)
+                    return self.send(result)
                 if path=='/api/native-only-chat/send':
                     dialogue=cognitive_circuit.whole_mind_study.native_dialogue
                     reply=dialogue.send(b);dialogue.start_goal_worker()

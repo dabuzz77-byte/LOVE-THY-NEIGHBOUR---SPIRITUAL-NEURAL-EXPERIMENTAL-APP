@@ -15,6 +15,56 @@
     "sha256": "8e35d5b87030cad45bb1698c01eedb613e3e3b7ef2c616b83963397553347625"
   },
   {
+    "path": "CONTRIBUTING.md",
+    "bytes": 760,
+    "sha256": "d8f9e6624adccf5f0791998df02ba225cdfa0fd61b89abbdd69fcf7f30fa0090"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 7038,
+    "sha256": "8bdc7b952ae0a12e08ccf9463a4750f7288f4d05bf7f2124cc5805ecaabdb01c"
+  },
+  {
+    "path": "README.md",
+    "bytes": 4544,
+    "sha256": "a5e9edbd61846fc36898984ef05b438814962ce682e2e93e38ff64d8bcfa992a"
+  },
+  {
+    "path": "RELEASE.json",
+    "bytes": 840,
+    "sha256": "fb1127153f6e558399bfc2565b70f6435c9d1880a3f61faee60ca448f9a6d05e"
+  },
+  {
+    "path": "Rebuild Java sections.cmd",
+    "bytes": 128,
+    "sha256": "2114c97ea15e7c431a13638ffa18a7d2469d0eebc9312407722681442f68cd3c"
+  },
+  {
+    "path": "SECURITY.md",
+    "bytes": 563,
+    "sha256": "8ee966ce7f5f345eca55c564ff6d26f38433fc8e509309c469e598c755f1b6ae"
+  },
+  {
+    "path": "Setup Neural App.cmd",
+    "bytes": 538,
+    "sha256": "544e9feba05a43acd3fcde026f64f0bc9c77284d93d2bb7f44137ee4d33ed2f5"
+  },
+  {
+    "path": "Start Neural App.cmd",
+    "bytes": 203,
+    "sha256": "734e1b312a3c875724da81bbad5d94d0422ad84dc7ab12fb22d0d14129f3db8b"
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "bytes": 1916,
+    "sha256": "734d5168f27fcdb1096be51ebe443d01b8f1a896080a4cadd1ead4631992ebec"
+  },
+  {
+    "path": "assessments/native-breadth-current.json",
+    "bytes": 5408,
+    "sha256": "08cb5da7b4081ca79f24b6cac7af5ed68f13eac075460587e07bd04f8126ab8e"
+  },
+  {
     "path": "assets/00-favicon.svg",
     "bytes": 244,
     "sha256": "f6983969da323d7c4ffca310ac0dcbe2ad9eb040b3ebdf72e4f4acfbc0a99091"
@@ -333,6 +383,11 @@
     "path": "assets/ascii_wordsearch_worker.js",
     "bytes": 233,
     "sha256": "7d0b20f6a13bfb581a466f20d4216c5b6cc5757e7689d7ea7fd28358f0830fe0"
+  },
+  {
+    "path": "assets/assistant_flux.js",
+    "bytes": 8456,
+    "sha256": "007bc0f34a3c4745216a6f20916e715c5349b7bcd34329344180a8693e27e678"
   },
   {
     "path": "assets/assistant_model_choices.js",
@@ -670,6 +725,11 @@
     "sha256": "2ab4d2fbaeac81a4bb0d398d9157d651c496edf94d471f99765dd5206f5d2f1f"
   },
   {
+    "path": "assets/daily_provision.js",
+    "bytes": 4725,
+    "sha256": "4fbc53122807ebad0371560443a506d58b88c31ee5b31cd0752196b2c94d346f"
+  },
+  {
     "path": "assets/decision_ledger.js",
     "bytes": 2278,
     "sha256": "fd903ade3aa01a48829cc203cf69bba6f257426dda1a4ca821542449cdda691f"
@@ -906,8 +966,8 @@
   },
   {
     "path": "assets/guided_curriculum.js",
-    "bytes": 38717,
-    "sha256": "38e3864d595f13be1262404c52e5b65d82399df2cdd2cd6cc7ea368297dc0799"
+    "bytes": 49417,
+    "sha256": "86c72210c49b50d1e01a423c967f85018a649c9d3279ce80ee05a25c471bb87c"
   },
   {
     "path": "assets/hydra_fear.js",
@@ -983,6 +1043,11 @@
     "path": "assets/language_learning.js",
     "bytes": 9994,
     "sha256": "0d8d41c8b628ac129a5360625202daa10a20dd4f031b783b8d3c0ebd8b2a3e54"
+  },
+  {
+    "path": "assets/lesson-routes.json",
+    "bytes": 6910,
+    "sha256": "082c5940038b9a4dedea862ea08eb8f7990745e7a1edd90ccb5e5bf5ecc56e83"
   },
   {
     "path": "assets/lessons/aughra-official-observatory.jpg",
@@ -1186,8 +1251,8 @@
   },
   {
     "path": "assets/navigation_groups.js",
-    "bytes": 4407,
-    "sha256": "d4b12419fe0d179c03f8b9acf15bf6b081c60c21dda3d977ea2f30a34e9cfd24"
+    "bytes": 5321,
+    "sha256": "65df1c219849a4ddf9c1d5e36c6ac8fbf1ed7388dc94a99d019220ec9ffe5d2f"
   },
   {
     "path": "assets/nde-common-light-still.svg",
@@ -1505,6 +1570,11 @@
     "sha256": "01ed72766e6045df938f327e2a5404653bf1d453566a10b9049740c4415d226f"
   },
   {
+    "path": "assets/spiritual_arc_lesson.js",
+    "bytes": 10799,
+    "sha256": "8a21c8fe5acc4f9a6889bdf0c5a9d91ddf2c650593829889f0fc91d2db3c62b7"
+  },
+  {
     "path": "assets/star-earth-human-cosmos.svg",
     "bytes": 3055,
     "sha256": "1fa87e5c2c5050e9d2027217729b0fc57e2085dda32c4d5b4156e859ef3df2ff"
@@ -1690,6 +1760,11 @@
     "sha256": "76d0f9b6d38a5a4e59e29bbf3e6ec31b8814ab537348b7ccb98bc566c83dec7c"
   },
   {
+    "path": "connectors/google-activity/SETUP.txt",
+    "bytes": 2323,
+    "sha256": "3f6f3264c1b5dd3610df198b0b3bf713ced01098e61c0b4ff3455cc3d9e0e0d9"
+  },
+  {
     "path": "connectors/google-activity/background.js",
     "bytes": 2366,
     "sha256": "9073865dd70868723e806c92f4c47d175d61c94a5ca74812983763035b08426b"
@@ -1715,9 +1790,9 @@
     "sha256": "44279e4a86558a1eb96f15068e90e8f3ee6371bbefe5760f6f60856fc5107120"
   },
   {
-    "path": "connectors/google-activity/SETUP.txt",
-    "bytes": 2323,
-    "sha256": "3f6f3264c1b5dd3610df198b0b3bf713ced01098e61c0b4ff3455cc3d9e0e0d9"
+    "path": "connectors/opera-neural-work/SETUP.txt",
+    "bytes": 2180,
+    "sha256": "41773940186ee2ba6bb97edf12bc318e9de6d28528ceb1864acc1b70dcb5ab81"
   },
   {
     "path": "connectors/opera-neural-work/background.js",
@@ -1738,16 +1813,6 @@
     "path": "connectors/opera-neural-work/options.js",
     "bytes": 4850,
     "sha256": "4fed7b9a41b9778f389596670de24947dbe0774c2bf79382f76820479fa0b24c"
-  },
-  {
-    "path": "connectors/opera-neural-work/SETUP.txt",
-    "bytes": 2180,
-    "sha256": "41773940186ee2ba6bb97edf12bc318e9de6d28528ceb1864acc1b70dcb5ab81"
-  },
-  {
-    "path": "CONTRIBUTING.md",
-    "bytes": 760,
-    "sha256": "d8f9e6624adccf5f0791998df02ba225cdfa0fd61b89abbdd69fcf7f30fa0090"
   },
   {
     "path": "desktop.py",
@@ -1793,11 +1858,6 @@
     "path": "java-sections.json",
     "bytes": 4341,
     "sha256": "c922392669e0f5e6c7cb50791d93cbf65e12b6f63ca5f7cff82995161df77867"
-  },
-  {
-    "path": "LICENSE",
-    "bytes": 7038,
-    "sha256": "8bdc7b952ae0a12e08ccf9463a4750f7288f4d05bf7f2124cc5805ecaabdb01c"
   },
   {
     "path": "migration-manifest.json",
@@ -2041,8 +2101,8 @@
   },
   {
     "path": "neural_app/broad_reasoning.py",
-    "bytes": 6593,
-    "sha256": "f973e1a5beb62e1bd418147711ab3341e71da813ef265ad465f56caa5634b3ea"
+    "bytes": 6590,
+    "sha256": "d5e7053c493bb585242a2726bc71a3ea63bf32dd254988a1d1f17aa0c3c4e324"
   },
   {
     "path": "neural_app/calculation_comparison.py",
@@ -2051,8 +2111,8 @@
   },
   {
     "path": "neural_app/calendar_language.py",
-    "bytes": 5633,
-    "sha256": "da60d0dd5a16c50030b67ab189c2063a3ac1478da6341d5eebc12f24516331f4"
+    "bytes": 8498,
+    "sha256": "44ee36d53fa2fce22a4b6018f70f0a9c5f05724d0d6284dde6c455b09009d97b"
   },
   {
     "path": "neural_app/capability_challenge.py",
@@ -2101,8 +2161,8 @@
   },
   {
     "path": "neural_app/causal_language.py",
-    "bytes": 2864,
-    "sha256": "2d5a755ff3ad5c7e3324a6fbdd8457640f8726a4c542acabc33ec6dfc02cf2e7"
+    "bytes": 7396,
+    "sha256": "f8236146c7c642148fbfb1fa0754b7a3ac900ad585ea58a23b0544539e8b1b25"
   },
   {
     "path": "neural_app/causal_probability.py",
@@ -2121,8 +2181,8 @@
   },
   {
     "path": "neural_app/chat.py",
-    "bytes": 24538,
-    "sha256": "0f98ed50d7408e82887b962833797caa7a7e8fc2bdb004ef51145ede756c1da0"
+    "bytes": 25024,
+    "sha256": "d5f883c428614d86bd160360cdd76c47c2b0c20e5d815eb719f9ff94f33d09e2"
   },
   {
     "path": "neural_app/chat_intent.py",
@@ -2141,8 +2201,8 @@
   },
   {
     "path": "neural_app/choice_action_study.py",
-    "bytes": 12141,
-    "sha256": "121f9077a99296df0f6cab9c839dba92b4614eb2c67a7551307d71c9953ef575"
+    "bytes": 13133,
+    "sha256": "989674da2e99d6e540d9b7aa7e33c81ed2c09850fd825d0b04dcf99695a0b930"
   },
   {
     "path": "neural_app/coding_challenge.py",
@@ -2205,11 +2265,6 @@
     "sha256": "b1dc785f060bcf1ac54a778dce9018b36f9e36b7b9cec786a9e6d42cdb46e18b"
   },
   {
-    "path": "neural_app/components/family_1/__init__.py",
-    "bytes": 0,
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
     "path": "neural_app/components/family_1/CoreInteractionSystem-Python/core_interaction_system.py",
     "bytes": 58664,
     "sha256": "246e17dd7597485346b3b157f66fedc6f9e680f6e7e2548ead2a3bb85eac4aab"
@@ -2218,6 +2273,11 @@
     "path": "neural_app/components/family_1/CoreInteractionSystem-Python/test_core_interaction_system.py",
     "bytes": 9331,
     "sha256": "b916c23b29af6b3d141e073f8a81771b965120ee651be781ba77b993690a0cf4"
+  },
+  {
+    "path": "neural_app/components/family_1/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
     "path": "neural_app/components/family_10/__init__.py",
@@ -2320,16 +2380,6 @@
     "sha256": "c7f835a5ee0b79b65bed1f0c4ee3d45894a37a8b8834c32577c5558c670d62fa"
   },
   {
-    "path": "neural_app/components/family_14/__init__.py",
-    "bytes": 0,
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-    "path": "neural_app/components/family_14/post_scarcity_simulation.py",
-    "bytes": 14140,
-    "sha256": "80876330adc4fbdb6301bf6df9fd1a2a47a4abd7e708bb98876d69f725eafb64"
-  },
-  {
     "path": "neural_app/components/family_14/PostscarcityHub/attach_bus.py",
     "bytes": 2847,
     "sha256": "3e5327ba31af709afd730f5e1ffb3d63ac9738f1b130c1c8e2ba5d1c527cea0b"
@@ -2410,6 +2460,16 @@
     "sha256": "10d2925879f052c25a62e15caf8867a2379eeed7fb4fcd94ece0dc249bc42360"
   },
   {
+    "path": "neural_app/components/family_14/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "neural_app/components/family_14/post_scarcity_simulation.py",
+    "bytes": 14140,
+    "sha256": "80876330adc4fbdb6301bf6df9fd1a2a47a4abd7e708bb98876d69f725eafb64"
+  },
+  {
     "path": "neural_app/components/family_15/__init__.py",
     "bytes": 0,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -2418,6 +2478,11 @@
     "path": "neural_app/components/family_15/software_creator_observatory.py",
     "bytes": 14084,
     "sha256": "facaf5c0218539c14a661d09867e39e939ba203db4a814ad55c983da4f751d32"
+  },
+  {
+    "path": "neural_app/components/family_16/README.txt",
+    "bytes": 2319,
+    "sha256": "a93ee319f63d9e96a299e2e3112e044aca018deb42a5e78165c16bd2efae0a54"
   },
   {
     "path": "neural_app/components/family_16/__init__.py",
@@ -2430,89 +2495,14 @@
     "sha256": "178281543cbf97ad0093bd022cba85b52a82a1a9f9bd79979958157db3cd10fb"
   },
   {
-    "path": "neural_app/components/family_16/README.txt",
-    "bytes": 2319,
-    "sha256": "a93ee319f63d9e96a299e2e3112e044aca018deb42a5e78165c16bd2efae0a54"
-  },
-  {
     "path": "neural_app/components/family_16/unified_graphical_engine.py",
     "bytes": 52984,
     "sha256": "12b00783de83490cad80214748de7cbfa0276e2740155291c57d98cbe503a677"
   },
   {
-    "path": "neural_app/components/family_2/__init__.py",
-    "bytes": 0,
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/charset-normalizer-MIT.txt",
-    "bytes": 1092,
-    "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/IBM-Plex-Mono-OFL.txt",
-    "bytes": 4456,
-    "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/Inter-OFL.txt",
-    "bytes": 4377,
-    "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/Pillow-and-dependencies.txt",
-    "bytes": 78492,
-    "sha256": "200a82656a949c08e72d57138d0ac2f03b92bffd7c9160261dee82a45c37ddd9"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/psutil-BSD.txt",
-    "bytes": 1577,
-    "sha256": "c7adc4d5d1337a548b967421f1fbe258b93033a0417708fd6f4e38f8ecbceb80"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/PyInstaller.txt",
-    "bytes": 32604,
-    "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/Python.txt",
-    "bytes": 25077,
-    "sha256": "f1358ea88695819f00f8af5831ef93936300b6d47d5d0a255765fab13e9a39eb"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/Qt-GPL-3.0.txt",
-    "bytes": 35147,
-    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/Qt-LGPL-3.0.txt",
-    "bytes": 7651,
-    "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
-  },
-  {
-    "path": "neural_app/components/family_2/licenses/ReportLab-BSD.txt",
-    "bytes": 1707,
-    "sha256": "ef831761646313921375fc2cb888e8eeaf7da213d0b92852c10c42f3a0b4d138"
-  },
-  {
-    "path": "neural_app/components/family_2/Preview-audit.png",
-    "bytes": 110751,
-    "sha256": "8f198443e9c7915de479cea6b61c15d849b42dd2f8c0c4035b659914d9695d5f"
-  },
-  {
-    "path": "neural_app/components/family_2/Preview-binary-layout.png",
-    "bytes": 112388,
-    "sha256": "cce2da2dd4646ead97a00fb4229939cc503dbe01e36b505966b2576352d1a6d0"
-  },
-  {
     "path": "neural_app/components/family_2/Preview-ChatGPT.png",
     "bytes": 119960,
     "sha256": "a50cd7d6efcc6331b6d5d8b7f1c07cda070b9427dba2ce8e60bc046cbaac2ebe"
-  },
-  {
-    "path": "neural_app/components/family_2/Preview-engine-chooser.png",
-    "bytes": 40624,
-    "sha256": "2f313095001ff7286b4e2f60af13bc646ad81c939891c27766c34f34c1924e8c"
   },
   {
     "path": "neural_app/components/family_2/Preview-Gemini.png",
@@ -2525,6 +2515,31 @@
     "sha256": "c958ddc5d8d7c6e286456b9e6967b0f98efe6fcda058fb4b87e73c22dc7742fd"
   },
   {
+    "path": "neural_app/components/family_2/Preview-Llama.png",
+    "bytes": 94219,
+    "sha256": "a600092f36915a3e4a8c730f0b3078b2f53cdc6d4e38515355ab35e39b5c26d5"
+  },
+  {
+    "path": "neural_app/components/family_2/Preview-Pipeline.png",
+    "bytes": 155761,
+    "sha256": "34b7595f0f9ecc04ba93ec24a07bf9741ea72cf2dc5c9d09688830c386035b8e"
+  },
+  {
+    "path": "neural_app/components/family_2/Preview-audit.png",
+    "bytes": 110751,
+    "sha256": "8f198443e9c7915de479cea6b61c15d849b42dd2f8c0c4035b659914d9695d5f"
+  },
+  {
+    "path": "neural_app/components/family_2/Preview-binary-layout.png",
+    "bytes": 112388,
+    "sha256": "cce2da2dd4646ead97a00fb4229939cc503dbe01e36b505966b2576352d1a6d0"
+  },
+  {
+    "path": "neural_app/components/family_2/Preview-engine-chooser.png",
+    "bytes": 40624,
+    "sha256": "2f313095001ff7286b4e2f60af13bc646ad81c939891c27766c34f34c1924e8c"
+  },
+  {
     "path": "neural_app/components/family_2/Preview-karmic-welfare.png",
     "bytes": 157638,
     "sha256": "6e479761e5b6cd59ee486227672e935b0a7d3db42d16578a030d47ff74471d6b"
@@ -2533,11 +2548,6 @@
     "path": "neural_app/components/family_2/Preview-live-flux.png",
     "bytes": 164213,
     "sha256": "cc3df3844f71d353f548da03332342e807e6e0c20a0dfa797952d428ae045ae5"
-  },
-  {
-    "path": "neural_app/components/family_2/Preview-Llama.png",
-    "bytes": 94219,
-    "sha256": "a600092f36915a3e4a8c730f0b3078b2f53cdc6d4e38515355ab35e39b5c26d5"
   },
   {
     "path": "neural_app/components/family_2/Preview-mesh.png",
@@ -2553,11 +2563,6 @@
     "path": "neural_app/components/family_2/Preview-overview.png",
     "bytes": 211804,
     "sha256": "f843da4a489b9d4dc5788cc743df783ae83e15a36d956d601642eb01b34e1778"
-  },
-  {
-    "path": "neural_app/components/family_2/Preview-Pipeline.png",
-    "bytes": 155761,
-    "sha256": "34b7595f0f9ecc04ba93ec24a07bf9741ea72cf2dc5c9d09688830c386035b8e"
   },
   {
     "path": "neural_app/components/family_2/Preview-platform-alignment.png",
@@ -2593,6 +2598,76 @@
     "path": "neural_app/components/family_2/SHA256.txt",
     "bytes": 82,
     "sha256": "63f6a653dcff29dc93f066f88ceaf3cba8e24421a72e32d42926f4faf181e7ac"
+  },
+  {
+    "path": "neural_app/components/family_2/Source-manifest.json",
+    "bytes": 37777,
+    "sha256": "13b470f39bf600b79f415e36b6f3a97f785e512e1e2c637dd084a1d1781fab88"
+  },
+  {
+    "path": "neural_app/components/family_2/Update-verification.json",
+    "bytes": 1709,
+    "sha256": "7c77301bc1c97d3afd0ae0fa3908e87b6306da1b7dc088b3cad6172fb64397be"
+  },
+  {
+    "path": "neural_app/components/family_2/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/IBM-Plex-Mono-OFL.txt",
+    "bytes": 4456,
+    "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/Inter-OFL.txt",
+    "bytes": 4377,
+    "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/Pillow-and-dependencies.txt",
+    "bytes": 78492,
+    "sha256": "200a82656a949c08e72d57138d0ac2f03b92bffd7c9160261dee82a45c37ddd9"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/PyInstaller.txt",
+    "bytes": 32604,
+    "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/Python.txt",
+    "bytes": 25077,
+    "sha256": "f1358ea88695819f00f8af5831ef93936300b6d47d5d0a255765fab13e9a39eb"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/Qt-GPL-3.0.txt",
+    "bytes": 35147,
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/Qt-LGPL-3.0.txt",
+    "bytes": 7651,
+    "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/ReportLab-BSD.txt",
+    "bytes": 1707,
+    "sha256": "ef831761646313921375fc2cb888e8eeaf7da213d0b92852c10c42f3a0b4d138"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/charset-normalizer-MIT.txt",
+    "bytes": 1092,
+    "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1"
+  },
+  {
+    "path": "neural_app/components/family_2/licenses/psutil-BSD.txt",
+    "bytes": 1577,
+    "sha256": "c7adc4d5d1337a548b967421f1fbe258b93033a0417708fd6f4e38f8ecbceb80"
+  },
+  {
+    "path": "neural_app/components/family_2/source/Submitted-substrate-reference.txt",
+    "bytes": 9510,
+    "sha256": "3dce6687d1bb8242ce9ab45fa2dcb5b30a4de53f93393a28003513f9c73dbf2f"
   },
   {
     "path": "neural_app/components/family_2/source/ai_context.py",
@@ -2895,11 +2970,6 @@
     "sha256": "e6a772204ed3f96f99796d09ae8121e51f17c296ca94c5728d6dec2871a69ad9"
   },
   {
-    "path": "neural_app/components/family_2/source/Submitted-substrate-reference.txt",
-    "bytes": 9510,
-    "sha256": "3dce6687d1bb8242ce9ab45fa2dcb5b30a4de53f93393a28003513f9c73dbf2f"
-  },
-  {
     "path": "neural_app/components/family_2/source/supplied-reference/CentralBankMeshController-original.txt",
     "bytes": 6026,
     "sha256": "214fe577b6eacceb0308b33704120ffd21766660d959bd8b202f06dba4fbbda6"
@@ -3040,16 +3110,6 @@
     "sha256": "c7f7ffbc7fec101772550009d20acd9afc331de5450feeb1084f925a215150ec"
   },
   {
-    "path": "neural_app/components/family_2/Source-manifest.json",
-    "bytes": 37777,
-    "sha256": "13b470f39bf600b79f415e36b6f3a97f785e512e1e2c637dd084a1d1781fab88"
-  },
-  {
-    "path": "neural_app/components/family_2/Update-verification.json",
-    "bytes": 1709,
-    "sha256": "7c77301bc1c97d3afd0ae0fa3908e87b6306da1b7dc088b3cad6172fb64397be"
-  },
-  {
     "path": "neural_app/components/family_3/__init__.py",
     "bytes": 0,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -3120,11 +3180,6 @@
     "sha256": "99f43573522565d7c480efd1f954892948033915df6a4e685327e995d3396eb6"
   },
   {
-    "path": "neural_app/components/family_3/neural_weight/__init__.py",
-    "bytes": 359,
-    "sha256": "64ebcd37a8bf750492ec43b45635eb778ca076419d389be3d371ef4a9eef5bc3"
-  },
-  {
     "path": "neural_app/components/family_3/neural_weight/BackgroundWeightOptimizer.py",
     "bytes": 4753,
     "sha256": "d89b68cfaa04bb066e190eb597e9b0f0650a2677db66ae0269f1d2e7debac232"
@@ -3138,6 +3193,11 @@
     "path": "neural_app/components/family_3/neural_weight/StructuralStateLedger.py",
     "bytes": 4060,
     "sha256": "da16ea2cbb8f30e662fad3e1ce3819348e18e4fa7d5676dbef5089ea91018bbe"
+  },
+  {
+    "path": "neural_app/components/family_3/neural_weight/__init__.py",
+    "bytes": 359,
+    "sha256": "64ebcd37a8bf750492ec43b45635eb778ca076419d389be3d371ef4a9eef5bc3"
   },
   {
     "path": "neural_app/components/family_3/requirements.txt",
@@ -3163,6 +3223,56 @@
     "path": "neural_app/components/family_3/source_originals/source_hashes.json",
     "bytes": 303,
     "sha256": "6f8bd9501aa492e51e0eb773a2e7a4d6f4d65f5ec2cd201fe55653a0c4d381f9"
+  },
+  {
+    "path": "neural_app/components/family_4/Matrix preview.png",
+    "bytes": 48610,
+    "sha256": "5e591833b4c3cc204402fde06ad29309adbc4d352e5ac137ff380aded23edde3"
+  },
+  {
+    "path": "neural_app/components/family_4/Performance.json",
+    "bytes": 1785,
+    "sha256": "dbaa52b6e9d05579f03cdf8fdc510c31319860b06153399e244c00a11718a62c"
+  },
+  {
+    "path": "neural_app/components/family_4/Previews/Cosmos.png",
+    "bytes": 223303,
+    "sha256": "9cf7962f6c6c2ac76593cf3ffacd53cb8bd7b5575dca1e855ba8df92167c3318"
+  },
+  {
+    "path": "neural_app/components/family_4/Previews/Dyson.png",
+    "bytes": 303869,
+    "sha256": "57a1a4af1ee6f53f00a1c03c96397596c46d4e0632fa8ef9216a6998932b9a70"
+  },
+  {
+    "path": "neural_app/components/family_4/Previews/Earth.png",
+    "bytes": 99543,
+    "sha256": "916f0ea860c251a87f9cbfbe793f3ac8ec6726b7977eadf5e7063e0406bec4a5"
+  },
+  {
+    "path": "neural_app/components/family_4/Previews/Hydrogen.png",
+    "bytes": 46185,
+    "sha256": "149fb5684570ed1c66dc07c30b1d26305b540071baa9b34f6a99f1e66da32a20"
+  },
+  {
+    "path": "neural_app/components/family_4/Previews/Matrix.png",
+    "bytes": 64140,
+    "sha256": "71167a3a0c80f0f38f5a210e50d61007e05c37118fe2c6b3482bf2151e22b70b"
+  },
+  {
+    "path": "neural_app/components/family_4/Previews/Stellar.png",
+    "bytes": 302691,
+    "sha256": "f623dc09a044586d70cf43725212a1b5bb5999b220d745c5d4aedffd0b2ca11f"
+  },
+  {
+    "path": "neural_app/components/family_4/Source preservation.json",
+    "bytes": 3357,
+    "sha256": "6165b906beceae9ca50a6a9e22547426c67e8d649ead2ab5ae5433319e471457"
+  },
+  {
+    "path": "neural_app/components/family_4/Verification.json",
+    "bytes": 4714,
+    "sha256": "df3addb9d8864be5c135c0c879fed0f0068ddbed9841008089a1bb4545e507ed"
   },
   {
     "path": "neural_app/components/family_4/__init__.py",
@@ -3295,11 +3405,6 @@
     "sha256": "9d959c61258c2f896e0a76d4b071ccde5f4a8008da52cc3e7d05ebd69524c1ae"
   },
   {
-    "path": "neural_app/components/family_4/Matrix preview.png",
-    "bytes": 48610,
-    "sha256": "5e591833b4c3cc204402fde06ad29309adbc4d352e5ac137ff380aded23edde3"
-  },
-  {
     "path": "neural_app/components/family_4/mesh_bus.py",
     "bytes": 17866,
     "sha256": "1718c5c53d8e637952d1fd3e13664303be86bf22379e5f63ce7cf11b6d3fcdbe"
@@ -3310,41 +3415,6 @@
     "sha256": "17985589023ca4cd87c2c3366371cc50321aa31a95ae9ef358b46fd52cf3d167"
   },
   {
-    "path": "neural_app/components/family_4/Performance.json",
-    "bytes": 1785,
-    "sha256": "dbaa52b6e9d05579f03cdf8fdc510c31319860b06153399e244c00a11718a62c"
-  },
-  {
-    "path": "neural_app/components/family_4/Previews/Cosmos.png",
-    "bytes": 223303,
-    "sha256": "9cf7962f6c6c2ac76593cf3ffacd53cb8bd7b5575dca1e855ba8df92167c3318"
-  },
-  {
-    "path": "neural_app/components/family_4/Previews/Dyson.png",
-    "bytes": 303869,
-    "sha256": "57a1a4af1ee6f53f00a1c03c96397596c46d4e0632fa8ef9216a6998932b9a70"
-  },
-  {
-    "path": "neural_app/components/family_4/Previews/Earth.png",
-    "bytes": 99543,
-    "sha256": "916f0ea860c251a87f9cbfbe793f3ac8ec6726b7977eadf5e7063e0406bec4a5"
-  },
-  {
-    "path": "neural_app/components/family_4/Previews/Hydrogen.png",
-    "bytes": 46185,
-    "sha256": "149fb5684570ed1c66dc07c30b1d26305b540071baa9b34f6a99f1e66da32a20"
-  },
-  {
-    "path": "neural_app/components/family_4/Previews/Matrix.png",
-    "bytes": 64140,
-    "sha256": "71167a3a0c80f0f38f5a210e50d61007e05c37118fe2c6b3482bf2151e22b70b"
-  },
-  {
-    "path": "neural_app/components/family_4/Previews/Stellar.png",
-    "bytes": 302691,
-    "sha256": "f623dc09a044586d70cf43725212a1b5bb5999b220d745c5d4aedffd0b2ca11f"
-  },
-  {
     "path": "neural_app/components/family_4/scene_renderer.py",
     "bytes": 23341,
     "sha256": "137d7ca0de463d48b8cedaaa5a4ce1fed25750ba7887bc550804f3da788fb9df"
@@ -3353,11 +3423,6 @@
     "path": "neural_app/components/family_4/signals.py",
     "bytes": 2853,
     "sha256": "24d7a2b2393ebdf0da3625635978442e273d199e3c6f1cc5a9c5bf7c3b742f6a"
-  },
-  {
-    "path": "neural_app/components/family_4/Source preservation.json",
-    "bytes": 3357,
-    "sha256": "6165b906beceae9ca50a6a9e22547426c67e8d649ead2ab5ae5433319e471457"
   },
   {
     "path": "neural_app/components/family_4/test_mesh.py",
@@ -3375,9 +3440,59 @@
     "sha256": "a8f97eb70a26208071c40602e694cb19df5828f24a8cc50aa54025792f706241"
   },
   {
-    "path": "neural_app/components/family_4/Verification.json",
-    "bytes": 4714,
-    "sha256": "df3addb9d8864be5c135c0c879fed0f0068ddbed9841008089a1bb4545e507ed"
+    "path": "neural_app/components/family_5/First Google research receipt.json",
+    "bytes": 185,
+    "sha256": "df4aeb0c2fdaa8e58d8452e0103f3193b665622e76ca22dd478c6cf4a5baeefe"
+  },
+  {
+    "path": "neural_app/components/family_5/Live verification-automatic.json",
+    "bytes": 607,
+    "sha256": "c875ddd9854b3d02e327287b4680140e497cb907e1254b3ef64edeb6a990463d"
+  },
+  {
+    "path": "neural_app/components/family_5/Live verification.json",
+    "bytes": 731,
+    "sha256": "5bb5104c615dbc629a1816f310ce953097f831109408512a05993e1f777e69e3"
+  },
+  {
+    "path": "neural_app/components/family_5/Preview-automatic-inputs.png",
+    "bytes": 23894,
+    "sha256": "85c1d1875f9bde6ad698bf575482b128d6002821ed8aa61bf55ba65cf43a49ba"
+  },
+  {
+    "path": "neural_app/components/family_5/Preview-background-engine.png",
+    "bytes": 73469,
+    "sha256": "faacc3eae3eabb9a20f052b0385d5726db11b15581238725964c3ddb8331e21a"
+  },
+  {
+    "path": "neural_app/components/family_5/Preview-native-research.png",
+    "bytes": 66005,
+    "sha256": "053ce8231e39640ab4ba3c901ca2cddcc15a6e28922b406ca2a1685211e2dddc"
+  },
+  {
+    "path": "neural_app/components/family_5/Source retry verification.json",
+    "bytes": 883,
+    "sha256": "343dbc76328eb2f5962bd49c9b3299745ff3fa07cb0e4ddd4737e5c086014cf7"
+  },
+  {
+    "path": "neural_app/components/family_5/Verification-automatic.json",
+    "bytes": 729,
+    "sha256": "0c6357de288a8d24a1b85fc05dc05c255427813448a96515a6e5f09652c195e2"
+  },
+  {
+    "path": "neural_app/components/family_5/Verification-federation.json",
+    "bytes": 758,
+    "sha256": "2f840c5749b14bb6d1e0984ca1e0f12ff2c8b80616cef5bf1f157989ed92f62e"
+  },
+  {
+    "path": "neural_app/components/family_5/Verification-native-research.json",
+    "bytes": 1224,
+    "sha256": "2d8efdeb75431d69ad1d2b232a7a15f45979df60bfec8d81fa1b59da37beccd0"
+  },
+  {
+    "path": "neural_app/components/family_5/Verification.json",
+    "bytes": 779,
+    "sha256": "5b61b809e5cab36030caf3fb81213d9f48955f6bcc5ef373c0ceed04cd9d19c0"
   },
   {
     "path": "neural_app/components/family_5/__init__.py",
@@ -3405,24 +3520,9 @@
     "sha256": "c6baf70a4c435ec0440a3a4336b90f4c3bec7ef7b650a15e1c63a3d3ed17da41"
   },
   {
-    "path": "neural_app/components/family_5/First Google research receipt.json",
-    "bytes": 185,
-    "sha256": "df4aeb0c2fdaa8e58d8452e0103f3193b665622e76ca22dd478c6cf4a5baeefe"
-  },
-  {
     "path": "neural_app/components/family_5/launch.py",
     "bytes": 1669,
     "sha256": "f06aaa0cf68935993a5c3723ab8af8d0d4dcbb86faab2ddb9ae40722fbb678ed"
-  },
-  {
-    "path": "neural_app/components/family_5/Live verification-automatic.json",
-    "bytes": 607,
-    "sha256": "c875ddd9854b3d02e327287b4680140e497cb907e1254b3ef64edeb6a990463d"
-  },
-  {
-    "path": "neural_app/components/family_5/Live verification.json",
-    "bytes": 731,
-    "sha256": "5bb5104c615dbc629a1816f310ce953097f831109408512a05993e1f777e69e3"
   },
   {
     "path": "neural_app/components/family_5/manuscript.txt",
@@ -3433,21 +3533,6 @@
     "path": "neural_app/components/family_5/native_research.py",
     "bytes": 6743,
     "sha256": "7a603207d7097b00a8caf378ac884108edbf1f8c88ce23f894afcf607676638f"
-  },
-  {
-    "path": "neural_app/components/family_5/Preview-automatic-inputs.png",
-    "bytes": 23894,
-    "sha256": "85c1d1875f9bde6ad698bf575482b128d6002821ed8aa61bf55ba65cf43a49ba"
-  },
-  {
-    "path": "neural_app/components/family_5/Preview-background-engine.png",
-    "bytes": 73469,
-    "sha256": "faacc3eae3eabb9a20f052b0385d5726db11b15581238725964c3ddb8331e21a"
-  },
-  {
-    "path": "neural_app/components/family_5/Preview-native-research.png",
-    "bytes": 66005,
-    "sha256": "053ce8231e39640ab4ba3c901ca2cddcc15a6e28922b406ca2a1685211e2dddc"
   },
   {
     "path": "neural_app/components/family_5/prompt_loop.py",
@@ -3480,34 +3565,9 @@
     "sha256": "97d257b6170cdbeae4a1470e56d11349d97e6ce03221f2cbb463bad97efd659c"
   },
   {
-    "path": "neural_app/components/family_5/Source retry verification.json",
-    "bytes": 883,
-    "sha256": "343dbc76328eb2f5962bd49c9b3299745ff3fa07cb0e4ddd4737e5c086014cf7"
-  },
-  {
     "path": "neural_app/components/family_5/stop.py",
     "bytes": 650,
     "sha256": "dd318f6f6b5a7a38148efaee24e79134ed3763176163f1f8e2eabba75f53bff4"
-  },
-  {
-    "path": "neural_app/components/family_5/Verification-automatic.json",
-    "bytes": 729,
-    "sha256": "0c6357de288a8d24a1b85fc05dc05c255427813448a96515a6e5f09652c195e2"
-  },
-  {
-    "path": "neural_app/components/family_5/Verification-federation.json",
-    "bytes": 758,
-    "sha256": "2f840c5749b14bb6d1e0984ca1e0f12ff2c8b80616cef5bf1f157989ed92f62e"
-  },
-  {
-    "path": "neural_app/components/family_5/Verification-native-research.json",
-    "bytes": 1224,
-    "sha256": "2d8efdeb75431d69ad1d2b232a7a15f45979df60bfec8d81fa1b59da37beccd0"
-  },
-  {
-    "path": "neural_app/components/family_5/Verification.json",
-    "bytes": 779,
-    "sha256": "5b61b809e5cab36030caf3fb81213d9f48955f6bcc5ef373c0ceed04cd9d19c0"
   },
   {
     "path": "neural_app/components/family_5/web/app.js",
@@ -3560,11 +3620,6 @@
     "sha256": "be6c967e4706941ec888e62c10187dacd650cb7e9db0de45302dc7a30f3a9419"
   },
   {
-    "path": "neural_app/components/family_7/__init__.py",
-    "bytes": 0,
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
     "path": "neural_app/components/family_7/AbsoluteSafeguardEngine.py",
     "bytes": 3532,
     "sha256": "40bb5808da42f8763c4795d61d5b230833c01e0321329eedd298877d0fdde93a"
@@ -3573,16 +3628,6 @@
     "path": "neural_app/components/family_7/AdvancedVirtueRegistry.py",
     "bytes": 8056,
     "sha256": "baa9dfd512b3649820eb842c87e9905924c5a7346130129d29c13b03a0faa668"
-  },
-  {
-    "path": "neural_app/components/family_7/benefits_observatory_core.py",
-    "bytes": 14369,
-    "sha256": "9b266e9eac6a754a96e329f20be2dcbf41eca7826f46282b3f6f68478582bcf5"
-  },
-  {
-    "path": "neural_app/components/family_7/benefitsoverride.py",
-    "bytes": 2063,
-    "sha256": "12aaeb31185576d6d618dcf085f1f92a632be8747c86f6bc067a5d4e59634e59"
   },
   {
     "path": "neural_app/components/family_7/BinaryVirtueEngine.py",
@@ -3605,11 +3650,6 @@
     "sha256": "66c2c5af09dad185cba80b27f87350bead77ad82e6d78f0873cc844872b4c833"
   },
   {
-    "path": "neural_app/components/family_7/central_banking_observatory.py",
-    "bytes": 17450,
-    "sha256": "bb4d90dce02abd08e3d5595ef3049bf9f5453ff483a7b7327c20d65c1b558795"
-  },
-  {
     "path": "neural_app/components/family_7/ChinaDollImperviousEngine.py",
     "bytes": 5638,
     "sha256": "50b9490195458acb68b9c674918ec434908efcd13a467a8fc314863075b47831"
@@ -3628,6 +3668,251 @@
     "path": "neural_app/components/family_7/DrillingVirtueEngine.py",
     "bytes": 2866,
     "sha256": "1c910aea21de8b9d75f2da07da97c1c6a57d8975674cfec6328b92394370221a"
+  },
+  {
+    "path": "neural_app/components/family_7/EternalChinaDollLoveEngine.py",
+    "bytes": 2853,
+    "sha256": "4e631eebc259e56d35ab0cc00429e40082f8b57714ee43d9f1cb72908eee3942"
+  },
+  {
+    "path": "neural_app/components/family_7/EthicalRefactoringEngine.py",
+    "bytes": 2067,
+    "sha256": "11822810aa37f3fed35087734896bf27791e8997ab4a0b5e8480d2af5d98ce51"
+  },
+  {
+    "path": "neural_app/components/family_7/FluxGroupVirtueFoundation.py",
+    "bytes": 17694,
+    "sha256": "eeef3eac1f197ad1a70c5751d7824ce49b4fa9f8f8e482b42d77b5a8a002c481"
+  },
+  {
+    "path": "neural_app/components/family_7/GlobalCreedUnificationEngine.py",
+    "bytes": 5679,
+    "sha256": "064779b82f8713808a2e5aa803263f720d1dab2a346d5c7355418afcb7c46a4a"
+  },
+  {
+    "path": "neural_app/components/family_7/HierarchicalVirtueEngine.py",
+    "bytes": 4153,
+    "sha256": "c0e4f95b89f8a966be6d5d72d91dad6e8be6a527362c2e0a914578ef15b65b01"
+  },
+  {
+    "path": "neural_app/components/family_7/InfiniteChinaDollCovenantEngine.py",
+    "bytes": 4934,
+    "sha256": "58a99c279df40b1aeaaf8cdb0436b5a03722019263efd941edba98aa14bf0643"
+  },
+  {
+    "path": "neural_app/components/family_7/InvariantDualRailDisplay.py",
+    "bytes": 1598,
+    "sha256": "c2f10dff9f65b3c3042d9ad0e797d1b629e59de04cd7e455fd3f1b4d9d11dced"
+  },
+  {
+    "path": "neural_app/components/family_7/InvariantEcosystemEngin.py",
+    "bytes": 4235,
+    "sha256": "4b2aee95dcf461936b7211544426f49215d23c5012be2e66116bf6cb0a322690"
+  },
+  {
+    "path": "neural_app/components/family_7/JacobsLadderEngine.py",
+    "bytes": 3819,
+    "sha256": "1c5dd95869ed8cd247ef376a432e34cafe422202dca5674c8d5504d90d3a0116"
+  },
+  {
+    "path": "neural_app/components/family_7/JokerMoneyBurningRegistry.py",
+    "bytes": 8209,
+    "sha256": "22f1f8724c3579894badb99da499fe2e7f152adb0b2039ad028159dc79f0869d"
+  },
+  {
+    "path": "neural_app/components/family_7/KrakenQuoteTrigger.py",
+    "bytes": 1551,
+    "sha256": "87d16fd43f98bdaa1cac2430d365907c6cc03bf06e7d183d990663d1897e58a0"
+  },
+  {
+    "path": "neural_app/components/family_7/MiddleGroundTernaryEngine.py",
+    "bytes": 3241,
+    "sha256": "0c1fe8e1a173c32f6cad4ddffff2b58b2e4c85a1e66c1816da3886239e1241ed"
+  },
+  {
+    "path": "neural_app/components/family_7/Migration inventory.json",
+    "bytes": 212645,
+    "sha256": "521f2e3da78ed443d240db546f2001b84f08a7994a7aa1ba220f35cd56974ea9"
+  },
+  {
+    "path": "neural_app/components/family_7/Module changes.json",
+    "bytes": 8634,
+    "sha256": "761a30c7ac211688ba773a2532cdd87167ab68730449057bbddf005ac19ec77d"
+  },
+  {
+    "path": "neural_app/components/family_7/OnlineVirtueMonitoringEngine.py",
+    "bytes": 5941,
+    "sha256": "f5a494ec9cc110490b0abaeef22f19adcdbe4741e4e2816791f1e9415b1bc576"
+  },
+  {
+    "path": "neural_app/components/family_7/OperationalIntegrityEngine.py",
+    "bytes": 3178,
+    "sha256": "c92d6d79bfda27bd2d84f78d3b8b60d4827fbd5b0d83c4c99114c10bbad7c4f8"
+  },
+  {
+    "path": "neural_app/components/family_7/Original module hashes.json",
+    "bytes": 4600,
+    "sha256": "a144724cf15cf6ce9b9eeb32d608d10643a5854108f5ee02f9b07862334bf0f1"
+  },
+  {
+    "path": "neural_app/components/family_7/OriginalDualRailDisplay.py",
+    "bytes": 1523,
+    "sha256": "524bcecaad752c2ba4a7befeae8a7b65896609cc930046b3ddc6deab93806b51"
+  },
+  {
+    "path": "neural_app/components/family_7/ParadigmComparisonEngine.py",
+    "bytes": 4268,
+    "sha256": "e72ae5c28e1bd16ff61b4512705c8d61070cc6e024dfc97347c3ab303e6dddce"
+  },
+  {
+    "path": "neural_app/components/family_7/ParallelDualRailModule.py",
+    "bytes": 1591,
+    "sha256": "e37801a7072dcb253e590e8c40fb1c527120ddd8c2455ce8006886064c83a4e8"
+  },
+  {
+    "path": "neural_app/components/family_7/ParentalFierceProtectionEngine.py",
+    "bytes": 6059,
+    "sha256": "cfc29fafd93de3719bf523816f663fc49a94447591a2f74128239344ef5be212"
+  },
+  {
+    "path": "neural_app/components/family_7/PeaceableCovenantEngine.py",
+    "bytes": 5581,
+    "sha256": "b9cbc477012be18582ea408c02f677c127541c6f469446b92f9e42671f1a6ac1"
+  },
+  {
+    "path": "neural_app/components/family_7/PersistentParitySweep.py",
+    "bytes": 1441,
+    "sha256": "2bae316fa84c247b7313efb1f0b04be255ff35d6b4bb15f730e75190ff59475a"
+  },
+  {
+    "path": "neural_app/components/family_7/PinnacleVirtueObservationEngine.py",
+    "bytes": 3993,
+    "sha256": "3ed48a0bed2cf4623ce1fecc3484a7277ded9ee5332468ac267bcbf0d363d9b0"
+  },
+  {
+    "path": "neural_app/components/family_7/Predictive module changes.json",
+    "bytes": 2590,
+    "sha256": "7003fd73ddcfbed555fa69ce6527e987ae73fb9738697c212c69211c5c8ebdd4"
+  },
+  {
+    "path": "neural_app/components/family_7/PredictiveTrajectoryEngine.py",
+    "bytes": 3685,
+    "sha256": "a49b5f8478ca338a087833f63dfbd6dad3b9dfbf303bb126a3f183bfbff37e06"
+  },
+  {
+    "path": "neural_app/components/family_7/Python migration inventory.json",
+    "bytes": 805208,
+    "sha256": "e61f1f2620e52e2b3ed90b1772b81887ac34d20d5046957627babd0ce543fc71"
+  },
+  {
+    "path": "neural_app/components/family_7/RealTimeSystemEngine.py",
+    "bytes": 2690,
+    "sha256": "5c50e6a246f9f3cb35c0c251fb74c702048c456f3023150cfc88559034f96414"
+  },
+  {
+    "path": "neural_app/components/family_7/RedemptiveEmergenceEngine.py",
+    "bytes": 6105,
+    "sha256": "3a7cd34b8fae2b7a8e5e06cc1760c25aaee0fbafed34145552388fbdd41264a6"
+  },
+  {
+    "path": "neural_app/components/family_7/RedemptiveRehabilitationEngine.py",
+    "bytes": 2064,
+    "sha256": "1e85ee53d067d7fcd28e00c5dc4a54cbe5631bde7f88cef15d33cf9cd9cefca8"
+  },
+  {
+    "path": "neural_app/components/family_7/SovereignSourceBroadcastEngine.py",
+    "bytes": 5989,
+    "sha256": "76d4398df62f185504216ec212367917149af6fdccd2dbc2a8061d0061d985e3"
+  },
+  {
+    "path": "neural_app/components/family_7/SystemCognitionAlignment.py",
+    "bytes": 2974,
+    "sha256": "1b7691139851c627a94cd30b075c4714282f571b3002a2a30d2e7d38741aef0e"
+  },
+  {
+    "path": "neural_app/components/family_7/TernaryCascadingSafeguardEngine.py",
+    "bytes": 4693,
+    "sha256": "b3a33c3b005d257b3157d2d3f8df0d72b012df2ac2db362819e3d832f42dd7f6"
+  },
+  {
+    "path": "neural_app/components/family_7/TernaryRealTimeEngine.py",
+    "bytes": 3928,
+    "sha256": "9aa748930fa8ec1aac9528ddb7d828affe45e61362933c604e16543941dc59b4"
+  },
+  {
+    "path": "neural_app/components/family_7/UltimateCovenantAuditEngine.py",
+    "bytes": 5174,
+    "sha256": "cff60890f49c4f9b0107845162d3b1e395161adf07bb9dbdce933bf1674c8c81"
+  },
+  {
+    "path": "neural_app/components/family_7/UltimateEnforcementEngine.py",
+    "bytes": 2599,
+    "sha256": "dd6c279c25d09263819031e62e11273553716ab42e566b0d677227c3a747b9c5"
+  },
+  {
+    "path": "neural_app/components/family_7/UnifiedProbeAndStressEngine.py",
+    "bytes": 6262,
+    "sha256": "2c1ab86773c02cefbc49628a58adf639192be7f5c7d1cf5418fb2718fe142a4f"
+  },
+  {
+    "path": "neural_app/components/family_7/UniversalCovenantEngine.py",
+    "bytes": 5616,
+    "sha256": "b0e7d305c6b6fd7f33eacad916640830f2915ce8875aef5b250bcb1c49570a12"
+  },
+  {
+    "path": "neural_app/components/family_7/UniversalPredatorPreyCovenantEngine.py",
+    "bytes": 6388,
+    "sha256": "29556ec738623126ed1d3ab9f22c3cbd902baf79b28e3bf6ad5bc160db50e182"
+  },
+  {
+    "path": "neural_app/components/family_7/UniversalVirtueEngine.py",
+    "bytes": 3974,
+    "sha256": "72ed1c69b7d09d56204db5063e940e8ddf59a1638d12ea317c26cd3c9ab1e510"
+  },
+  {
+    "path": "neural_app/components/family_7/UniversalVirtueEngine2.py",
+    "bytes": 3974,
+    "sha256": "72ed1c69b7d09d56204db5063e940e8ddf59a1638d12ea317c26cd3c9ab1e510"
+  },
+  {
+    "path": "neural_app/components/family_7/V3 module preservation.json",
+    "bytes": 7975,
+    "sha256": "c2a3a5b68c23dcf7fb7224b0ab35565ea0ea51ede4a138ee8ea2b23a9cb2b771"
+  },
+  {
+    "path": "neural_app/components/family_7/V4 module preservation.json",
+    "bytes": 9565,
+    "sha256": "bb0408cd48992aef68d84797d843a76e086f75b18c35526d4165ad258bfd9d2e"
+  },
+  {
+    "path": "neural_app/components/family_7/VirtueInitializationLedger.py",
+    "bytes": 6213,
+    "sha256": "47e281c4c364bc04594de24c5187d5f91cdd6e78f9e642babe6273cf17117e17"
+  },
+  {
+    "path": "neural_app/components/family_7/VirtueRegistry.py",
+    "bytes": 6892,
+    "sha256": "549a40e95c2d4cc297e1610e71ca8f29f6ee69c7c9232d3de6a11421b55faddf"
+  },
+  {
+    "path": "neural_app/components/family_7/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "neural_app/components/family_7/benefits_observatory_core.py",
+    "bytes": 14369,
+    "sha256": "9b266e9eac6a754a96e329f20be2dcbf41eca7826f46282b3f6f68478582bcf5"
+  },
+  {
+    "path": "neural_app/components/family_7/benefitsoverride.py",
+    "bytes": 2063,
+    "sha256": "12aaeb31185576d6d618dcf085f1f92a632be8747c86f6bc067a5d4e59634e59"
+  },
+  {
+    "path": "neural_app/components/family_7/central_banking_observatory.py",
+    "bytes": 17450,
+    "sha256": "bb4d90dce02abd08e3d5595ef3049bf9f5453ff483a7b7327c20d65c1b558795"
   },
   {
     "path": "neural_app/components/family_7/elevated/ActiveLlamaWork.py",
@@ -3735,16 +4020,6 @@
     "sha256": "ce4b35eeca0d04f45e26a54a00fe42e391eeb39ea5fe08a4109e11c066fecd38"
   },
   {
-    "path": "neural_app/components/family_7/EternalChinaDollLoveEngine.py",
-    "bytes": 2853,
-    "sha256": "4e631eebc259e56d35ab0cc00429e40082f8b57714ee43d9f1cb72908eee3942"
-  },
-  {
-    "path": "neural_app/components/family_7/EthicalRefactoringEngine.py",
-    "bytes": 2067,
-    "sha256": "11822810aa37f3fed35087734896bf27791e8997ab4a0b5e8480d2af5d98ce51"
-  },
-  {
     "path": "neural_app/components/family_7/evaluate_inverted_container_boundary.py",
     "bytes": 1359,
     "sha256": "4713ad2aa87077430f8da9870da036b0288e575cce064736cc7209893ee241ae"
@@ -3825,19 +4100,9 @@
     "sha256": "0bf2b7aaf47054c70fabdba175098ceb13d6bdda2646ae1a8d8a25c2693ee9fb"
   },
   {
-    "path": "neural_app/components/family_7/FluxGroupVirtueFoundation.py",
-    "bytes": 17694,
-    "sha256": "eeef3eac1f197ad1a70c5751d7824ce49b4fa9f8f8e482b42d77b5a8a002c481"
-  },
-  {
     "path": "neural_app/components/family_7/gambling_restitution_core.py",
     "bytes": 14422,
     "sha256": "add69bac91ef9f2f6c70001c50b7231895434cc99b4e0cc95646f83edb15723f"
-  },
-  {
-    "path": "neural_app/components/family_7/GlobalCreedUnificationEngine.py",
-    "bytes": 5679,
-    "sha256": "064779b82f8713808a2e5aa803263f720d1dab2a346d5c7355418afcb7c46a4a"
   },
   {
     "path": "neural_app/components/family_7/graphical_app/active_llama.py",
@@ -4120,11 +4385,6 @@
     "sha256": "dd07ffb9f5d237fcb653eb6494692dd4f5e099c3efc5595d28237e2d7cb374ab"
   },
   {
-    "path": "neural_app/components/family_7/graphical_app/reference/before_predictive_refactor/resolve_bit_array_cast.py",
-    "bytes": 1359,
-    "sha256": "e6a90cdc38577e59cd706d2fb907069f573e04fcef701a0ba7968bc77cfdfca4"
-  },
-  {
     "path": "neural_app/components/family_7/graphical_app/reference/before_predictive_refactor/SystemCognitionAlignment.py",
     "bytes": 2149,
     "sha256": "654a63a946d9531fe1d789f117bbd85387bff61257b67ecc5639decba99f9bee"
@@ -4133,6 +4393,11 @@
     "path": "neural_app/components/family_7/graphical_app/reference/before_predictive_refactor/UltimateEnforcementEngine.py",
     "bytes": 2869,
     "sha256": "797605554c1efdb98bad3f1194a7a364c813648206808a6d9d096e11df278896"
+  },
+  {
+    "path": "neural_app/components/family_7/graphical_app/reference/before_predictive_refactor/resolve_bit_array_cast.py",
+    "bytes": 1359,
+    "sha256": "e6a90cdc38577e59cd706d2fb907069f573e04fcef701a0ba7968bc77cfdfca4"
   },
   {
     "path": "neural_app/components/family_7/graphical_app/reference/benefits_observatory_core_original.txt",
@@ -4465,59 +4730,9 @@
     "sha256": "5765ff31eae907c7ccc060ede19534c101aa9fe21aaeddc23f89a09fb1b8857c"
   },
   {
-    "path": "neural_app/components/family_7/HierarchicalVirtueEngine.py",
-    "bytes": 4153,
-    "sha256": "c0e4f95b89f8a966be6d5d72d91dad6e8be6a527362c2e0a914578ef15b65b01"
-  },
-  {
     "path": "neural_app/components/family_7/if global_virtue_state == PASS.txt",
     "bytes": 3681,
     "sha256": "b8f81282b3f69b94611805c7f881464827dcf201230c313b9c2146f150369452"
-  },
-  {
-    "path": "neural_app/components/family_7/InfiniteChinaDollCovenantEngine.py",
-    "bytes": 4934,
-    "sha256": "58a99c279df40b1aeaaf8cdb0436b5a03722019263efd941edba98aa14bf0643"
-  },
-  {
-    "path": "neural_app/components/family_7/InvariantDualRailDisplay.py",
-    "bytes": 1598,
-    "sha256": "c2f10dff9f65b3c3042d9ad0e797d1b629e59de04cd7e455fd3f1b4d9d11dced"
-  },
-  {
-    "path": "neural_app/components/family_7/InvariantEcosystemEngin.py",
-    "bytes": 4235,
-    "sha256": "4b2aee95dcf461936b7211544426f49215d23c5012be2e66116bf6cb0a322690"
-  },
-  {
-    "path": "neural_app/components/family_7/JacobsLadderEngine.py",
-    "bytes": 3819,
-    "sha256": "1c5dd95869ed8cd247ef376a432e34cafe422202dca5674c8d5504d90d3a0116"
-  },
-  {
-    "path": "neural_app/components/family_7/JokerMoneyBurningRegistry.py",
-    "bytes": 8209,
-    "sha256": "22f1f8724c3579894badb99da499fe2e7f152adb0b2039ad028159dc79f0869d"
-  },
-  {
-    "path": "neural_app/components/family_7/KrakenQuoteTrigger.py",
-    "bytes": 1551,
-    "sha256": "87d16fd43f98bdaa1cac2430d365907c6cc03bf06e7d183d990663d1897e58a0"
-  },
-  {
-    "path": "neural_app/components/family_7/MiddleGroundTernaryEngine.py",
-    "bytes": 3241,
-    "sha256": "0c1fe8e1a173c32f6cad4ddffff2b58b2e4c85a1e66c1816da3886239e1241ed"
-  },
-  {
-    "path": "neural_app/components/family_7/Migration inventory.json",
-    "bytes": 212645,
-    "sha256": "521f2e3da78ed443d240db546f2001b84f08a7994a7aa1ba220f35cd56974ea9"
-  },
-  {
-    "path": "neural_app/components/family_7/Module changes.json",
-    "bytes": 8634,
-    "sha256": "761a30c7ac211688ba773a2532cdd87167ab68730449057bbddf005ac19ec77d"
   },
   {
     "path": "neural_app/components/family_7/observatory_background_worker.py",
@@ -4528,86 +4743,6 @@
     "path": "neural_app/components/family_7/observatory_background_worker2.py",
     "bytes": 8118,
     "sha256": "7916e17e27e256d619dffee5c742fe58d56f178740ccd3721233314ce8b21db6"
-  },
-  {
-    "path": "neural_app/components/family_7/OnlineVirtueMonitoringEngine.py",
-    "bytes": 5941,
-    "sha256": "f5a494ec9cc110490b0abaeef22f19adcdbe4741e4e2816791f1e9415b1bc576"
-  },
-  {
-    "path": "neural_app/components/family_7/OperationalIntegrityEngine.py",
-    "bytes": 3178,
-    "sha256": "c92d6d79bfda27bd2d84f78d3b8b60d4827fbd5b0d83c4c99114c10bbad7c4f8"
-  },
-  {
-    "path": "neural_app/components/family_7/Original module hashes.json",
-    "bytes": 4600,
-    "sha256": "a144724cf15cf6ce9b9eeb32d608d10643a5854108f5ee02f9b07862334bf0f1"
-  },
-  {
-    "path": "neural_app/components/family_7/OriginalDualRailDisplay.py",
-    "bytes": 1523,
-    "sha256": "524bcecaad752c2ba4a7befeae8a7b65896609cc930046b3ddc6deab93806b51"
-  },
-  {
-    "path": "neural_app/components/family_7/ParadigmComparisonEngine.py",
-    "bytes": 4268,
-    "sha256": "e72ae5c28e1bd16ff61b4512705c8d61070cc6e024dfc97347c3ab303e6dddce"
-  },
-  {
-    "path": "neural_app/components/family_7/ParallelDualRailModule.py",
-    "bytes": 1591,
-    "sha256": "e37801a7072dcb253e590e8c40fb1c527120ddd8c2455ce8006886064c83a4e8"
-  },
-  {
-    "path": "neural_app/components/family_7/ParentalFierceProtectionEngine.py",
-    "bytes": 6059,
-    "sha256": "cfc29fafd93de3719bf523816f663fc49a94447591a2f74128239344ef5be212"
-  },
-  {
-    "path": "neural_app/components/family_7/PeaceableCovenantEngine.py",
-    "bytes": 5581,
-    "sha256": "b9cbc477012be18582ea408c02f677c127541c6f469446b92f9e42671f1a6ac1"
-  },
-  {
-    "path": "neural_app/components/family_7/PersistentParitySweep.py",
-    "bytes": 1441,
-    "sha256": "2bae316fa84c247b7313efb1f0b04be255ff35d6b4bb15f730e75190ff59475a"
-  },
-  {
-    "path": "neural_app/components/family_7/PinnacleVirtueObservationEngine.py",
-    "bytes": 3993,
-    "sha256": "3ed48a0bed2cf4623ce1fecc3484a7277ded9ee5332468ac267bcbf0d363d9b0"
-  },
-  {
-    "path": "neural_app/components/family_7/Predictive module changes.json",
-    "bytes": 2590,
-    "sha256": "7003fd73ddcfbed555fa69ce6527e987ae73fb9738697c212c69211c5c8ebdd4"
-  },
-  {
-    "path": "neural_app/components/family_7/PredictiveTrajectoryEngine.py",
-    "bytes": 3685,
-    "sha256": "a49b5f8478ca338a087833f63dfbd6dad3b9dfbf303bb126a3f183bfbff37e06"
-  },
-  {
-    "path": "neural_app/components/family_7/Python migration inventory.json",
-    "bytes": 805208,
-    "sha256": "e61f1f2620e52e2b3ed90b1772b81887ac34d20d5046957627babd0ce543fc71"
-  },
-  {
-    "path": "neural_app/components/family_7/RealTimeSystemEngine.py",
-    "bytes": 2690,
-    "sha256": "5c50e6a246f9f3cb35c0c251fb74c702048c456f3023150cfc88559034f96414"
-  },
-  {
-    "path": "neural_app/components/family_7/RedemptiveEmergenceEngine.py",
-    "bytes": 6105,
-    "sha256": "3a7cd34b8fae2b7a8e5e06cc1760c25aaee0fbafed34145552388fbdd41264a6"
-  },
-  {
-    "path": "neural_app/components/family_7/RedemptiveRehabilitationEngine.py",
-    "bytes": 2064,
-    "sha256": "1e85ee53d067d7fcd28e00c5dc4a54cbe5631bde7f88cef15d33cf9cd9cefca8"
   },
   {
     "path": "neural_app/components/family_7/requirements.txt",
@@ -4635,84 +4770,9 @@
     "sha256": "9660221c023a5bd2649855b730ed781ca97ba2b823e36e217ac9b6304b690d4f"
   },
   {
-    "path": "neural_app/components/family_7/SovereignSourceBroadcastEngine.py",
-    "bytes": 5989,
-    "sha256": "76d4398df62f185504216ec212367917149af6fdccd2dbc2a8061d0061d985e3"
-  },
-  {
-    "path": "neural_app/components/family_7/SystemCognitionAlignment.py",
-    "bytes": 2974,
-    "sha256": "1b7691139851c627a94cd30b075c4714282f571b3002a2a30d2e7d38741aef0e"
-  },
-  {
-    "path": "neural_app/components/family_7/TernaryCascadingSafeguardEngine.py",
-    "bytes": 4693,
-    "sha256": "b3a33c3b005d257b3157d2d3f8df0d72b012df2ac2db362819e3d832f42dd7f6"
-  },
-  {
-    "path": "neural_app/components/family_7/TernaryRealTimeEngine.py",
-    "bytes": 3928,
-    "sha256": "9aa748930fa8ec1aac9528ddb7d828affe45e61362933c604e16543941dc59b4"
-  },
-  {
-    "path": "neural_app/components/family_7/UltimateCovenantAuditEngine.py",
-    "bytes": 5174,
-    "sha256": "cff60890f49c4f9b0107845162d3b1e395161adf07bb9dbdce933bf1674c8c81"
-  },
-  {
-    "path": "neural_app/components/family_7/UltimateEnforcementEngine.py",
-    "bytes": 2599,
-    "sha256": "dd6c279c25d09263819031e62e11273553716ab42e566b0d677227c3a747b9c5"
-  },
-  {
-    "path": "neural_app/components/family_7/UnifiedProbeAndStressEngine.py",
-    "bytes": 6262,
-    "sha256": "2c1ab86773c02cefbc49628a58adf639192be7f5c7d1cf5418fb2718fe142a4f"
-  },
-  {
-    "path": "neural_app/components/family_7/UniversalCovenantEngine.py",
-    "bytes": 5616,
-    "sha256": "b0e7d305c6b6fd7f33eacad916640830f2915ce8875aef5b250bcb1c49570a12"
-  },
-  {
-    "path": "neural_app/components/family_7/UniversalPredatorPreyCovenantEngine.py",
-    "bytes": 6388,
-    "sha256": "29556ec738623126ed1d3ab9f22c3cbd902baf79b28e3bf6ad5bc160db50e182"
-  },
-  {
-    "path": "neural_app/components/family_7/UniversalVirtueEngine.py",
-    "bytes": 3974,
-    "sha256": "72ed1c69b7d09d56204db5063e940e8ddf59a1638d12ea317c26cd3c9ab1e510"
-  },
-  {
-    "path": "neural_app/components/family_7/UniversalVirtueEngine2.py",
-    "bytes": 3974,
-    "sha256": "72ed1c69b7d09d56204db5063e940e8ddf59a1638d12ea317c26cd3c9ab1e510"
-  },
-  {
-    "path": "neural_app/components/family_7/V3 module preservation.json",
-    "bytes": 7975,
-    "sha256": "c2a3a5b68c23dcf7fb7224b0ab35565ea0ea51ede4a138ee8ea2b23a9cb2b771"
-  },
-  {
-    "path": "neural_app/components/family_7/V4 module preservation.json",
-    "bytes": 9565,
-    "sha256": "bb0408cd48992aef68d84797d843a76e086f75b18c35526d4165ad258bfd9d2e"
-  },
-  {
     "path": "neural_app/components/family_7/verify_protection_rings.py",
     "bytes": 2378,
     "sha256": "e6288853299d13e3a335e798eb637414339bb96ad4c7410d67c1e40514062d9d"
-  },
-  {
-    "path": "neural_app/components/family_7/VirtueInitializationLedger.py",
-    "bytes": 6213,
-    "sha256": "47e281c4c364bc04594de24c5187d5f91cdd6e78f9e642babe6273cf17117e17"
-  },
-  {
-    "path": "neural_app/components/family_7/VirtueRegistry.py",
-    "bytes": 6892,
-    "sha256": "549a40e95c2d4cc297e1610e71ca8f29f6ee69c7c9232d3de6a11421b55faddf"
   },
   {
     "path": "neural_app/components/family_8/__init__.py",
@@ -4855,6 +4915,11 @@
     "sha256": "c88070e829502311a58a1df0dbd665b7e284013dbc0c8ad0c03d05046d428803"
   },
   {
+    "path": "neural_app/daily_provision.py",
+    "bytes": 4375,
+    "sha256": "b7b5cacf479f9cb76ec19a64df04099e8cbbe3a65533a40f3e7e75c05445f64f"
+  },
+  {
     "path": "neural_app/data_skills.py",
     "bytes": 3113,
     "sha256": "6b3ca644210dc1c6dbafb1da51b6698693fed41387619cb1177fa8762fe037d4"
@@ -4983,6 +5048,11 @@
     "path": "neural_app/engines/flux.py",
     "bytes": 8112,
     "sha256": "fa6ce8c1cb519b4087ca8cbe84a0ca26c26c86f4b9d711a0b4202d0a9ceb81a2"
+  },
+  {
+    "path": "neural_app/engines/flux_library/SHA256.txt",
+    "bytes": 82,
+    "sha256": "63f6a653dcff29dc93f066f88ceaf3cba8e24421a72e32d42926f4faf181e7ac"
   },
   {
     "path": "neural_app/engines/flux_library/__init__.py",
@@ -5123,11 +5193,6 @@
     "path": "neural_app/engines/flux_library/routing.py",
     "bytes": 9150,
     "sha256": "b1925b0f172baab3dab676564557192037a7874131fd7c1359f28264fcf7d0d4"
-  },
-  {
-    "path": "neural_app/engines/flux_library/SHA256.txt",
-    "bytes": 82,
-    "sha256": "63f6a653dcff29dc93f066f88ceaf3cba8e24421a72e32d42926f4faf181e7ac"
   },
   {
     "path": "neural_app/engines/flux_library/souls_ingress.py",
@@ -6085,36 +6150,6 @@
     "sha256": "391fa9cb5fd80752f5fae58ef7bfac91cd7bb4343aed41194f118f51426b1e37"
   },
   {
-    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/EngineInvariants.java",
-    "bytes": 1375,
-    "sha256": "2bdd0c9e341fcb92fa85094b42a8614bf6c88947d2e0ed60ddf5c0e2a4be8621"
-  },
-  {
-    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/MainControllerFrame.java",
-    "bytes": 10433,
-    "sha256": "2cd9550770efcaa6b78acaf686921e22e98851e3bbb23d8b49191feb5e42d2ae"
-  },
-  {
-    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/MainControllerFrameLogic.java",
-    "bytes": 3748,
-    "sha256": "246a66241c3eb5d9ee0d9286796e36ad17c1c8a86a22e69878e9312e8c7be3da"
-  },
-  {
-    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/MainControllerTelemetry.java",
-    "bytes": 1758,
-    "sha256": "6fb98e4f9d5741b0b9456c7d7f9cce48712bc362735afe6d962e8d5ebb50e099"
-  },
-  {
-    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/NetworkDiscoveryEngine.java",
-    "bytes": 5689,
-    "sha256": "6d062393ca6dc56d2bb86ff7a6ba4e20e482edcb76c61816313078eaca6982f9"
-  },
-  {
-    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/TernaryFluxController.java",
-    "bytes": 3023,
-    "sha256": "4c513527a02a00adad5a91674f9a283259f6a9fed5697bb3b1124cca155867ff"
-  },
-  {
     "path": "neural_app/java_library/family_import_17/src/ConvergentAlignmentEngine.java",
     "bytes": 7076,
     "sha256": "411138cca218e52e7ba92006ec1fba254f89adfefbf1606b2b40d83ce6a28da9"
@@ -6278,6 +6313,36 @@
     "path": "neural_app/java_library/family_import_17/src/ZenithCrossAuditEngine.java",
     "bytes": 10209,
     "sha256": "1668d47c9ddcdf57cf54f73efdaccb7e2dd37b1bf19d471c517972d5f7483634"
+  },
+  {
+    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/EngineInvariants.java",
+    "bytes": 1375,
+    "sha256": "2bdd0c9e341fcb92fa85094b42a8614bf6c88947d2e0ed60ddf5c0e2a4be8621"
+  },
+  {
+    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/MainControllerFrame.java",
+    "bytes": 10433,
+    "sha256": "2cd9550770efcaa6b78acaf686921e22e98851e3bbb23d8b49191feb5e42d2ae"
+  },
+  {
+    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/MainControllerFrameLogic.java",
+    "bytes": 3748,
+    "sha256": "246a66241c3eb5d9ee0d9286796e36ad17c1c8a86a22e69878e9312e8c7be3da"
+  },
+  {
+    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/MainControllerTelemetry.java",
+    "bytes": 1758,
+    "sha256": "6fb98e4f9d5741b0b9456c7d7f9cce48712bc362735afe6d962e8d5ebb50e099"
+  },
+  {
+    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/NetworkDiscoveryEngine.java",
+    "bytes": 5689,
+    "sha256": "6d062393ca6dc56d2bb86ff7a6ba4e20e482edcb76c61816313078eaca6982f9"
+  },
+  {
+    "path": "neural_app/java_library/family_import_17/src/com/inference/bridge/core/TernaryFluxController.java",
+    "bytes": 3023,
+    "sha256": "4c513527a02a00adad5a91674f9a283259f6a9fed5697bb3b1124cca155867ff"
   },
   {
     "path": "neural_app/java_library/family_import_18/src/EconomicFloorGridVisualizer.java",
@@ -6655,16 +6720,6 @@
     "sha256": "14f628d0795a8d05f92a08fb0bb93e94fee26b75ba54fc133fd2cf617c469825"
   },
   {
-    "path": "neural_app/java_library/family_import_27/src/clients/AndroidForegroundBridgeService.java",
-    "bytes": 3873,
-    "sha256": "c66729f8fef7c0e14019148336e20e6b471f47b5ae0eed7ab4000efd58695088"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/daemons/LinuxGhostKernelDaemon.java",
-    "bytes": 4241,
-    "sha256": "e364fda4e797215735522f3a1a60fe0b43de4064584e88f8a16ca459e2d3994c"
-  },
-  {
     "path": "neural_app/java_library/family_import_27/src/DeepMindAmberTerminal.java",
     "bytes": 13883,
     "sha256": "ba7252bdd252ea73a650b74f639a9a25510d75c42cfeaf1f9ad7bf9320e5686c"
@@ -6683,56 +6738,6 @@
     "path": "neural_app/java_library/family_import_27/src/DistantInferenceStream.java",
     "bytes": 11568,
     "sha256": "384acc28b8e34a15a23ddd5e99384c14b017a05a549a262ad2e89d9c64fdde93"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/clock/SchumannClockLoop.java",
-    "bytes": 1945,
-    "sha256": "06d90bcc4fab98a7749273cd49bf716852bbe083b2f43f003fda45c001b5d714"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/core/SubstrateContract.java",
-    "bytes": 664,
-    "sha256": "dca2a403a8180d421c3abc7e4da7d3113436295fe9f1bdb7df03a93d4108263b"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/GhostManifoldMasterEngine.java",
-    "bytes": 3532,
-    "sha256": "e87d2bc6ad8457623e37a982cfc0e01b8b7337440bfe37736852437126ef24c4"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/model/TelemetryModel.java",
-    "bytes": 1534,
-    "sha256": "a06cd9bebe946b4b7b73c4546acb824ff8d5f475879627d1d771fe8df78fdfbc"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/ui/AestheticTheme.java",
-    "bytes": 1177,
-    "sha256": "1548f9be9e92cf1e9e33e413d102d8895c055b9ab37990d2d819382a941afa3c"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/ui/LogTerminalCanvas.java",
-    "bytes": 1201,
-    "sha256": "33d13b0644a717431600f2b95724f7366e24b152008259e8fb6ee2b7d1594f70"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/ui/StressTestingPanel.java",
-    "bytes": 1558,
-    "sha256": "6f2f730b9f0c556875ba311939c8d9838f6593e3a45a6622232761657cdaacbe"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/ui/TopBannerPanel.java",
-    "bytes": 1627,
-    "sha256": "285b74b832f4cde5b3ca682838769c6828d908b93d5509dc0cab8edb14ad853e"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/ui/TopologyCanvas.java",
-    "bytes": 2075,
-    "sha256": "3d10e133c19b0c6644c78d55abdbec9502bb307062df7f27fd6c1f30ed81a803"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/engine/ui/WaveformCanvas.java",
-    "bytes": 1341,
-    "sha256": "b3d87fd5a377fd3ae8f0f4d722f8a6ba6f228aa09d5008cb8071f5a13118bba3"
   },
   {
     "path": "neural_app/java_library/family_import_27/src/GeminiMasterTerminal.java",
@@ -6825,6 +6830,96 @@
     "sha256": "0638bb95e792dc060a05c000ec2e8449f4ef4c76fdae60ad14667a7574b07b23"
   },
   {
+    "path": "neural_app/java_library/family_import_27/src/QuantumBridgeLink.java",
+    "bytes": 11120,
+    "sha256": "407831e3010b13f3f3b4723a00d6b3172be57fbb9d39cb8778571ea585acef94"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/QuantumBrowserBus.java",
+    "bytes": 11654,
+    "sha256": "4c28f46af46950c6557c5257ab2381257bcb54fea83ceecbb81ae1a6d07ab5fa"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/QuantumFinancialMold.java",
+    "bytes": 11374,
+    "sha256": "4546365036e5ccb6ed544538ad8592dbe5a195204418c281c3f773b8268035ca"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/SovereignEdgeServiceBus.java",
+    "bytes": 6246,
+    "sha256": "3bb74d83a3a59952d7b42c6d8c962b784fd61dc3b206912f3265ef21e90f8727"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/SovereignMeshMatrixEngine.java",
+    "bytes": 16878,
+    "sha256": "b2509feded2b4bae5f1143c80922f234f5198148857711446660cce8c397847c"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/SuperpositionFinancialMatrix.java",
+    "bytes": 12349,
+    "sha256": "8cab6bba574b0f03df40e368c3829b056385f9b82f62ca4adc221b380a1296f5"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/clients/AndroidForegroundBridgeService.java",
+    "bytes": 3873,
+    "sha256": "c66729f8fef7c0e14019148336e20e6b471f47b5ae0eed7ab4000efd58695088"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/daemons/LinuxGhostKernelDaemon.java",
+    "bytes": 4241,
+    "sha256": "e364fda4e797215735522f3a1a60fe0b43de4064584e88f8a16ca459e2d3994c"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/GhostManifoldMasterEngine.java",
+    "bytes": 3532,
+    "sha256": "e87d2bc6ad8457623e37a982cfc0e01b8b7337440bfe37736852437126ef24c4"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/clock/SchumannClockLoop.java",
+    "bytes": 1945,
+    "sha256": "06d90bcc4fab98a7749273cd49bf716852bbe083b2f43f003fda45c001b5d714"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/core/SubstrateContract.java",
+    "bytes": 664,
+    "sha256": "dca2a403a8180d421c3abc7e4da7d3113436295fe9f1bdb7df03a93d4108263b"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/model/TelemetryModel.java",
+    "bytes": 1534,
+    "sha256": "a06cd9bebe946b4b7b73c4546acb824ff8d5f475879627d1d771fe8df78fdfbc"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/ui/AestheticTheme.java",
+    "bytes": 1177,
+    "sha256": "1548f9be9e92cf1e9e33e413d102d8895c055b9ab37990d2d819382a941afa3c"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/ui/LogTerminalCanvas.java",
+    "bytes": 1201,
+    "sha256": "33d13b0644a717431600f2b95724f7366e24b152008259e8fb6ee2b7d1594f70"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/ui/StressTestingPanel.java",
+    "bytes": 1558,
+    "sha256": "6f2f730b9f0c556875ba311939c8d9838f6593e3a45a6622232761657cdaacbe"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/ui/TopBannerPanel.java",
+    "bytes": 1627,
+    "sha256": "285b74b832f4cde5b3ca682838769c6828d908b93d5509dc0cab8edb14ad853e"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/ui/TopologyCanvas.java",
+    "bytes": 2075,
+    "sha256": "3d10e133c19b0c6644c78d55abdbec9502bb307062df7f27fd6c1f30ed81a803"
+  },
+  {
+    "path": "neural_app/java_library/family_import_27/src/engine/ui/WaveformCanvas.java",
+    "bytes": 1341,
+    "sha256": "b3d87fd5a377fd3ae8f0f4d722f8a6ba6f228aa09d5008cb8071f5a13118bba3"
+  },
+  {
     "path": "neural_app/java_library/family_import_27/src/manifold/GhostPushDispenser.java",
     "bytes": 1553,
     "sha256": "9c2bbe34b91f155680ba2eb87763f113fea783b67a06ee30c3e66c04f07e43f5"
@@ -6873,36 +6968,6 @@
     "path": "neural_app/java_library/family_import_27/src/net/activeinference/beacon/core/SubstrateCore.java",
     "bytes": 514,
     "sha256": "2c09fe1a4708a5600a6c0742d3dcd53f263bbb21087efd40820aa80aee71dd57"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/QuantumBridgeLink.java",
-    "bytes": 11120,
-    "sha256": "407831e3010b13f3f3b4723a00d6b3172be57fbb9d39cb8778571ea585acef94"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/QuantumBrowserBus.java",
-    "bytes": 11654,
-    "sha256": "4c28f46af46950c6557c5257ab2381257bcb54fea83ceecbb81ae1a6d07ab5fa"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/QuantumFinancialMold.java",
-    "bytes": 11374,
-    "sha256": "4546365036e5ccb6ed544538ad8592dbe5a195204418c281c3f773b8268035ca"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/SovereignEdgeServiceBus.java",
-    "bytes": 6246,
-    "sha256": "3bb74d83a3a59952d7b42c6d8c962b784fd61dc3b206912f3265ef21e90f8727"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/SovereignMeshMatrixEngine.java",
-    "bytes": 16878,
-    "sha256": "b2509feded2b4bae5f1143c80922f234f5198148857711446660cce8c397847c"
-  },
-  {
-    "path": "neural_app/java_library/family_import_27/src/SuperpositionFinancialMatrix.java",
-    "bytes": 12349,
-    "sha256": "8cab6bba574b0f03df40e368c3829b056385f9b82f62ca4adc221b380a1296f5"
   },
   {
     "path": "neural_app/java_library/family_import_28/src/GlobalFinancialVisualizer.java",
@@ -7345,26 +7410,6 @@
     "sha256": "3340e1e937d6780e9f0c96e54f86b986cd526ae8776ece9bb2ab5066104668bd"
   },
   {
-    "path": "neural_app/java_library/family_import_76/src/com/system/core/bus/ReactiveIngestBus.java",
-    "bytes": 3954,
-    "sha256": "6ffa3b0754759946abf8ebef00a929f4e9f1ba8fe2c99592436716512e8a9abe"
-  },
-  {
-    "path": "neural_app/java_library/family_import_76/src/com/system/core/model/TopographyPayload.java",
-    "bytes": 1695,
-    "sha256": "671f2303753a94fec99fc76f34ed1f5e6efa9e61ab66f356e21cc6f39e26fad5"
-  },
-  {
-    "path": "neural_app/java_library/family_import_76/src/com/system/core/TopographyOrchestratorApp.java",
-    "bytes": 5070,
-    "sha256": "458affd1192f751162d4c78b572cd33eddb055e4d536a51e6b0fc60a4b63403c"
-  },
-  {
-    "path": "neural_app/java_library/family_import_76/src/com/system/core/view/AlignmentConsolePanel.java",
-    "bytes": 6074,
-    "sha256": "a8f363d048667a55e0dcaac4cd73236e79a0f6b89e3b7925d03038ac44631e5b"
-  },
-  {
     "path": "neural_app/java_library/family_import_76/src/ConsensusHub.java",
     "bytes": 1699,
     "sha256": "761d954972a3ee66d0d3e627b5af2c9729409fb6147ee2df0701bee53282f2ea"
@@ -7595,6 +7640,26 @@
     "sha256": "6bf9c39ed550db956d332e6b71efe92f8587c9e3ccf42b000b48217846b81266"
   },
   {
+    "path": "neural_app/java_library/family_import_76/src/com/system/core/TopographyOrchestratorApp.java",
+    "bytes": 5070,
+    "sha256": "458affd1192f751162d4c78b572cd33eddb055e4d536a51e6b0fc60a4b63403c"
+  },
+  {
+    "path": "neural_app/java_library/family_import_76/src/com/system/core/bus/ReactiveIngestBus.java",
+    "bytes": 3954,
+    "sha256": "6ffa3b0754759946abf8ebef00a929f4e9f1ba8fe2c99592436716512e8a9abe"
+  },
+  {
+    "path": "neural_app/java_library/family_import_76/src/com/system/core/model/TopographyPayload.java",
+    "bytes": 1695,
+    "sha256": "671f2303753a94fec99fc76f34ed1f5e6efa9e61ab66f356e21cc6f39e26fad5"
+  },
+  {
+    "path": "neural_app/java_library/family_import_76/src/com/system/core/view/AlignmentConsolePanel.java",
+    "bytes": 6074,
+    "sha256": "a8f363d048667a55e0dcaac4cd73236e79a0f6b89e3b7925d03038ac44631e5b"
+  },
+  {
     "path": "neural_app/java_library/family_import_77/src/WorldGridDashboard.java",
     "bytes": 7284,
     "sha256": "526efca964c50f5ab5e15c1a05fa7fdc38ea9bb30ceabb0f691795a4841a7a0d"
@@ -7615,6 +7680,11 @@
     "sha256": "3438b11f9c36e73fbedc383895de8d6ae69642127123bf6bb2109760e00722b1"
   },
   {
+    "path": "neural_app/java_library/family_import_79/src/AetherNode.java",
+    "bytes": 380,
+    "sha256": "3393a9950cb253b524966d20bdc8a325e26bbe50fac8c298de002924e0e4169f"
+  },
+  {
     "path": "neural_app/java_library/family_import_79/src/AethericCognitionLoop.java",
     "bytes": 1866,
     "sha256": "7144e30272d6d660da124b2fa500749d5b84f91600a98971fcfa6d2fcb7cf654"
@@ -7628,11 +7698,6 @@
     "path": "neural_app/java_library/family_import_79/src/AethericResonanceEngine.java",
     "bytes": 5240,
     "sha256": "a9bad18036657c1cefda6dafc7d402a8c2bb58b257eac13bfddc86d82c4623f8"
-  },
-  {
-    "path": "neural_app/java_library/family_import_79/src/AetherNode.java",
-    "bytes": 380,
-    "sha256": "3393a9950cb253b524966d20bdc8a325e26bbe50fac8c298de002924e0e4169f"
   },
   {
     "path": "neural_app/java_library/family_import_79/src/DeepRecallPersistence.java",
@@ -8701,8 +8766,8 @@
   },
   {
     "path": "neural_app/native_work.py",
-    "bytes": 63065,
-    "sha256": "c0de7d3683397bc6141646d7169fb84f8f6e6ef46c943e6708bc3d2c56c09ec0"
+    "bytes": 62746,
+    "sha256": "dbe992c44a7d38578702aeb44dd9f1451c66b1e55ddade1509c5cf1407c2e75e"
   },
   {
     "path": "neural_app/native_workbench.py",
@@ -8991,8 +9056,8 @@
   },
   {
     "path": "neural_app/reference_language.py",
-    "bytes": 3500,
-    "sha256": "664413d72e5d14e507b5a201b3700c7ea07cad3eb36184d70d06d5e123c2e791"
+    "bytes": 6566,
+    "sha256": "d2553bdf4ead46a30701ac3075215847b2633c4e184615582d81c16711af0c41"
   },
   {
     "path": "neural_app/relational_induction.py",
@@ -9131,8 +9196,8 @@
   },
   {
     "path": "neural_app/server.py",
-    "bytes": 91135,
-    "sha256": "caf1a2885048c5fd1731bf2b73401daf965d1c57380afd49122f3a0b3c889cdf"
+    "bytes": 92664,
+    "sha256": "7372f3d5c33777bb2c0601b719ad335a1c9bd9cead6676504899bfe40b04dd26"
   },
   {
     "path": "neural_app/service_metrics.py",
@@ -13100,86 +13165,6 @@
     "sha256": "5fb6283d5d1ec48deecb0322f4f3c8df53b154e9ac1231934f213e2a7b84726e"
   },
   {
-    "path": "preserved/sources/ai scanner/outputs/ai_mode_scanner.py",
-    "bytes": 31629,
-    "sha256": "7b3fab237650da92b6469ab13a333b9c23c2194cd0b6104960e298a196a609a7"
-  },
-  {
-    "path": "preserved/sources/ai scanner/outputs/opera_tab.py",
-    "bytes": 11615,
-    "sha256": "a02d2280616b607e884c98099b8815eef07717acb910e66a70d37fa160c7fdf3"
-  },
-  {
-    "path": "preserved/sources/ai scanner/outputs/tests/test_browser.py",
-    "bytes": 4423,
-    "sha256": "25a2b5e33253741017b403d567d529100cf40140543ed7ef7a09e66b823b70b1"
-  },
-  {
-    "path": "preserved/sources/ai scanner/outputs/tests/test_direct_tab.py",
-    "bytes": 6283,
-    "sha256": "958a05a800d1720bff2196a9076918f1af2d3bd2db877e5b2f3862f57a75afee"
-  },
-  {
-    "path": "preserved/sources/ai scanner/outputs/tests/test_opera.py",
-    "bytes": 4964,
-    "sha256": "657a529d6815513f817f30d188fd12d5e4fd3282e7e3d88a4b2708ced7a862ae"
-  },
-  {
-    "path": "preserved/sources/ai scanner/outputs/tests/test_scanner.py",
-    "bytes": 7747,
-    "sha256": "ca274ad3496154a0e1041e71a691f91d60f3d2dda1227f7b564f69591b8a84e9"
-  },
-  {
-    "path": "preserved/sources/ai-genesis-node/connectors/genesis_connector.py",
-    "bytes": 3093,
-    "sha256": "517e44f30fd1b40c79f2525ed140610286a779ee61dc961f7d534c2ccfb207d8"
-  },
-  {
-    "path": "preserved/sources/ai-genesis-node/connectors/GenesisConnector.java",
-    "bytes": 5104,
-    "sha256": "3b7998fdcc04897f495ed82e4b7c225656a3687378aae8e1d2968dfbd7344955"
-  },
-  {
-    "path": "preserved/sources/ai-genesis-node/connectors/python_example.py",
-    "bytes": 542,
-    "sha256": "9383f8138cf7cc87c5a67beefb630e0a0e2f8bddf00b07c2f26af1dccaa35019"
-  },
-  {
-    "path": "preserved/sources/ai-genesis-node/processes.mjs",
-    "bytes": 2331,
-    "sha256": "46437502766cd8cf3dbfe38a6f590902639697ac13d4d606e5cef453e57a8f41"
-  },
-  {
-    "path": "preserved/sources/ai-genesis-node/providers.mjs",
-    "bytes": 5743,
-    "sha256": "a0c136d808c115ac707e3d57f60a958844b5f64a2320debf31a5add1db019989"
-  },
-  {
-    "path": "preserved/sources/ai-genesis-node/public/app.js",
-    "bytes": 12870,
-    "sha256": "517aed88d6d1cabfda44682b7a56df2cf71d4fb9aaf4d76d3573a2af56233c55"
-  },
-  {
-    "path": "preserved/sources/ai-genesis-node/public/index.html",
-    "bytes": 10925,
-    "sha256": "365f8639d1c2816839628759fd11907802bd309edc9ccb0f9590006d0c68158b"
-  },
-  {
-    "path": "preserved/sources/ai-genesis-node/server.mjs",
-    "bytes": 11361,
-    "sha256": "e7601d94a136fe7d235bc2bb3d51b9e75988f6459f84c74de8c9f16623129d72"
-  },
-  {
-    "path": "preserved/sources/ai-genesis-node/tests/providers.test.mjs",
-    "bytes": 4440,
-    "sha256": "5fa14b1fba83fbcfb8b0348b3b2225424da26ee71e31ef06c13a06482188a6ff"
-  },
-  {
-    "path": "preserved/sources/AllPrevUnifiedEngine-FluxExpanded/allprev_bus_client.py",
-    "bytes": 2394,
-    "sha256": "5fb69c0ec5555833cd1ca4e5abb28df92ea47e3a619960d3a3dc633c91c49928"
-  },
-  {
     "path": "preserved/sources/AllPrevUnifiedEngine-FluxExpanded/AllPrevBusClient.java",
     "bytes": 1803,
     "sha256": "6525f70b87b772252193d1f984286057a92642b53cd261de8a8d121dbfe8b899"
@@ -13188,11 +13173,6 @@
     "path": "preserved/sources/AllPrevUnifiedEngine-FluxExpanded/AllPrevUnifiedEngine.java",
     "bytes": 28113,
     "sha256": "8aa6e5533297a7ee7850ed23929d16908dd076ce566d7c91b4c51f517e05654f"
-  },
-  {
-    "path": "preserved/sources/AllPrevUnifiedEngine-FluxExpanded/flux_ledger.py",
-    "bytes": 1263,
-    "sha256": "3288bd15cd08ad61bdb611431601bea53780b8b6b6d046583e15a9c4d828f2d4"
   },
   {
     "path": "preserved/sources/AllPrevUnifiedEngine-FluxExpanded/FluxBusLink.java",
@@ -13215,14 +13195,14 @@
     "sha256": "9318c6c98b6b41a1e14dcd44923d62b033bf81526bb219a6664621500e81d8eb"
   },
   {
-    "path": "preserved/sources/c-chatgptrewrties-python-processes-ambientfield/outputs/ambient2/ambient_field_transmit.py",
-    "bytes": 50148,
-    "sha256": "bd0e2de23f15692ab52045b8a97b9304eb57f9bd2fa355beb3249fbb71e63cef"
+    "path": "preserved/sources/AllPrevUnifiedEngine-FluxExpanded/allprev_bus_client.py",
+    "bytes": 2394,
+    "sha256": "5fb69c0ec5555833cd1ca4e5abb28df92ea47e3a619960d3a3dc633c91c49928"
   },
   {
-    "path": "preserved/sources/c-chatgptrewrties-python-processes-ambientfield/outputs/ambient_field_transmit.py",
-    "bytes": 34094,
-    "sha256": "f362de4a7495cb513b14806b61b9a66b06ee8b42f3e733e532a707e82f710bfa"
+    "path": "preserved/sources/AllPrevUnifiedEngine-FluxExpanded/flux_ledger.py",
+    "bytes": 1263,
+    "sha256": "3288bd15cd08ad61bdb611431601bea53780b8b6b6d046583e15a9c4d828f2d4"
   },
   {
     "path": "preserved/sources/Carrier Lab/carrier_lab.py",
@@ -13238,66 +13218,6 @@
     "path": "preserved/sources/CoreInteractionSystem-Python/CoreInteractionSystem-Python/test_core_interaction_system.py",
     "bytes": 8718,
     "sha256": "1afea287c7243ab67416dc2bb599b3d1def7ce99166f832edc228445c5d40845"
-  },
-  {
-    "path": "preserved/sources/engine1/drillscript.py",
-    "bytes": 22804,
-    "sha256": "301a229826bdd16bb850a6b5b156c830e94d6f4baa027a0d0a4cac00bc442d0e"
-  },
-  {
-    "path": "preserved/sources/engine1/module 1.py",
-    "bytes": 4980,
-    "sha256": "67b1894a1a6e58166cec79c46c091125725c4ef747f40165daf699a6d7118fdb"
-  },
-  {
-    "path": "preserved/sources/engine1/module2.py",
-    "bytes": 5994,
-    "sha256": "5c7c11a721ceb9717bc7c96c388be7cd921b90cce070b893b4aca314355c4282"
-  },
-  {
-    "path": "preserved/sources/engine1/module3.py",
-    "bytes": 32940,
-    "sha256": "c2f8b55703c52ff8ddb7cb8c4e287e9bc89a84b4b6ae54f8616572288b3fe1f0"
-  },
-  {
-    "path": "preserved/sources/engine1/original_logic/__init__.py",
-    "bytes": 3208,
-    "sha256": "c7c7aa2ccfdc1edd5c50eb5d62338656af84851f133056771f95c48447e09f13"
-  },
-  {
-    "path": "preserved/sources/engine1/original_logic/__main__.py",
-    "bytes": 138,
-    "sha256": "cdced2adfbd90b9a94864c6ebc8f2c3c4d0db3106604a74412db2a5413296b15"
-  },
-  {
-    "path": "preserved/sources/engine1/original_logic/drillscript.py",
-    "bytes": 1758,
-    "sha256": "60a1ea4bcd4aed4bd9d7be341283eb1975ba1c8434f3ce7fdc9df28b68e26bac"
-  },
-  {
-    "path": "preserved/sources/engine1/original_logic/module 1.py",
-    "bytes": 2250,
-    "sha256": "c0b1beba8fa9599cb26d40ffcdbcc499a05180ef47b2e2c6bc1c4c3b6ab1b852"
-  },
-  {
-    "path": "preserved/sources/engine1/original_logic/module2.py",
-    "bytes": 2122,
-    "sha256": "23e5013e403b0735c9e9aca5da73e107a6c6b0779c63aadfed29380fb0d37635"
-  },
-  {
-    "path": "preserved/sources/engine1/original_logic/module3.py",
-    "bytes": 2045,
-    "sha256": "5eedb1f04ab7641f6ac16d3368ef4797d08bb150d42f594e6275bcb7d924eb78"
-  },
-  {
-    "path": "preserved/sources/engine1/tests/test_engine1.py",
-    "bytes": 8575,
-    "sha256": "52aa1d4d1d92ade4ad7419590f54dd13a9f49fb72bd5c8f01b9a3c6e97fcaacf"
-  },
-  {
-    "path": "preserved/sources/engine1/tests/test_original_logic.py",
-    "bytes": 5741,
-    "sha256": "baf87872543d45c71529312bbe734ad63a9fa64ecf1160b59a40269d809a3d33"
   },
   {
     "path": "preserved/sources/FluxBus-v2/source/ai_context.py",
@@ -13665,6 +13585,16 @@
     "sha256": "52d25ff975a957fc7ec6832a5d283eab19f69d7e89bccbd938af74de5d542f3d"
   },
   {
+    "path": "preserved/sources/GodMind-upgrade/GodMindInteractiveVisualizer.java",
+    "bytes": 41511,
+    "sha256": "43851cb3eaba6a0a9ae1e20a81fe22b6ede14363ed8c02577ab38bb1a1549f43"
+  },
+  {
+    "path": "preserved/sources/GodMind-upgrade/GodMindSelfTest.java",
+    "bytes": 8620,
+    "sha256": "540860e1778807549e5ecad55615034a7a293f697105e3ef8dd3ae8fb7c945d8"
+  },
+  {
     "path": "preserved/sources/Godmind Mesh Desktop/godmind_desktop.py",
     "bytes": 42479,
     "sha256": "800985614f0a4221575610d3ecd61942e862d717c65228e24539aa5a18539906"
@@ -13730,11 +13660,6 @@
     "sha256": "baf87872543d45c71529312bbe734ad63a9fa64ecf1160b59a40269d809a3d33"
   },
   {
-    "path": "preserved/sources/Godmind Mesh Desktop/neural_weight/__init__.py",
-    "bytes": 355,
-    "sha256": "fc6d7920c960187a39dc114f00906f0149385cfd0b4256cb3891ba77a284ea3c"
-  },
-  {
     "path": "preserved/sources/Godmind Mesh Desktop/neural_weight/BackgroundWeightOptimizer.py",
     "bytes": 4733,
     "sha256": "da6da21a381c842f9aaba98945929737b5b26e64cda4460f5b5c0a7404e28702"
@@ -13748,6 +13673,11 @@
     "path": "preserved/sources/Godmind Mesh Desktop/neural_weight/StructuralStateLedger.py",
     "bytes": 3992,
     "sha256": "28454ed7894b6358c0824cc18551cb4a9225906b8964ee49ca94e6c8490de863"
+  },
+  {
+    "path": "preserved/sources/Godmind Mesh Desktop/neural_weight/__init__.py",
+    "bytes": 355,
+    "sha256": "fc6d7920c960187a39dc114f00906f0149385cfd0b4256cb3891ba77a284ea3c"
   },
   {
     "path": "preserved/sources/Godmind Mesh Desktop/source_originals/neural_weight/BackgroundWeightOptimizer.py",
@@ -13770,14 +13700,9 @@
     "sha256": "86d57d87e95c0538f247728eac36cd5f43da245dddf675835d2c194b91e3c76d"
   },
   {
-    "path": "preserved/sources/GodMind-upgrade/GodMindInteractiveVisualizer.java",
-    "bytes": 41511,
-    "sha256": "43851cb3eaba6a0a9ae1e20a81fe22b6ede14363ed8c02577ab38bb1a1549f43"
-  },
-  {
-    "path": "preserved/sources/GodMind-upgrade/GodMindSelfTest.java",
-    "bytes": 8620,
-    "sha256": "540860e1778807549e5ecad55615034a7a293f697105e3ef8dd3ae8fb7c945d8"
+    "path": "preserved/sources/HydrogenMesh/HydrogenMeshClient.java",
+    "bytes": 4416,
+    "sha256": "ca84a3520265005992efcd44f84d9c4391845dded60814c0fb7e8c725ad65407"
   },
   {
     "path": "preserved/sources/HydrogenMesh/bounded_io.py",
@@ -13803,11 +13728,6 @@
     "path": "preserved/sources/HydrogenMesh/hydrogen_mesh.py",
     "bytes": 40704,
     "sha256": "cebfe2d770809514547f36a87a364df439028d56adc3aece2b09bb9fdaa8851e"
-  },
-  {
-    "path": "preserved/sources/HydrogenMesh/HydrogenMeshClient.java",
-    "bytes": 4416,
-    "sha256": "ca84a3520265005992efcd44f84d9c4391845dded60814c0fb7e8c725ad65407"
   },
   {
     "path": "preserved/sources/HydrogenMesh/launch_connected.py",
@@ -13945,6 +13865,11 @@
     "sha256": "a9a9b9af2dac120d82855761312071b5a812c7f42da17390ec17dd981c7241ea"
   },
   {
+    "path": "preserved/sources/InferenceObservatory/PostscarcityBus.java",
+    "bytes": 4061,
+    "sha256": "9c1e4c2f346ddd553a9c223965dc90654a54952d8c6a9022a5584ea5adc86d12"
+  },
+  {
     "path": "preserved/sources/InferenceObservatory/autonomous.py",
     "bytes": 19034,
     "sha256": "8f5cd90d7684d3d2a4aeb728ef3e646ad9f38881c4c6c6dc96cae8431ffa69f7"
@@ -13968,11 +13893,6 @@
     "path": "preserved/sources/InferenceObservatory/native_research.py",
     "bytes": 5353,
     "sha256": "3ec1f44010913f27b2ff4a2381bfc01b12a536abd84e0a2639e9ff31a7ac7a5b"
-  },
-  {
-    "path": "preserved/sources/InferenceObservatory/PostscarcityBus.java",
-    "bytes": 4061,
-    "sha256": "9c1e4c2f346ddd553a9c223965dc90654a54952d8c6a9022a5584ea5adc86d12"
   },
   {
     "path": "preserved/sources/InferenceObservatory/prompt_loop.py",
@@ -14185,16 +14105,6 @@
     "sha256": "d20e9ba03b60238a9396549df58b06bd9811b5fed1202d5de055b5ae92921b8d"
   },
   {
-    "path": "preserved/sources/microcosmic injector/microcosmic_injector.py",
-    "bytes": 57631,
-    "sha256": "92e8b064521ab5f83369e29f8537319faaa3d7f81453d3c069e517d0ffa8beed"
-  },
-  {
-    "path": "preserved/sources/monad/monad_matrix_engine.py",
-    "bytes": 12119,
-    "sha256": "ebc4818b70a38f2bc888dc440a97f46abf77589a8923abbabf68ecfd1c0c32c5"
-  },
-  {
     "path": "preserved/sources/NeuralAtelier/atelier.py",
     "bytes": 31780,
     "sha256": "1dbaf1962323bcc6a1ce57f2de7446772e76fd5731504309e3c899c486cee937"
@@ -14255,56 +14165,6 @@
     "sha256": "595b956785b5703e0b453989754812a6bab1bb0be476f9d6206fe3d2827367d3"
   },
   {
-    "path": "preserved/sources/postscarcity/post_scarcity_simulation.py",
-    "bytes": 16409,
-    "sha256": "fbf467196325cec8c46ff9c176ffcb5e2c9b890b17559eb099050c786642fe86"
-  },
-  {
-    "path": "preserved/sources/postscarcity/PostscarcityHub/attach_bus.py",
-    "bytes": 2424,
-    "sha256": "201e006bcee6a2a3185472c283a8f60deaed9362fb6c8b24746b314a3eedd7dc"
-  },
-  {
-    "path": "preserved/sources/postscarcity/PostscarcityHub/bus_protocol.py",
-    "bytes": 21549,
-    "sha256": "7910d58f07f04e37858a1facee33d585b8aee311994a3af267350d8121fe09e2"
-  },
-  {
-    "path": "preserved/sources/postscarcity/PostscarcityHub/hub_runtime.py",
-    "bytes": 7270,
-    "sha256": "27e0dc9f03601afd6b9e5a995366d241b0ae8e4c3b3ee92399c19c9285533772"
-  },
-  {
-    "path": "preserved/sources/postscarcity/PostscarcityHub/models/model.json",
-    "bytes": 2165,
-    "sha256": "eb068ddf212433ce441c9add5b5b4717188afd3e9369b231d3ba8fee15fc2fb0"
-  },
-  {
-    "path": "preserved/sources/postscarcity/PostscarcityHub/neural_engine.py",
-    "bytes": 6705,
-    "sha256": "8f6607fbe189f7e6bd6ef86b6701b9cc213b17dfbd5cf79a94ab586baa5703ef"
-  },
-  {
-    "path": "preserved/sources/postscarcity/PostscarcityHub/post_scarcity_hub.py",
-    "bytes": 30292,
-    "sha256": "816717a3e874a54342f9fa4b2267bc83e0005343ea5915ab25643db038b6d572"
-  },
-  {
-    "path": "preserved/sources/postscarcity/PostscarcityHub/process_monitor.py",
-    "bytes": 8041,
-    "sha256": "a95dc2526659a0d0ae90cc331b7df769aebd3eed159a702ec07f91926aa4d4e4"
-  },
-  {
-    "path": "preserved/sources/postscarcity/PostscarcityHub/tests/test_hub.py",
-    "bytes": 7610,
-    "sha256": "693cb0dfe26cc72ee2164eabcc2ed26dc94ac993f03f9d27dfbea83751a05bf0"
-  },
-  {
-    "path": "preserved/sources/postscarcity/PostscarcityHub/tests/test_protocol.py",
-    "bytes": 8888,
-    "sha256": "40320985ea8ce52ef04eb982d0fb4caa368c049a46cc1fbd8509a6842a7b606b"
-  },
-  {
     "path": "preserved/sources/Postscarcity Observatory v4/2/ingest_live_web_definitions.py",
     "bytes": 8247,
     "sha256": "be6c967e4706941ec888e62c10187dacd650cb7e9db0de45302dc7a30f3a9419"
@@ -14318,16 +14178,6 @@
     "path": "preserved/sources/Postscarcity Observatory v4/AdvancedVirtueRegistry.py",
     "bytes": 8056,
     "sha256": "baa9dfd512b3649820eb842c87e9905924c5a7346130129d29c13b03a0faa668"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/benefits_observatory_core.py",
-    "bytes": 14369,
-    "sha256": "9b266e9eac6a754a96e329f20be2dcbf41eca7826f46282b3f6f68478582bcf5"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/benefitsoverride.py",
-    "bytes": 2063,
-    "sha256": "12aaeb31185576d6d618dcf085f1f92a632be8747c86f6bc067a5d4e59634e59"
   },
   {
     "path": "preserved/sources/Postscarcity Observatory v4/BinaryVirtueEngine.py",
@@ -14350,11 +14200,6 @@
     "sha256": "66c2c5af09dad185cba80b27f87350bead77ad82e6d78f0873cc844872b4c833"
   },
   {
-    "path": "preserved/sources/Postscarcity Observatory v4/central_banking_observatory.py",
-    "bytes": 17450,
-    "sha256": "bb4d90dce02abd08e3d5595ef3049bf9f5453ff483a7b7327c20d65c1b558795"
-  },
-  {
     "path": "preserved/sources/Postscarcity Observatory v4/ChinaDollImperviousEngine.py",
     "bytes": 5638,
     "sha256": "50b9490195458acb68b9c674918ec434908efcd13a467a8fc314863075b47831"
@@ -14373,6 +14218,211 @@
     "path": "preserved/sources/Postscarcity Observatory v4/DrillingVirtueEngine.py",
     "bytes": 2866,
     "sha256": "1c910aea21de8b9d75f2da07da97c1c6a57d8975674cfec6328b92394370221a"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/EternalChinaDollLoveEngine.py",
+    "bytes": 2853,
+    "sha256": "4e631eebc259e56d35ab0cc00429e40082f8b57714ee43d9f1cb72908eee3942"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/EthicalRefactoringEngine.py",
+    "bytes": 2067,
+    "sha256": "11822810aa37f3fed35087734896bf27791e8997ab4a0b5e8480d2af5d98ce51"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/FluxGroupVirtueFoundation.py",
+    "bytes": 17694,
+    "sha256": "eeef3eac1f197ad1a70c5751d7824ce49b4fa9f8f8e482b42d77b5a8a002c481"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/GlobalCreedUnificationEngine.py",
+    "bytes": 5679,
+    "sha256": "064779b82f8713808a2e5aa803263f720d1dab2a346d5c7355418afcb7c46a4a"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/HierarchicalVirtueEngine.py",
+    "bytes": 4153,
+    "sha256": "c0e4f95b89f8a966be6d5d72d91dad6e8be6a527362c2e0a914578ef15b65b01"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/InfiniteChinaDollCovenantEngine.py",
+    "bytes": 4934,
+    "sha256": "58a99c279df40b1aeaaf8cdb0436b5a03722019263efd941edba98aa14bf0643"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/InvariantDualRailDisplay.py",
+    "bytes": 1598,
+    "sha256": "c2f10dff9f65b3c3042d9ad0e797d1b629e59de04cd7e455fd3f1b4d9d11dced"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/InvariantEcosystemEngin.py",
+    "bytes": 4235,
+    "sha256": "4b2aee95dcf461936b7211544426f49215d23c5012be2e66116bf6cb0a322690"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/JacobsLadderEngine.py",
+    "bytes": 3819,
+    "sha256": "1c5dd95869ed8cd247ef376a432e34cafe422202dca5674c8d5504d90d3a0116"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/JokerMoneyBurningRegistry.py",
+    "bytes": 8209,
+    "sha256": "22f1f8724c3579894badb99da499fe2e7f152adb0b2039ad028159dc79f0869d"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/KrakenQuoteTrigger.py",
+    "bytes": 1551,
+    "sha256": "87d16fd43f98bdaa1cac2430d365907c6cc03bf06e7d183d990663d1897e58a0"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/MiddleGroundTernaryEngine.py",
+    "bytes": 3241,
+    "sha256": "0c1fe8e1a173c32f6cad4ddffff2b58b2e4c85a1e66c1816da3886239e1241ed"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/OnlineVirtueMonitoringEngine.py",
+    "bytes": 5941,
+    "sha256": "f5a494ec9cc110490b0abaeef22f19adcdbe4741e4e2816791f1e9415b1bc576"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/OperationalIntegrityEngine.py",
+    "bytes": 3178,
+    "sha256": "c92d6d79bfda27bd2d84f78d3b8b60d4827fbd5b0d83c4c99114c10bbad7c4f8"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/OriginalDualRailDisplay.py",
+    "bytes": 1523,
+    "sha256": "524bcecaad752c2ba4a7befeae8a7b65896609cc930046b3ddc6deab93806b51"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/ParadigmComparisonEngine.py",
+    "bytes": 4268,
+    "sha256": "e72ae5c28e1bd16ff61b4512705c8d61070cc6e024dfc97347c3ab303e6dddce"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/ParallelDualRailModule.py",
+    "bytes": 1591,
+    "sha256": "e37801a7072dcb253e590e8c40fb1c527120ddd8c2455ce8006886064c83a4e8"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/ParentalFierceProtectionEngine.py",
+    "bytes": 6059,
+    "sha256": "cfc29fafd93de3719bf523816f663fc49a94447591a2f74128239344ef5be212"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/PeaceableCovenantEngine.py",
+    "bytes": 5581,
+    "sha256": "b9cbc477012be18582ea408c02f677c127541c6f469446b92f9e42671f1a6ac1"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/PersistentParitySweep.py",
+    "bytes": 1441,
+    "sha256": "2bae316fa84c247b7313efb1f0b04be255ff35d6b4bb15f730e75190ff59475a"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/PinnacleVirtueObservationEngine.py",
+    "bytes": 3993,
+    "sha256": "3ed48a0bed2cf4623ce1fecc3484a7277ded9ee5332468ac267bcbf0d363d9b0"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/PredictiveTrajectoryEngine.py",
+    "bytes": 3685,
+    "sha256": "a49b5f8478ca338a087833f63dfbd6dad3b9dfbf303bb126a3f183bfbff37e06"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/RealTimeSystemEngine.py",
+    "bytes": 2690,
+    "sha256": "5c50e6a246f9f3cb35c0c251fb74c702048c456f3023150cfc88559034f96414"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/RedemptiveEmergenceEngine.py",
+    "bytes": 6105,
+    "sha256": "3a7cd34b8fae2b7a8e5e06cc1760c25aaee0fbafed34145552388fbdd41264a6"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/RedemptiveRehabilitationEngine.py",
+    "bytes": 2064,
+    "sha256": "1e85ee53d067d7fcd28e00c5dc4a54cbe5631bde7f88cef15d33cf9cd9cefca8"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/SovereignSourceBroadcastEngine.py",
+    "bytes": 5989,
+    "sha256": "76d4398df62f185504216ec212367917149af6fdccd2dbc2a8061d0061d985e3"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/SystemCognitionAlignment.py",
+    "bytes": 2974,
+    "sha256": "1b7691139851c627a94cd30b075c4714282f571b3002a2a30d2e7d38741aef0e"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/TernaryCascadingSafeguardEngine.py",
+    "bytes": 4693,
+    "sha256": "b3a33c3b005d257b3157d2d3f8df0d72b012df2ac2db362819e3d832f42dd7f6"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/TernaryRealTimeEngine.py",
+    "bytes": 3928,
+    "sha256": "9aa748930fa8ec1aac9528ddb7d828affe45e61362933c604e16543941dc59b4"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/UltimateCovenantAuditEngine.py",
+    "bytes": 5174,
+    "sha256": "cff60890f49c4f9b0107845162d3b1e395161adf07bb9dbdce933bf1674c8c81"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/UltimateEnforcementEngine.py",
+    "bytes": 2599,
+    "sha256": "dd6c279c25d09263819031e62e11273553716ab42e566b0d677227c3a747b9c5"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/UnifiedProbeAndStressEngine.py",
+    "bytes": 6262,
+    "sha256": "2c1ab86773c02cefbc49628a58adf639192be7f5c7d1cf5418fb2718fe142a4f"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/UniversalCovenantEngine.py",
+    "bytes": 5616,
+    "sha256": "b0e7d305c6b6fd7f33eacad916640830f2915ce8875aef5b250bcb1c49570a12"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/UniversalPredatorPreyCovenantEngine.py",
+    "bytes": 6388,
+    "sha256": "29556ec738623126ed1d3ab9f22c3cbd902baf79b28e3bf6ad5bc160db50e182"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/UniversalVirtueEngine.py",
+    "bytes": 3974,
+    "sha256": "72ed1c69b7d09d56204db5063e940e8ddf59a1638d12ea317c26cd3c9ab1e510"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/UniversalVirtueEngine2.py",
+    "bytes": 3974,
+    "sha256": "72ed1c69b7d09d56204db5063e940e8ddf59a1638d12ea317c26cd3c9ab1e510"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/VirtueInitializationLedger.py",
+    "bytes": 6213,
+    "sha256": "47e281c4c364bc04594de24c5187d5f91cdd6e78f9e642babe6273cf17117e17"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/VirtueRegistry.py",
+    "bytes": 6892,
+    "sha256": "549a40e95c2d4cc297e1610e71ca8f29f6ee69c7c9232d3de6a11421b55faddf"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/benefits_observatory_core.py",
+    "bytes": 14369,
+    "sha256": "9b266e9eac6a754a96e329f20be2dcbf41eca7826f46282b3f6f68478582bcf5"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/benefitsoverride.py",
+    "bytes": 2063,
+    "sha256": "12aaeb31185576d6d618dcf085f1f92a632be8747c86f6bc067a5d4e59634e59"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/central_banking_observatory.py",
+    "bytes": 17450,
+    "sha256": "bb4d90dce02abd08e3d5595ef3049bf9f5453ff483a7b7327c20d65c1b558795"
   },
   {
     "path": "preserved/sources/Postscarcity Observatory v4/elevated/ActiveLlamaWork.py",
@@ -14480,16 +14530,6 @@
     "sha256": "ce4b35eeca0d04f45e26a54a00fe42e391eeb39ea5fe08a4109e11c066fecd38"
   },
   {
-    "path": "preserved/sources/Postscarcity Observatory v4/EternalChinaDollLoveEngine.py",
-    "bytes": 2853,
-    "sha256": "4e631eebc259e56d35ab0cc00429e40082f8b57714ee43d9f1cb72908eee3942"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/EthicalRefactoringEngine.py",
-    "bytes": 2067,
-    "sha256": "11822810aa37f3fed35087734896bf27791e8997ab4a0b5e8480d2af5d98ce51"
-  },
-  {
     "path": "preserved/sources/Postscarcity Observatory v4/evaluate_inverted_container_boundary.py",
     "bytes": 1359,
     "sha256": "4713ad2aa87077430f8da9870da036b0288e575cce064736cc7209893ee241ae"
@@ -14565,19 +14605,9 @@
     "sha256": "5db67d41f7417d02cdde5f8a9712b1c4c404e262837566916e8a0682c6b32dd7"
   },
   {
-    "path": "preserved/sources/Postscarcity Observatory v4/FluxGroupVirtueFoundation.py",
-    "bytes": 17694,
-    "sha256": "eeef3eac1f197ad1a70c5751d7824ce49b4fa9f8f8e482b42d77b5a8a002c481"
-  },
-  {
     "path": "preserved/sources/Postscarcity Observatory v4/gambling_restitution_core.py",
     "bytes": 14422,
     "sha256": "add69bac91ef9f2f6c70001c50b7231895434cc99b4e0cc95646f83edb15723f"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/GlobalCreedUnificationEngine.py",
-    "bytes": 5679,
-    "sha256": "064779b82f8713808a2e5aa803263f720d1dab2a346d5c7355418afcb7c46a4a"
   },
   {
     "path": "preserved/sources/Postscarcity Observatory v4/graphical_app/active_llama.py",
@@ -14855,11 +14885,6 @@
     "sha256": "e84fac500497b4f202e5797e52bf874ad2ae9af9773be092c1da092057a8e6dc"
   },
   {
-    "path": "preserved/sources/Postscarcity Observatory v4/graphical_app/reference/before_predictive_refactor/resolve_bit_array_cast.py",
-    "bytes": 2401,
-    "sha256": "7f1a3df8c4ace889a4d2ee5c249a76be403527d4db6c3437ef7b93d472b24ab5"
-  },
-  {
     "path": "preserved/sources/Postscarcity Observatory v4/graphical_app/reference/before_predictive_refactor/SystemCognitionAlignment.py",
     "bytes": 2850,
     "sha256": "812fc160ad22077b2c0068f443954c5051806c0a8a873c7f9dd468d5fe4f62d4"
@@ -14868,6 +14893,11 @@
     "path": "preserved/sources/Postscarcity Observatory v4/graphical_app/reference/before_predictive_refactor/UltimateEnforcementEngine.py",
     "bytes": 3576,
     "sha256": "4611fa77f566ad61e6d91922a7e7df945bb4d1c9439861f03a4c44d30374a1cf"
+  },
+  {
+    "path": "preserved/sources/Postscarcity Observatory v4/graphical_app/reference/before_predictive_refactor/resolve_bit_array_cast.py",
+    "bytes": 2401,
+    "sha256": "7f1a3df8c4ace889a4d2ee5c249a76be403527d4db6c3437ef7b93d472b24ab5"
   },
   {
     "path": "preserved/sources/Postscarcity Observatory v4/graphical_app/reference/world_grid_node_original.py",
@@ -15030,46 +15060,6 @@
     "sha256": "7a42341596be17ae1edefb01c084034040c4e40940199ba1836d08b376afc4a7"
   },
   {
-    "path": "preserved/sources/Postscarcity Observatory v4/HierarchicalVirtueEngine.py",
-    "bytes": 4153,
-    "sha256": "c0e4f95b89f8a966be6d5d72d91dad6e8be6a527362c2e0a914578ef15b65b01"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/InfiniteChinaDollCovenantEngine.py",
-    "bytes": 4934,
-    "sha256": "58a99c279df40b1aeaaf8cdb0436b5a03722019263efd941edba98aa14bf0643"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/InvariantDualRailDisplay.py",
-    "bytes": 1598,
-    "sha256": "c2f10dff9f65b3c3042d9ad0e797d1b629e59de04cd7e455fd3f1b4d9d11dced"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/InvariantEcosystemEngin.py",
-    "bytes": 4235,
-    "sha256": "4b2aee95dcf461936b7211544426f49215d23c5012be2e66116bf6cb0a322690"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/JacobsLadderEngine.py",
-    "bytes": 3819,
-    "sha256": "1c5dd95869ed8cd247ef376a432e34cafe422202dca5674c8d5504d90d3a0116"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/JokerMoneyBurningRegistry.py",
-    "bytes": 8209,
-    "sha256": "22f1f8724c3579894badb99da499fe2e7f152adb0b2039ad028159dc79f0869d"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/KrakenQuoteTrigger.py",
-    "bytes": 1551,
-    "sha256": "87d16fd43f98bdaa1cac2430d365907c6cc03bf06e7d183d990663d1897e58a0"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/MiddleGroundTernaryEngine.py",
-    "bytes": 3241,
-    "sha256": "0c1fe8e1a173c32f6cad4ddffff2b58b2e4c85a1e66c1816da3886239e1241ed"
-  },
-  {
     "path": "preserved/sources/Postscarcity Observatory v4/observatory_background_worker.py",
     "bytes": 8225,
     "sha256": "dd473dce5ad688a4d75060a3392d38d646780d3182cd3c5648c2a001e236a4e1"
@@ -15078,71 +15068,6 @@
     "path": "preserved/sources/Postscarcity Observatory v4/observatory_background_worker2.py",
     "bytes": 8118,
     "sha256": "7916e17e27e256d619dffee5c742fe58d56f178740ccd3721233314ce8b21db6"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/OnlineVirtueMonitoringEngine.py",
-    "bytes": 5941,
-    "sha256": "f5a494ec9cc110490b0abaeef22f19adcdbe4741e4e2816791f1e9415b1bc576"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/OperationalIntegrityEngine.py",
-    "bytes": 3178,
-    "sha256": "c92d6d79bfda27bd2d84f78d3b8b60d4827fbd5b0d83c4c99114c10bbad7c4f8"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/OriginalDualRailDisplay.py",
-    "bytes": 1523,
-    "sha256": "524bcecaad752c2ba4a7befeae8a7b65896609cc930046b3ddc6deab93806b51"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/ParadigmComparisonEngine.py",
-    "bytes": 4268,
-    "sha256": "e72ae5c28e1bd16ff61b4512705c8d61070cc6e024dfc97347c3ab303e6dddce"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/ParallelDualRailModule.py",
-    "bytes": 1591,
-    "sha256": "e37801a7072dcb253e590e8c40fb1c527120ddd8c2455ce8006886064c83a4e8"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/ParentalFierceProtectionEngine.py",
-    "bytes": 6059,
-    "sha256": "cfc29fafd93de3719bf523816f663fc49a94447591a2f74128239344ef5be212"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/PeaceableCovenantEngine.py",
-    "bytes": 5581,
-    "sha256": "b9cbc477012be18582ea408c02f677c127541c6f469446b92f9e42671f1a6ac1"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/PersistentParitySweep.py",
-    "bytes": 1441,
-    "sha256": "2bae316fa84c247b7313efb1f0b04be255ff35d6b4bb15f730e75190ff59475a"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/PinnacleVirtueObservationEngine.py",
-    "bytes": 3993,
-    "sha256": "3ed48a0bed2cf4623ce1fecc3484a7277ded9ee5332468ac267bcbf0d363d9b0"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/PredictiveTrajectoryEngine.py",
-    "bytes": 3685,
-    "sha256": "a49b5f8478ca338a087833f63dfbd6dad3b9dfbf303bb126a3f183bfbff37e06"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/RealTimeSystemEngine.py",
-    "bytes": 2690,
-    "sha256": "5c50e6a246f9f3cb35c0c251fb74c702048c456f3023150cfc88559034f96414"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/RedemptiveEmergenceEngine.py",
-    "bytes": 6105,
-    "sha256": "3a7cd34b8fae2b7a8e5e06cc1760c25aaee0fbafed34145552388fbdd41264a6"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/RedemptiveRehabilitationEngine.py",
-    "bytes": 2064,
-    "sha256": "1e85ee53d067d7fcd28e00c5dc4a54cbe5631bde7f88cef15d33cf9cd9cefca8"
   },
   {
     "path": "preserved/sources/Postscarcity Observatory v4/resolve_bit_array_cast.py",
@@ -15155,79 +15080,9 @@
     "sha256": "ad5d997bc967ad17d91ad56fbcc740c4efb34fe811d4886cd4adad9c483e25f3"
   },
   {
-    "path": "preserved/sources/Postscarcity Observatory v4/SovereignSourceBroadcastEngine.py",
-    "bytes": 5989,
-    "sha256": "76d4398df62f185504216ec212367917149af6fdccd2dbc2a8061d0061d985e3"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/SystemCognitionAlignment.py",
-    "bytes": 2974,
-    "sha256": "1b7691139851c627a94cd30b075c4714282f571b3002a2a30d2e7d38741aef0e"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/TernaryCascadingSafeguardEngine.py",
-    "bytes": 4693,
-    "sha256": "b3a33c3b005d257b3157d2d3f8df0d72b012df2ac2db362819e3d832f42dd7f6"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/TernaryRealTimeEngine.py",
-    "bytes": 3928,
-    "sha256": "9aa748930fa8ec1aac9528ddb7d828affe45e61362933c604e16543941dc59b4"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/UltimateCovenantAuditEngine.py",
-    "bytes": 5174,
-    "sha256": "cff60890f49c4f9b0107845162d3b1e395161adf07bb9dbdce933bf1674c8c81"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/UltimateEnforcementEngine.py",
-    "bytes": 2599,
-    "sha256": "dd6c279c25d09263819031e62e11273553716ab42e566b0d677227c3a747b9c5"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/UnifiedProbeAndStressEngine.py",
-    "bytes": 6262,
-    "sha256": "2c1ab86773c02cefbc49628a58adf639192be7f5c7d1cf5418fb2718fe142a4f"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/UniversalCovenantEngine.py",
-    "bytes": 5616,
-    "sha256": "b0e7d305c6b6fd7f33eacad916640830f2915ce8875aef5b250bcb1c49570a12"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/UniversalPredatorPreyCovenantEngine.py",
-    "bytes": 6388,
-    "sha256": "29556ec738623126ed1d3ab9f22c3cbd902baf79b28e3bf6ad5bc160db50e182"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/UniversalVirtueEngine.py",
-    "bytes": 3974,
-    "sha256": "72ed1c69b7d09d56204db5063e940e8ddf59a1638d12ea317c26cd3c9ab1e510"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/UniversalVirtueEngine2.py",
-    "bytes": 3974,
-    "sha256": "72ed1c69b7d09d56204db5063e940e8ddf59a1638d12ea317c26cd3c9ab1e510"
-  },
-  {
     "path": "preserved/sources/Postscarcity Observatory v4/verify_protection_rings.py",
     "bytes": 2378,
     "sha256": "e6288853299d13e3a335e798eb637414339bb96ad4c7410d67c1e40514062d9d"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/VirtueInitializationLedger.py",
-    "bytes": 6213,
-    "sha256": "47e281c4c364bc04594de24c5187d5f91cdd6e78f9e642babe6273cf17117e17"
-  },
-  {
-    "path": "preserved/sources/Postscarcity Observatory v4/VirtueRegistry.py",
-    "bytes": 6892,
-    "sha256": "549a40e95c2d4cc297e1610e71ca8f29f6ee69c7c9232d3de6a11421b55faddf"
-  },
-  {
-    "path": "preserved/sources/QuantumBrowserBus-upgraded/code.html",
-    "bytes": 29942,
-    "sha256": "43296dd2e9b962d6de704c56c99c246427664fd21262f61ea69f2f9a776a4c99"
   },
   {
     "path": "preserved/sources/QuantumBrowserBus-upgraded/QuantumBrowserBus.java",
@@ -15235,19 +15090,24 @@
     "sha256": "3a5d4e143a28e50bd0e4c53b0bacceab1e23246a5bcbbd0d2605f456e59364c7"
   },
   {
+    "path": "preserved/sources/QuantumBrowserBus-upgraded/code.html",
+    "bytes": 29942,
+    "sha256": "43296dd2e9b962d6de704c56c99c246427664fd21262f61ea69f2f9a776a4c99"
+  },
+  {
     "path": "preserved/sources/QuantumMindConsole/QuantumMindConsole.java",
     "bytes": 55082,
     "sha256": "87731b730341a5cd59fc2f36625c31de023ae873517cef586299f02cab73de34"
   },
   {
-    "path": "preserved/sources/Reference texts/andyleech.txt",
-    "bytes": 167367,
-    "sha256": "1278071463604180d875e7aa3dcca1321956374e309fa71a6080c8b072fb1ad6"
-  },
-  {
     "path": "preserved/sources/Reference texts/FluxBus-v2-Portable.sha256.txt",
     "bytes": 91,
     "sha256": "cd6ca6f0e90984a48bd198c3d71b9188d69dc8ec353c208b15bb0fcda89b8ac8"
+  },
+  {
+    "path": "preserved/sources/Reference texts/andyleech.txt",
+    "bytes": 167367,
+    "sha256": "1278071463604180d875e7aa3dcca1321956374e309fa71a6080c8b072fb1ad6"
   },
   {
     "path": "preserved/sources/Reference texts/inference node enplaced  true call.txt",
@@ -15258,16 +15118,6 @@
     "path": "preserved/sources/Reference texts/nodemesh.txt",
     "bytes": 7332,
     "sha256": "a0edf243fe6028ba678ca58702def8601ebf7fdf8be9034150c325575a364c54"
-  },
-  {
-    "path": "preserved/sources/software_creator_observatory/software_creator_observatory.py",
-    "bytes": 16235,
-    "sha256": "4af4fcd0aaf2e87e166cfaf6fff9477323aa1cd20f012778b7688f811301e4a1"
-  },
-  {
-    "path": "preserved/sources/unified/unified_graphical_engine.py",
-    "bytes": 54339,
-    "sha256": "57c325940d6a8b187b2ba375fa11e1d0510ad4000a4fc79c3030b87fe0143fb9"
   },
   {
     "path": "preserved/sources/VirtueBackbone/backbone.py",
@@ -15300,19 +15150,259 @@
     "sha256": "5f88482c7e345f7383931c0a37c57bb33896a3c624be7f0487428b33b76b28ac"
   },
   {
+    "path": "preserved/sources/ai scanner/outputs/ai_mode_scanner.py",
+    "bytes": 31629,
+    "sha256": "7b3fab237650da92b6469ab13a333b9c23c2194cd0b6104960e298a196a609a7"
+  },
+  {
+    "path": "preserved/sources/ai scanner/outputs/opera_tab.py",
+    "bytes": 11615,
+    "sha256": "a02d2280616b607e884c98099b8815eef07717acb910e66a70d37fa160c7fdf3"
+  },
+  {
+    "path": "preserved/sources/ai scanner/outputs/tests/test_browser.py",
+    "bytes": 4423,
+    "sha256": "25a2b5e33253741017b403d567d529100cf40140543ed7ef7a09e66b823b70b1"
+  },
+  {
+    "path": "preserved/sources/ai scanner/outputs/tests/test_direct_tab.py",
+    "bytes": 6283,
+    "sha256": "958a05a800d1720bff2196a9076918f1af2d3bd2db877e5b2f3862f57a75afee"
+  },
+  {
+    "path": "preserved/sources/ai scanner/outputs/tests/test_opera.py",
+    "bytes": 4964,
+    "sha256": "657a529d6815513f817f30d188fd12d5e4fd3282e7e3d88a4b2708ced7a862ae"
+  },
+  {
+    "path": "preserved/sources/ai scanner/outputs/tests/test_scanner.py",
+    "bytes": 7747,
+    "sha256": "ca274ad3496154a0e1041e71a691f91d60f3d2dda1227f7b564f69591b8a84e9"
+  },
+  {
+    "path": "preserved/sources/ai-genesis-node/connectors/GenesisConnector.java",
+    "bytes": 5104,
+    "sha256": "3b7998fdcc04897f495ed82e4b7c225656a3687378aae8e1d2968dfbd7344955"
+  },
+  {
+    "path": "preserved/sources/ai-genesis-node/connectors/genesis_connector.py",
+    "bytes": 3093,
+    "sha256": "517e44f30fd1b40c79f2525ed140610286a779ee61dc961f7d534c2ccfb207d8"
+  },
+  {
+    "path": "preserved/sources/ai-genesis-node/connectors/python_example.py",
+    "bytes": 542,
+    "sha256": "9383f8138cf7cc87c5a67beefb630e0a0e2f8bddf00b07c2f26af1dccaa35019"
+  },
+  {
+    "path": "preserved/sources/ai-genesis-node/processes.mjs",
+    "bytes": 2331,
+    "sha256": "46437502766cd8cf3dbfe38a6f590902639697ac13d4d606e5cef453e57a8f41"
+  },
+  {
+    "path": "preserved/sources/ai-genesis-node/providers.mjs",
+    "bytes": 5743,
+    "sha256": "a0c136d808c115ac707e3d57f60a958844b5f64a2320debf31a5add1db019989"
+  },
+  {
+    "path": "preserved/sources/ai-genesis-node/public/app.js",
+    "bytes": 12870,
+    "sha256": "517aed88d6d1cabfda44682b7a56df2cf71d4fb9aaf4d76d3573a2af56233c55"
+  },
+  {
+    "path": "preserved/sources/ai-genesis-node/public/index.html",
+    "bytes": 10925,
+    "sha256": "365f8639d1c2816839628759fd11907802bd309edc9ccb0f9590006d0c68158b"
+  },
+  {
+    "path": "preserved/sources/ai-genesis-node/server.mjs",
+    "bytes": 11361,
+    "sha256": "e7601d94a136fe7d235bc2bb3d51b9e75988f6459f84c74de8c9f16623129d72"
+  },
+  {
+    "path": "preserved/sources/ai-genesis-node/tests/providers.test.mjs",
+    "bytes": 4440,
+    "sha256": "5fa14b1fba83fbcfb8b0348b3b2225424da26ee71e31ef06c13a06482188a6ff"
+  },
+  {
+    "path": "preserved/sources/c-chatgptrewrties-python-processes-ambientfield/outputs/ambient2/ambient_field_transmit.py",
+    "bytes": 50148,
+    "sha256": "bd0e2de23f15692ab52045b8a97b9304eb57f9bd2fa355beb3249fbb71e63cef"
+  },
+  {
+    "path": "preserved/sources/c-chatgptrewrties-python-processes-ambientfield/outputs/ambient_field_transmit.py",
+    "bytes": 34094,
+    "sha256": "f362de4a7495cb513b14806b61b9a66b06ee8b42f3e733e532a707e82f710bfa"
+  },
+  {
+    "path": "preserved/sources/engine1/drillscript.py",
+    "bytes": 22804,
+    "sha256": "301a229826bdd16bb850a6b5b156c830e94d6f4baa027a0d0a4cac00bc442d0e"
+  },
+  {
+    "path": "preserved/sources/engine1/module 1.py",
+    "bytes": 4980,
+    "sha256": "67b1894a1a6e58166cec79c46c091125725c4ef747f40165daf699a6d7118fdb"
+  },
+  {
+    "path": "preserved/sources/engine1/module2.py",
+    "bytes": 5994,
+    "sha256": "5c7c11a721ceb9717bc7c96c388be7cd921b90cce070b893b4aca314355c4282"
+  },
+  {
+    "path": "preserved/sources/engine1/module3.py",
+    "bytes": 32940,
+    "sha256": "c2f8b55703c52ff8ddb7cb8c4e287e9bc89a84b4b6ae54f8616572288b3fe1f0"
+  },
+  {
+    "path": "preserved/sources/engine1/original_logic/__init__.py",
+    "bytes": 3208,
+    "sha256": "c7c7aa2ccfdc1edd5c50eb5d62338656af84851f133056771f95c48447e09f13"
+  },
+  {
+    "path": "preserved/sources/engine1/original_logic/__main__.py",
+    "bytes": 138,
+    "sha256": "cdced2adfbd90b9a94864c6ebc8f2c3c4d0db3106604a74412db2a5413296b15"
+  },
+  {
+    "path": "preserved/sources/engine1/original_logic/drillscript.py",
+    "bytes": 1758,
+    "sha256": "60a1ea4bcd4aed4bd9d7be341283eb1975ba1c8434f3ce7fdc9df28b68e26bac"
+  },
+  {
+    "path": "preserved/sources/engine1/original_logic/module 1.py",
+    "bytes": 2250,
+    "sha256": "c0b1beba8fa9599cb26d40ffcdbcc499a05180ef47b2e2c6bc1c4c3b6ab1b852"
+  },
+  {
+    "path": "preserved/sources/engine1/original_logic/module2.py",
+    "bytes": 2122,
+    "sha256": "23e5013e403b0735c9e9aca5da73e107a6c6b0779c63aadfed29380fb0d37635"
+  },
+  {
+    "path": "preserved/sources/engine1/original_logic/module3.py",
+    "bytes": 2045,
+    "sha256": "5eedb1f04ab7641f6ac16d3368ef4797d08bb150d42f594e6275bcb7d924eb78"
+  },
+  {
+    "path": "preserved/sources/engine1/tests/test_engine1.py",
+    "bytes": 8575,
+    "sha256": "52aa1d4d1d92ade4ad7419590f54dd13a9f49fb72bd5c8f01b9a3c6e97fcaacf"
+  },
+  {
+    "path": "preserved/sources/engine1/tests/test_original_logic.py",
+    "bytes": 5741,
+    "sha256": "baf87872543d45c71529312bbe734ad63a9fa64ecf1160b59a40269d809a3d33"
+  },
+  {
+    "path": "preserved/sources/microcosmic injector/microcosmic_injector.py",
+    "bytes": 57631,
+    "sha256": "92e8b064521ab5f83369e29f8537319faaa3d7f81453d3c069e517d0ffa8beed"
+  },
+  {
+    "path": "preserved/sources/monad/monad_matrix_engine.py",
+    "bytes": 12119,
+    "sha256": "ebc4818b70a38f2bc888dc440a97f46abf77589a8923abbabf68ecfd1c0c32c5"
+  },
+  {
+    "path": "preserved/sources/postscarcity/PostscarcityHub/attach_bus.py",
+    "bytes": 2424,
+    "sha256": "201e006bcee6a2a3185472c283a8f60deaed9362fb6c8b24746b314a3eedd7dc"
+  },
+  {
+    "path": "preserved/sources/postscarcity/PostscarcityHub/bus_protocol.py",
+    "bytes": 21549,
+    "sha256": "7910d58f07f04e37858a1facee33d585b8aee311994a3af267350d8121fe09e2"
+  },
+  {
+    "path": "preserved/sources/postscarcity/PostscarcityHub/hub_runtime.py",
+    "bytes": 7270,
+    "sha256": "27e0dc9f03601afd6b9e5a995366d241b0ae8e4c3b3ee92399c19c9285533772"
+  },
+  {
+    "path": "preserved/sources/postscarcity/PostscarcityHub/models/model.json",
+    "bytes": 2165,
+    "sha256": "eb068ddf212433ce441c9add5b5b4717188afd3e9369b231d3ba8fee15fc2fb0"
+  },
+  {
+    "path": "preserved/sources/postscarcity/PostscarcityHub/neural_engine.py",
+    "bytes": 6705,
+    "sha256": "8f6607fbe189f7e6bd6ef86b6701b9cc213b17dfbd5cf79a94ab586baa5703ef"
+  },
+  {
+    "path": "preserved/sources/postscarcity/PostscarcityHub/post_scarcity_hub.py",
+    "bytes": 30292,
+    "sha256": "816717a3e874a54342f9fa4b2267bc83e0005343ea5915ab25643db038b6d572"
+  },
+  {
+    "path": "preserved/sources/postscarcity/PostscarcityHub/process_monitor.py",
+    "bytes": 8041,
+    "sha256": "a95dc2526659a0d0ae90cc331b7df769aebd3eed159a702ec07f91926aa4d4e4"
+  },
+  {
+    "path": "preserved/sources/postscarcity/PostscarcityHub/tests/test_hub.py",
+    "bytes": 7610,
+    "sha256": "693cb0dfe26cc72ee2164eabcc2ed26dc94ac993f03f9d27dfbea83751a05bf0"
+  },
+  {
+    "path": "preserved/sources/postscarcity/PostscarcityHub/tests/test_protocol.py",
+    "bytes": 8888,
+    "sha256": "40320985ea8ce52ef04eb982d0fb4caa368c049a46cc1fbd8509a6842a7b606b"
+  },
+  {
+    "path": "preserved/sources/postscarcity/post_scarcity_simulation.py",
+    "bytes": 16409,
+    "sha256": "fbf467196325cec8c46ff9c176ffcb5e2c9b890b17559eb099050c786642fe86"
+  },
+  {
+    "path": "preserved/sources/software_creator_observatory/software_creator_observatory.py",
+    "bytes": 16235,
+    "sha256": "4af4fcd0aaf2e87e166cfaf6fff9477323aa1cd20f012778b7688f811301e4a1"
+  },
+  {
+    "path": "preserved/sources/unified/unified_graphical_engine.py",
+    "bytes": 54339,
+    "sha256": "57c325940d6a8b187b2ba375fa11e1d0510ad4000a4fc79c3030b87fe0143fb9"
+  },
+  {
     "path": "python-sections.json",
     "bytes": 4063,
     "sha256": "2c24de552f99a2f92cf77041ed57cc308a8924c2af2215f416f48a629210bb98"
   },
   {
-    "path": "README.md",
-    "bytes": 4544,
-    "sha256": "a5e9edbd61846fc36898984ef05b438814962ce682e2e93e38ff64d8bcfa992a"
+    "path": "references/Comparative care - first survey.md",
+    "bytes": 17671,
+    "sha256": "48705a9ef54c1b0da870ffe510bac755416749a526a4d666c40547670450c5e7"
   },
   {
-    "path": "Rebuild Java sections.cmd",
-    "bytes": 128,
-    "sha256": "2114c97ea15e7c431a13638ffa18a7d2469d0eebc9312407722681442f68cd3c"
+    "path": "references/Faith courage and empathy - update.txt",
+    "bytes": 1684,
+    "sha256": "5a3793e75738118bd2c3c6ffc94d34e151b37fa754b8e5fcfa1f25830cdad44c"
+  },
+  {
+    "path": "references/Inference beacon - implementation status.txt",
+    "bytes": 6094,
+    "sha256": "ef6801ce8decd23d881d3ba5ca09f2909c17c73f37a541e02ee370d42dee1708"
+  },
+  {
+    "path": "references/The wooden cup - study.md",
+    "bytes": 13355,
+    "sha256": "8101bfa668b02bd9450b3c5313253eab338fc7bfc0225564d86d76b283f9d21f"
+  },
+  {
+    "path": "references/Theology and sphere - implementation.txt",
+    "bytes": 1851,
+    "sha256": "296bbf345ad375207faae52024cdfe77cdefae8247bc2927fe7fe4509e8be7b8"
+  },
+  {
+    "path": "references/Universal blueprint integration review.txt",
+    "bytes": 1386,
+    "sha256": "ac717b065032e16c2a60b03b78e8a2d99b37389e640132f950eb8a45fb404d85"
+  },
+  {
+    "path": "references/Watts - sphere music and compassion.md",
+    "bytes": 10679,
+    "sha256": "89912467f421a90c5f20de291a5b0da9259b9e6ec60c192dc116706c01d648f4"
   },
   {
     "path": "references/allprev-orbit-port.json",
@@ -15350,11 +15440,6 @@
     "sha256": "caa25cb972467c6a82006ff085bb6cc29dd2f4c31258c357c59ee669b937f88e"
   },
   {
-    "path": "references/Comparative care - first survey.md",
-    "bytes": 17671,
-    "sha256": "48705a9ef54c1b0da870ffe510bac755416749a526a4d666c40547670450c5e7"
-  },
-  {
     "path": "references/cosmic-basis-layers.txt",
     "bytes": 2254,
     "sha256": "7e572f7f58f34d50a3f5e3befded28d1241d23fc5ba29addfc4a9425cb568a7b"
@@ -15363,6 +15448,11 @@
     "path": "references/critical-doctrine-review.json",
     "bytes": 2700,
     "sha256": "74720cd224040ccfced89e337b38e02f250d7db325543c39768e8d82d8f5774c"
+  },
+  {
+    "path": "references/desktop-java/Implementation and remaining work.txt",
+    "bytes": 4480,
+    "sha256": "f8762574898cbe576128b081f35071129247dc1804b867ca5252d3a8546a6918"
   },
   {
     "path": "references/desktop-java/bytecode-inventory.json",
@@ -15383,11 +15473,6 @@
     "path": "references/desktop-java/coupling-verification.json",
     "bytes": 146,
     "sha256": "52e3fdfd575fcf70805bd8f2fb946e218e15c8a9f44170d47e755465fde2962c"
-  },
-  {
-    "path": "references/desktop-java/Implementation and remaining work.txt",
-    "bytes": 4480,
-    "sha256": "f8762574898cbe576128b081f35071129247dc1804b867ca5252d3a8546a6918"
   },
   {
     "path": "references/desktop-java/manifest.json",
@@ -15440,6 +15525,11 @@
     "sha256": "7d643473b22181116ac8d01ff1b8215f454f77b1459cc2f547d417ff1c976007"
   },
   {
+    "path": "references/discipline.json",
+    "bytes": 94137,
+    "sha256": "8adc964d33fb366d4f07b09577a2fbb07951807a8e5d9b414368dc8c7fe4dc68"
+  },
+  {
     "path": "references/discipline/bushido-nitobe.txt",
     "bytes": 227889,
     "sha256": "5e8e1b9d3dbdd0f3b68638babbb5462253a85847943aa7a67038c326180e6558"
@@ -15450,11 +15540,6 @@
     "sha256": "619943f62d5e4326f00409c626620b2e0d27cb72ce4707ed7dcdb612cda5914a"
   },
   {
-    "path": "references/discipline.json",
-    "bytes": 94137,
-    "sha256": "8adc964d33fb366d4f07b09577a2fbb07951807a8e5d9b414368dc8c7fe4dc68"
-  },
-  {
     "path": "references/earth-field-sources.json",
     "bytes": 558,
     "sha256": "321f58b015c272517865c709f34be986fa59a091413b0ed2999e1ea0951a1d30"
@@ -15463,11 +15548,6 @@
     "path": "references/earth-map-credits.json",
     "bytes": 366,
     "sha256": "cf61d36e77eaa66a0f38143c8e4e67978e713f6d000a49f5c316be6fd3699069"
-  },
-  {
-    "path": "references/Faith courage and empathy - update.txt",
-    "bytes": 1684,
-    "sha256": "5a3793e75738118bd2c3c6ffc94d34e151b37fa754b8e5fcfa1f25830cdad44c"
   },
   {
     "path": "references/faith-alchemy.json",
@@ -15543,11 +15623,6 @@
     "path": "references/iching/source.json",
     "bytes": 482,
     "sha256": "99f8bab4ef4dc4272b64e6e9b6aa97150296a94930465a411a4a0525f94e6d29"
-  },
-  {
-    "path": "references/Inference beacon - implementation status.txt",
-    "bytes": 6094,
-    "sha256": "ef6801ce8decd23d881d3ba5ca09f2909c17c73f37a541e02ee370d42dee1708"
   },
   {
     "path": "references/intelligence-knowledge-map.md",
@@ -15715,34 +15790,14 @@
     "sha256": "d9b55ad4d24733373166dd0660c2738ddffcd5ddcb47cddf697f6891a186a0f9"
   },
   {
-    "path": "references/The wooden cup - study.md",
-    "bytes": 13355,
-    "sha256": "8101bfa668b02bd9450b3c5313253eab338fc7bfc0225564d86d76b283f9d21f"
-  },
-  {
-    "path": "references/Theology and sphere - implementation.txt",
-    "bytes": 1851,
-    "sha256": "296bbf345ad375207faae52024cdfe77cdefae8247bc2927fe7fe4509e8be7b8"
-  },
-  {
     "path": "references/tibet-study-source.json",
     "bytes": 485,
     "sha256": "e5a154a39a4ee287434f458a58f8143dc3ac965f88b324b00cf7e67fc025de66"
   },
   {
-    "path": "references/Universal blueprint integration review.txt",
-    "bytes": 1386,
-    "sha256": "ac717b065032e16c2a60b03b78e8a2d99b37389e640132f950eb8a45fb404d85"
-  },
-  {
     "path": "references/virtue-primary-sources.json",
     "bytes": 1996,
     "sha256": "8d1688634641cf663e9519e66c036bbaa69710e502062c2c612fa1023557c8e3"
-  },
-  {
-    "path": "references/Watts - sphere music and compassion.md",
-    "bytes": 10679,
-    "sha256": "89912467f421a90c5f20de291a5b0da9259b9e6ec60c192dc116706c01d648f4"
   },
   {
     "path": "references/watts-review.json",
@@ -15775,11 +15830,6 @@
     "sha256": "d84f9a105f110b4aa63a9e3a08c6a4fc12982fba6da22fbb213ab734c4710aca"
   },
   {
-    "path": "RELEASE.json",
-    "bytes": 840,
-    "sha256": "fb1127153f6e558399bfc2565b70f6435c9d1880a3f61faee60ca448f9a6d05e"
-  },
-  {
     "path": "requirements-optional.txt",
     "bytes": 154,
     "sha256": "4b5f7bc2a645cf55ffa01460fbe561300fcaf760a72259071496dea770ea3bdb"
@@ -15788,21 +15838,6 @@
     "path": "requirements.txt",
     "bytes": 227,
     "sha256": "84716676d93f7fccd2f649395dc746719172bf333bc756f76020aae4953d4fba"
-  },
-  {
-    "path": "SECURITY.md",
-    "bytes": 563,
-    "sha256": "8ee966ce7f5f345eca55c564ff6d26f38433fc8e509309c469e598c755f1b6ae"
-  },
-  {
-    "path": "Setup Neural App.cmd",
-    "bytes": 538,
-    "sha256": "544e9feba05a43acd3fcde026f64f0bc9c77284d93d2bb7f44137ee4d33ed2f5"
-  },
-  {
-    "path": "Start Neural App.cmd",
-    "bytes": 203,
-    "sha256": "734e1b312a3c875724da81bbad5d94d0422ad84dc7ab12fb22d0d14129f3db8b"
   },
   {
     "path": "tests/test_active_lesson.py",
@@ -16085,11 +16120,6 @@
     "sha256": "e4bb284bf778415e1c4b2d098efebcc3d117dea0473bcbe83c034f749de4a29a"
   },
   {
-    "path": "THIRD_PARTY_NOTICES.md",
-    "bytes": 1916,
-    "sha256": "734d5168f27fcdb1096be51ebe443d01b8f1a896080a4cadd1ead4631992ebec"
-  },
-  {
     "path": "tools/fetch_java_dependencies.py",
     "bytes": 1963,
     "sha256": "440af0bd0b05ab9e278e8eed8069b01d5fe1e3a6e1dee2643e8da5de83daa33c"
@@ -16116,8 +16146,8 @@
   },
   {
     "path": "ui/app.js",
-    "bytes": 77167,
-    "sha256": "068e82dc66f86d42e00fc62e241848de0b1e8dcbd690f5461792590226db91cf"
+    "bytes": 118792,
+    "sha256": "b22fd3d733f58e672aaf9e9b4e706e2e09d7e964514428e9ababea706dad0b9e"
   },
   {
     "path": "ui/automatic_flow.js",
@@ -16368,5 +16398,70 @@
     "path": "web-sections.json",
     "bytes": 624610,
     "sha256": "89caab010e2703a4657834fa54987687582a3ffe4ca878654fd327dd84351db0"
+  },
+  {
+    "path": "website/assets/almost_an_angel_lesson.js",
+    "bytes": 5328,
+    "sha256": "070cec5c714354108d25b949517cfb691e1557f41442a686352da2bd72861d7b"
+  },
+  {
+    "path": "website/assets/assistant_flux.js",
+    "bytes": 8456,
+    "sha256": "007bc0f34a3c4745216a6f20916e715c5349b7bcd34329344180a8693e27e678"
+  },
+  {
+    "path": "website/assets/daily_provision.js",
+    "bytes": 4725,
+    "sha256": "4fbc53122807ebad0371560443a506d58b88c31ee5b31cd0752196b2c94d346f"
+  },
+  {
+    "path": "website/assets/guided_curriculum.js",
+    "bytes": 49417,
+    "sha256": "86c72210c49b50d1e01a423c967f85018a649c9d3279ce80ee05a25c471bb87c"
+  },
+  {
+    "path": "website/assets/kingdom_circle_lesson.js",
+    "bytes": 23073,
+    "sha256": "92d8aff1c1a6eaa4ffb7486ad835ac735031f6df2fcff8903b2e06c1bbc07911"
+  },
+  {
+    "path": "website/assets/lesson-routes.json",
+    "bytes": 6910,
+    "sha256": "082c5940038b9a4dedea862ea08eb8f7990745e7a1edd90ccb5e5bf5ecc56e83"
+  },
+  {
+    "path": "website/assets/provision_public_adapter.js",
+    "bytes": 4021,
+    "sha256": "f7829a354a40a8c0f1eb8cf5aef0efe42fd6ad648693b5506fa8b14cb0b7ce30"
+  },
+  {
+    "path": "website/assets/provision_rules.json",
+    "bytes": 2429,
+    "sha256": "56344f49ee0aa4b553f6d61dd6f92205ddb66ed7de06b0a90994d1a73a4a662d"
+  },
+  {
+    "path": "website/assets/spiritual_arc_lesson.js",
+    "bytes": 10799,
+    "sha256": "8a21c8fe5acc4f9a6889bdf0c5a9d91ddf2c650593829889f0fc91d2db3c62b7"
+  },
+  {
+    "path": "website/index.html",
+    "bytes": 3240,
+    "sha256": "802d72bc8b0c24949b6d370eaa7cd77b6158d8c34ce024954c12ab1251dd01bb"
+  },
+  {
+    "path": "website/lesson-catalogue-release-20261222.json",
+    "bytes": 58280,
+    "sha256": "6f0b6d29e11fe726aa113ed499632d850af6c2a56223f0a6002df9f61df9231c"
+  },
+  {
+    "path": "website/lesson-catalogue.json",
+    "bytes": 58280,
+    "sha256": "6f0b6d29e11fe726aa113ed499632d850af6c2a56223f0a6002df9f61df9231c"
+  },
+  {
+    "path": "website/website.js",
+    "bytes": 32315,
+    "sha256": "73c4837a0701802691781e03e1cd5a5fceaf431a04d07ddba3e96574c439034b"
   }
 ]

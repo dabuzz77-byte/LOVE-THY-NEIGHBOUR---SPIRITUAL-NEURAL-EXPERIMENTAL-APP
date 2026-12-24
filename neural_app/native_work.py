@@ -193,6 +193,10 @@ class NativeWork:
   from .table_work import respond as table_response
   table=table_response(text,self)
   if table is not None:return table
+  # Preserve scenarios and their options before parsing command-style clauses.
+  if '\nOptions:\n' in text:
+   broad=self._broad_response(text)
+   if broad is not None:return broad
   candidate=compile_request(text,self.state)
   if candidate and (candidate.get('clarification') or candidate.get('semantic_slots')):return execute_request(candidate,self)
   parts=questions(text)
@@ -210,6 +214,15 @@ class NativeWork:
   if learned is not None:return learned
   from .native_reading_knowledge import respond as reading_knowledge
   return reading_knowledge(text,self.state)
+ def _broad_response(self,text):
+  from .broad_reasoning import respond
+  previous=self.state.get('broad_reasoning_result') if self.state.get('focus_kind')=='broad-reasoning' else None
+  broad=respond(text,previous)
+  if broad is not None:
+   self.state['broad_reasoning_result']=copy.deepcopy(broad)
+   self.state['focus_kind']='broad-reasoning'
+  return broad
+
  def _handle_builtin(self,text):
   key=text.casefold().strip().rstrip('?.!')
   from .investigation_dialogue import respond as investigation_response
@@ -306,10 +319,9 @@ class NativeWork:
   from .reference_language import clarify
   clarified=clarify(text,self.state.get('broad_reasoning_result')) if self.state.get('focus_kind')=='broad-reasoning' else None
   if clarified is not None:self.state['broad_reasoning_result']=copy.deepcopy(clarified);return clarified
-  from .broad_reasoning import respond as broad_respond
-  broad=broad_respond(text,self.state.get('broad_reasoning_result') if self.state.get('focus_kind')=='broad-reasoning' else None)
-  if broad is not None:
-   self.state['broad_reasoning_result']=copy.deepcopy(broad);self.state['focus_kind']='broad-reasoning';return broad
+  if '\nOptions:\n' not in text:
+   broad=self._broad_response(text)
+   if broad is not None:return broad
   if self.state.get('focus_kind')=='general-reasoning':
    from .general_reasoning import followup
    recalled=followup(text,self.state.get('general_reasoning_result'))

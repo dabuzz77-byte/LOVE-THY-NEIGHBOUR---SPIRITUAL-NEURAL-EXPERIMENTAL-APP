@@ -1,0 +1,197 @@
+{
+  "protocol": "native-breadth-v2-native-reasoning-rerun",
+  "source": "https://github.com/suzgunmirac/BIG-Bench-Hard",
+  "dataset_commit": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+  "code_sha256": "5b328d74dda4b27a80641fe2a86ff3a50ff0a431967c7e0f92d642ddf903f628",
+  "baseline": {
+    "passed": 170,
+    "total": 320,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 40,
+        "total": 40
+      },
+      "multistep_arithmetic_two": {
+        "passed": 40,
+        "total": 40
+      },
+      "word_sorting": {
+        "passed": 39,
+        "total": 40
+      },
+      "logical_deduction_three_objects": {
+        "passed": 10,
+        "total": 40
+      },
+      "causal_judgement": {
+        "passed": 0,
+        "total": 40
+      },
+      "disambiguation_qa": {
+        "passed": 0,
+        "total": 40
+      },
+      "temporal_sequences": {
+        "passed": 40,
+        "total": 40
+      },
+      "date_understanding": {
+        "passed": 1,
+        "total": 40
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 0.283,
+    "code_sha256": "0c1a922bf0501f98948f7f782a1ab3120cab2135e86c08f15ee7c5eb6d961941",
+    "generated_utc": "2026-11-21T06:29:00.250375+00:00",
+    "answered": 170,
+    "answered_correct": 170,
+    "unresolved": 150
+  },
+  "evaluation": {
+    "passed": 253,
+    "total": 320,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 40,
+        "total": 40
+      },
+      "multistep_arithmetic_two": {
+        "passed": 40,
+        "total": 40
+      },
+      "word_sorting": {
+        "passed": 40,
+        "total": 40
+      },
+      "logical_deduction_three_objects": {
+        "passed": 32,
+        "total": 40
+      },
+      "causal_judgement": {
+        "passed": 21,
+        "total": 40
+      },
+      "disambiguation_qa": {
+        "passed": 18,
+        "total": 40
+      },
+      "temporal_sequences": {
+        "passed": 40,
+        "total": 40
+      },
+      "date_understanding": {
+        "passed": 22,
+        "total": 40
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 4.378,
+    "code_sha256": "5b328d74dda4b27a80641fe2a86ff3a50ff0a431967c7e0f92d642ddf903f628",
+    "generated_utc": "2026-12-24T03:33:24.295557+00:00"
+  },
+  "repeated_evaluation": {
+    "passed": 253,
+    "total": 320,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 40,
+        "total": 40
+      },
+      "multistep_arithmetic_two": {
+        "passed": 40,
+        "total": 40
+      },
+      "word_sorting": {
+        "passed": 40,
+        "total": 40
+      },
+      "logical_deduction_three_objects": {
+        "passed": 32,
+        "total": 40
+      },
+      "causal_judgement": {
+        "passed": 21,
+        "total": 40
+      },
+      "disambiguation_qa": {
+        "passed": 18,
+        "total": 40
+      },
+      "temporal_sequences": {
+        "passed": 40,
+        "total": 40
+      },
+      "date_understanding": {
+        "passed": 22,
+        "total": 40
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 0.497,
+    "code_sha256": "5b328d74dda4b27a80641fe2a86ff3a50ff0a431967c7e0f92d642ddf903f628",
+    "generated_utc": "2026-12-24T03:33:53.492447+00:00"
+  },
+  "audit": {
+    "passed": 247,
+    "total": 320,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 40,
+        "total": 40
+      },
+      "multistep_arithmetic_two": {
+        "passed": 40,
+        "total": 40
+      },
+      "word_sorting": {
+        "passed": 40,
+        "total": 40
+      },
+      "logical_deduction_three_objects": {
+        "passed": 32,
+        "total": 40
+      },
+      "causal_judgement": {
+        "passed": 20,
+        "total": 40
+      },
+      "disambiguation_qa": {
+        "passed": 13,
+        "total": 40
+      },
+      "temporal_sequences": {
+        "passed": 40,
+        "total": 40
+      },
+      "date_understanding": {
+        "passed": 22,
+        "total": 40
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 4.377,
+    "code_sha256": "5b328d74dda4b27a80641fe2a86ff3a50ff0a431967c7e0f92d642ddf903f628",
+    "generated_utc": "2026-12-24T03:33:24.294538+00:00"
+  },
+  "independently_authored_questions": true,
+  "independently_administered": false,
+  "development_examples_per_domain": 4,
+  "targets_supplied_to_app": false,
+  "model_calls": 0,
+  "general_reasoning_established": false,
+  "limitations": [
+    "All phase-one item indices excluded",
+    "Four fresh development examples per domain informed implementation",
+    "Raw exact-answer benchmark score: suspected inconsistent labels were not corrected",
+    "Calendar development examples include demonstrably inconsistent supplied answers",
+    "Repeated evaluation is a reproducibility check, not additional independent items",
+    "Finite language rules and model calculations do not establish broad general reasoning",
+    "Human causal judgments are not substituted with simplistic but-for calculations",
+    "Previously evaluated public questions were reused only for compatibility checks",
+    "No new independent external assessment of these features has been performed"
+  ],
+  "assessment_kind": "regression-of-previously-evaluated-questions",
+  "historical_fresh_assessment": "native-breadth-v2.json",
+  "latest_feature_validation": "Causal attribution, pronoun reference, calendar anchors, and early routing of structured questions. Both frozen splits rerun. The repeated evaluation returned identical answers."
+}

@@ -80,6 +80,14 @@ class ChoiceActionStudy:
    self.latest_cost_ms=(time.perf_counter()-started)*1000;interval=max(.4,min(2.,self.latest_cost_ms/1000*20));self.next_at=time.monotonic()+interval
    for value in self.frames.values():value['rate_control']={'interval_seconds':interval,'batch_limit':32,'processed_values':self.processed,'last_batch_values':len(rows),'last_compute_ms':self.latest_cost_ms,'idle_passes':self.idle_passes,'is_idle':False,'mode':'change-driven bounded round-robin, adaptive yielding; unchanged values are not new studies'}
   c.bus.publish({'origin':'choice-action-study','target':'all','kind':'stage-output','payload':{'processing_receipt':True,'sequence':self.sequence,'sources':len(rows),'choices_studied':len(decisions)*3,'local_derivatives_computed':len(actions),'consequence_branches':len(consequences)*3,'prediction_checks':sum('prediction_check' in a['executed_local_derivative'] for a in actions),'integrated_studies':len(combined),'external_actions':0,'provenance':'measured-local-study-receipt','stochastic':False,'predefined_text':True}})
+ def observe_provision(self,result):
+  records={'choice-study':result['choice'],'action-study':result['action'],
+           'consequence-study':result['consequence'],
+           'choice-action-consequence':{k:result[k] for k in ('choice','action','consequence','four_way')}}
+  with self.lock:
+   self.provision_frames=copy.deepcopy(records)
+   self.provision_sequence=getattr(self,'provision_sequence',0)+1
+
  def view(self,lane=None):
   with self.lock:
    result=copy.deepcopy({lane:self.frames.get(lane,{'sequence':0,'particles':[],'thought_trace':[]})} if lane else self.frames)
@@ -87,4 +95,13 @@ class ChoiceActionStudy:
     if lane and kind!=lane:continue
     base=result.setdefault(kind,{'sequence':self.sequence,'particles':[],'thought_trace':[]})
     base['particles']+=copy.deepcopy(mission['particles']);base['thought_trace']+=copy.deepcopy(mission['thought_trace']);base['role_task']=copy.deepcopy(mission.get('role_task'));base['mission_sequence']=mission['sequence'];base['represented_values']=len(base['particles'])
+   for kind,record in getattr(self,'provision_frames',{}).items():
+    if lane and kind!=lane:continue
+    base=result.setdefault(kind,{'sequence':self.sequence,'particles':[],'thought_trace':[]})
+    base['particles'].append({'source':'daily-provision','id':'daily-provision:'+kind,
+                             'point':[0.,.4,.9165],'phase':1.,'symbol':'+','selected':True,
+                             'value_preview':'Daily Provision Guide','record':copy.deepcopy(record)})
+    base['thought_trace'].append({'source':'daily-provision',**copy.deepcopy(record)})
+    base['represented_values']=len(base['particles'])
+    base['provision_sequence']=self.provision_sequence
    return result.get(lane,{'sequence':0,'particles':[]}) if lane else result

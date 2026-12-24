@@ -94,6 +94,10 @@ def reference_question(text):
  from .reference_language import solve
  return solve(text,options,result)
 
+def causal_question(text):
+ from .causal_language import judgment
+ return judgment(text,result)
+
 def compositional_question(text):
  from .compositional_language import respond
  return respond(text,result)
@@ -108,7 +112,7 @@ def respond(text,previous=None):
   from .narrative_reasoning import followup
   answer=followup(text,previous,result)
   if answer is not None:return {**answer,'input_sha256':hashlib.sha256(original.encode()).hexdigest()}
- for solver in (boolean_expression,arithmetic,word_sort,ordering,schedule,date_question,reference_question,compositional_question,narrative_question):
+ for solver in (boolean_expression,arithmetic,word_sort,ordering,schedule,date_question,reference_question,causal_question,compositional_question,narrative_question):
   try:answer=solver(text)
   except (ValueError,SyntaxError,OverflowError) as exc:
    return {'status':'needs-clarification','answer':str(exc),'reasoning_family':solver.__name__,'model_calls':0,'input_sha256':hashlib.sha256(original.encode()).hexdigest()}

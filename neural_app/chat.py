@@ -37,6 +37,18 @@ class Chat(Conversations):
         return super().get(path,q)
 
     def post(self,path,body):
+        if path=='flux-publish':
+            note=body.get('note')
+            source=body.get('source')
+            if body.get('reviewed') is not True or source not in ('configured-provider','manual-handoff'):
+                raise ValueError('Review the finding and choose its source before publishing')
+            if not isinstance(note,str) or not 1<=len(note.strip())<=4000:
+                raise ValueError('Provide a reviewed finding of up to 4,000 characters')
+            receipt=self.runtime.record('assistant-flux',{},{
+                'finding':note.strip(),'source':source,'review':'user-approved',
+                'kind':'assistant-reference','verified_fact':False
+            },0)
+            return {'recorded':True,'receipt':receipt}
         if path=='permission-review':return self.action_review.resolve(body)
         if path=='intersect':return self.intersect.start(body)
         return super().post(path,body)
