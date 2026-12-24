@@ -13,10 +13,12 @@ class EmergenceLearning:
   self.temporal_models=TemporalModels()
   from .ambient_representation_learning import RepresentationLearning
   self.representation_models=RepresentationLearning()
+  from .ambient_forecast_checks import NumericForecastChecks
+  self.numeric_forecasts=NumericForecastChecks()
   self.pattern_checks=OrderedDict()
   self.pattern_trials=OrderedDict()
   self.previous_captures=OrderedDict()
-  self.output_pending=None;self.on_update=None;self.pending=OrderedDict();self.halt=threading.Event();self.worker=None
+  self.output_pending=OrderedDict();self.output_delivered=0;self.output_deferred=0;self.output_errors=0;self.on_update=None;self.pending=OrderedDict();self.halt=threading.Event();self.worker=None
   if path and path.exists():
    try:
     if path.stat().st_size>1500000:raise ValueError('Stored learner exceeds size budget')
@@ -44,7 +46,9 @@ class EmergenceLearning:
    with self.lock:
     if not self.pending:return
     source,(raw,conditions)=self.pending.popitem(last=False)
-   self.observe(source,raw,conditions)
+    # Serialize dequeue and evaluation with any synchronous chain step. Otherwise
+    # an older queued sample can overwrite a newer step for this same source.
+    self.observe(source,raw,conditions)
  def start(self):
   if self.worker is not None:return
   def run():
@@ -61,18 +65,31 @@ class EmergenceLearning:
   with self.lock:
    result=self._observe(source,raw,conditions)
    check=result['heldout_pattern_checks'].get(source_key(source))
-  if result.get('fresh') and check:
-   with self.lock:self.output_pending=(source_key(source),check)
+   if result.get('fresh') and check:
+    self.output_pending[source_key(source)]=check
+    while len(self.output_pending)>32:self.output_pending.popitem(last=False)
   return result
  def _observe(self,source,raw,conditions=None):
   source=source_key(source)
   raw=bytes(raw[:1024]);key=(source,hashlib.sha256(raw).hexdigest())
   if key in self.seen:
-   if source not in self.pattern_checks:
+   # A -> B -> A must not attach B's predictive evidence to A's bytes.
+   check=self.pattern_checks.get(source)
+   if check is None or check.get('source_sha256')!=key[1]:
     from .ambient_pattern_validation import validate
-    self.pattern_checks[source]=validate(raw)
-    if conditions:self.pattern_checks[source]['conditions']=conditions
-    while len(self.pattern_checks)>32:self.pattern_checks.popitem(last=False)
+    check=validate(raw)
+   else:
+    # A later metadata refresh must not mutate a previously returned result.
+    check=dict(check)
+   self.pattern_checks[source]=check
+   check['duplicate_capture']=True
+   check['learning_updated']=False
+   if conditions is not None:check['conditions']=conditions
+   else:check.pop('conditions',None)
+   self.pattern_checks.move_to_end(source)
+   while len(self.pattern_checks)>32:self.pattern_checks.popitem(last=False)
+   # A pending output for this source must also describe its current bytes.
+   if source in self.output_pending:self.output_pending[source]=check
    return {'fresh':False,**self.view()}
   self.seen[key]=True
   while len(self.seen)>256:self.seen.popitem(last=False)
@@ -80,9 +97,11 @@ class EmergenceLearning:
   from .ambient_pattern_validation import validate,predict_capture
   previous=self.previous_captures.get(source)
   self.pattern_checks[source]=validate(raw)
+  if raw:self.numeric_forecasts.score(source,raw[0])
   self.pattern_checks[source]['adaptive_prediction']=self.predictive_models.observe(source,raw)
   self.pattern_checks[source]['temporal_prediction']=self.temporal_models.observe(source,raw)
   self.pattern_checks[source]['representation_prediction']=self.representation_models.observe(source,raw)
+  if raw:self.numeric_forecasts.commit(source,raw,self.pattern_checks[source])
   if previous is not None:self.pattern_checks[source]['next_capture_prediction']=predict_capture(previous,raw)
   self.previous_captures[source]=raw;self.previous_captures.move_to_end(source)
   while len(self.previous_captures)>32:self.previous_captures.popitem(last=False)
@@ -104,7 +123,7 @@ class EmergenceLearning:
     self.transitions[before]=Counter({k:max(1,v//2) for k,v in counts.items()})
   return {'fresh':True,**self.view()}
  def view(self,detail=False):
-  with self.lock:return {'pending_captures':len(self.pending),'validation_worker_alive':bool(self.worker and self.worker.is_alive()),'observed_sources':self.sources,'pre_update_predictions':self.tested,'correct_predictions':self.correct,'accuracy':self.correct/self.tested if self.tested else None,'mean_surprise_bits':self.loss/self.tested if self.tested else None,'uniform_reference_bits':8,'contexts':len(self.transitions),'persistent':self.path is not None,'storage_error':self.storage_error,'rail_comparisons':compare_rails(self.pattern_checks),'heldout_pattern_checks':dict(list(self.pattern_checks.items())[-32 if detail else -8:]),'role':'Learn source transition regularities and evaluate predictions before updating. Fresh random data may contain no predictable structure. This is a bounded learning component, not proof of intelligence or a physical void connection.'}
+  with self.lock:return {'output_delivery':{'pending_sources':len(self.output_pending),'delivered':self.output_delivered,'deferred':self.output_deferred,'errors':self.output_errors},'pending_captures':len(self.pending),'validation_worker_alive':bool(self.worker and self.worker.is_alive()),'observed_sources':self.sources,'pre_update_predictions':self.tested,'correct_predictions':self.correct,'accuracy':self.correct/self.tested if self.tested else None,'mean_surprise_bits':self.loss/self.tested if self.tested else None,'uniform_reference_bits':8,'contexts':len(self.transitions),'persistent':self.path is not None,'storage_error':self.storage_error,'rail_comparisons':compare_rails(self.pattern_checks),'heldout_pattern_checks':dict(list(self.pattern_checks.items())[-32 if detail else -8:]),'role':'Learn source transition regularities and evaluate predictions before updating. Fresh random data may contain no predictable structure. This is a bounded learning component, not proof of intelligence or a physical void connection.'}
  def flush(self):
   if self.path is None:return
   with self.lock:
@@ -121,10 +140,22 @@ class EmergenceLearning:
    if tmp.exists():tmp.unlink()
  def tick(self,c):
   if c is not None and self.on_update:
-   with self.lock:pending=self.output_pending;self.output_pending=None
-   if pending:
-    try:self.on_update(*pending)
+   # Coalesce fresh results per source, but do not overwrite other sources.
+   for _ in range(2):
+    with self.lock:
+     if not self.output_pending:break
+     source,check=self.output_pending.popitem(last=False)
+    retry=False
+    try:
+     accepted=self.on_update(source,check)
+     with self.lock:
+      if accepted is False:self.output_deferred+=1;retry=True
+      else:self.output_delivered+=1
     except Exception as exc:
-     with self.lock:self.storage_error='Learning output: '+str(exc)[:180]
+     retry=True
+     with self.lock:self.output_errors+=1;self.storage_error='Learning output: '+str(exc)[:180]
+    if retry:
+     with self.lock:self.output_pending.setdefault(source,check)
+     break
   if time.monotonic()<self.next_save:return
   self.next_save=time.monotonic()+60;self.flush()

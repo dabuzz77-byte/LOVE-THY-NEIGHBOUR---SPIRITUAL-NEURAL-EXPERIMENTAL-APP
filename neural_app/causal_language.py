@@ -14,21 +14,65 @@ def _focus_clauses(story, focus):
  best=max(score for score,_ in ranked)
  return [clause for score,clause in ranked if score==best and score]
 
+def _explicit_cause(story,question,focus,outcome,make_result,allow_estimate):
+ """Check complete claims about this pair before considering narrative salience."""
+ if not story or max(len(focus),len(outcome))>180:return None
+ def phrase(value):
+  # Keep modifiers, including negation, and ignore only an initial article.
+  value=re.sub(r'^(?:the|an?)\s+','',value,flags=re.I)
+  return r'(?:the |an? )?'+re.escape(value)
+ cause,effect=phrase(focus),phrase(outcome)
+ active=cause+r" (?P<link>caused?|causes|led to|leads to|triggered|(?:did|does|do) not cause|(?:did|does|do)n't cause|never caused) "+effect
+ passive=effect+r" (?:was|were|is|are) (?P<link>(?:not |never )?(?:caused by|due to|triggered by)) "+cause
+ clauses=[part.strip() for part in re.split(r'(?<=[.!?;])\s+|\n+',story) if part.strip()]
+ linked=[]
+ uncertain=[]
+ for clause in clauses:
+  value=clause.rstrip('.;!').replace('’',"'")
+  relation=re.fullmatch(active,value,re.I) or re.fullmatch(passive,value,re.I)
+  if relation:
+   negative=re.search(r"not|never|n't",relation['link'],re.I)
+   linked.append((not negative,clause))
+  elif re.fullmatch(cause+r' .{1,75} '+effect,value,re.I) or re.fullmatch(effect+r' .{1,75} '+cause,value,re.I):
+   uncertain.append(clause)
+ claims={answer for answer,_ in linked}
+ facts={'question':question,'candidate_cause':focus,'outcome':outcome,
+        'relevant_clauses':[clause for _,clause in linked] or uncertain or clauses[:8]}
+ if len(claims)==1:
+  answer='Yes' if True in claims else 'No'
+  return make_result('narrative-causal-judgment',answer,{**facts,'basis':'explicit-statement'},
+                     'The supplied account says “'+linked[0][1]+'” This answer is limited to that account.')
+ if claims:
+  reason='The account both asserts and denies this causal link. Which statement should I use?'
+ elif uncertain or not allow_estimate or all(re.search(r'\b(?:caused?|causes|triggered|led to)\b',c,re.I) for c in clauses):
+  reason='The account gives no definite causal link for this pair. What evidence connects the proposed cause to the outcome?'
+ else:
+  return None
+ return {'status':'needs-clarification','answer':reason,'reasoning_family':'narrative-causal-judgment',
+         'evidence':{**facts,'basis':'conflicting-statements' if claims else 'insufficient-evidence'},'model_calls':0}
+
 def judgment(text,make_result):
  """Estimate ordinary causal attribution while keeping it distinct from proof."""
  source,separator,tail=text.rpartition('\nOptions:\n')
- if not separator or {line.strip().removeprefix('- ').casefold() for line in tail.splitlines()}!={'yes','no'}:
-  return None
+ if separator and {line.strip().removeprefix('- ').casefold() for line in tail.splitlines()}!={'yes','no'}:return None
+ if not separator:
+  if not re.search(r'\b(?:cause|caused by)\b',text,re.I):return None
+  source=text
  match=re.search(r'(?:^|[.!?]["\x27”]?\s+|\n)((?:did|does|is|was|would) [^?\n]+)\?\s*$',source,re.I)
  if not match:return None
  question=match[1].strip()
- story=source[:match.start()].strip()
+ story=source[:match.start(1)].strip()
  query=re.fullmatch(r'(?:did|does) (.+?) cause (.+)',question,re.I)
+ passive=re.fullmatch(r'(?:was|is) (.+?) caused by (.+)',question,re.I)
+ if not separator and not (query or passive):return None
  intent=re.fullmatch(r'(?:did|does) (.+?) intentionally (.+)',question,re.I)
  if not intent:intent=re.fullmatch(r'(?:did|does) (\S+) (.+) intentionally',question,re.I)
  because=re.fullmatch(r'(?:did|does|is|was) (.+?) because (.+)',question,re.I)
- if not (query or intent or because):return None
- focus,outcome=(query or intent).groups() if (query or intent) else (because[2],because[1])
+ if not (query or passive or intent or because):return None
+ focus,outcome=(query or intent).groups() if (query or intent) else (passive or because).groups()[::-1]
+ if (query or passive) and not intent:
+  explicit=_explicit_cause(story,question,focus,outcome,make_result,bool(separator))
+  if explicit is not None or not separator:return explicit
  clauses=_focus_clauses(story,focus)
  lower=story.lower()
  local=' '.join(clauses).lower()

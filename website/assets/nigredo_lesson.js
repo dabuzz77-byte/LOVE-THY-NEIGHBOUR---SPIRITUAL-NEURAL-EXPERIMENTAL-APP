@@ -42,4 +42,3 @@ export function mountNigredoLesson(host) {
   }, { once: true });
   return () => player.replaceChildren();
 }
-

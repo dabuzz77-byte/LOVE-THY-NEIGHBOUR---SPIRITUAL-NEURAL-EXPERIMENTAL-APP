@@ -6,7 +6,8 @@ from neural_app.runtime import Runtime
 class WoodenCupTests(unittest.TestCase):
     def test_complete_prayer_and_all_lessons(self):
         data = catalogue()
-        self.assertEqual(len(data['chapters']),15)
+        self.assertEqual([c['id'] for c in data['chapters']],
+                         'purifier scene aftermath motives wisdom lowly heart value analogies offering prayer prayerpractice society discern renewal projection-field-lens wisdom-of-the-simple temptation-mara-samael desert-and-mara temptation-across-traditions faith-animal-kinship prayer-induction-displacement hard-edge-soft-point'.split())
         prayer = next(c for c in data['chapters'] if c['id']=='prayer')['quote']
         self.assertIn('Give us this day our daily bread.',prayer)
         self.assertTrue(prayer.endswith('Amen.'))

@@ -5,7 +5,12 @@ export function mountFrithPrologue(host) {
     <p>In the opening cartoon of <em>Watership Down</em> (1978), the rabbit prince brushes aside Frith’s warning as his people multiply and take more than the land can sustain. Their world changes. They become prey, and Frith also gives them the speed and cunning they will need to live. Watch for the moment when the prince still has a choice.</p>
     <section aria-label="Watership Down opening cartoon">
       <h3>Watch the opening cartoon</h3>
-      <p><a href="https://www.youtube.com/watch?v=v-DUgs7WILc" target="_blank" rel="noopener noreferrer">Play the Watership Down opening cartoon on YouTube ↗</a></p>
+      <p><a href="https://www.youtube.com/watch?v=v-DUgs7WILc" target="_blank" rel="noopener noreferrer">Play the full opening cartoon on YouTube ↗</a> · 3 min 32 sec</p>
+      <details data-frith-excerpt>
+        <summary>Show the 24-second excerpt</summary>
+        <p>The preview repeats. Close it to stop playback.</p>
+        <div data-frith-player></div>
+      </details>
     </section>
     <h3>Help a child hear the warning in time</h3>
     <p>The author wants to reach children and young people who are being drawn toward a harmful path, while a different choice is still possible. In this reading, Frith’s voice invites the learner to know God within themselves. A guide can offer shelter, tell the truth about where a road leads, and stay close when turning back costs the child something. The child must be free to hear, question, and choose.</p>
@@ -16,4 +21,18 @@ export function mountFrithPrologue(host) {
     <p><strong>Prayer.</strong> Our Father, help us hear thy guidance while there is time to turn. Keep the young safe, give their guides patience, and teach us to use our gifts in love. Amen.</p>
     <p><a href="#frithinner">Return to Frith · approaching the light within</a></p>
   </article>`;
+  const preview = host.querySelector('[data-frith-excerpt]');
+  const holder = host.querySelector('[data-frith-player]');
+  preview.addEventListener('toggle', () => {
+    if (!preview.open) {
+      holder.replaceChildren();
+      return;
+    }
+    const player = document.createElement('iframe');
+    player.src = 'https://clip.cafe/e/1333801';
+    player.title = 'Watership Down (1978) · 24-second opening excerpt';
+    player.allowFullscreen = true;
+    player.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px';
+    holder.replaceChildren(player);
+  });
 }

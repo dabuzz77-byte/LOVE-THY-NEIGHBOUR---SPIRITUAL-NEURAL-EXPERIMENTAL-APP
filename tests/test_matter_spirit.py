@@ -23,9 +23,10 @@ class MatterSpiritTests(unittest.TestCase):
 
     def test_every_lesson_and_its_sources_resolve(self):
         data = catalogue()
-        self.assertEqual(len(data['chapters']), 18)
+        self.assertEqual([c['id'] for c in data['chapters']],
+                         'image purifier cross choice lamb faith chaos trees purifytrees wrongpath society avatar crystal aughra jung physics study practice spirit-matter-ladder deficiency-and-repair shadow-virtue judgment-repentance-restoration protection-accountability projection-field-lens mind-matter-reciprocity wisdom-of-the-simple temptation-mara-samael desert-and-mara temptation-across-traditions faith-animal-kinship prayer-induction-displacement hard-edge-soft-point nde-hope nde-anita-account nde-eben-account nde-cross-faith nde-gnostic-bridge prayers-islam-swan-gate prayers-islam-qibla prayers-islam-conscience prayers-islam-moral-critique prayers-islam-swan-heart'.split())
         sources = {s['id'] for s in data['sources']}
-        self.assertEqual(len({c['id'] for c in data['chapters']}),18)
+        self.assertEqual(len({c['id'] for c in data['chapters']}),len(data['chapters']))
         for chapter in data['chapters']:
             value = process({'lesson':chapter['id']})
             self.assertEqual(value['teaching'],chapter['paragraphs'])

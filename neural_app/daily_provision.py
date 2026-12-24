@@ -31,7 +31,26 @@ OUTCOMES = {
     'worsened': 'Pause the proposed step, identify the new harm, and choose a way to repair or prevent it.',
 }
 
-def review(body):
+def _check_reference(receipt, lookup):
+    """Accept only an existing reviewed reference. Its text stays in the receipt."""
+    if type(receipt) is not int or not 1 <= receipt <= 2**63 - 1:
+        raise ValueError('Use a valid Assistant Flux receipt number.')
+    stored = lookup(receipt) if lookup else None
+    result = stored.get('result') if isinstance(stored, dict) else None
+    if (not isinstance(result, dict) or stored.get('id') != receipt
+            or stored.get('section') != 'assistant-flux'
+            or result.get('kind') != 'assistant-reference'
+            or result.get('review') != 'user-approved'
+            or result.get('source') not in ('configured-provider', 'manual-handoff')
+            or result.get('verified_fact') is not False
+            or not isinstance(result.get('finding'), str)
+            or not 1 <= len(result['finding'].strip()) <= 4000):
+        raise ValueError('Select a reviewed Assistant Flux receipt.')
+
+
+def review(body, *, lookup_receipt=None):
+    if not isinstance(body, dict):
+        raise ValueError('Provide a need and planning options.')
     need = body.get('need', '')
     area = body.get('area', 'auto')
     urgency = body.get('urgency', 'soon')
@@ -39,10 +58,10 @@ def review(body):
     assistant_receipt = body.get('assistant_receipt')
     if not isinstance(need, str) or not 1 <= len(need.strip()) <= 1200:
         raise ValueError('Describe the need in up to 1,200 characters.')
-    if area not in ('auto', *PLANS) or urgency not in ('soon', 'today', 'immediate-danger') or outcome not in OUTCOMES:
+    if area not in ('auto', *PLANS) or urgency not in ('soon', 'today', 'immediate-danger') or outcome not in tuple(OUTCOMES):
         raise ValueError('Choose a supported need, urgency and outcome.')
-    if assistant_receipt is not None and (type(assistant_receipt) is not int or assistant_receipt < 1):
-        raise ValueError('Use a valid Assistant Flux receipt number.')
+    if assistant_receipt is not None:
+        _check_reference(assistant_receipt, lookup_receipt)
     if area == 'auto':
         area = next((name for name, pattern in TERMS.items() if re.search(pattern, need, re.I)), 'other')
     option, action, fallback = PLANS[area]

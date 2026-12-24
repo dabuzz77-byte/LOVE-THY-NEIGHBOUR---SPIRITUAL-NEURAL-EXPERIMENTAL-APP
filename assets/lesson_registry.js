@@ -1,5 +1,5 @@
 import {requestJSON} from './request_json.js?v=20261212-response-recovery';
-import {loadFreshModule} from './fresh_module.js?v=20261224-live-lessons';
+import {loadFreshModule} from './fresh_module.js?v=20261224-reader-2';
 async function readLesson(id){
  const catalogue=await requestJSON(new URL('./lesson-routes.json',import.meta.url),{cache:'no-store',timeoutMs:10000});
  const entry=catalogue.routes?.[id];if(!entry)return null;
@@ -19,20 +19,20 @@ export async function loadRegisteredLesson(id){
   async function apply(next){
    const draft=document.createElement('div');let nextDispose;
    try{nextDispose=await next.mount(draft,...args);}catch(error){draft.remove();throw error;}
-   if(stopped){if(typeof nextDispose==='function')nextDispose();return;}
-   const x=window.scrollX,y=window.scrollY;
+   if(stopped||!host.isConnected){if(typeof nextDispose==='function')nextDispose();return;}
+   const x=window.scrollX,y=window.scrollY,top=content.getBoundingClientRect().top;
    if(typeof dispose==='function')try{dispose();}catch(error){console.warn('Lesson cleanup:',error);}
    dispose=nextDispose;content.replaceChildren(draft);current=next;pending=null;dirty=false;notice.hidden=true;
-   window.scrollTo(x,y);
+   window.scrollTo(x,y+content.getBoundingClientRect().top-top);
   }
   async function check(){
    if(stopped||busy||document.hidden||!host.isConnected)return;busy=true;
    try{
-    const next=await readLesson(id);if(stopped||!next)return;if(next.version===current.version){if(!pending)notice.hidden=true;return;}
+    const next=await readLesson(id);if(stopped||!host.isConnected||!next)return;if(next.version===current.version){pending=null;notice.replaceChildren();notice.hidden=true;return;}
     pending=next;
-    if(dirty||content.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]')){
-     notice.replaceChildren(document.createTextNode('Updated lesson wording is available. Your current response has been kept. '));
-     const button=document.createElement('button');button.textContent='Load updated lesson';button.onclick=()=>apply(pending).catch(showError);notice.append(button);notice.hidden=false;
+    if(dirty||content.querySelector('iframe')||[...content.querySelectorAll('video,audio')].some(el=>!el.paused)||content.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]')){
+     notice.replaceChildren(document.createTextNode('An update is ready. Load it when you finish your activity. '));
+     const button=document.createElement('button');button.textContent='Load updated lesson';button.onclick=async()=>{if(!pending||busy||stopped)return;busy=true;button.disabled=true;try{await apply(pending);}catch(error){showError(error);}finally{busy=false;}};notice.append(button);notice.hidden=false;
     }else await apply(next);
    }catch(error){showError(error);}finally{busy=false;}
   }

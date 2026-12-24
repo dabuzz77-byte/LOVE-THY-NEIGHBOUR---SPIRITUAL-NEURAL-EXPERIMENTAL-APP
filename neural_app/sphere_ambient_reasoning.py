@@ -16,21 +16,24 @@ class AmbientSphereReasoning:
   if not candidates:return
   root=candidates[self.cursor%len(candidates)];self.cursor+=1
   raw=bytes(root['raw'][:256]);source=root['source'];check=checks.get(source_key(source),{})
-  signature=hashlib.sha256(json.dumps([source,root['digest'],check],sort_keys=True,default=str).encode()).hexdigest()
+  # The source and learner are sampled on separate workers. The learner sees
+  # up to 1,024 bytes, while the source may hold a longer UTF-8 capture.
+  learning_digest=hashlib.sha256(bytes(root['raw'][:1024])).hexdigest()
+  if check.get('source_sha256',learning_digest)!=learning_digest:check={}
+  # Replaying identical bytes with new transport metadata is not a new study.
+  evidence={k:v for k,v in check.items() if k not in ('conditions','duplicate_capture','learning_updated')}
+  signature=hashlib.sha256(json.dumps([source,root['digest'],evidence],sort_keys=True,default=str).encode()).hexdigest()
   if signature in self.cases:self.latest=self.cases[signature];return
-  representation=check.get('representation_prediction') or {};representation_gain=representation.get('selected_gain_over_best_baseline');representation_ready=representation.get('prior_captures',0)>=2 and representation_gain is not None and representation_gain>.05
-  temporal=check.get('temporal_prediction') or {};symbolic=check.get('adaptive_prediction') or {}
-  temporal_gain=temporal.get('relative_error_reduction');symbolic_gain=symbolic.get('gain_over_frequency_bits_per_byte',0)
-  temporal_ready=temporal.get('prior_captures',0)>=2 and temporal_gain is not None and temporal_gain>.05
-  symbolic_ready=symbolic.get('prior_captures',0)>=2 and symbolic_gain>.1
-  selected='representation/'+representation['next_selected'] if representation_ready else 'temporal' if temporal_ready else 'symbolic' if symbolic_ready else 'baseline'
+  from .ambient_prediction_choice import evaluate
+  forecast,alternatives=evaluate(check)
+  selected=forecast['predictor']
   self.physics_discovery.possibilities.propose_case(source,root['digest'],selected,check.get('status','waiting-for-source-validation'))
   # Test reversible representations and deliberate corruption in memory only.
   inverse=bytes(v^255 for v in raw);restored=bytes(v^255 for v in inverse)
   reversed_bytes=raw[::-1];corrupted=bytes([raw[0]^1])+raw[1:]
   tests=[{'name':'invert / restore exact bytes','passed':restored==raw},{'name':'reverse / restore exact order','passed':reversed_bytes[::-1]==raw},{'name':'detect deliberately corrupted copy','passed':hashlib.sha256(corrupted).digest()!=hashlib.sha256(raw).digest()}]
   self.sequence+=1
-  case={'id':signature[:24],'sequence':self.sequence,'source':source,'source_sha256':root['digest'],'sample_sha256':hashlib.sha256(raw).hexdigest(),'source_event':root.get('parent_event'),'sample_bytes':len(raw),'conditions':copy.deepcopy(root.get('conditions')),'updated_at':time.time(),'selected_predictor':selected,'alternatives':{'representation':{'eligible':representation_ready,'gain_over_best_baseline':representation_gain,'selected_before_test':representation.get('selected_before_test'),'same_target':representation.get('same_prediction_target',False)},'temporal':{'eligible':temporal_ready,'relative_error_reduction':temporal_gain,'prior_captures':temporal.get('prior_captures',0)},'symbolic':{'eligible':symbolic_ready,'gain_bits_per_byte':symbolic_gain,'prior_captures':symbolic.get('prior_captures',0)},'baseline':{'eligible':True}},'forecast':{'normalized_byte':representation.get('forecast_normalized_byte') if representation_ready else temporal.get('forecast_normalized_byte'),'byte':symbolic.get('proposed_next_byte'),'evaluated_before_update':temporal.get('prediction_before_current_test_training',False)},'physics_discovery':self.physics_discovery.study(source,raw),'rule_learning':self.rule_lab.study(source,raw),'experiments':tests,'passed':all(t['passed'] for t in tests),'evidence_status':check.get('status','waiting-for-source-validation'),'scope':'Generated software source; predictor choice uses recorded held-out evidence. Three in-memory representation tests are separate from forecasting accuracy. No generated command is executed.'}
+  case={'id':signature[:24],'sequence':self.sequence,'source':source,'source_sha256':root['digest'],'sample_sha256':hashlib.sha256(raw).hexdigest(),'source_event':root.get('parent_event'),'sample_bytes':len(raw),'conditions':copy.deepcopy(root.get('conditions')),'updated_at':time.time(),'selected_predictor':selected,'learning_input_sha256':learning_digest,'alternatives':alternatives,'forecast':forecast,'physics_discovery':self.physics_discovery.study(source,raw),'rule_learning':self.rule_lab.study(source,raw),'experiments':tests,'passed':all(t['passed'] for t in tests),'evidence_status':check.get('status','waiting-for-source-validation'),'scope':'Generated software source; predictor choice uses recorded held-out evidence. Three in-memory representation tests are separate from forecasting accuracy. No generated command is executed.'}
   rule=case['rule_learning'];physics=case['physics_discovery']
   self.physics_discovery.possibilities.finish_case({'representation-check':{'supported':case['passed'],'status':'exact-copy-tests-passed' if case['passed'] else 'copy-test-failed','checks':tests},'numerical-study':{'supported':physics.get('status')=='validated-model','status':physics.get('status'),'stage':physics.get('stage')},'procedure-study':{'supported':rule.get('status') in ('verified-procedure-reused','verified-procedure-retained'),'status':rule.get('status'),'skill_id':rule.get('skill_id')}})
   case['possibility_coordination']=copy.deepcopy(self.physics_discovery.possibilities.case_latest)
@@ -54,7 +57,8 @@ class AmbientSphereReasoning:
   elif role in ('diagnosis','improvement'):
    finding={'failed_tests':[t['name'] for t in case['experiments'] if not t['passed']],'needs_more_evidence':case['selected_predictor']=='baseline','next_experiment':'Collect fresh same-source captures and compare predictive loss with unchanged baselines.'}
   elif role=='topology':
-   finding={'input_source':case['source'],'roles_reached':sorted(self.deliveries),'role_count':len(self.deliveries),'routing_scope':'Recorded software deliveries, not external connectivity.'}
+   reached=sorted(name for name,identity in self.deliveries.items() if identity[0]==case['id'])
+   finding={'input_source':case['source'],'roles_reached':reached,'role_count':len(reached),'routing_scope':'Recorded software deliveries for this case only.'}
   elif role in ('comparison','theory','research'):
    finding={'hypothesis':'Any apparent structure should survive fresh-data prediction and be distinguished from transformation-induced patterns.','evidence_status':case['evidence_status'],'conditions':case['conditions'],'next_test':'Compare matched ordered, shuffled and transformed rails; retain source attribution.'}
   else:

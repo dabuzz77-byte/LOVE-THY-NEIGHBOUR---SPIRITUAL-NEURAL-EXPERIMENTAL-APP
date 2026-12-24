@@ -17,7 +17,7 @@ def score(raw):
 
 def validate(raw):
  raw=bytes(raw[:1024])
- if len(raw)<96:return {'status':'insufficient-sample','bytes':len(raw),'minimum_bytes':96}
+ if len(raw)<96:return {'status':'insufficient-sample','bytes':len(raw),'minimum_bytes':96,'source_sha256':hashlib.sha256(raw).hexdigest()}
  measured=score(raw);seed=int.from_bytes(hashlib.sha256(raw).digest()[:8],'big');rng=random.Random(seed);controls=[]
  for _ in range(4):
   shuffled=list(raw);rng.shuffle(shuffled);controls.append(score(bytes(shuffled))['gain_bits_per_byte'])

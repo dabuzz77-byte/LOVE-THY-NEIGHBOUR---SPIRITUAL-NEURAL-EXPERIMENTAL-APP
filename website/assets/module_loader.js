@@ -1,4 +1,4 @@
-import {loadFreshModule} from './fresh_module.js?v=20261224-live-lessons';
+import {loadFreshModule} from './fresh_module.js?v=20261224-reader-2';
 const release='20261212-response-recovery';
 const pending=new Map();
 export async function loadModule(specifier,baseURL=import.meta.url,options={}){

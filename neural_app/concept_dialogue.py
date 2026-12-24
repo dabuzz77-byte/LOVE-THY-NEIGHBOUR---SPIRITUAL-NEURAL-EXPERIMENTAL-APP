@@ -130,6 +130,10 @@ def solve(model,patterns):
     return infer({'facts':model['facts'],'rules':[{'if':r['if'],'then':r['then']} for r in model['rules']], 'query':patterns})
 
 def respond(text,state,fallback=False):
+    # Leave the labelled choice for the reference resolver. It is not a new premise.
+    if state.get('focus_kind')=='broad-reasoning':
+        from .reference_language import CLARIFICATION
+        if CLARIFICATION.fullmatch(text.strip()):return None
     key=text.strip().casefold().rstrip('?.!');old=state.get('concept_conversation');focused=state.get('focus_kind')=='concept-conversation'
     explicit=re.match(r'^(?:discuss these statements|conversation facts|note that|let.s discuss):?\s*(.+)',text,re.I|re.S)
     replacement=re.fullmatch(r'replace (F\d+):\s*(.+)',text,re.I|re.S) if old else None

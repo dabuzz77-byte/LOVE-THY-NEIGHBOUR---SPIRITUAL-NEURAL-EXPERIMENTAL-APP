@@ -102,4 +102,3 @@ export function mountDarkIrony(host) {
   setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   button.addEventListener("click", () => setPaused(!figure.hasAttribute("data-dark-paused")));
 }
-

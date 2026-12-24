@@ -150,7 +150,7 @@ const LESSONS=[
       },
       {
         "title": "Water, phones and trees",
-        "text": "Water displacement, electrical induction, radio links and a tree’s living exchange offer different images of response. Each physical system has its own mechanism. Their similarity as diagrams does not establish that intention uses an identical carrier."
+        "text": "Water displacement, electrical induction, radio links and a tree’s living exchange offer different images of response. Each physical system has its own mechanism. Their similarity offers a contemplative analogy; each physical system has its own mechanism, while the author describes intention through his spiritual framework."
       },
       {
         "title": "Resonance and quantum matter",

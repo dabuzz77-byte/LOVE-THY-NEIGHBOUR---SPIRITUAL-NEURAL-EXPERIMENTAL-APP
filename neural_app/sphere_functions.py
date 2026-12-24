@@ -199,6 +199,11 @@ class SphereFunctions:
     self.channels[key]=ch
 
  def process(self,lane,frame,workspace):
+  # Guide overlays belong to local study views. Do not write plan details or
+  # receipt references to the persistent function records or shared bus.
+  if 'provision_sequence' in frame:
+   frame={**frame,**{key:[row for row in frame.get(key,[]) if not isinstance(row,dict) or row.get('source')!='daily-provision']
+                    for key in ('thought_trace','particles')}}
   role,topic=PROFILES[lane];geo=geometry(frame);refs=evidence(frame)
   library=topic_references(topic)
   research={'question':topic,'sources':refs,'reference_matches':library,'retrieved_texts':sum(r['status']=='retrieved-text' for r in refs),

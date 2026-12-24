@@ -84,14 +84,11 @@ def create_server(runtime,port=8797,bus=None):
     cognitive_circuit=CognitiveCircuit(ambient_bus,reasoner,start=False);runtime.cognitive_circuit=cognitive_circuit
     prediction_emit_at=[0.]
     def emit_source_prediction(source,check):
-        if time.monotonic()<prediction_emit_at[0]:return
+        if time.monotonic()<prediction_emit_at[0]:return False
         prediction_emit_at[0]=time.monotonic()+1
-        temporal=check.get('temporal_prediction') or {};adaptive=check.get('adaptive_prediction') or {}
-        representation=check.get('representation_prediction') or {}
-        gain=temporal.get('relative_error_reduction')
-        selected='temporal-readout' if gain is not None and gain>.05 and temporal.get('test_samples',0)>=64 else 'baseline-or-symbolic'
-        if representation.get('prior_captures',0)>=2 and (representation.get('selected_gain_over_best_baseline') or 0)>.05:selected='representation/'+representation['next_selected']
-        ambient_bus.publish({'target':'all','kind':'stage-output','origin':'ambient-learned-prediction','payload':{'processing_receipt':True,'stochastic':False,'host_action':False,'source':source,'selected_predictor':selected,'representation_prediction':representation,'temporal_prediction':temporal,'symbolic_order':adaptive.get('selected_order'),'symbolic_gain':adaptive.get('gain_over_frequency_bits_per_byte'),'scope':'Measured learning result and forecast, not a command or a new random source'}})
+        from .ambient_prediction_choice import prediction_payload
+        ambient_bus.publish({'target':'all','kind':'stage-output','origin':'ambient-learned-prediction',
+                             'payload':prediction_payload(source,check)})
     cognitive_circuit.ascii_chain.emergence.on_update=emit_source_prediction
     from .science_library import ScienceLibrary
     science_library=ScienceLibrary(runtime.data,ambient_bus,knowledge_intake,cognitive_circuit,start=getattr(runtime,'science_background',True));runtime.science_library=science_library
@@ -609,12 +606,7 @@ def create_server(runtime,port=8797,bus=None):
                     return self.send(result)
                 if path=='/api/daily-provision':
                     from .daily_provision import review
-                    receipt=b.get('assistant_receipt')
-                    if type(receipt) is int and receipt>0:
-                        stored=runtime.receipts(receipt)
-                        if not stored or stored.get('section')!='assistant-flux':
-                            raise ValueError('Select a reviewed Assistant Flux receipt.')
-                    result=review(b)
+                    result=review(b,lookup_receipt=runtime.receipts)
                     cognitive_circuit.choice_action_study.observe_provision(result)
                     return self.send(result)
                 if path=='/api/native-only-chat/send':

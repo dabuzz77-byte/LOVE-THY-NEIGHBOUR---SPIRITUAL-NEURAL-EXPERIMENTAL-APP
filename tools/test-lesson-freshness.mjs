@@ -21,3 +21,12 @@ const one=loadFreshModule('./concurrent.js','https://example.test/',{fetcher:del
 const two=loadFreshModule('./concurrent.js','https://example.test/',{fetcher:delayed,importer});
 resolve(new Response('export const x=1;'));assert.equal((await one).version,(await two).version);
 console.log('PASS: unchanged reuse, changed content, HTML rejection, offline recovery, concurrent requests.');
+let served=0;
+const retries=[];
+const fragile={fetcher:async()=>++served===1?new Response('<html>maintenance'):new Response('export default 1'),importer:async url=>{retries.push(url);if(retries.length===1)throw new SyntaxError('Unexpected token <');return {url};}};
+const recovered=await loadFreshModule('./retry.js','https://example.test/',fragile);
+const reused=await loadFreshModule('./retry.js','https://example.test/',fragile);
+assert.equal(served,3);
+assert.notEqual(retries[0],retries[1]);assert.equal(recovered.module.url,reused.module.url);
+await assert.rejects(loadFreshModule('./empty.js','https://example.test/',{fetcher:async()=>new Response(''),importer}),/instead of lesson code/);
+console.log('PASS: HTML recovery, empty response rejection and failed import cache recovery.');

@@ -20,6 +20,11 @@
     "sha256": "d8f9e6624adccf5f0791998df02ba225cdfa0fd61b89abbdd69fcf7f30fa0090"
   },
   {
+    "path": "DESKTOP_SCROLL_RECOVERY_2026-12-24.md",
+    "bytes": 2847,
+    "sha256": "4a43557c8002f98530d2c5d7f0cbd167114deff2903072669982dff96658ef7e"
+  },
+  {
     "path": "LICENSE",
     "bytes": 7038,
     "sha256": "8bdc7b952ae0a12e08ccf9463a4750f7288f4d05bf7f2124cc5805ecaabdb01c"
@@ -50,6 +55,11 @@
     "sha256": "544e9feba05a43acd3fcde026f64f0bc9c77284d93d2bb7f44137ee4d33ed2f5"
   },
   {
+    "path": "Start Neural App LAN.cmd",
+    "bytes": 619,
+    "sha256": "a9579ececd13f42683056528eff3f24c632b32c3814c2b018adb2e16bc090cf3"
+  },
+  {
     "path": "Start Neural App.cmd",
     "bytes": 601,
     "sha256": "07ed87be34f344268cc6e36e8436c93f25541ad07d177970adf89a5b8e57f292"
@@ -60,9 +70,19 @@
     "sha256": "734d5168f27fcdb1096be51ebe443d01b8f1a896080a4cadd1ead4631992ebec"
   },
   {
+    "path": "academy.js",
+    "bytes": 88142,
+    "sha256": "bfb3c3d9193410f6e48353935d6bb3b3d507142a029ba480a868aea79d3997f5"
+  },
+  {
+    "path": "app.js",
+    "bytes": 121369,
+    "sha256": "a83e6cd188f00bfb383ec2f297ea2f4fc08bd6f026e8778335328ec34587c2e8"
+  },
+  {
     "path": "assessments/native-breadth-current.json",
     "bytes": 5408,
-    "sha256": "08cb5da7b4081ca79f24b6cac7af5ed68f13eac075460587e07bd04f8126ab8e"
+    "sha256": "88dd8a9472c3c281dbde3a5886bf3bdecef796656df66d582b1bee7222f38a45"
   },
   {
     "path": "assets/00-favicon.svg",
@@ -690,6 +710,11 @@
     "sha256": "8546104c91921372261442ea9a34cbe65278ef59e4f5df58ec441ae201943f42"
   },
   {
+    "path": "assets/conscience_four_lessons.js",
+    "bytes": 17093,
+    "sha256": "4ea6b30c27acc7c998a3448350f64bf1f0a3fe7e4a3f3184f6ee92fe9b89382a"
+  },
+  {
     "path": "assets/control_bus_bridge.js",
     "bytes": 11743,
     "sha256": "a2834dd6c1428b7651e6267b59befa121b66fa22fb9176c2f864a91f8e8b16fe"
@@ -801,8 +826,8 @@
   },
   {
     "path": "assets/element_thinking.js",
-    "bytes": 3581,
-    "sha256": "38c078048504ec2628cb10d258672677777e76d1029eef3fc2f78db6c8d78b04"
+    "bytes": 3539,
+    "sha256": "c2ebe5a84059e0ad77e5aff53b0989b18caa5b82a608e682bb6dee43e24fd394"
   },
   {
     "path": "assets/email_trainer.js",
@@ -870,6 +895,11 @@
     "sha256": "7792dd792f0b5b935fb8c375e5876f862f4422913414579a65b65bb6b3b845e8"
   },
   {
+    "path": "assets/faith_discernment_note.js",
+    "bytes": 2624,
+    "sha256": "f49f80b2d1e6e8b04f07782807c34d2991c95fa34d28ac2b310d180639c1cb5f"
+  },
+  {
     "path": "assets/faith_symbols.js",
     "bytes": 1656,
     "sha256": "f65633c96d025a526e9e67db1b4ff538c79bb55e75ac26104d19b68d205069ff"
@@ -918,6 +948,16 @@
     "path": "assets/four-voices-light.svg",
     "bytes": 11752,
     "sha256": "6506a0f68fc0ad38c0d27026c01567b5cffb439d12304d620bff785ce5118f04"
+  },
+  {
+    "path": "assets/fresh_module.js",
+    "bytes": 2589,
+    "sha256": "4e62f2a3619186bcce2813b41df640a8bb7b5f5a0b526b4a0ff75358c3d89339"
+  },
+  {
+    "path": "assets/freud_jung_lesson.js",
+    "bytes": 15849,
+    "sha256": "ad200a79ad5ed60514d51e97fc9aff11ca04b3d0726dc8784612e6c703afecdd"
   },
   {
     "path": "assets/frith-inner-illustration.png",
@@ -971,8 +1011,8 @@
   },
   {
     "path": "assets/guided_curriculum.js",
-    "bytes": 49548,
-    "sha256": "4732687ea37df35d20a162dcd321a54a1a916863a977b037b632351e7d244652"
+    "bytes": 57712,
+    "sha256": "ef935d35ca4efe688a778aea1cffcdc8b405c5e8caa626c6fc3ab03ded836919"
   },
   {
     "path": "assets/hydra_fear.js",
@@ -1030,6 +1070,11 @@
     "sha256": "aea7d32cd9e5c3d384bceca104951e791ef89fca26fdb44242b864708abb8d37"
   },
   {
+    "path": "assets/inward_appearance_lesson.js",
+    "bytes": 5443,
+    "sha256": "76ace6876718c4ea620a2e659fac684cf5c4ad3d4494ff719cc2746b004b0cc4"
+  },
+  {
     "path": "assets/kinship-flower-monkey.png",
     "bytes": 4184645,
     "sha256": "9d78065817cb4c308f3818186c75460b78279c93ea789766e8e131992ef6ff67"
@@ -1050,9 +1095,19 @@
     "sha256": "0d8d41c8b628ac129a5360625202daa10a20dd4f031b783b8d3c0ebd8b2a3e54"
   },
   {
+    "path": "assets/learning_support.js",
+    "bytes": 17809,
+    "sha256": "436cb0d1ff6aff93b34a9aeb55472702915019654829c3c26ec07ba85f5caa65"
+  },
+  {
     "path": "assets/lesson-routes.json",
     "bytes": 7862,
     "sha256": "fc4aebba6ad317f5b398ee81e938de65276d764b4e1897734acdcb5b250a835e"
+  },
+  {
+    "path": "assets/lesson_registry.js",
+    "bytes": 3801,
+    "sha256": "39bd4b8fdf2d4f6558c413eecad4124dc0973ed3127486a86bed41c4c150b97b"
   },
   {
     "path": "assets/lessons/aughra-official-observatory.jpg",
@@ -1190,6 +1245,11 @@
     "sha256": "4b556494f731307a1825ecec003f0b9001fb06853fab169d8e6a1b52fdc69f21"
   },
   {
+    "path": "assets/matter_antimatter_lesson.js",
+    "bytes": 10213,
+    "sha256": "656c5caa9842c521116b8c9ef44c0be2d544fd0e6f176e8ba3136e79342ba3b2"
+  },
+  {
     "path": "assets/mind_terminal.js",
     "bytes": 7362,
     "sha256": "9355b463c7902f1b2fd0d3efd7fa15801f01e72218c9bcd60cad7992298920d4"
@@ -1203,6 +1263,11 @@
     "path": "assets/module_flow.js",
     "bytes": 3065,
     "sha256": "07ad18a1d189c3e9c484095fa734172b9f66c7c606601192c3c95da72d89e496"
+  },
+  {
+    "path": "assets/module_loader.js",
+    "bytes": 1342,
+    "sha256": "5bfcd7a0c6265ec53cdeafe42faaf26f7c4ba013bf8f76c13cd2074ea148370c"
   },
   {
     "path": "assets/monkey-faith-field-map.svg",
@@ -1451,8 +1516,18 @@
   },
   {
     "path": "assets/readability.js",
-    "bytes": 3452,
-    "sha256": "432018fe7e3dd5a5defbdbf084dccce9b81d3ac54795cfa460d7cdbb5abc8f1a"
+    "bytes": 3888,
+    "sha256": "9699512acca1cb8e62d3c12c9d817a9f43ba063538e8e9944a32f4dede90f83a"
+  },
+  {
+    "path": "assets/reader.css",
+    "bytes": 12018,
+    "sha256": "4fc3ac9cfd0d344ce59852347da35ef50b9d9664129e32a23229a8defbfbfa91"
+  },
+  {
+    "path": "assets/reader.js",
+    "bytes": 11663,
+    "sha256": "03c7f8e9adc9072908ff8c0de23481568657c8e0e952bddf02614ce8b825fa0d"
   },
   {
     "path": "assets/reasoning_console.js",
@@ -1473,6 +1548,11 @@
     "path": "assets/router_monitor.js",
     "bytes": 4668,
     "sha256": "51d1d6ffc9707c75dd5e91c49953d01d4da5ac0ce5daab04ab3bb628762b6dc9"
+  },
+  {
+    "path": "assets/samael_account_lesson.js",
+    "bytes": 9345,
+    "sha256": "2e3cae55c838384e3d62f149cd05abc638d94a015980a5e46a55afe994cfdd48"
   },
   {
     "path": "assets/science_library.js",
@@ -1510,6 +1590,11 @@
     "sha256": "f5f065d7c7f64ca7a6196e59eb627c4dea4d3112214f9bd5cf669da0d531f2a3"
   },
   {
+    "path": "assets/shared_being_lesson.js",
+    "bytes": 5439,
+    "sha256": "a0743445ab0da89a583c5d20f97adbf001d27797afe93c986a9769a8cc56c231"
+  },
+  {
     "path": "assets/shepherd-tesla-rod-preview.png",
     "bytes": 1710684,
     "sha256": "a620123398a947fc0843716f5c9fa937fc524eff6b3668274f03247ecd5aa95f"
@@ -1533,6 +1618,11 @@
     "path": "assets/skill_trainers.js",
     "bytes": 3790,
     "sha256": "873e5e7900dbde6eb42fd3c49ddaa9a1b62b1e3c1aabd6011aaaf9014f9fa92b"
+  },
+  {
+    "path": "assets/smallest_life_lesson.js",
+    "bytes": 9506,
+    "sha256": "719840d7b4a414c9edff184127b72064ff6b15118bfd23cbe10ba972ca514e5e"
   },
   {
     "path": "assets/software_theory.js",
@@ -1860,6 +1950,11 @@
     "sha256": "b382cc71710a1f08e5eeded96539fe2ea8b743578afe296754672bd2fd1afd00"
   },
   {
+    "path": "index.html",
+    "bytes": 6782,
+    "sha256": "561407bef161befed929bbffe98ef8cde57450c84e10d2b1cefc048cecc73258"
+  },
+  {
     "path": "java-sections.json",
     "bytes": 4341,
     "sha256": "c922392669e0f5e6c7cb50791d93cbf65e12b6f63ca5f7cff82995161df77867"
@@ -1955,6 +2050,11 @@
     "sha256": "80c84a7898ed82dc36e0c2b6f76cccf2c97a811352728518da58527db91ad8dd"
   },
   {
+    "path": "neural_app/ambient_forecast_checks.py",
+    "bytes": 2777,
+    "sha256": "bae264352e4cf5dea9c4ecbc63f3d166fab6c1a2b70df3856da649876227884e"
+  },
+  {
     "path": "neural_app/ambient_logic.py",
     "bytes": 4598,
     "sha256": "1cbd4f6060814a9b7e9910a037a6cbd4e428de9d47b42bacd3b5a4eeb1d8081c"
@@ -1966,8 +2066,8 @@
   },
   {
     "path": "neural_app/ambient_pattern_validation.py",
-    "bytes": 3138,
-    "sha256": "875a7a5190518e138577482942be9ba6ea7c3bcdbab94be986fd605eab1af017"
+    "bytes": 3185,
+    "sha256": "7d8c344b1852b6a189ef5b7cc11728aaf946d521d93ac5e6f8f88c9852d9e2cf"
   },
   {
     "path": "neural_app/ambient_physics_discovery.py",
@@ -1978,6 +2078,11 @@
     "path": "neural_app/ambient_possibilities.py",
     "bytes": 5745,
     "sha256": "4e8f16a41f7f0dc1eaad5737cbb9f13ca52006e5b80e1e8f6bff5626494d4886"
+  },
+  {
+    "path": "neural_app/ambient_prediction_choice.py",
+    "bytes": 5313,
+    "sha256": "805fa484f7c7286bf859dec72b61c01d6f0a3117a3e59f1ace297917bf1dc6b1"
   },
   {
     "path": "neural_app/ambient_predictive_models.py",
@@ -1991,8 +2096,8 @@
   },
   {
     "path": "neural_app/ambient_representation_learning.py",
-    "bytes": 4215,
-    "sha256": "85879f22c78103396e6d23767fd7f8066a5348dee44de7f7d210697e42f41b63"
+    "bytes": 5249,
+    "sha256": "6f564a66f509ef12ef3e818ed2334ff5424d1e7518cc6d79cd875cd2560c03e4"
   },
   {
     "path": "neural_app/ambient_rule_lab.py",
@@ -2051,8 +2156,8 @@
   },
   {
     "path": "neural_app/ascii_chain.py",
-    "bytes": 7919,
-    "sha256": "d573bf4527181eae126a738a7a7e40546a59e00681671c7db0216a0886e79750"
+    "bytes": 9166,
+    "sha256": "5dd0dd653fd10cbe48e2fb155fa3f666ea6bd36e8a9f0ab455a573ada5b73864"
   },
   {
     "path": "neural_app/assistant_models.py",
@@ -2116,8 +2221,8 @@
   },
   {
     "path": "neural_app/calendar_language.py",
-    "bytes": 8498,
-    "sha256": "44ee36d53fa2fce22a4b6018f70f0a9c5f05724d0d6284dde6c455b09009d97b"
+    "bytes": 12106,
+    "sha256": "80e018177db57018ad3df74be0f911454603bc5ad05a03f6b78eb0bcd535b23f"
   },
   {
     "path": "neural_app/capability_challenge.py",
@@ -2166,8 +2271,8 @@
   },
   {
     "path": "neural_app/causal_language.py",
-    "bytes": 7396,
-    "sha256": "f8236146c7c642148fbfb1fa0754b7a3ac900ad585ea58a23b0544539e8b1b25"
+    "bytes": 10137,
+    "sha256": "7fac0b718cbbf08f935339cf264a478f67f27cccd23730d11f689590cceca03f"
   },
   {
     "path": "neural_app/causal_probability.py",
@@ -4851,8 +4956,8 @@
   },
   {
     "path": "neural_app/concept_dialogue.py",
-    "bytes": 18643,
-    "sha256": "9235ebbb664c360bc6ea8fa616283f1e3e42eff99f7b2ffcfc089540bb352fa8"
+    "bytes": 18894,
+    "sha256": "1c543da37d7b8fcb74b052421291f49d4bf89db9066ebf7566395057185b6bc3"
   },
   {
     "path": "neural_app/consequence_thought.py",
@@ -4921,8 +5026,8 @@
   },
   {
     "path": "neural_app/daily_provision.py",
-    "bytes": 4375,
-    "sha256": "b7b5cacf479f9cb76ec19a64df04099e8cbbe3a65533a40f3e7e75c05445f64f"
+    "bytes": 5386,
+    "sha256": "b89f2458eba5c7f11dec8d7aefea05d701826d65765daddd9b8f423d5510cc6e"
   },
   {
     "path": "neural_app/data_skills.py",
@@ -5016,8 +5121,8 @@
   },
   {
     "path": "neural_app/emergence_learning.py",
-    "bytes": 8787,
-    "sha256": "9a65bd5a87094c21bc71f032433b914630e2e5f9b270f397c5793ecf44921898"
+    "bytes": 10305,
+    "sha256": "040d2e1e2687f859a4f6f9c09bea6a44bfdb7849c9b8bdd70895e6d69c7a71b6"
   },
   {
     "path": "neural_app/emergency_review.py",
@@ -8841,8 +8946,8 @@
   },
   {
     "path": "neural_app/ordering_language.py",
-    "bytes": 4639,
-    "sha256": "40c7f693ddb461c2211a0c5a908feedc2d1a6ff3028e0f876cc598bf6fc5a849"
+    "bytes": 6194,
+    "sha256": "af4fc68fa68739a914ea22b2f4432b4207a865d1358ac725f631b6b1f71288a7"
   },
   {
     "path": "neural_app/original_lane.py",
@@ -9061,8 +9166,8 @@
   },
   {
     "path": "neural_app/reference_language.py",
-    "bytes": 6566,
-    "sha256": "d2553bdf4ead46a30701ac3075215847b2633c4e184615582d81c16711af0c41"
+    "bytes": 6785,
+    "sha256": "2089abe297be505cfdc7a787d1b90ebee844b186670de395174eaa2263e14868"
   },
   {
     "path": "neural_app/relational_induction.py",
@@ -9201,8 +9306,8 @@
   },
   {
     "path": "neural_app/server.py",
-    "bytes": 92664,
-    "sha256": "7372f3d5c33777bb2c0601b719ad335a1c9bd9cead6676504899bfe40b04dd26"
+    "bytes": 91557,
+    "sha256": "b825a1ba5d7e637722dc6268a0cd57d798770da615a506c3f69bf0fe80271336"
   },
   {
     "path": "neural_app/service_metrics.py",
@@ -9271,13 +9376,13 @@
   },
   {
     "path": "neural_app/sphere_ambient_reasoning.py",
-    "bytes": 8728,
-    "sha256": "17dfbb213d07176a787695dae232beca591497db7f4a01aef30001181f7a4388"
+    "bytes": 7783,
+    "sha256": "48bfcd5d7348bc10dac036875716f6094958304783fb22b2b1107437e5778daa"
   },
   {
     "path": "neural_app/sphere_functions.py",
-    "bytes": 24106,
-    "sha256": "de1b54e5aeca11736ebdd233c494fe5f7397360c131d7481e569ce4b0ea042b6"
+    "bytes": 24159,
+    "sha256": "e2794a7ec68a79c804ae89dbba614a55b67286b9f2c6c5dce09860476c0cc854"
   },
   {
     "path": "neural_app/sphere_mission.py",
@@ -15870,6 +15975,11 @@
     "sha256": "47024c296d95d3323d52caa3c608b92fa18b342bde09bdec40a8b662a2c67a48"
   },
   {
+    "path": "tests/test_ambient_forecast_checks.py",
+    "bytes": 10377,
+    "sha256": "65f3d7d04c29bf6447a41bc2b51df5a9544011d224221c6fbbfd91fb1e5494a7"
+  },
+  {
     "path": "tests/test_ambient_noisy_learning.py",
     "bytes": 4911,
     "sha256": "40b4377bed587317734d9ebf6474f1a337c77bf546e2aac78811bb169f7b662c"
@@ -15985,6 +16095,11 @@
     "sha256": "eb7db1fcc6f6e1b257214c6bf413a391a9d6d95ff4615455ed26aac0d364d756"
   },
   {
+    "path": "tests/test_daily_provision_receipts.py",
+    "bytes": 5002,
+    "sha256": "727618b351f0eab4fe6cd94d8a4cef30c08aa36ab6ef7b8fae465d8a55d718e2"
+  },
+  {
     "path": "tests/test_design_broadcast.py",
     "bytes": 2175,
     "sha256": "be5b15cde7257c8d24d0be6fc9779ba6cb12e9e364a1520018dd37669bb904eb"
@@ -16010,6 +16125,11 @@
     "sha256": "a02384d8db8848b13556dd68e7f4f75d04ef183fd3141be6c2a8e6306b4dcc19"
   },
   {
+    "path": "tests/test_guided_curriculum.mjs",
+    "bytes": 8083,
+    "sha256": "e2be486fce697b94cf0050ced3bfdfe12a81d348968343b2e1fdf48e6d699eea"
+  },
+  {
     "path": "tests/test_inference_beacon.py",
     "bytes": 1752,
     "sha256": "4ab5285b1f0df262dd4773a1ddcf404d8bc41a4787690023fa8491faeef24654"
@@ -16031,13 +16151,18 @@
   },
   {
     "path": "tests/test_matter_spirit.py",
-    "bytes": 2273,
-    "sha256": "f968c0d564acea97c363d13de66aa7d438eab15f87292183b0f76efa892f9f1a"
+    "bytes": 2993,
+    "sha256": "07e4cb190237f813349247830d248edda894c7793d3f4dd8e430e9908bc50e9c"
   },
   {
     "path": "tests/test_native_discourse_upgrade.py",
     "bytes": 6911,
     "sha256": "1bc1cf9140941a416cbbb8dcdd5e63677811723a063e3007c6f3c6dfb75f1d00"
+  },
+  {
+    "path": "tests/test_native_language_reasoning.py",
+    "bytes": 8955,
+    "sha256": "dc3a06877b10c1089a91b9d5a722d96de1c60531622acba1b813fcda6a47bc94"
   },
   {
     "path": "tests/test_native_language_transfer.py",
@@ -16116,8 +16241,8 @@
   },
   {
     "path": "tests/test_wooden_cup.py",
-    "bytes": 1374,
-    "sha256": "af9ffbeac494b850706e2666fb32275c5f3baaac54838043cabcc5ab23aea2da"
+    "bytes": 1727,
+    "sha256": "31f75e8e11feff20330e7b5cd4823f1104a8996392dab858aac869da1efaffe1"
   },
   {
     "path": "tests/test_workflow_revision.py",
@@ -16125,9 +16250,24 @@
     "sha256": "e4bb284bf778415e1c4b2d098efebcc3d117dea0473bcbe83c034f749de4a29a"
   },
   {
+    "path": "tools/build_desktop_launcher.py",
+    "bytes": 1520,
+    "sha256": "7cf97d34105349988849202458350c92d7d34b98af3c2b9e0128ff822db11b2d"
+  },
+  {
     "path": "tools/fetch_java_dependencies.py",
     "bytes": 1963,
     "sha256": "440af0bd0b05ab9e278e8eed8069b01d5fe1e3a6e1dee2643e8da5de83daa33c"
+  },
+  {
+    "path": "tools/sync-website-sidebar.cjs",
+    "bytes": 4676,
+    "sha256": "7effb9a973caee801f20d276d9135a858e60f447746c2c763cd8325413ab3667"
+  },
+  {
+    "path": "tools/test-lesson-freshness.mjs",
+    "bytes": 2651,
+    "sha256": "95133467dc048cbe758011cc037e93f9267bfdc17fce89763d7deb9553ae3b18"
   },
   {
     "path": "tools/verify_source.py",
@@ -16136,8 +16276,8 @@
   },
   {
     "path": "ui/academy.js",
-    "bytes": 88563,
-    "sha256": "ecfd19bc76bc4b222017496c3e2567ffd31190cafd2833d0026a4ef95c6a00e7"
+    "bytes": 88142,
+    "sha256": "bfb3c3d9193410f6e48353935d6bb3b3d507142a029ba480a868aea79d3997f5"
   },
   {
     "path": "ui/active_lesson.js",
@@ -16151,8 +16291,8 @@
   },
   {
     "path": "ui/app.js",
-    "bytes": 120904,
-    "sha256": "2efa7dfbde946fcf4abcbe7c90191023761662d382a181bc20498ccda57806b1"
+    "bytes": 121369,
+    "sha256": "a83e6cd188f00bfb383ec2f297ea2f4fc08bd6f026e8778335328ec34587c2e8"
   },
   {
     "path": "ui/automatic_flow.js",
@@ -16231,8 +16371,8 @@
   },
   {
     "path": "ui/index.html",
-    "bytes": 6722,
-    "sha256": "ddcf3772392790f4b2431394c3f4d71e0d15caf388a806c3fdbadb0b15248569"
+    "bytes": 6782,
+    "sha256": "561407bef161befed929bbffe98ef8cde57450c84e10d2b1cefc048cecc73258"
   },
   {
     "path": "ui/inference_beacon.js",
@@ -16405,9 +16545,134 @@
     "sha256": "89caab010e2703a4657834fa54987687582a3ffe4ca878654fd327dd84351db0"
   },
   {
+    "path": "website/.htaccess",
+    "bytes": 217,
+    "sha256": "4dd368fefe4b550f8498ab63733f2f69cdab962b16964bdffd26d2eaecd7ce30"
+  },
+  {
+    "path": "website/README - UPLOAD.txt",
+    "bytes": 2666,
+    "sha256": "2c41993a149f6a16a3b06db675f65b2ac3b90794d876eda19146af06dbda54dc"
+  },
+  {
+    "path": "website/academy.html",
+    "bytes": 3378,
+    "sha256": "f5c3e06f3cd2fb89f05d60969f375e49f257a3b151fa82542996472767065a64"
+  },
+  {
+    "path": "website/academy.js",
+    "bytes": 88143,
+    "sha256": "897895260091646170d2581016ab05514ca6025df0b99f008b19203edf8d2111"
+  },
+  {
+    "path": "website/achilles.html",
+    "bytes": 3384,
+    "sha256": "b782070b2b953c5d49fca1b6434606ac759e8241747fce759ca82001397a592f"
+  },
+  {
+    "path": "website/active_lesson.js",
+    "bytes": 36499,
+    "sha256": "ddf0cc392a8febe53a8d6e9a3adc93f49c6d89f5296a4f1a31e663f9ece8665f"
+  },
+  {
+    "path": "website/activity-publisher.html",
+    "bytes": 947,
+    "sha256": "ab471ab880e166001166b174adfa6afed82a9ec085f7be6cce32909948d26294"
+  },
+  {
+    "path": "website/activity-relay.php",
+    "bytes": 5213,
+    "sha256": "eb4b0780108f627c34df79ee70e1e0d759d6fa55dc01a777be8049f54e129005"
+  },
+  {
+    "path": "website/activity-storage/.htaccess",
+    "bytes": 33,
+    "sha256": "1581faf462f67052c23dee5420cf8c329d6159b54ac433b4eed97a74f3e9ab51"
+  },
+  {
+    "path": "website/activity.js",
+    "bytes": 19181,
+    "sha256": "5d45e11b82092b388ba7ee29fe8b20cbf50501ecd0452ec074d39763f0325edb"
+  },
+  {
+    "path": "website/almostanangel.html",
+    "bytes": 3415,
+    "sha256": "f659c2659a05be79d0dd31137cbddd9d811a1ba88de67ebe9cc45cb6550d71af"
+  },
+  {
+    "path": "website/ambientstudy.html",
+    "bytes": 3409,
+    "sha256": "3a654865ef8e913878fbebb06dc2d3c9621f242e1e9c9035d72595a5c4d302f2"
+  },
+  {
+    "path": "website/angerforlove.html",
+    "bytes": 3376,
+    "sha256": "33a9a5001c2d93b5478719d6b84c80491c1725de69ab7a0fd871867e7eacf75c"
+  },
+  {
+    "path": "website/animalkinship.html",
+    "bytes": 3404,
+    "sha256": "26eb5ea3db7658d492ae1a0fcd9943cf1dc9d5f52e3c69e5368baa98885e440e"
+  },
+  {
+    "path": "website/ark.html",
+    "bytes": 3386,
+    "sha256": "d6cb33910109dfd66dde6a079cfa0354f6457420a70de56e83a1a52ec57c573c"
+  },
+  {
+    "path": "website/assets/achilles_lesson.js",
+    "bytes": 10069,
+    "sha256": "85047ff62a05f528e431d698a6d3cf573044415b09cc8ab319bf5cb0e87ead3b"
+  },
+  {
     "path": "website/assets/almost_an_angel_lesson.js",
-    "bytes": 5620,
-    "sha256": "60e19930c33b6b1c6a68f92c1c42180099c72712945fd8578e5d42d5174e21e7"
+    "bytes": 5560,
+    "sha256": "54b52b5d178a8ae8e73bfd5cfb27bec0ef7a438dbfc4ce3537a77b9a75db2b5b"
+  },
+  {
+    "path": "website/assets/ambient_field_study.js",
+    "bytes": 19269,
+    "sha256": "60dcceb02a901c658702fd523703267bbceed64330f8872c9c7ecf905f4feac3"
+  },
+  {
+    "path": "website/assets/anger_for_the_sake_of_love.js",
+    "bytes": 11106,
+    "sha256": "6aa19db1f0523d1975277ee0fb0b6ac935f94c33dd2c76e9fddc643551f75130"
+  },
+  {
+    "path": "website/assets/anger_response_motion.webp",
+    "bytes": 148988,
+    "sha256": "28aefe2d04f30e2ed8744331c87919d12d95ac5a6982f5fbea74232e23c5f02c"
+  },
+  {
+    "path": "website/assets/anger_response_scenes.webp",
+    "bytes": 93258,
+    "sha256": "507aeeb2c73dffdd9fd785a6505bbcc02c0f8ee1123670f89ced87653bf3b49c"
+  },
+  {
+    "path": "website/assets/animal_kinship.js",
+    "bytes": 4936,
+    "sha256": "c15657dfb9b6ca08801f687d247133d377c67d3a4ff701dfe414b34af36ab07a"
+  },
+  {
+    "path": "website/assets/app-activity-view.js",
+    "bytes": 4360,
+    "sha256": "03fa5c456e93cf43bd07b7d4e35361d3c0e20f5bc61094366a93162e31b1b138"
+  },
+  {
+    "path": "website/assets/arc-process-neutral.svg",
+    "bytes": 6014,
+    "sha256": "b46598b5f4809d5e738b32a6ddc264141327b2360e6621ebbb95dd98ee7a47e4"
+  },
+  {
+    "path": "website/assets/ark-life.json",
+    "bytes": 47007,
+    "sha256": "80607ea2051a99e43a3df0c2d351a7879f7cc7c3f47c864421b7d5d53613a3dc"
+  },
+  {
+    "path": "website/assets/ark.js",
+    "bytes": 33928,
+    "sha256": "a500678d7d4b210de35d3f2da2f2818985a3d49c4c294e82fd5277a4a19462dc"
   },
   {
     "path": "website/assets/assistant_flux.js",
@@ -16415,14 +16680,484 @@
     "sha256": "007bc0f34a3c4745216a6f20916e715c5349b7bcd34329344180a8693e27e678"
   },
   {
+    "path": "website/assets/atlas_bears_the_sky.js",
+    "bytes": 13695,
+    "sha256": "bc61ae3317255261a4e83e250d7feb8bf5606bb5df99c20b01473d3fba6bc5f8"
+  },
+  {
+    "path": "website/assets/aughra-official-observatory.jpg",
+    "bytes": 292895,
+    "sha256": "61d356a440947fd8ab754c5d0ebe3ea2b39c3819c31116c745525db5bbfa86ca"
+  },
+  {
+    "path": "website/assets/aughra-official-portrait.jpg",
+    "bytes": 244073,
+    "sha256": "dfdb0aee35e3a0f69fdc587246cccbcc0ef5cc1e1d4177ed236a4e18865d985c"
+  },
+  {
+    "path": "website/assets/aughra_lesson.js",
+    "bytes": 8499,
+    "sha256": "4909179e4f307b99422bcb9f4b0f083457d880f0d96d16ffb7a5ea85cf93c9fc"
+  },
+  {
+    "path": "website/assets/aughra_lesson.json",
+    "bytes": 7480,
+    "sha256": "e8165baf4fbeaaabb47a4fc863a0b44eb371388f5a133a113f080459b8baf67e"
+  },
+  {
+    "path": "website/assets/author-mace-offering.webp",
+    "bytes": 182620,
+    "sha256": "4da3d1d86a893b7b094ea4efc929772567b33a5c524499ce7467e8cd6c9cf476"
+  },
+  {
+    "path": "website/assets/author_mace_note.js",
+    "bytes": 5303,
+    "sha256": "60e0ae2844e67c536f574e9d211884070e1578da8726f8ecda4e109b611a91c2"
+  },
+  {
+    "path": "website/assets/belief_consequence.js",
+    "bytes": 13427,
+    "sha256": "1b491ca988ea29ef6d373532e146f09dedc78bc4f81e68e84810d97127f75eb9"
+  },
+  {
+    "path": "website/assets/bokken-layout.svg",
+    "bytes": 3452,
+    "sha256": "60cd40961125855a7a0744456ef807165891e956936f56aa9e46eba71912d317"
+  },
+  {
+    "path": "website/assets/brahmacharya_lesson.js",
+    "bytes": 21703,
+    "sha256": "cfce85dc4216ba9bd09a9eb89a450c206129da542cdf5588795d151091dae166"
+  },
+  {
+    "path": "website/assets/bread_cycle_lesson.js",
+    "bytes": 5914,
+    "sha256": "9900302b160d684052dc734558d0da3bd79a39d5bb517c3ae1e44ecca6b18f72"
+  },
+  {
+    "path": "website/assets/breathcycle_lesson.js",
+    "bytes": 11775,
+    "sha256": "e152bd771d742aad202305212525f98284c32ae372b808ea8bf4d96412984d28"
+  },
+  {
+    "path": "website/assets/browser-activity-publisher.js",
+    "bytes": 1485,
+    "sha256": "530a002355bd39e5c09537e3887d1524fb1797ba1b75c31b2c07143610fafc9c"
+  },
+  {
+    "path": "website/assets/bushido-bagua-field-practice.svg",
+    "bytes": 9227,
+    "sha256": "345b04dde93e924c0368b4cc11032fe227b845cf0a81732c72e23158faae9e87"
+  },
+  {
+    "path": "website/assets/care-all-life-v1.png",
+    "bytes": 2958662,
+    "sha256": "386c5fe70d68acade9cd34faaa7dc059540e5689d128beced12c886f07707d62"
+  },
+  {
+    "path": "website/assets/care-butterfly-sanctuary-v1.png",
+    "bytes": 2537151,
+    "sha256": "553cd18b1c74d1fce327a96b2faa14c55a04a6fb3f3219a1d9564543ed36c774"
+  },
+  {
+    "path": "website/assets/care-leviathan-lamb-v1.png",
+    "bytes": 2668253,
+    "sha256": "da27df2a80a68683b294e9fea0da0937c2985c415dcc7eee37e1a85602eaf5ce"
+  },
+  {
+    "path": "website/assets/care-lion-and-lamb-v1.png",
+    "bytes": 3068040,
+    "sha256": "f798043f06468282232ab414edc90fc55b803b2b34ead811436de937904bc135"
+  },
+  {
+    "path": "website/assets/cat_family_portraits.webp",
+    "bytes": 173844,
+    "sha256": "53626e84595ab6c522f4712ca43f49f4a183938a28868af341da44b1dce7d0a0"
+  },
+  {
+    "path": "website/assets/cat_history_lesson.js",
+    "bytes": 12516,
+    "sha256": "410d8b7acde7ca8dfa829242a50b1bba86c181837136dd1f50654a575df362d7"
+  },
+  {
+    "path": "website/assets/celestial_ladder_lesson.js",
+    "bytes": 20565,
+    "sha256": "28d7ed2f8525c365343776372a120212dc4321a9cfd47071b806ed11dd917e02"
+  },
+  {
+    "path": "website/assets/centred-practice-neutral.svg",
+    "bytes": 5880,
+    "sha256": "4339b6400e7c8d0a64b27e55fa8d9df351d7a7fd47621a3394e70161a24b3387"
+  },
+  {
+    "path": "website/assets/chaos_will.js",
+    "bytes": 24393,
+    "sha256": "fa1496d47fbbd16e6e9eacf65da8a15c46100b26b70d605ab48a433dcea077be"
+  },
+  {
+    "path": "website/assets/childhood-protection-companions.webp",
+    "bytes": 510898,
+    "sha256": "05a0c3b5445bb6f1b49405919318cee75abfd3f746e4cfd8802d0742e579fe70"
+  },
+  {
+    "path": "website/assets/chnofaith_lesson.js",
+    "bytes": 18815,
+    "sha256": "c87d43cf8ee5252cbb9d52108ece9c460323192d5338587fb617de6ca7bd1ed9"
+  },
+  {
+    "path": "website/assets/christ_buddha_lesson.js",
+    "bytes": 14446,
+    "sha256": "2244b16d2c014b78b6c290bac9a5ac4548d1ab46bc1fa1ccd64b95059f25120b"
+  },
+  {
+    "path": "website/assets/cleansing_diagram.js",
+    "bytes": 7168,
+    "sha256": "2e5a45d3a221bb6864e62d71550a493bc9a0cb402a5a23487158b055cc44bbf1"
+  },
+  {
+    "path": "website/assets/conscience_four_lessons.js",
+    "bytes": 17093,
+    "sha256": "4ea6b30c27acc7c998a3448350f64bf1f0a3fe7e4a3f3184f6ee92fe9b89382a"
+  },
+  {
+    "path": "website/assets/conscience_lessons.js",
+    "bytes": 24071,
+    "sha256": "b7cc72d9fa53a0d7116c0d20c2fa431a9126b0ef2cfd182b4e13742500c0a415"
+  },
+  {
+    "path": "website/assets/creation-bears-the-wound.svg",
+    "bytes": 4672,
+    "sha256": "7f2501cd57948d27ffc68583a67a6dc1d105c9e565239a607c1388b5eed0eee5"
+  },
+  {
     "path": "website/assets/daily_provision.js",
     "bytes": 4725,
     "sha256": "4fbc53122807ebad0371560443a506d58b88c31ee5b31cd0752196b2c94d346f"
   },
   {
+    "path": "website/assets/dark_irony_lesson.js",
+    "bytes": 9208,
+    "sha256": "2796df6b4b11b2f90cb07fd18e605c6503f08d2669ebdec59f00b582653dc6c3"
+  },
+  {
+    "path": "website/assets/demiurge_release_lesson.js",
+    "bytes": 13490,
+    "sha256": "e119d171bb0e11c362a5c07f41df9cbc02ba6487ebbf26bd64ea094aced04f6a"
+  },
+  {
+    "path": "website/assets/demiurge_root_lesson.js",
+    "bytes": 10344,
+    "sha256": "4b950076561c1d2d924e71647cae4d526a1531ad4f21f5fc8a1b9c3e79a3a4f2"
+  },
+  {
+    "path": "website/assets/desert-mara-parallel.svg",
+    "bytes": 2008,
+    "sha256": "c5025501b118cee10a9fef5d7ca8e0b7bb12b29a0269e3e94d1b153a1f150e68"
+  },
+  {
+    "path": "website/assets/design_teachers.js",
+    "bytes": 11084,
+    "sha256": "66ee2a75c9e01c466b8af21c31a746b6fb86bb59877b904b6bb9969ccf8b8fd9"
+  },
+  {
+    "path": "website/assets/design_transition.js",
+    "bytes": 9043,
+    "sha256": "995be18651b4d0cc71813d1c632fa65b9025780e2abf59bda7080d8a94bfa200"
+  },
+  {
+    "path": "website/assets/dinosaur_faith.js",
+    "bytes": 6732,
+    "sha256": "bc6b76044ebf3ca76363bf0a0ce50e907be87eb254f6be1c8e012171cf3a5d9e"
+  },
+  {
+    "path": "website/assets/discernment_and_conscience_lessons.js",
+    "bytes": 6245,
+    "sha256": "90c4302f4cc98e6767b91fd15fbea173a6d1227f29265fe2f7ac4668369378be"
+  },
+  {
+    "path": "website/assets/djinn_lesson.js",
+    "bytes": 9762,
+    "sha256": "6f3e6bbca9d6fe92277e4b16c326878c84e4bd68ba01655cf3030fdae344548b"
+  },
+  {
+    "path": "website/assets/dying_wish_lesson.js",
+    "bytes": 14578,
+    "sha256": "cf9cade8651ca7d5f6a9d3594c04bce744751cd36af3f62d204344c459b38fed"
+  },
+  {
+    "path": "website/assets/earth-blue-marble.jpg",
+    "bytes": 105654,
+    "sha256": "9824d30eca98594e73fd276388108ec1ee1ab494038e730fd378efc1aae4ffa6"
+  },
+  {
+    "path": "website/assets/earth-land-110m.geojson",
+    "bytes": 138160,
+    "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9"
+  },
+  {
+    "path": "website/assets/eden_garden_trial.svg",
+    "bytes": 2176,
+    "sha256": "61872b1995adb7f59580efd8c8ead586b1f81169ecaedec991f77eacdaccb02e"
+  },
+  {
+    "path": "website/assets/eden_paths_awakening.svg",
+    "bytes": 1822,
+    "sha256": "40d69e5ba0328fd119dcfa19d4c8c6395d2cb4487f5add677585b6d8755668f3"
+  },
+  {
+    "path": "website/assets/eden_trial_lesson.js",
+    "bytes": 9653,
+    "sha256": "704541222ecaaac6a1c13fecd7ae9839fd37bbda56284c7b975c80c71f81626f"
+  },
+  {
+    "path": "website/assets/elephant-mother-and-calves.webp",
+    "bytes": 453466,
+    "sha256": "5b8286426ebc24fe62c17d239b0f9bc8b219df14fc343d75965aca66989044fa"
+  },
+  {
+    "path": "website/assets/elephant_friend_lesson.js",
+    "bytes": 10485,
+    "sha256": "1c60c7fd2aa5b2744892ae00f84d9dd1718c28cb998b8acee4b8f348d87021b0"
+  },
+  {
+    "path": "website/assets/emanation-notebook-original.jpeg",
+    "bytes": 2141137,
+    "sha256": "402a63b7167ee6007d4c5289edb3b6bf84d1131b29ec9d633dfc726350eb0d58"
+  },
+  {
+    "path": "website/assets/emergent_moment_lesson.js",
+    "bytes": 10424,
+    "sha256": "d59611cdf577fe777e7d1bb29bf96110fef826a06012c5725ea07c118771c3de"
+  },
+  {
+    "path": "website/assets/empower_her_lesson.js",
+    "bytes": 3411,
+    "sha256": "e1e7d898a5f666e49c0eea5fe141372a04361eb4d5c8e0a64232073784f27b16"
+  },
+  {
+    "path": "website/assets/faith-alchemy-natural-v2.png",
+    "bytes": 4101180,
+    "sha256": "bc875ac1fd6bd8265c17a71f02afd83dd8082d836a04b8fb74bef00f5c08a7cb"
+  },
+  {
+    "path": "website/assets/faith-alchemy-tech-v2.png",
+    "bytes": 3148939,
+    "sha256": "d37fb0baf535b223dd6abca83922f45619bca1efcfae889c98387f7f10e72b02"
+  },
+  {
+    "path": "website/assets/faith-animal-kinship.svg",
+    "bytes": 2941,
+    "sha256": "b94f3a72b4c1a97537a3e48c1efd872c1cc46f30dff451b335d95ab3e81a52ea"
+  },
+  {
+    "path": "website/assets/faith-by-its-fruits.svg",
+    "bytes": 4704,
+    "sha256": "1b6479eac27eb0932c64f898fd1adfb0a80c22dfd614b9aa8823a175fd8bb575"
+  },
+  {
+    "path": "website/assets/faith-channel-source.jpg",
+    "bytes": 902562,
+    "sha256": "c3a6a84e648413f29a14eca5b4637bdbf5f27a232ce3d9dbaf4c345b87fa091d"
+  },
+  {
+    "path": "website/assets/faith-title.css",
+    "bytes": 1981,
+    "sha256": "790a60706b53cf62dad438ff3cfa26ebf76eab7dd3ee669578ffb2dfafd595b8"
+  },
+  {
+    "path": "website/assets/faith_discernment_note.js",
+    "bytes": 2624,
+    "sha256": "f49f80b2d1e6e8b04f07782807c34d2991c95fa34d28ac2b310d180639c1cb5f"
+  },
+  {
+    "path": "website/assets/faith_emanation_lesson.js",
+    "bytes": 5765,
+    "sha256": "e523c51a8640d592acf128911622af65c4c73a228bd540357449fc2ec90cde51"
+  },
+  {
+    "path": "website/assets/faith_listening_lesson.js",
+    "bytes": 5257,
+    "sha256": "eb77e01b79e805ccfec863bbbc962931e4de733b65d63901f64f7613ed86db95"
+  },
+  {
+    "path": "website/assets/faith_symbols.js",
+    "bytes": 1655,
+    "sha256": "617bfcc2c29a1dcf9ed926e38e6b4754ad880a7667a5fad5a2125c8086d6bb32"
+  },
+  {
+    "path": "website/assets/faith_transmutation_lesson.js",
+    "bytes": 5536,
+    "sha256": "d1416ad54ae4bb51fdd5c4b6ea20c1f1d33ed7d6f9649792dc93ca91c475be50"
+  },
+  {
+    "path": "website/assets/faith_workshop_lesson.js",
+    "bytes": 11137,
+    "sha256": "6a676224525d307256cced6a6c7c78d15becb7ef9fb46cf343946a905a01741f"
+  },
+  {
+    "path": "website/assets/falun-emblem.svg",
+    "bytes": 1955,
+    "sha256": "9f61989a5be64e7fc3658fa371f1721bcfc55f34df3b8c9f4615d8e1542b6521"
+  },
+  {
+    "path": "website/assets/firm_dialogue_lesson.js",
+    "bytes": 6982,
+    "sha256": "23ca19ba3872f5787dd49b0ac990a62453a3c53f9ad635a3cd78b040bcabfa88"
+  },
+  {
+    "path": "website/assets/flower_heart_lesson.js",
+    "bytes": 14291,
+    "sha256": "435db9d779a81a8f951ef1dfe96bc5e637f16677d3a0d2bdfc7dfb1d96e5abb1"
+  },
+  {
+    "path": "website/assets/flower_monkey.js",
+    "bytes": 15388,
+    "sha256": "7303a28ae6f599d13342700bfe94c85958295bfb7ee35792f7f782672b64348b"
+  },
+  {
+    "path": "website/assets/focus-workshop.svg",
+    "bytes": 2477,
+    "sha256": "4c4db41e6018e94d514713436ec84529f9c110773edc1d72f46b8f5bcad1ffb3"
+  },
+  {
+    "path": "website/assets/force_school_art.js",
+    "bytes": 4972,
+    "sha256": "c3676291a93f6c605647a40bfa5a43c78ed5c9c8543962e9684cf74cde906697"
+  },
+  {
+    "path": "website/assets/four-voices-light.svg",
+    "bytes": 11752,
+    "sha256": "6506a0f68fc0ad38c0d27026c01567b5cffb439d12304d620bff785ce5118f04"
+  },
+  {
+    "path": "website/assets/fresh_module.js",
+    "bytes": 2589,
+    "sha256": "4e62f2a3619186bcce2813b41df640a8bb7b5f5a0b526b4a0ff75358c3d89339"
+  },
+  {
+    "path": "website/assets/freud_jung_lesson.js",
+    "bytes": 15849,
+    "sha256": "ad200a79ad5ed60514d51e97fc9aff11ca04b3d0726dc8784612e6c703afecdd"
+  },
+  {
+    "path": "website/assets/friend_teacher_lesson.js",
+    "bytes": 4403,
+    "sha256": "427dae4a48525a154b201f3737b756d325869df0b938b55a7abfc9978770d07d"
+  },
+  {
+    "path": "website/assets/frith-inner-illustration.png",
+    "bytes": 32177,
+    "sha256": "28fcea908f40f1be7bc433d2c2add7141e2e0f70044fbbcb84e09015f3b161ae"
+  },
+  {
+    "path": "website/assets/frith_inner_lesson.js",
+    "bytes": 5149,
+    "sha256": "3f3ce3a4b10ccbb327730ac27df81077caf4c5034459ead54eb6df82ac55e624"
+  },
+  {
+    "path": "website/assets/frith_inner_lesson.json",
+    "bytes": 4298,
+    "sha256": "ea0c2ef62d3b7cd8acb93206ee53aea218a593de4a75d2051c47610d3ea6dbf5"
+  },
+  {
+    "path": "website/assets/frith_prologue_lesson.js",
+    "bytes": 3362,
+    "sha256": "5dc7b0bae16570f173c8b451dc48557b607db268fbf7054ce802d906a1163ee4"
+  },
+  {
+    "path": "website/assets/gloom_discernment_lesson.js",
+    "bytes": 8117,
+    "sha256": "119f0c145bbf82b814701cd7918d09d45ed26723dab47665f39c5d5ba6eb63f7"
+  },
+  {
+    "path": "website/assets/gnosis_empire.js",
+    "bytes": 21950,
+    "sha256": "0a58e779af8c15db54cbd12b4f28e27da293dcebd12ce889b532243114790c32"
+  },
+  {
+    "path": "website/assets/golden-bridge-v1.png",
+    "bytes": 2417808,
+    "sha256": "40588739f0d01e84498ffc46003f0f303847f5f1aec69862e7d25a84aeafb0fb"
+  },
+  {
+    "path": "website/assets/gravity_of_sin_lesson.js",
+    "bytes": 29071,
+    "sha256": "9d5af93edfdf09a1585cf59d03354b9104b87462557da5fdce8fe667900d763e"
+  },
+  {
+    "path": "website/assets/grey-embroidery.svg",
+    "bytes": 730,
+    "sha256": "5f59f4e5a17ac17ad93f0a43a00437f88ee15cbcc8676bfb31c607d8d69dd390"
+  },
+  {
     "path": "website/assets/guided_curriculum.js",
-    "bytes": 49548,
-    "sha256": "4732687ea37df35d20a162dcd321a54a1a916863a977b037b632351e7d244652"
+    "bytes": 57712,
+    "sha256": "ef935d35ca4efe688a778aea1cffcdc8b405c5e8caa626c6fc3ab03ded836919"
+  },
+  {
+    "path": "website/assets/hold_centre.svg",
+    "bytes": 1525,
+    "sha256": "5fc19886d785dff34dad85336e7ec12c7c459edcae75301ac5072179507122a2"
+  },
+  {
+    "path": "website/assets/hold_centre_lesson.js",
+    "bytes": 4426,
+    "sha256": "0b2aee8aab0c90936e252ea3ebd1acead0e36b8b2db26f96179e0431fbdd1ec8"
+  },
+  {
+    "path": "website/assets/hydra_fear.js",
+    "bytes": 7611,
+    "sha256": "8ad886270697eb37c3562d53794e656a88bb9a135f90de652dde4c010875947e"
+  },
+  {
+    "path": "website/assets/hydra_hero.js",
+    "bytes": 6964,
+    "sha256": "5732e3874447bc36922c90c20ea6db6666056e8d59f2ad887248cdb3457e57bc"
+  },
+  {
+    "path": "website/assets/icarus_sun_lesson.js",
+    "bytes": 5247,
+    "sha256": "22b3a48bd5f3e1e2433bf992de99bba8de8ab3b41c1e164344daffd166a2d0ad"
+  },
+  {
+    "path": "website/assets/ink-embroidery.svg",
+    "bytes": 565,
+    "sha256": "85423a121e2c9e6b4d457964ceac15a98d72a29c3fd3e4f30b4cc55371f044e3"
+  },
+  {
+    "path": "website/assets/intent-channel-outline.svg",
+    "bytes": 2504,
+    "sha256": "2595369f5a49ca80d5bea6ededf0267afd8ca5d964d6dfb4c22953b27ac53ea4"
+  },
+  {
+    "path": "website/assets/intent-rod-diagram.png",
+    "bytes": 2816221,
+    "sha256": "63311da0df445413ab2dd92e8113d3968764150f0e8f690eac755f9b4c6c1650"
+  },
+  {
+    "path": "website/assets/intent-rod-room.jpg",
+    "bytes": 4893473,
+    "sha256": "4e5f86ee76b9c563c741cda209d55bb88660b31c6b1047fbf65de43a4029e426"
+  },
+  {
+    "path": "website/assets/internal_ark.svg",
+    "bytes": 1798,
+    "sha256": "c741bd9ae1d5f0ca96e0adc01b9c87ae8f68916134f59a31315cd4cfda817216"
+  },
+  {
+    "path": "website/assets/internal_ark_lesson.js",
+    "bytes": 5830,
+    "sha256": "09d62bd19fde6ad4c094f4b34129035122e779c4662c51bb8aa3a404ef8fae24"
+  },
+  {
+    "path": "website/assets/inward_appearance_lesson.js",
+    "bytes": 5443,
+    "sha256": "76ace6876718c4ea620a2e659fac684cf5c4ad3d4494ff719cc2746b004b0cc4"
+  },
+  {
+    "path": "website/assets/khaybar_zaynab_lesson.js",
+    "bytes": 24010,
+    "sha256": "9ab21d8a34270fb88ea6260a7b6dc2113889214089167f22c197ee2695a76eef"
   },
   {
     "path": "website/assets/kingdom_circle_lesson.js",
@@ -16430,9 +17165,369 @@
     "sha256": "92d8aff1c1a6eaa4ffb7486ad835ac735031f6df2fcff8903b2e06c1bbc07911"
   },
   {
+    "path": "website/assets/kinship-flower-monkey.png",
+    "bytes": 4184645,
+    "sha256": "9d78065817cb4c308f3818186c75460b78279c93ea789766e8e131992ef6ff67"
+  },
+  {
+    "path": "website/assets/ladder_faith.js",
+    "bytes": 8958,
+    "sha256": "9b5359193bcceacf3ce5c9d3f929f215317b00d413ba4fa50d24c46ffcc5d491"
+  },
+  {
+    "path": "website/assets/land_before_time_lesson.js",
+    "bytes": 5671,
+    "sha256": "c8885bb8cdbbdf58aa0fa45b56fb4658eb42694125af4912b9003e6dfd4a6e19"
+  },
+  {
+    "path": "website/assets/learning_support.js",
+    "bytes": 17809,
+    "sha256": "436cb0d1ff6aff93b34a9aeb55472702915019654829c3c26ec07ba85f5caa65"
+  },
+  {
+    "path": "website/assets/learning_to_love_dogs.js",
+    "bytes": 5387,
+    "sha256": "b794bf6b5dc750f2ea0177f8bc1b437519f99e7c31884faa3872de41c82e9bb5"
+  },
+  {
     "path": "website/assets/lesson-routes.json",
     "bytes": 7839,
     "sha256": "b1634a75754a682d3f5118d28cb91a6255d4b27ade270a02e2a8a051d600af4f"
+  },
+  {
+    "path": "website/assets/lesson_registry.js",
+    "bytes": 3801,
+    "sha256": "39bd4b8fdf2d4f6558c413eecad4124dc0973ed3127486a86bed41c4c150b97b"
+  },
+  {
+    "path": "website/assets/lessons/aughra-official-observatory.jpg",
+    "bytes": 292895,
+    "sha256": "61d356a440947fd8ab754c5d0ebe3ea2b39c3819c31116c745525db5bbfa86ca"
+  },
+  {
+    "path": "website/assets/lessons/aughra-official-portrait.jpg",
+    "bytes": 244073,
+    "sha256": "dfdb0aee35e3a0f69fdc587246cccbcc0ef5cc1e1d4177ed236a4e18865d985c"
+  },
+  {
+    "path": "website/assets/life-elements/carbon-photograph.jpg",
+    "bytes": 170536,
+    "sha256": "a31564dffbd8f4d196ad32e47679ad8bf335cee142357923b5d15f71abe37e11"
+  },
+  {
+    "path": "website/assets/life-elements/hydrogen-photograph.jpg",
+    "bytes": 316828,
+    "sha256": "777aa212c3768bc9d0c48cdc9d1167468a6e6e6028bef33f3fd323947a33bf65"
+  },
+  {
+    "path": "website/assets/life-elements/nitrogen-photograph.jpg",
+    "bytes": 236929,
+    "sha256": "7d2ddc7619de41eddf569703aed43bf6e0009a12726ee33b8f6c30197f25c2c0"
+  },
+  {
+    "path": "website/assets/life-elements/oxygen-photograph.jpg",
+    "bytes": 227661,
+    "sha256": "a694208e303b5ad435441bdeba3d211bc189283580a64721dd4287f8b7529ed8"
+  },
+  {
+    "path": "website/assets/life_cycle_model.js",
+    "bytes": 3688,
+    "sha256": "b859c2209759181c4b382cad84e4aa7ded9fc952ffb6d196c24c0e0555416bf4"
+  },
+  {
+    "path": "website/assets/listening_companion.js",
+    "bytes": 3884,
+    "sha256": "baf49ad5a6254cf44e0ae5ec19218d576bca210c37f5484aae93fe0f1d8d3cbe"
+  },
+  {
+    "path": "website/assets/live_flow_atlas.js",
+    "bytes": 7525,
+    "sha256": "b1e2692041ef7fc493b255ad77b4bca74fc7d5a11beadd4ee4c5bd030c58f634"
+  },
+  {
+    "path": "website/assets/loss_gain_ladder_lesson.js",
+    "bytes": 6326,
+    "sha256": "402b9930d14d2675212ef2233be743779034a4bbfb45f8c1eb3e71969cc1c19e"
+  },
+  {
+    "path": "website/assets/love_for_ducky.js",
+    "bytes": 3958,
+    "sha256": "de2d852e03bf939e1f30120de238c12c60ba335d8216b5057817ea7bf3847dd7"
+  },
+  {
+    "path": "website/assets/lucy_emergence_lesson.js",
+    "bytes": 18626,
+    "sha256": "b34f2602db1a44f554ae241708c81211ccdbcfeb7f5868b098fbb5bf39811cb9"
+  },
+  {
+    "path": "website/assets/manifestation-source.jpg",
+    "bytes": 820416,
+    "sha256": "17757d65d89736459d16f3a3fb92427091b44bd0c9e61143248eb3270caa5058"
+  },
+  {
+    "path": "website/assets/matter-spiritual-framework-original.jpeg",
+    "bytes": 1982472,
+    "sha256": "42ad180e95da4d4f5bf5b8eeddb62ac14d1aabc4fa628e6788bfd3750afa6665"
+  },
+  {
+    "path": "website/assets/matter-spiritual-framework-studio.svg",
+    "bytes": 3626,
+    "sha256": "4b556494f731307a1825ecec003f0b9001fb06853fab169d8e6a1b52fdc69f21"
+  },
+  {
+    "path": "website/assets/matter_antimatter_lesson.js",
+    "bytes": 10213,
+    "sha256": "656c5caa9842c521116b8c9ef44c0be2d544fd0e6f176e8ba3136e79342ba3b2"
+  },
+  {
+    "path": "website/assets/mind_tree.svg",
+    "bytes": 1374,
+    "sha256": "5aa9b688f85d5a2f17baa620743e08eb428f5c60c28b30cf9a8a82f439bab996"
+  },
+  {
+    "path": "website/assets/mind_tree_lesson.js",
+    "bytes": 7113,
+    "sha256": "68291181acf2f7cc1017737898dd9528f9af4c85ce45872e2d33037e68b2195e"
+  },
+  {
+    "path": "website/assets/model-download-guide.html",
+    "bytes": 8456,
+    "sha256": "27d6e49513b588f1e7ef6ad46ae10b295db1f209718528ecd2f113ed12e82d19"
+  },
+  {
+    "path": "website/assets/module_loader.js",
+    "bytes": 1342,
+    "sha256": "5bfcd7a0c6265ec53cdeafe42faaf26f7c4ba013bf8f76c13cd2074ea148370c"
+  },
+  {
+    "path": "website/assets/momentary_potential_chamber.png",
+    "bytes": 1762449,
+    "sha256": "92c7aaa7674c42c01967b4b007f27ca210373744eeb4a585d4557830765ded81"
+  },
+  {
+    "path": "website/assets/momentary_potential_lesson.js",
+    "bytes": 3309,
+    "sha256": "90a0ff8c8126521307e847c24f2c728750c77a5e9e2b911b58b8b74ae01fbf0c"
+  },
+  {
+    "path": "website/assets/monkey-faith-field-map.svg",
+    "bytes": 7583,
+    "sha256": "445e37fe7f11997b009ceb7aa87d5bec14a0664b0d7615ae62c842bf6b382229"
+  },
+  {
+    "path": "website/assets/monkey-path-responsive.svg",
+    "bytes": 5314,
+    "sha256": "e2903064a8d52542c44dbfdc39eddb70fc61ae41bf0a8f44fdd28a73ed1fbf8a"
+  },
+  {
+    "path": "website/assets/monkey-spiritual-transformation-v1.jpeg",
+    "bytes": 3108002,
+    "sha256": "86e98d37dd15d2d18c3771cd0c91ce096ef027a5024446ee754239ac5b0abbf2"
+  },
+  {
+    "path": "website/assets/mote_in_the_ocean.js",
+    "bytes": 11461,
+    "sha256": "27084b1c1d953d1b8983fb345c9a3f956feacbd73d10ee50be60faae54bcefa5"
+  },
+  {
+    "path": "website/assets/moth_release.svg",
+    "bytes": 1762,
+    "sha256": "c6886cd5a378fe38894ff2f0c6152e47eac6786a71c553fcec686307500e8b64"
+  },
+  {
+    "path": "website/assets/moth_release_lesson.js",
+    "bytes": 5623,
+    "sha256": "adcf1421762c85e8cff2509e262349781238b042d857ee3a3429cc25aacf9f7a"
+  },
+  {
+    "path": "website/assets/mountain_of_faith_lesson.js",
+    "bytes": 3969,
+    "sha256": "c56617885fe44648ca96e9cfa3427de00355048e86dee09b3fa3ac6bafefc5fd"
+  },
+  {
+    "path": "website/assets/mustard-seed-growth.png",
+    "bytes": 3679100,
+    "sha256": "f1718e65ce7546ac63e36f3f95fab65afde962abb04fd7c05c0e9c1aef4056bc"
+  },
+  {
+    "path": "website/assets/mustard_seed.js",
+    "bytes": 5053,
+    "sha256": "a32b514065acfabb5fee495d56e0febabe96d8db34b4df34605ebb5d05709023"
+  },
+  {
+    "path": "website/assets/mustard_trial_lesson.js",
+    "bytes": 4533,
+    "sha256": "22aedb0213b8bf558a22fdc9c59bdc58ea0bb9b7d08a9a15a3774d78c2a6c393"
+  },
+  {
+    "path": "website/assets/mystic-forest-reference.png",
+    "bytes": 601199,
+    "sha256": "40856025d759b274d9d9135c1f4d677389699aed26eb08b17d3c77a3bfa98f53"
+  },
+  {
+    "path": "website/assets/mystic-guide-reference.png",
+    "bytes": 302882,
+    "sha256": "3321e2dcb9a5641f7ee2bea6905b9ca1ee62ab1779227d081a3ce3f6b9549064"
+  },
+  {
+    "path": "website/assets/mystic_forest_lesson.js",
+    "bytes": 20146,
+    "sha256": "8bc923884f81d151de9491c2a71657ff1ef14f1190bb73ac859aa28664d2c1f5"
+  },
+  {
+    "path": "website/assets/mystic_stone_bed_frames.webp",
+    "bytes": 261902,
+    "sha256": "f2c95c3720d485f0b93e188c9ccac0190093807746e9c3844a6e2aa9dcd64f89"
+  },
+  {
+    "path": "website/assets/mystic_teaching_frames.webp",
+    "bytes": 228146,
+    "sha256": "0d6311cc0825241fe7dc8c6ebab02f9749bc4bcd667e8573d5c050e817859238"
+  },
+  {
+    "path": "website/assets/nde-common-light.svg",
+    "bytes": 1818,
+    "sha256": "9e5f62be8389f39104a6805918507d16f13589cb18a14f249e4defb2b8c2fd81"
+  },
+  {
+    "path": "website/assets/nigredo_lesson.js",
+    "bytes": 6190,
+    "sha256": "d7576ce52bcae567a3c5f534211c86cee14b6b7c329f5a7684ec5da60b737b8f"
+  },
+  {
+    "path": "website/assets/notebook-emanation-redraw.svg",
+    "bytes": 10135,
+    "sha256": "b25d9ce4f66a82575bd91c129c30a0c505fdecd5ec8430d4ee29e4bf9ab9dec5"
+  },
+  {
+    "path": "website/assets/ocean_mercy.svg",
+    "bytes": 1791,
+    "sha256": "edf6314a2ec279650b479484e96d8f8d21c818b817dbc7e04ae9cb3f3df0da0f"
+  },
+  {
+    "path": "website/assets/ocean_mercy_lesson.js",
+    "bytes": 4791,
+    "sha256": "a8acb0d7f841e387ffed5a9684b4ae7c8910916d8cca7d453935e9cceb89d8de"
+  },
+  {
+    "path": "website/assets/one_many.js",
+    "bytes": 17474,
+    "sha256": "df92077b65078a5aa56294791ccd829c9be460fd3b0cf8978ca83ff6e15d8c83"
+  },
+  {
+    "path": "website/assets/one_perception.js",
+    "bytes": 8636,
+    "sha256": "1862797e46191f9cf6e58d4f8db65fe6a6511dfe6b7f2abba8870d183f1dab76"
+  },
+  {
+    "path": "website/assets/ouroboros-arc-process.svg",
+    "bytes": 2021,
+    "sha256": "89162fa4193676ab14c30779d803d1f00c64171e249bbf19c64bda1aae3e99a5"
+  },
+  {
+    "path": "website/assets/ouroboros-cross.svg",
+    "bytes": 661,
+    "sha256": "f4dd6b265db7f1d97701b16f1ab1d0765bc5866237a9f665f956db0eb88c30bb"
+  },
+  {
+    "path": "website/assets/ouroboros_mentions.js",
+    "bytes": 2475,
+    "sha256": "31c0f041db4b231f1d48efe8e3560cef801eb742749b28a84b2258ddbd6bc105"
+  },
+  {
+    "path": "website/assets/pain_feeder_lesson.js",
+    "bytes": 5776,
+    "sha256": "fc982d0053c27b5ddf5c5f945e6add975058903e3e0166c4ec239911e1c9e4c3"
+  },
+  {
+    "path": "website/assets/pain_is_gain_lesson.js",
+    "bytes": 10269,
+    "sha256": "ad0ab82ea92a51a6b0fa5d2aecc9ab91ac1484955034fe0f9c1efb51412d2cb7"
+  },
+  {
+    "path": "website/assets/paradise-mutual-love.png",
+    "bytes": 3915039,
+    "sha256": "36e494f925e571babc73788886649333e365616390d90864ce023b47bc05afd9"
+  },
+  {
+    "path": "website/assets/paradise-possession.png",
+    "bytes": 3208887,
+    "sha256": "7a569a26f6868abff4af10d31406a6681cacc9b269b31eac84c37497d5714f92"
+  },
+  {
+    "path": "website/assets/paradise_love_lesson.js",
+    "bytes": 19325,
+    "sha256": "7c626e9424bdb931feb4df0ed14723c246be6246e0a5ec79b6df2b445da95c9d"
+  },
+  {
+    "path": "website/assets/pets_and_wild_kin.js",
+    "bytes": 8016,
+    "sha256": "c9a34256e14dc994f6f046acad1b4fb1a8cb463d984db9db60a7cc7b33aca729"
+  },
+  {
+    "path": "website/assets/pets_wild_kin.webp",
+    "bytes": 386810,
+    "sha256": "fe8d1ab2ce309b80cb6780480281910939ae278139708002ef4f36b1df2b3c59"
+  },
+  {
+    "path": "website/assets/phone_field.js",
+    "bytes": 17721,
+    "sha256": "ea5213dc7a7f78797d3c907d87d8b9265188a1fe4a188a0289ac18e08fe57f8e"
+  },
+  {
+    "path": "website/assets/polytheism.js",
+    "bytes": 12597,
+    "sha256": "21d0c4edf77981eaee632a750f418791709a53d31568c1a8674a295c3966944f"
+  },
+  {
+    "path": "website/assets/potential_lesson.js",
+    "bytes": 11062,
+    "sha256": "95f8b5d89df9f84fa23655877d4c203614bb469b3657b430793fd4dab4a06356"
+  },
+  {
+    "path": "website/assets/prayer-coupling.svg",
+    "bytes": 2158,
+    "sha256": "0c9dee9cb9758d95e459752383386e76dd68085bb0693f985fb72ef020faed9f"
+  },
+  {
+    "path": "website/assets/prayer_for_pets_and_wild_kin.js",
+    "bytes": 1374,
+    "sha256": "28b07cc878f13f3a8694c9c09830fc47804d79402c5db31d62688a9c71cd128f"
+  },
+  {
+    "path": "website/assets/primality.js",
+    "bytes": 17587,
+    "sha256": "a2d55825dda7e3a722569ad617e8a6ac5990b7ad9037e873085a3bd879e888ed"
+  },
+  {
+    "path": "website/assets/problems_islam_lesson.js",
+    "bytes": 6231,
+    "sha256": "daea9248c116218c962362fcccd66da56b06cfab9e6c1b98f1394a2146695d7f"
+  },
+  {
+    "path": "website/assets/process-bridge-v1.jpg",
+    "bytes": 937135,
+    "sha256": "dc57254b4344a3f1e43d90ae476732b5a5c71e8be360d6c2dcbdfc985ea7c837"
+  },
+  {
+    "path": "website/assets/process-core-v1.jpg",
+    "bytes": 1016057,
+    "sha256": "be8a0abbb2bfa9fc209c1e4b247d88e87b9bd8cdaf8409e3d886ad984d5f2fe1"
+  },
+  {
+    "path": "website/assets/process-feedback-v1.jpg",
+    "bytes": 994519,
+    "sha256": "8ea4ec5f23849d28e6df2749bb8b0b16676f653c914549635a2a9122ac187014"
+  },
+  {
+    "path": "website/assets/process-growth-v1.jpg",
+    "bytes": 953434,
+    "sha256": "17da826b9ad57fd0469cc4e793dee11567f868923b8e44c0e3451e03825436f0"
+  },
+  {
+    "path": "website/assets/projection-field-lens.svg",
+    "bytes": 2843,
+    "sha256": "bb3ea95cdb9d7e136948e2a469b209a2ad49cf76d4e46d4388388f1c8baba7c8"
   },
   {
     "path": "website/assets/provision_public_adapter.js",
@@ -16445,14 +17540,739 @@
     "sha256": "56344f49ee0aa4b553f6d61dd6f92205ddb66ed7de06b0a90994d1a73a4a662d"
   },
   {
+    "path": "website/assets/psychiatry_study.js",
+    "bytes": 23984,
+    "sha256": "0414bda149630cc3ebbf4ba2cbc6d9c5242e5bf86a3813498a917b6029014b36"
+  },
+  {
+    "path": "website/assets/psychiatry_study_data.json",
+    "bytes": 20011,
+    "sha256": "d4244ecf587fad8cad52d1562e799b3ec56bed9e7e01abae861da7873b107722"
+  },
+  {
+    "path": "website/assets/public-engine-sections.json",
+    "bytes": 31372,
+    "sha256": "e68830db8317e8dd4eff37dc1fc456ab12e78777ba9a36b651f77ffa7cc980b7"
+  },
+  {
+    "path": "website/assets/public-engine.js",
+    "bytes": 7696,
+    "sha256": "57be315eb52d53a56ffbd724eb4b548bac34899520f33975168b5ed6e2757c1d"
+  },
+  {
+    "path": "website/assets/public-signal-core.js",
+    "bytes": 1340,
+    "sha256": "4f4799b65acd164901413af543c3e88ebe3c9197ebf143b9124ec3b4804362f9"
+  },
+  {
+    "path": "website/assets/qibla-prayer-world.svg",
+    "bytes": 3330,
+    "sha256": "1a886eb174c82bfe2eef39364d4c3fcf5882216ca9772bc8fdb20d16fa9df7b8"
+  },
+  {
+    "path": "website/assets/randi_seed_lesson.js",
+    "bytes": 12467,
+    "sha256": "bc197b83cce2cd85ad461c5d67215eab4cb2a7984124b2e5e8b925ccf6424a77"
+  },
+  {
+    "path": "website/assets/readability.css",
+    "bytes": 2554,
+    "sha256": "5d854601daa5684b3e6b03f0fd3324b854ad382b045b41078ab2aa8402bf9b0c"
+  },
+  {
+    "path": "website/assets/readability.js",
+    "bytes": 3888,
+    "sha256": "9699512acca1cb8e62d3c12c9d817a9f43ba063538e8e9944a32f4dede90f83a"
+  },
+  {
+    "path": "website/assets/reader.css",
+    "bytes": 12018,
+    "sha256": "4fc3ac9cfd0d344ce59852347da35ef50b9d9664129e32a23229a8defbfbfa91"
+  },
+  {
+    "path": "website/assets/reader.js",
+    "bytes": 11663,
+    "sha256": "03c7f8e9adc9072908ff8c0de23481568657c8e0e952bddf02614ce8b825fa0d"
+  },
+  {
+    "path": "website/assets/recent-input-correlation-map.svg",
+    "bytes": 6429,
+    "sha256": "f6033b0fbff7466a19a759f728c089190cd60cf140d81f42e0c881c6a2e2aa0c"
+  },
+  {
+    "path": "website/assets/request_json.js",
+    "bytes": 1882,
+    "sha256": "a854b68472cbf9d6053c8761350db511d182e810658773a4fdbc9538ef435b36"
+  },
+  {
+    "path": "website/assets/rhino_one_moment.js",
+    "bytes": 8750,
+    "sha256": "9ac8e585421fbc75669caef90d98323a4fdce7dd46d3d000d1f625b8164f4d56"
+  },
+  {
+    "path": "website/assets/ritual-bokken-film.mp4",
+    "bytes": 619974,
+    "sha256": "cc4dd4288235775d5759ff4f331a9a05b6609b2eceda8a2aac52700a2af3bd08"
+  },
+  {
+    "path": "website/assets/ritual_bokken_lesson.js",
+    "bytes": 3361,
+    "sha256": "46ca0fe92e4573fdc693971423b76416105faa2a0f941f674e76122d3da92beb"
+  },
+  {
+    "path": "website/assets/room-to-thrive-garden.webp",
+    "bytes": 661610,
+    "sha256": "7d9ece150ae891dd22094838bae8ebe5d7a62455e22d7cd65cd0453acbbb15ce"
+  },
+  {
+    "path": "website/assets/room_to_thrive.js",
+    "bytes": 5507,
+    "sha256": "57e54a8bb18bc37d5ceea524265ccd37718d943e4ed91147ba1e8ea57205c032"
+  },
+  {
+    "path": "website/assets/samael_account_lesson.js",
+    "bytes": 9345,
+    "sha256": "2e3cae55c838384e3d62f149cd05abc638d94a015980a5e46a55afe994cfdd48"
+  },
+  {
+    "path": "website/assets/serpent-cycle-lamb.png",
+    "bytes": 4181896,
+    "sha256": "0d896e22d6c5cc48dd2f3ef4fe96d345272980e02c778abb0e19eed4dee7616e"
+  },
+  {
+    "path": "website/assets/serpent_lesson.js",
+    "bytes": 8088,
+    "sha256": "916ce034eb533e472bd07718b62ab4181f874bf42ac89e801323311faae355cc"
+  },
+  {
+    "path": "website/assets/shame-cleansing-detailed.svg",
+    "bytes": 8381,
+    "sha256": "1573860048b417298c128de65020b5c944ba90fb4f0c4e5df678472e3e90f283"
+  },
+  {
+    "path": "website/assets/shame_cleansing.js",
+    "bytes": 7859,
+    "sha256": "267c59ac4868b1bad145621c619aecfb6690f66226d5fda43cabc4c40dfcebf3"
+  },
+  {
+    "path": "website/assets/shame_genie_lesson.js",
+    "bytes": 9690,
+    "sha256": "6f0fb58107aceb63e7683f0f92dbf82e3f9814d54ed82db06631a9050cc037f5"
+  },
+  {
+    "path": "website/assets/shared_being_lesson.js",
+    "bytes": 5439,
+    "sha256": "a0743445ab0da89a583c5d20f97adbf001d27797afe93c986a9769a8cc56c231"
+  },
+  {
+    "path": "website/assets/shepherd-tesla-rod-preview.png",
+    "bytes": 1710684,
+    "sha256": "a620123398a947fc0843716f5c9fa937fc524eff6b3668274f03247ecd5aa95f"
+  },
+  {
+    "path": "website/assets/sin-reduced-to-dung.png",
+    "bytes": 3242350,
+    "sha256": "748846867a48b3d9348a7704bf0f65348be5eade99cd8bd03fffcf4bfb67f086"
+  },
+  {
+    "path": "website/assets/sin_lesson.js",
+    "bytes": 16557,
+    "sha256": "3a090249a210a4d3ccf345c6d90d986edc82fef61739bd830c47d2160f4dbcfb"
+  },
+  {
+    "path": "website/assets/smallest_life_lesson.js",
+    "bytes": 9506,
+    "sha256": "719840d7b4a414c9edff184127b72064ff6b15118bfd23cbe10ba972ca514e5e"
+  },
+  {
+    "path": "website/assets/souls-over-digits-city-v1.png",
+    "bytes": 3694768,
+    "sha256": "90b569cefd5923cc611a6eb0c255a210a2725c4aa7f5e6d7641257dc461a47a2"
+  },
+  {
+    "path": "website/assets/sphere-potential-map.png",
+    "bytes": 2669361,
+    "sha256": "ba79c00ffd02bcc60b33e425893d6001e6735039e3bb1e869be558cbc129a7cf"
+  },
+  {
     "path": "website/assets/spiritual_arc_lesson.js",
     "bytes": 13648,
     "sha256": "8981f1d4c21becc28742485f7024a54496c6dbd2757a0801044e1f44b858a803"
   },
   {
+    "path": "website/assets/spring_release_lesson.js",
+    "bytes": 4808,
+    "sha256": "252d5caeadf394445c62bb0658689c7a84a6d8275e01a88bbe5b03b5ee74a899"
+  },
+  {
+    "path": "website/assets/stones_bread_lesson.js",
+    "bytes": 6763,
+    "sha256": "1a0bd2c462fe06cd077ce9d6cd4af90072fadb7e66ce97bc4a815a0ccc59adb2"
+  },
+  {
+    "path": "website/assets/sun-sdo-304.jpg",
+    "bytes": 202573,
+    "sha256": "fe15860430e2aa18ba7aa358830dc9b6955e9f14903c6befb1016297b4b3b682"
+  },
+  {
+    "path": "website/assets/swan-hearted-lesbian.png",
+    "bytes": 3145514,
+    "sha256": "17482bdc79733a5f6439e633ae88be6b57410b49588d8247ef86b87b4e777267"
+  },
+  {
+    "path": "website/assets/swan-hearted-love.png",
+    "bytes": 3046303,
+    "sha256": "55e9fa9ca552ebb53c55969dd0a3f69267d49d3b33f60c498808e1a980ea72f4"
+  },
+  {
+    "path": "website/assets/swan-hearted-trans.png",
+    "bytes": 3154050,
+    "sha256": "6e6799926408cd1142cefb1fd3128e8710e542cb94fccae0598a5513611bd3e3"
+  },
+  {
+    "path": "website/assets/swan-heaven-gate.svg",
+    "bytes": 72777,
+    "sha256": "503dada02f1f9e0c25c0994ec1303ae02fa8f2e24f3f11938fa0f18bc7f6bf08"
+  },
+  {
+    "path": "website/assets/swan_love_lesson.js",
+    "bytes": 11763,
+    "sha256": "4e0bc88f834df0b2b248144924350965e1b46b23a3affce85a730a483980b490"
+  },
+  {
+    "path": "website/assets/sword-spirit-source.jpg",
+    "bytes": 1189971,
+    "sha256": "ab72458011c28bbfb5dff2c76c2c2609310267a13219704e974ec07fc1a50c7f"
+  },
+  {
+    "path": "website/assets/the_key_lesson.js",
+    "bytes": 4966,
+    "sha256": "9923230dc6e3f8d8f9c0cae9058dcc76417c0fc7fcd210ab10e4b1298a3e7897"
+  },
+  {
+    "path": "website/assets/tibet-path.svg",
+    "bytes": 2458,
+    "sha256": "94d70b85e4cb3a7e4ff45eefccbb76130824b4b89512c233f1c8b0def87c14f8"
+  },
+  {
+    "path": "website/assets/title_media.js",
+    "bytes": 2485,
+    "sha256": "97cc7dec458ed312dda448f5d893e48ec19f435bd96bd4f940ce6ad561cd6b00"
+  },
+  {
+    "path": "website/assets/tools_shepherd.js",
+    "bytes": 14482,
+    "sha256": "c6650673c902f6186ea0f7d2514f552296a8c5b685d8933dff55a69e77eda243"
+  },
+  {
+    "path": "website/assets/torus_lesson.js",
+    "bytes": 116191,
+    "sha256": "dc0b15363508503ea49c8a1cb0b65cf330471088969186009eee56c5a7eff3a3"
+  },
+  {
+    "path": "website/assets/truth-without-cruelty.svg",
+    "bytes": 4701,
+    "sha256": "02fadc8c1ce31a215e473fe8ead4430646713cf3db8f2bfc2c8c23aeb5ef8c1a"
+  },
+  {
+    "path": "website/assets/water-faith-baptism.png",
+    "bytes": 3185716,
+    "sha256": "f968a158a5589639c6395c758494c82c5d5bf4b691e69bc91d6a3fb2b74dee05"
+  },
+  {
+    "path": "website/assets/watts-watercourse.svg",
+    "bytes": 885,
+    "sha256": "dd4d902d497c4cb9424946f30ddacff02b0ae574a53b40373d8ddbac377128c1"
+  },
+  {
+    "path": "website/assets/watts_unity.js",
+    "bytes": 8266,
+    "sha256": "57a09cf431dbf9659eff84e97304bd8686a9370b10cbe03d394cbd0963b7d783"
+  },
+  {
+    "path": "website/assets/where_heaven_begins.js",
+    "bytes": 6399,
+    "sha256": "07b87ef35ebe3e3b69c249142d5a9142b06b5d52ba73a41248e4fce044bc7cb2"
+  },
+  {
+    "path": "website/assets/where_the_harm_returns.js",
+    "bytes": 12676,
+    "sha256": "8ebc2a2537a1d25dce86c375b9561fb7231cc4e39ee6a86963ae1e298cee748f"
+  },
+  {
+    "path": "website/assets/will_goodness_lesson.js",
+    "bytes": 5790,
+    "sha256": "037352ca3b712f33baeff81c2c540f55b4d14be10a8a04374ce4e5b328c72a80"
+  },
+  {
+    "path": "website/assets/wolfman_faith_lesson.js",
+    "bytes": 11070,
+    "sha256": "78ae1102bf5f9a8e7d0aac02a18724d5dddb97bd841f300ccadb455b1a3f0cb2"
+  },
+  {
+    "path": "website/assets/wolfman_trial.svg",
+    "bytes": 6616,
+    "sha256": "f3dab33adf1d1af6465801941ac7bffaf8dba8aa3576f5f1df3f6d036c55aba1"
+  },
+  {
+    "path": "website/assets/wooden-golden-cups.svg",
+    "bytes": 5759,
+    "sha256": "e69948c6c8b6ba1e8bca91c736233ff9ad536892818bbb7a8824d54d492a7b86"
+  },
+  {
+    "path": "website/assets/works-of-will-field.jpg",
+    "bytes": 535588,
+    "sha256": "347de51df1c092f2fc89b7ab4b0bca9ef58ce5eb78d4afdac3d23ae439b30be7"
+  },
+  {
+    "path": "website/assets/works-of-will-open-hand-release.jpg",
+    "bytes": 448638,
+    "sha256": "5eaaaddc03c46840ee6f6b2c23d2e49ef4ecadec9c1fb644e7349913222a60ce"
+  },
+  {
+    "path": "website/assets/works_of_will.js",
+    "bytes": 9721,
+    "sha256": "453093f88f166696a85b092d324002ea9f5fdc903ce28b7806c1628381dc5986"
+  },
+  {
+    "path": "website/assets/zeitgeist-study.svg",
+    "bytes": 2260,
+    "sha256": "76d0f9b6d38a5a4e59e29bbf3e6ec31b8814ab537348b7ccb98bc566c83dec7c"
+  },
+  {
+    "path": "website/atlasweight.html",
+    "bytes": 3382,
+    "sha256": "f8874a7e10341fc11964ccfdcbb3a9538fbaaf3c5ac3cd1d16345d5d49b52ef9"
+  },
+  {
+    "path": "website/aughralesson.html",
+    "bytes": 3394,
+    "sha256": "1b113f9110d24732146f55b94df31cc07c7ae109a26d3f5f2640afc41d7c91ba"
+  },
+  {
+    "path": "website/authormace.html",
+    "bytes": 3396,
+    "sha256": "54b252dd160ad70ad5547846f276fda887fd43797ea28e63112e8fad80eec005"
+  },
+  {
+    "path": "website/beginnerpath.html",
+    "bytes": 3386,
+    "sha256": "49c575a4788b72869e49069b0dd25d685cb99314196b0182ae84b92c33e82f34"
+  },
+  {
+    "path": "website/beliefkarma.html",
+    "bytes": 3399,
+    "sha256": "6e3ba0634bdb94d150ef9dad85c4da8d854832f5ee7ef2134033fc0b85ed8b42"
+  },
+  {
+    "path": "website/brahmacharya.html",
+    "bytes": 3384,
+    "sha256": "abbcf959a6ab051c9178f57092ecf464e99763d7515eed39a1908e49bf8b4510"
+  },
+  {
+    "path": "website/breadcycle.html",
+    "bytes": 3375,
+    "sha256": "edcb4e3b104134ee1ea64d8054e9e38931980c48a4dcb672c27ae65cfdab4309"
+  },
+  {
+    "path": "website/breathcycle.html",
+    "bytes": 3397,
+    "sha256": "280fada7c34e565b2401ea38632e1869ed0426ef48d0ca6bd440daa1d18052bd"
+  },
+  {
+    "path": "website/care.html",
+    "bytes": 3373,
+    "sha256": "658c6285479e9284737b8b3544d927bbf7543e43e469a3d4da580c0d8ed69160"
+  },
+  {
+    "path": "website/care.js",
+    "bytes": 10729,
+    "sha256": "777c1ea33ad71db47b1f90d8b7c8ca5446fdca8d935e58475da8d8effc9d3c2c"
+  },
+  {
+    "path": "website/care_library.js",
+    "bytes": 1878,
+    "sha256": "000f4bde79b852bcab2f7084f1c28168a1e5a2527f25a6ecae2964572a4700b3"
+  },
+  {
+    "path": "website/cathistory.html",
+    "bytes": 3380,
+    "sha256": "11d9766ed389a775f02cd319306cd469503f8eb4c429a8f72bbcbcf520ebcea1"
+  },
+  {
+    "path": "website/causal.html",
+    "bytes": 3381,
+    "sha256": "ace8a608a49e83ae652b8a79dd9dfea25063f390567f0be877194521b0803399"
+  },
+  {
+    "path": "website/celestialladder.html",
+    "bytes": 3403,
+    "sha256": "9d529573d017d5a76247e2d124ea552794f9b111ddc5e0f3e17491990033a22a"
+  },
+  {
+    "path": "website/chaoswill.html",
+    "bytes": 3404,
+    "sha256": "03e8bf6f117f2e0a19e95f8f9b6cd22b3c3dbd83b5b83a89ce14ca5c56ae3773"
+  },
+  {
+    "path": "website/chnofaith.html",
+    "bytes": 3395,
+    "sha256": "38b2ec9e22ce32349095726eb1194adf371d86d5d67d15b0a7f763c220b50e58"
+  },
+  {
+    "path": "website/christbuddha.html",
+    "bytes": 3388,
+    "sha256": "fab650af95695aa1d4942fa4947a10961f55b41aee41441b99d8e9865c72d171"
+  },
+  {
+    "path": "website/correctionreturns.html",
+    "bytes": 3393,
+    "sha256": "0b723428e9204160bb772cc752ee6bbe815a0dd34ef36c7719eb27e6b179d578"
+  },
+  {
+    "path": "website/counter-storage/.htaccess",
+    "bytes": 19,
+    "sha256": "fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934"
+  },
+  {
+    "path": "website/counter-storage/index.html",
+    "bytes": 53,
+    "sha256": "8afb14270414e1a023f19c46b002bdbc55bbf23a2a6c0c38260e14bf43a1fa7f"
+  },
+  {
+    "path": "website/creationbearsthewound.html",
+    "bytes": 3383,
+    "sha256": "0d30d521d52caae552fb0f67367cdc5bb3b745ad546af315e5f171fc6d0aae71"
+  },
+  {
+    "path": "website/curriculum.html",
+    "bytes": 3398,
+    "sha256": "a520e0e46d84c3aff4a1fe69339f4e8e063f50ea0eb5114a6bc69e37559b511c"
+  },
+  {
+    "path": "website/darkirony.html",
+    "bytes": 3419,
+    "sha256": "ecebd12f6984be32f17aecc7ee3a3fd8cc10bfdefc8e0045e7ad7986a4c5ba22"
+  },
+  {
+    "path": "website/demiurgerelease.html",
+    "bytes": 3399,
+    "sha256": "a4d7ff1cf6ed43fa2d9ddd159e4a0d505e7fd66bce359c825287538e59000645"
+  },
+  {
+    "path": "website/demiurgeroot.html",
+    "bytes": 3395,
+    "sha256": "ad3c18bb96bf438495099f3299f5d521bc8471638d5a9653e4aecbf5730aa1ab"
+  },
+  {
+    "path": "website/dinosaurfaith.html",
+    "bytes": 3391,
+    "sha256": "65323521d3feb9a027cd740ece9cbaff4b02ef3de643a6db785533183786c2a1"
+  },
+  {
+    "path": "website/discipline.html",
+    "bytes": 3396,
+    "sha256": "f6be7c385efffd8b8f532d6a7ce1f274605f781913ab20557c4153347ccd819d"
+  },
+  {
+    "path": "website/discipline.js",
+    "bytes": 19901,
+    "sha256": "549ea2ded83d3a34867e2f2c3d5c222e10267a249882fb660b3254fe284fab68"
+  },
+  {
+    "path": "website/djinnlesson.html",
+    "bytes": 3400,
+    "sha256": "cff02bf85f6c5a37b07650d9a70c71f6177404057e4967ba805315b214525250"
+  },
+  {
+    "path": "website/dogswolfwatch.html",
+    "bytes": 3383,
+    "sha256": "d87d4662b5b5ac0074979c9996dab1e81512ea7c6747072d73384e582d268d5a"
+  },
+  {
+    "path": "website/dyingwish.html",
+    "bytes": 3393,
+    "sha256": "dc2f5a055e8774c1aa4cc7c1d2e9c98b5147e15ab4e9dc4dc06cfcc54e7c9368"
+  },
+  {
+    "path": "website/economymesh.html",
+    "bytes": 3405,
+    "sha256": "95285171dfe1f0521bf1816b93e281dca4d4675ef307e6c25246175d72592f8d"
+  },
+  {
+    "path": "website/edentrial.html",
+    "bytes": 3389,
+    "sha256": "6b080a66ff3891860ac45d90a7b2b1e63f9c816606ee940de0693c3164b07de1"
+  },
+  {
+    "path": "website/elephantfriend.html",
+    "bytes": 3422,
+    "sha256": "65d365da5bb4ce54cf739de58bf085dc75e4beae3fb0a07c0836357802857bfe"
+  },
+  {
+    "path": "website/emergentmoment.html",
+    "bytes": 3384,
+    "sha256": "c207d83d0abbf3b79faf3f49eef6e70f55a0c9b447d5c1d3ed922307c73d4346"
+  },
+  {
+    "path": "website/empowerher-player.html",
+    "bytes": 523,
+    "sha256": "3fe9acc8561e66ea1de1769290a727d9e926ccfba86a9d17e4673d578174f007"
+  },
+  {
+    "path": "website/empowerher.html",
+    "bytes": 3382,
+    "sha256": "00765fe90ba0ed65d16dd19f54a2da5025f3828af41bd2a3b791146df0961799"
+  },
+  {
+    "path": "website/faith_alchemy.js",
+    "bytes": 9026,
+    "sha256": "704afa21e689c3ee0c01c4883d4d93284edb5fb22308c6d2762e32b8074d9f11"
+  },
+  {
+    "path": "website/faith_practice.js",
+    "bytes": 10727,
+    "sha256": "d09c07560bed4d34ea8cd3e9b123811340fa35779b9eda941553da1f94b60d9b"
+  },
+  {
+    "path": "website/faithalchemy.html",
+    "bytes": 3402,
+    "sha256": "17277bcb028c20299cc361dc0d6ae8fd9b0694d56f65a5f37a303329f3ca6446"
+  },
+  {
+    "path": "website/faithbyitsfruits.html",
+    "bytes": 3373,
+    "sha256": "7c0598bb4f397a8b9d22789d6e7fc072e676f53478518f066854f88173c2dfb5"
+  },
+  {
+    "path": "website/faithemanation.html",
+    "bytes": 3368,
+    "sha256": "fef5693eefdfbfffb73edab9372653b5728ff73e0fb721dac084f835752c9fe9"
+  },
+  {
+    "path": "website/faithlistening.html",
+    "bytes": 3384,
+    "sha256": "71b49dd20bf5a4d3dbb9b21d61362901b0f2d8f1a6a2d7e24f7bc1abaefedbb1"
+  },
+  {
+    "path": "website/faithpractice.html",
+    "bytes": 3393,
+    "sha256": "ccd82ba1b95e3ed015a5065ecb99786063a484114b65da286c975806edc62d2f"
+  },
+  {
+    "path": "website/faithtransmutation.html",
+    "bytes": 3389,
+    "sha256": "7c759ef68cc7b1c0a7b846b6e5c865150773c41267ab198c2bfc493b3451cfd4"
+  },
+  {
+    "path": "website/faithworkshop.html",
+    "bytes": 3409,
+    "sha256": "400b13991d06c39bf5c90a1ecbac56eb321b5f8c894533420004eddeb7c8102d"
+  },
+  {
+    "path": "website/firmdialogue.html",
+    "bytes": 3379,
+    "sha256": "e14db0daacc98bb3a28b1c8f6fc715068d1a743e2ba00c2e777a0c01040d1fb1"
+  },
+  {
+    "path": "website/flowerheart.html",
+    "bytes": 3376,
+    "sha256": "ff3a09f00fac38064a1d05c49dec3331e2bceba4b98a94cdf83142bee0f40b0a"
+  },
+  {
+    "path": "website/flowermonkey.html",
+    "bytes": 3400,
+    "sha256": "a4cf9e5311f76213f68e9bc6712f3e30ca524717622f8343e71b5d3221a778ca"
+  },
+  {
+    "path": "website/flux_grid.js",
+    "bytes": 6828,
+    "sha256": "57f7c3e29480e5ab85509ebca76edeb56bb6c7439f2ab587258e420e319cac38"
+  },
+  {
+    "path": "website/fluxgrid.html",
+    "bytes": 3376,
+    "sha256": "b2a33de05e856eb1d30949532e4e50fd92874882e3f1581c450ed00ffc5c68cb"
+  },
+  {
+    "path": "website/focus_study.js",
+    "bytes": 3771,
+    "sha256": "029516b0b451b7b0d6df32e9a47f58e043394191b535b9e657066fac80f29eef"
+  },
+  {
+    "path": "website/focusstudy.html",
+    "bytes": 3400,
+    "sha256": "3ea4a44bb7a342f93ba4ea28ec43c4db4eacaa4f19cae77420282887dd326017"
+  },
+  {
+    "path": "website/four_voices.js",
+    "bytes": 7770,
+    "sha256": "59b8117eab09dd0da6f2747369a3bb3446a03ff50add7c1f922bd0f91bea5613"
+  },
+  {
+    "path": "website/fourvoices.html",
+    "bytes": 3396,
+    "sha256": "14ec0138d7079ad7f4be5d1e01870deacf109e19dd178313a87e7f095e5c37d7"
+  },
+  {
+    "path": "website/frescostudy.html",
+    "bytes": 3394,
+    "sha256": "4ece5c2fde398cc6d75ae10235284b1b230d53d63246e57dd54fa83e35ef67ab"
+  },
+  {
+    "path": "website/freudjung.html",
+    "bytes": 3380,
+    "sha256": "c91aab1843cfab54b37a693008895ceea0aad3cf285e2ef70dd4c29d59cb4aab"
+  },
+  {
+    "path": "website/friendteacher.html",
+    "bytes": 3390,
+    "sha256": "080a8a387293c0bb21a6f71cbc6b5fee2a57a049acd54fb167d5a8ee43535881"
+  },
+  {
+    "path": "website/frithinner.html",
+    "bytes": 3399,
+    "sha256": "b27b709ae2d164e85037a09d2bd006f7f8e5fdedcd3e2a2663c4e120791ffb93"
+  },
+  {
+    "path": "website/frithprologue.html",
+    "bytes": 3397,
+    "sha256": "677c781a6ef72093b411e87d7564d96bbfcad2111455a35abcd9f7d586dbf76d"
+  },
+  {
+    "path": "website/fullerstudy.html",
+    "bytes": 3387,
+    "sha256": "f7e10d9a219ea96efd6174a018249c8a5ff7b4cd5ef499e44e0d6255b7bac6ea"
+  },
+  {
+    "path": "website/gloomdiscernment.html",
+    "bytes": 3391,
+    "sha256": "60eace30bcfedce1e1fb0fbec17e69245972059c6046aa2048d7d41f75d580e7"
+  },
+  {
+    "path": "website/glossary.html",
+    "bytes": 3365,
+    "sha256": "0686ebc4588c23ff2c348397492e44bba6549523f916cf3dc9703fd4865ab70e"
+  },
+  {
+    "path": "website/gnosisempire.html",
+    "bytes": 3401,
+    "sha256": "36b42b8095bc19fb692a5b72fcdf57fd1cadb6ef74891ed03a94086bdd302d31"
+  },
+  {
+    "path": "website/golden_bridge.js",
+    "bytes": 14618,
+    "sha256": "3d813129d3c3eaca1a917f74c2cadc4cd9217d2285072761e8b9629816c5323b"
+  },
+  {
+    "path": "website/goldenbridge.html",
+    "bytes": 3386,
+    "sha256": "0dcfc4ec32a2eeadc62558d890f5cdfccd2940d772ddeaae61cf5e9ce0dc51fd"
+  },
+  {
+    "path": "website/gravityofsin.html",
+    "bytes": 3395,
+    "sha256": "ea6a553a2184edcc67b3836011c77e483af66e3579ecd9c9c238b849b19f9be2"
+  },
+  {
+    "path": "website/harmreturns.html",
+    "bytes": 3371,
+    "sha256": "cae20ba4f1c2f9d59272e3cfe7d3aff7627c177111f1ab7eabb12a6a7d3e909c"
+  },
+  {
+    "path": "website/hearingsuffering.html",
+    "bytes": 3408,
+    "sha256": "faa93a02473ecc8738f676f5d31377357319bccfa2afe3aa9b85b71f140774e4"
+  },
+  {
+    "path": "website/holdcentre.html",
+    "bytes": 3378,
+    "sha256": "b0ce88b648a90b970022731781d32f7bf475b954f5ab95d3ac9f4dfdc2ea4b0d"
+  },
+  {
+    "path": "website/hydrafear.html",
+    "bytes": 3388,
+    "sha256": "262a96ec5f68d641ff9cbcab4fcb216a25cc033955cb572fb5c57b6e6313b443"
+  },
+  {
+    "path": "website/icarussun.html",
+    "bytes": 3365,
+    "sha256": "59ccf48ed5854a32ef5095e4796344147fdfe51b2f1610f5290156e92d80bef5"
+  },
+  {
+    "path": "website/iching.html",
+    "bytes": 3384,
+    "sha256": "628b9de06163baf8faef80ea59505923e986adb9b54224cc2c8d8e9e0e0d1562"
+  },
+  {
+    "path": "website/iching.js",
+    "bytes": 6827,
+    "sha256": "4b86f6506d89e99d284d071d9284cde0a41dca0481bba7b34fced3758e87da5c"
+  },
+  {
     "path": "website/index.html",
-    "bytes": 3264,
-    "sha256": "18289f27a935d9449607374ca2ae0dd0d2f1071e443218d6920a7429a6e535bb"
+    "bytes": 3328,
+    "sha256": "01643e6dcc54567c42dde18fc2111390a7ef5c6b6db9df2ed2748d33370da18d"
+  },
+  {
+    "path": "website/inference_beacon.js",
+    "bytes": 40376,
+    "sha256": "cff9943fef86e9f45576244303ce6374f9ef50a420db3544efda4a87e90dcba1"
+  },
+  {
+    "path": "website/inference_sources.js",
+    "bytes": 3358,
+    "sha256": "67f1cfa34788276db7f996c6ca99fcaae7243feb776781e3fc90fe6c314c999f"
+  },
+  {
+    "path": "website/inheritedandchosen.html",
+    "bytes": 3397,
+    "sha256": "c77f76dbebd83953f982285d2780705ca498fa4b0c57c50c4e7d9d8797052063"
+  },
+  {
+    "path": "website/inheritedconscience.html",
+    "bytes": 3397,
+    "sha256": "f4338d68082c46e22f3edf4263e23d775168c9c613453dcf2b88618b3c462a1d"
+  },
+  {
+    "path": "website/intent_channel.js",
+    "bytes": 3263,
+    "sha256": "d9e26e2b898d07e1d7d699bcc0dae8e8f201fa38b5dd5b0f05c3469df1e8854e"
+  },
+  {
+    "path": "website/intentchannel.html",
+    "bytes": 3400,
+    "sha256": "e3c512525ef13c30b3ea4c7adb537cf670c9a37830bbb41f37faa2f86c50f34a"
+  },
+  {
+    "path": "website/internalark.html",
+    "bytes": 3379,
+    "sha256": "a7c386afb29a12637152ea4c32cde986d155b2b4e7437ae4440af4124604f383"
+  },
+  {
+    "path": "website/inwardappearance.html",
+    "bytes": 3401,
+    "sha256": "57788dffe14e7cc5a98303cefc8371f2263f11ae2fd7d247df3a1a7abb5d399b"
+  },
+  {
+    "path": "website/khaybarzaynab.html",
+    "bytes": 3399,
+    "sha256": "3e42a887c194d4d73a2e85c7bd15ae027d35a504542f20d927bbb762121c47c6"
+  },
+  {
+    "path": "website/kingdomcircle.html",
+    "bytes": 3414,
+    "sha256": "464ccceb051ecbfb4eee03a1d93f9dd2b3b24c57b19b25cd543499df46a7a9cd"
+  },
+  {
+    "path": "website/ladderfaith.html",
+    "bytes": 3413,
+    "sha256": "bc80126676a74f38b64eff3f3002cd363374e7b1cc1c59c17ff9c72bcff2bd46"
+  },
+  {
+    "path": "website/landbeforetime.html",
+    "bytes": 3402,
+    "sha256": "fa19638687808ba555cd56c3451d13e9669c1b14209632f62a633e8fa009fa68"
   },
   {
     "path": "website/lesson-catalogue-release-20261222.json",
@@ -16465,69 +18285,299 @@
     "sha256": "8e896acc4c1871ee3cc57ee1e9e99ffdc0df55da63b7c8aaa94a09aafe9db2fe"
   },
   {
-    "path": "website/website.js",
-    "bytes": 32413,
-    "sha256": "552a8f273cfba9005a06591749504348ca65c7386c15a4c1d04338c947ab92ce"
+    "path": "website/lesson-data.json",
+    "bytes": 2930691,
+    "sha256": "2a7e81c5893d35d46109031b2176c3424c440ee50daee664786cf5cc0b3441be"
   },
   {
-    "path": "assets/smallest_life_lesson.js",
-    "bytes": 9506,
-    "sha256": "719840d7b4a414c9edff184127b72064ff6b15118bfd23cbe10ba972ca514e5e"
+    "path": "website/lossgainladder.html",
+    "bytes": 3379,
+    "sha256": "6491dec75efff47eb1c790f41095912bf6a05f602285125427666d0cca0f900b"
   },
   {
-    "path": "website/assets/smallest_life_lesson.js",
-    "bytes": 9506,
-    "sha256": "719840d7b4a414c9edff184127b72064ff6b15118bfd23cbe10ba972ca514e5e"
+    "path": "website/loveforducky.html",
+    "bytes": 3380,
+    "sha256": "a1219ac6c9bffb6d039c4679bea5016671bb82d658c60cc9bb02d605d2286a8c"
   },
   {
-    "path": "assets/conscience_four_lessons.js",
-    "bytes": 17093,
-    "sha256": "4ea6b30c27acc7c998a3448350f64bf1f0a3fe7e4a3f3184f6ee92fe9b89382a"
+    "path": "website/lovewithconscience.html",
+    "bytes": 3401,
+    "sha256": "bd66e22d9b95c285f5c33a78b00efa1ca45715e5ca1de0704a17c698b564ac40"
   },
   {
-    "path": "website/assets/conscience_four_lessons.js",
-    "bytes": 17093,
-    "sha256": "4ea6b30c27acc7c998a3448350f64bf1f0a3fe7e4a3f3184f6ee92fe9b89382a"
+    "path": "website/lucyemergence.html",
+    "bytes": 3400,
+    "sha256": "ae88e3749aaf496e0c0527b7ae55b3b6b20e7e543fec162f5c90057617a67370"
   },
   {
-    "path": "website/inheritedconscience.html",
-    "bytes": 3333,
-    "sha256": "8110eb4089f7d6468e6558440769c68e0b22fc6b7cf557c7154fc1481cc536f9"
+    "path": "website/matter_spirit.js",
+    "bytes": 35658,
+    "sha256": "3de3b91d6c4916d4c6ad6bdcb540a8facf2cf8a19e735d1e8aadec3cd14f321d"
   },
   {
-    "path": "website/truthwithoutconquest.html",
-    "bytes": 3327,
-    "sha256": "6a619a31da9686c19b6e8f24a74a44ac73962db0df16aa1765e8b5b954816918"
+    "path": "website/matterantimatter.html",
+    "bytes": 3402,
+    "sha256": "919f64cc28c129a4da1599bd151b40edff091f05dd39589bf9bf9f868060539d"
+  },
+  {
+    "path": "website/matterspirit.html",
+    "bytes": 3400,
+    "sha256": "44038b29f4129ae08ebf46d292fabf4c5eadc8c6f332cdde2394905f8d35d1ba"
+  },
+  {
+    "path": "website/mindtree.html",
+    "bytes": 3376,
+    "sha256": "8d22165627a0df2bd3e5f82ab442bf48929524f6f8c8a792f05c2256f17daf27"
+  },
+  {
+    "path": "website/momentarypotential.html",
+    "bytes": 3394,
+    "sha256": "751a26ec8063f222b32c39d2e7ce7c30c1e1a6d0e05242d1fc88f0bff3306d02"
+  },
+  {
+    "path": "website/moteocean.html",
+    "bytes": 3366,
+    "sha256": "12b314739623deee8d8aea3755d71a90e34e94eae9468a0faacf595d422f77e9"
+  },
+  {
+    "path": "website/mothrelease.html",
+    "bytes": 3386,
+    "sha256": "841cb5609ab6504084bfc77a204a6888ccb8fc51808ed0416adeb88201e18d45"
+  },
+  {
+    "path": "website/mountainfaith-player.html",
+    "bytes": 467,
+    "sha256": "454037bf582de523528c01febc1ad245f2c4b2424ce00c0f4497022d08f60d82"
+  },
+  {
+    "path": "website/mountainfaith.html",
+    "bytes": 3372,
+    "sha256": "4b5786a662cc7c1ef6198f352268ca0b53e75f2cf8037af64cbf83f20761e790"
+  },
+  {
+    "path": "website/mustardseed.html",
+    "bytes": 3395,
+    "sha256": "fc5b8697840accf9bd3cdab7f7ed3d3469b3a06f354d3a29f20495c304ec4591"
+  },
+  {
+    "path": "website/mustardtrial.html",
+    "bytes": 3388,
+    "sha256": "69015a0409fa023ed931295a9d23cc5dbb2b4643474318c85cb646cdef0aa3f3"
+  },
+  {
+    "path": "website/mysticforest.html",
+    "bytes": 3393,
+    "sha256": "37b9c8010d996d3835b6dd4293be8b4e173aa9dfc376949848335d9350755a9b"
+  },
+  {
+    "path": "website/nde.html",
+    "bytes": 3397,
+    "sha256": "e4938f71ba4e24bd31d6fe64cadd5441bfa7d78da3bcf30ab8723d272268f84c"
+  },
+  {
+    "path": "website/neuralhub.html",
+    "bytes": 3384,
+    "sha256": "2df299e13619cb01ca30bf441db03905dbeba78a90e9d725daf5f84cd12627f1"
+  },
+  {
+    "path": "website/nigredonight.html",
+    "bytes": 3419,
+    "sha256": "ea05172a47f7175cf3ce2b1976669571e1f00db50b2581d53f27d4d0fda8b2c2"
+  },
+  {
+    "path": "website/oceanmercy.html",
+    "bytes": 3381,
+    "sha256": "5bc30317c2277a50bbc1e831d49a08359634e86accf9a95f53b40c08f16a1a22"
+  },
+  {
+    "path": "website/onemany.html",
+    "bytes": 3403,
+    "sha256": "0b85ec73338650d84a796f8f2409127d876a1ecda4aad7dc06deaece93627570"
   },
   {
     "path": "website/ordinarysanctuary.html",
-    "bytes": 3327,
-    "sha256": "842c3284d1ac98fd005f235fd6f03cfdaf4fa97e35317f9c9b045ea9611e5d7a"
+    "bytes": 3391,
+    "sha256": "8d1f5c4a76ff15554a465634ca461d397254e8e8133f6456d423ccd247344b30"
   },
   {
-    "path": "website/correctionreturns.html",
-    "bytes": 3329,
-    "sha256": "b8994c1364471c6350740e8609218a68cedaa88c81a91617e4337b4fcd281b29"
+    "path": "website/original_lessons.js",
+    "bytes": 3940,
+    "sha256": "a757f83f158c41e8751eae682e6dce7b52438eb317ec481e9e39648bb0edf693"
   },
   {
-    "path": "website/curriculum.html",
-    "bytes": 3334,
-    "sha256": "ae27d55b2e007346f42daf5d809d28df1dfebb752d29596b387c9d5c156d2e3f"
+    "path": "website/originals.html",
+    "bytes": 3386,
+    "sha256": "733e25e7e2a3df0c6a9923b684fd342f93812ef6e645ff267eab11697d3903a5"
   },
   {
-    "path": "assets/samael_account_lesson.js",
-    "bytes": 9345,
-    "sha256": "2e3cae55c838384e3d62f149cd05abc638d94a015980a5e46a55afe994cfdd48"
+    "path": "website/painfeeder.html",
+    "bytes": 3402,
+    "sha256": "0892327113be6f5607e4f33f25c461b2cfc7b3357812e787ea40c9042cc92950"
   },
   {
-    "path": "website/assets/samael_account_lesson.js",
-    "bytes": 9345,
-    "sha256": "2e3cae55c838384e3d62f149cd05abc638d94a015980a5e46a55afe994cfdd48"
+    "path": "website/painisgain.html",
+    "bytes": 3360,
+    "sha256": "c171f225bbc0da544ca850fec344536f5ea47db296d2e5905b590c03de66f6f4"
+  },
+  {
+    "path": "website/paradiselove.html",
+    "bytes": 3404,
+    "sha256": "f1d0ca514082d4c96c25e60cec527ef6612627f011d527efc9d2f5ce13cea383"
+  },
+  {
+    "path": "website/peacebeyondwords.html",
+    "bytes": 3404,
+    "sha256": "58fbd22d0e8afe562d34cef739d8a5af2d2637df0a9855721cb0eb6225e16ebe"
+  },
+  {
+    "path": "website/petswildkin.html",
+    "bytes": 3372,
+    "sha256": "f91c9ec687b0a3e5b966ee48b6fa098fdb428bfda7c7b29bde6c3c84d4a25e4f"
+  },
+  {
+    "path": "website/phonefield.html",
+    "bytes": 3395,
+    "sha256": "faacaf1d2474a7cee3072a397ea0b403c9c6ce74b027fe96d174145913b13774"
+  },
+  {
+    "path": "website/polytheism.html",
+    "bytes": 3397,
+    "sha256": "4d26f1cb91962d4ba78b1ab8eb64f18c528cc6e762d6a3c36bcfa371c2105745"
+  },
+  {
+    "path": "website/potentiallesson.html",
+    "bytes": 3420,
+    "sha256": "0ec2cfbee4ab30a6f5cec722caf7ffe1654f7ee610d9b1da4a4027775bcceb4b"
+  },
+  {
+    "path": "website/prayersislam.html",
+    "bytes": 3381,
+    "sha256": "115befe4d2aeaeb6a380b4072c903841fce8459d8fa7368d1863f2ffd8387f40"
+  },
+  {
+    "path": "website/primality.html",
+    "bytes": 3410,
+    "sha256": "54c9aabd7b9e56d15a1796abfb75a0e2d52b7945516719a8b36c444942f0a1ec"
+  },
+  {
+    "path": "website/problemsislam.html",
+    "bytes": 3388,
+    "sha256": "665882b21e137f9b5204d4a8db9922ec020e37223f438425417b036145649668"
+  },
+  {
+    "path": "website/protectivefear.html",
+    "bytes": 3397,
+    "sha256": "b3f25ed6ff893e1fd93d36f36740c43bc1a207354d01fbd3e22555d686b9abc2"
+  },
+  {
+    "path": "website/psychiatryrights.html",
+    "bytes": 3421,
+    "sha256": "36ab195018baa66ffd088d7a83c62d65d54539f607866d8df20db370c6548f2d"
+  },
+  {
+    "path": "website/public-engine.php",
+    "bytes": 3154,
+    "sha256": "8e4bc06900db60d65870029ebc5f3fc5408fde83fbaadfc2949e8c58dd2ab2c6"
+  },
+  {
+    "path": "website/randiseed.html",
+    "bytes": 3392,
+    "sha256": "2f29d4d64c74772395032ea2420d06c3df242b78952bfeabb3d19ee687f35050"
+  },
+  {
+    "path": "website/rhinoonemoment.html",
+    "bytes": 3389,
+    "sha256": "33ee3a88c82d0eaf60ff489ef29e8b026fb8f8dc70583525ff6c9f5e39dab36f"
+  },
+  {
+    "path": "website/ritualbokken.html",
+    "bytes": 3392,
+    "sha256": "c3323d4470016896ff340a69ac574871e27f372bcd5d9744a1362a8c92b87981"
+  },
+  {
+    "path": "website/robinscourt.html",
+    "bytes": 3402,
+    "sha256": "5a9b1640ad9b8760463c4f52d54d98bdab4672d4cdeaeabf2554f4821d4aa4cb"
+  },
+  {
+    "path": "website/roomtothrive.html",
+    "bytes": 3373,
+    "sha256": "74950f16375d3287d62442b9afa2529eca23c3828d1c58d4df14c516c57face5"
+  },
+  {
+    "path": "website/runinplace.html",
+    "bytes": 3404,
+    "sha256": "31837b1414ff02508832ba61bcd4f247a79e0baaea975bd995a472ce8c5784f2"
+  },
+  {
+    "path": "website/runinplace.js",
+    "bytes": 10315,
+    "sha256": "9d62925de38a774747eb924705012825feb1c90e0cbeb2bab84deec6a0ede224"
   },
   {
     "path": "website/samaelaccount.html",
-    "bytes": 3331,
-    "sha256": "b3f8691f783f88d9e2e50af668e69c74f9c8cbb4b35b380176af202fc74b3dde"
+    "bytes": 3395,
+    "sha256": "0714d06a63c430c270e684b7330cf0a2cc91b54866fc5b78bf417c3a769071c7"
+  },
+  {
+    "path": "website/serpentlesson.html",
+    "bytes": 3388,
+    "sha256": "e41df2bd93149df2956369d0cdd6d1bf6f5d0856ba8fe148ff5345686780c17f"
+  },
+  {
+    "path": "website/shamecleansing.html",
+    "bytes": 3401,
+    "sha256": "bf883c6b70ef8e074005b6eb5b46473ed0dad27f862e0b5576afe96475597599"
+  },
+  {
+    "path": "website/shamegenie.html",
+    "bytes": 3398,
+    "sha256": "727f3ba53e04e0b607c97fb4dd6bcef804d95a9962294d0e419f854078269b10"
+  },
+  {
+    "path": "website/sharedbeing.html",
+    "bytes": 3379,
+    "sha256": "662c616d2f37de39845de3bde13d36aefb30cac057b5d231d6abaafb78eccc88"
+  },
+  {
+    "path": "website/shepherdtools.html",
+    "bytes": 3386,
+    "sha256": "b34b65cda1b1a8c6e84273f2add09ac92b62113f1c2fc0cae36a8c4dcc98f8eb"
+  },
+  {
+    "path": "website/sinlesson.html",
+    "bytes": 3380,
+    "sha256": "04b78c6ddcb9d7ab8ac631caf70ba63da4af6062f3c79556ba327110d2ac0814"
+  },
+  {
+    "path": "website/smallestlife.html",
+    "bytes": 3403,
+    "sha256": "56853ef15a28801c1059218fa62734a17406773db95e6d9ff6c1b40add23179c"
+  },
+  {
+    "path": "website/souls.html",
+    "bytes": 3378,
+    "sha256": "3bc6868e5445e269530b7ea6bf12772563dfb7faee4c31b12a04f7cf48300217"
+  },
+  {
+    "path": "website/souls_over_digits.js",
+    "bytes": 12203,
+    "sha256": "56d063bcfbe6452265b864078107418719838d0d58e5b95540bfdcb1e9bcc140"
+  },
+  {
+    "path": "website/spiritualarc.html",
+    "bytes": 3407,
+    "sha256": "329859fa88ab5710c82a6ccafe2c0d8b5ab09289748aa2c4d0742ce4bd27b106"
+  },
+  {
+    "path": "website/springrelease.html",
+    "bytes": 3386,
+    "sha256": "e1e2698b3bf3d6ce6bcb4435ab44ca44d78610a7c814659329b80899ff877490"
+  },
+  {
+    "path": "website/stonesbread.html",
+    "bytes": 3386,
+    "sha256": "589ea29a6cb3afa55dc741d45e1c600daf97ec1cc7ab851a56466a9d4e0da1a3"
   },
   {
     "path": "website/style.css",
@@ -16535,803 +18585,163 @@
     "sha256": "92c821b117f5b776eda18e5ba3f7e36ed5b67e34e46e78fafa314f013d3614ad"
   },
   {
-    "path": "website/academy.html",
-    "bytes": 3314,
-    "sha256": "8ff2e9c2e8dc3a847d68f96c0eb82fd1dfd9feaef6fef306fb5555ac2eef6054"
-  },
-  {
-    "path": "website/achilles.html",
-    "bytes": 3320,
-    "sha256": "9a6bbc130e157dd0da9e778b293bb89d4998533789917d56dd66711751c7c9a1"
-  },
-  {
-    "path": "website/ambientstudy.html",
-    "bytes": 3345,
-    "sha256": "c4dc7feb45eb8001187c4d393e393c3b24513b77d9ea737f1ee65c3d9202490c"
-  },
-  {
-    "path": "website/angerforlove.html",
-    "bytes": 3312,
-    "sha256": "deccb8323e53c66ddd9d494e7ce257efe8b5badaa1d7ce05b9822e9f5d5aba96"
-  },
-  {
-    "path": "website/animalkinship.html",
-    "bytes": 3340,
-    "sha256": "9385a00bac464e0820c2bb27bbc39bd1bdd3caf3a943a58670ce4c96e6042118"
-  },
-  {
-    "path": "website/ark.html",
-    "bytes": 3322,
-    "sha256": "2df39167eee8e6262605c4d672da79464d4772d48f2a5b8e712cadd29bf60915"
-  },
-  {
-    "path": "website/atlasweight.html",
-    "bytes": 3318,
-    "sha256": "281636cc0f6ade967792c9f2f3f391f253e9f347e0de9aa9e6e3e9920d84a91c"
-  },
-  {
-    "path": "website/aughralesson.html",
-    "bytes": 3330,
-    "sha256": "e3c7151c46aeff9ce47b007e4ac24599168bcf7772db32d4d0f03625889cce32"
-  },
-  {
-    "path": "website/authormace.html",
-    "bytes": 3332,
-    "sha256": "b7a829917b5df1163cb64a08a6d1b2532596477a8307f37a3036a98d9a2ec195"
-  },
-  {
-    "path": "website/beginnerpath.html",
-    "bytes": 3322,
-    "sha256": "f332ebcefc2a0b6e8f86e1a4de23a0b1c0cc6b00d19ae5945fb9d6424038a28c"
-  },
-  {
-    "path": "website/beliefkarma.html",
-    "bytes": 3335,
-    "sha256": "89eefb8bf17c339f14c3dfbfb0242f267a84528f46d615718d724e3b1f943b05"
-  },
-  {
-    "path": "website/brahmacharya.html",
-    "bytes": 3320,
-    "sha256": "2ff68fe8571220e69882665c1775089695753ddee4c44affb88c387e7e7b72f7"
-  },
-  {
-    "path": "website/breadcycle.html",
-    "bytes": 3311,
-    "sha256": "3a5d37f691a7526a6cf3db4a1a675b0865cd18685cb61c885f22625afe6c3080"
-  },
-  {
-    "path": "website/breathcycle.html",
-    "bytes": 3333,
-    "sha256": "d5aa20eb383c7ef70bb7124547c06560daa6ddf66110b5886951bc6d842280c8"
-  },
-  {
-    "path": "website/care.html",
-    "bytes": 3309,
-    "sha256": "33ec57c1e49044649821ad2530c9de07e37ea955116c7af2249a5d0ef32a6b27"
-  },
-  {
-    "path": "website/cathistory.html",
-    "bytes": 3316,
-    "sha256": "82184d38c4f734dfaefd98e7460a0da288a875fab3a0629d357789e06825587a"
-  },
-  {
-    "path": "website/causal.html",
-    "bytes": 3317,
-    "sha256": "375523caafd869f859e3c03b0a37b226e04803ce9cb417b2cb308de8a008b126"
-  },
-  {
-    "path": "website/celestialladder.html",
-    "bytes": 3339,
-    "sha256": "a11b333967a9857c4c2b20bdecff5d5f9c0e7b4282ed131dec957239f02cbb55"
-  },
-  {
-    "path": "website/chaoswill.html",
-    "bytes": 3340,
-    "sha256": "75d9356b97e08213d6be898f1c8ac72cd977de9da4e92369ba0c71c1e2339dbb"
-  },
-  {
-    "path": "website/chnofaith.html",
-    "bytes": 3331,
-    "sha256": "e943a46aafa0652f4e9081770374bfe6aee4451d2ac651a669259310d27611c3"
-  },
-  {
-    "path": "website/christbuddha.html",
-    "bytes": 3324,
-    "sha256": "c726d92caf2b86a9763434f45f45a1c0ec80a0dc4eff03b1eac8e7ddf863c620"
-  },
-  {
-    "path": "website/creationbearsthewound.html",
-    "bytes": 3319,
-    "sha256": "bffb1478be702c0bcda68c1a18af8554efcf0e8ba41243044e79d464186aeec2"
-  },
-  {
-    "path": "website/demiurgerelease.html",
-    "bytes": 3335,
-    "sha256": "123dacc0705b623112439f157b81e438b9345539c35734fd378f8a8e64d16bfc"
-  },
-  {
-    "path": "website/demiurgeroot.html",
-    "bytes": 3331,
-    "sha256": "bbe38c2314af0dfb2177dda09a2b7d3a4d98b5070cfd4d0b3943ae3873fa287e"
-  },
-  {
-    "path": "website/dinosaurfaith.html",
-    "bytes": 3327,
-    "sha256": "8b346c156e7433c392c2162f0e190730217ca4122b6553f4c7bfada83d0753c1"
-  },
-  {
-    "path": "website/discipline.html",
-    "bytes": 3332,
-    "sha256": "b3565a33e4bb7ed6d551af09f215f2282c7452e572b0e899e47660ba0821656b"
-  },
-  {
-    "path": "website/djinnlesson.html",
-    "bytes": 3336,
-    "sha256": "ad56d1ad25c7b4b7c9376779b555828ebed08424a808eab81fdadfa8598c392c"
-  },
-  {
-    "path": "website/dogswolfwatch.html",
-    "bytes": 3319,
-    "sha256": "65228e48b0d14fc6289b37ccbf123841d1a72988889e998d8656f286dbd08c41"
-  },
-  {
-    "path": "website/dyingwish.html",
-    "bytes": 3329,
-    "sha256": "cbf84d27be79b1ba280ae318bd55980f05a77628b766d3f1373bf7c85388d6cd"
-  },
-  {
-    "path": "website/economymesh.html",
-    "bytes": 3341,
-    "sha256": "a2682cd1737bc9fe0a75897fcddcb2f8415de5f2d676f7cd06e3937a8674f6e5"
-  },
-  {
-    "path": "website/edentrial.html",
-    "bytes": 3325,
-    "sha256": "6c95cd8a24046be6a17f82860e7510f264dafd32ebdd7144027109407bf0f416"
-  },
-  {
-    "path": "website/elephantfriend.html",
-    "bytes": 3358,
-    "sha256": "99dea6e25c0dd1248c687c5d4241bb60f0220aeb5fb96f911b0ea776a60ddae4"
-  },
-  {
-    "path": "website/emergentmoment.html",
-    "bytes": 3320,
-    "sha256": "b77d0be6693d0fb7e6e328429ade9c48b84ef8653b9c28db7b2067df18c5c670"
-  },
-  {
-    "path": "website/empowerher.html",
-    "bytes": 3318,
-    "sha256": "cc0afb1b394dca7e1bf252df23f9d8e649b61aa4885bf5b713c811e223ce5634"
-  },
-  {
-    "path": "website/faithalchemy.html",
-    "bytes": 3338,
-    "sha256": "bf433e2ad369ad1cd6a29bddb47d90226dfd7406a3468ab813d35542ac41c8ff"
-  },
-  {
-    "path": "website/faithbyitsfruits.html",
-    "bytes": 3309,
-    "sha256": "9ea984bb1ebf2c6df2b723434ccd0526da22aaa503c1c88b17dbdda0ea43c134"
-  },
-  {
-    "path": "website/faithemanation.html",
-    "bytes": 3304,
-    "sha256": "7acb2315ade31cab4a6936508051a77e7fa9fb714504ca52471353a67aa1a32a"
-  },
-  {
-    "path": "website/faithlistening.html",
-    "bytes": 3320,
-    "sha256": "559ede0979c3ebf88c9c70910760a58c2e1587a7f118757c77b6d4066d7c9b5e"
-  },
-  {
-    "path": "website/faithpractice.html",
-    "bytes": 3329,
-    "sha256": "125709b6e709148e459459dda20ccfad747a5e6ae32e22e0b55e3f6e73cbba6e"
-  },
-  {
-    "path": "website/faithtransmutation.html",
-    "bytes": 3325,
-    "sha256": "0298d0880bbfee9d34f0cbcb872e85104970ed41a1f9d9beca800ce7efe3f67b"
-  },
-  {
-    "path": "website/faithworkshop.html",
-    "bytes": 3345,
-    "sha256": "9cd9c25545eac98ac01e736fe6206edb8f67c36a31076ded94184d40c7e30deb"
-  },
-  {
-    "path": "website/firmdialogue.html",
-    "bytes": 3315,
-    "sha256": "a67e39351ca8553cc27b7dd5777ccb00bebfa1709f0f5d18216bc693e565c7de"
-  },
-  {
-    "path": "website/flowerheart.html",
-    "bytes": 3312,
-    "sha256": "c4fadaa51d99ce90ef1d64137d8558ab6542a55237764ec144ca1803ec096483"
-  },
-  {
-    "path": "website/flowermonkey.html",
-    "bytes": 3336,
-    "sha256": "0ba00cb557f2129c694ac2b02f24aa18217cd9c304ce06eede755ae74ca8fb80"
-  },
-  {
-    "path": "website/fluxgrid.html",
-    "bytes": 3312,
-    "sha256": "d4310ce2e0ccf865a8a83ab1cec4d275b38418adf0d7cf835315defd1ecc3d63"
-  },
-  {
-    "path": "website/focusstudy.html",
-    "bytes": 3336,
-    "sha256": "c250dd39c1af96e0bd68c558e7db46c5453c77cc11a411137033875d65898caa"
-  },
-  {
-    "path": "website/fourvoices.html",
-    "bytes": 3332,
-    "sha256": "f9286683f8cb1f119bca3323d8345b4cb446ca9862dc292c5f1f2666cb16f557"
-  },
-  {
-    "path": "website/frescostudy.html",
-    "bytes": 3330,
-    "sha256": "38cb5c66ce725502a623037c4fac486caa9da7feb0bff4ee1a67e9a05ce0d031"
-  },
-  {
-    "path": "website/freudjung.html",
-    "bytes": 3316,
-    "sha256": "78488b4a9d16ebbcd7788aa2dca8840cbfaac053439d1cc51f514b78652eb4ab"
-  },
-  {
-    "path": "website/friendteacher.html",
-    "bytes": 3326,
-    "sha256": "8dcd176ed9c88b1cd2873e83a2086b81e5e03b66f575ea96268a0bfe1b621858"
-  },
-  {
-    "path": "website/frithinner.html",
-    "bytes": 3335,
-    "sha256": "2fc537c36b69d2d92abacc0aad9e82a823d954bd29911185e4ea10aa1babf051"
-  },
-  {
-    "path": "website/frithprologue.html",
-    "bytes": 3333,
-    "sha256": "720b5b0334b6af98a028eb163fe3ad7be2132c4dcb9464d5500d42a12fdad1d9"
-  },
-  {
-    "path": "website/fullerstudy.html",
-    "bytes": 3323,
-    "sha256": "2b455ad3f6d83a0bfb5b85d79b25f255217634a0754a178ac61dca7a93d4d7ba"
-  },
-  {
-    "path": "website/gloomdiscernment.html",
-    "bytes": 3327,
-    "sha256": "5d203a63cfe6132a3a4d88f6bdd1da9460eae6b3913a3535d184c56e70dddd36"
-  },
-  {
-    "path": "website/glossary.html",
-    "bytes": 3301,
-    "sha256": "63e18ebe6fbfd08addcb71cc39208faf8da5198e4ac50b1c97d438728052ce53"
-  },
-  {
-    "path": "website/gnosisempire.html",
-    "bytes": 3337,
-    "sha256": "be8ee3196ee59832fcb6879cc739828c69a08d74159e972bf2352a20d5d8cb76"
-  },
-  {
-    "path": "website/goldenbridge.html",
-    "bytes": 3322,
-    "sha256": "7d0629cbbe4316cd58fb3c2a7504627225d7fcdba7c8d5bd77521c8d7317db16"
-  },
-  {
-    "path": "website/gravityofsin.html",
-    "bytes": 3331,
-    "sha256": "8e1af491e769fc99cd49de2d11beb05ab23afdac6f4e60329b5c0b95da631b95"
-  },
-  {
-    "path": "website/harmreturns.html",
-    "bytes": 3307,
-    "sha256": "460ac63fd1c90b20de60943a43d5850ca1ba7421d6ae554c8e2874a8143c094b"
-  },
-  {
-    "path": "website/hearingsuffering.html",
-    "bytes": 3344,
-    "sha256": "aece718d451facf97abe95e05ea7149cf86f458f49da7b2555c91f43fb781f2f"
-  },
-  {
-    "path": "website/holdcentre.html",
-    "bytes": 3314,
-    "sha256": "76c52281d350e644280dc38d5762b8285292d8b99f1ef9f71d9f5600b450ff5c"
-  },
-  {
-    "path": "website/hydrafear.html",
-    "bytes": 3324,
-    "sha256": "245c339867102cc5d529299d45e6854a86c880cdde3c7e845e372b17ea9f4b4b"
-  },
-  {
-    "path": "website/icarussun.html",
-    "bytes": 3301,
-    "sha256": "227ab21bba6636629b370534da53772f472e4dd8dcfe095a06a7a332a9dba0be"
-  },
-  {
-    "path": "website/iching.html",
-    "bytes": 3320,
-    "sha256": "2142b43a2c4c7f9c8bedc9eb1e58083da2b12d8a861b79b5fe5a9f065c8adf44"
-  },
-  {
-    "path": "website/inheritedandchosen.html",
-    "bytes": 3333,
-    "sha256": "121db879fbf7ead0b30930310f867d86480675ebcc0fbe0032af6aed085019a1"
-  },
-  {
-    "path": "website/intentchannel.html",
-    "bytes": 3336,
-    "sha256": "52f623ab8f717769d8c69928c6f4d8a83c8d611accd59298388c9d0a43924316"
-  },
-  {
-    "path": "website/internalark.html",
-    "bytes": 3315,
-    "sha256": "8f3d5a9db83b6c3d88b78fc8ce82d4499d396a5b3a50cdb1af5c01845d70f024"
-  },
-  {
-    "path": "website/inwardappearance.html",
-    "bytes": 3337,
-    "sha256": "bed7ea9b8c4e7806c83f5fbc79a9cefee44891b7927cb3e8fc720133a954b2af"
-  },
-  {
-    "path": "website/khaybarzaynab.html",
-    "bytes": 3335,
-    "sha256": "34adf2f787828bfbbd580b043e0e6ae3cb46f949e01574f13fef886bb14989be"
-  },
-  {
-    "path": "website/ladderfaith.html",
-    "bytes": 3349,
-    "sha256": "105abda13f7b2b4706e4750779d0ac2387054cf4e6b0a70511614b48b969ad17"
-  },
-  {
-    "path": "website/landbeforetime.html",
-    "bytes": 3338,
-    "sha256": "a26af64055f043b615cb6616be38f962eb40ac161e55b0c9965d9e42170b6d26"
-  },
-  {
-    "path": "website/lossgainladder.html",
-    "bytes": 3315,
-    "sha256": "9951eaea8991cef3cc6d8f351f1299bf27afa071d6ff5c950b89c85306063738"
-  },
-  {
-    "path": "website/loveforducky.html",
-    "bytes": 3316,
-    "sha256": "a42c0d8792c76bf1772e43b5340ad79680acd745863f1cdbe664ab571370f6ae"
-  },
-  {
-    "path": "website/lovewithconscience.html",
-    "bytes": 3337,
-    "sha256": "b672dfc097108fe134a4540f66eaf00253f787b1853483310a4b6d8faf1b7988"
-  },
-  {
-    "path": "website/lucyemergence.html",
-    "bytes": 3336,
-    "sha256": "56838cd910ea2d3d66fb039fd6b0437de823857fec46cbd58019de207aeb7f92"
-  },
-  {
-    "path": "website/matterspirit.html",
-    "bytes": 3336,
-    "sha256": "a575c8d80afb178d0409c138db89f6894d99891a88228193a6d1c9ca9dde7ab3"
-  },
-  {
-    "path": "website/mindtree.html",
-    "bytes": 3312,
-    "sha256": "fbacab1ca14dc06632a34d0ba3a635a4740c59927d856ffe4c356f5c16410a4b"
-  },
-  {
-    "path": "website/momentarypotential.html",
-    "bytes": 3330,
-    "sha256": "94e5a774274469ded694141f5dc9c65d49707db8f59615194b4c310d70dcdeab"
-  },
-  {
-    "path": "website/moteocean.html",
-    "bytes": 3302,
-    "sha256": "f8499636c870311166bd446f90672f58a51fe63f06a7d959df4148b548a8a8c8"
-  },
-  {
-    "path": "website/mothrelease.html",
-    "bytes": 3322,
-    "sha256": "513c52449a37444f1df4f7ec350de0cea6b256f9b7cd8ae13ea646c65f6bbbb3"
-  },
-  {
-    "path": "website/mountainfaith.html",
-    "bytes": 3308,
-    "sha256": "913a9e384b6b68e9447cdc54d6587ba0c57f5b04e92e3f024df7038d59766442"
-  },
-  {
-    "path": "website/mustardseed.html",
-    "bytes": 3331,
-    "sha256": "f6843cbbaa3b260bd7d5daf0a2f7d22780a7d6a1d2026710783b2568e8cce3a1"
-  },
-  {
-    "path": "website/mustardtrial.html",
-    "bytes": 3324,
-    "sha256": "32dedaf8d11fd38867fee8eefbcaecf6773061b02eb30c2c7bdbe3d5dc75f8b4"
-  },
-  {
-    "path": "website/mysticforest.html",
-    "bytes": 3329,
-    "sha256": "2e371c2b574d94d541d14269b8cf481b7e888cbbbe0d5f4064569f6b832adbb9"
-  },
-  {
-    "path": "website/nde.html",
-    "bytes": 3333,
-    "sha256": "0dd8d5d8fbceabd5f7c4bc1468286ce7593f5d541d0474d5cda19b6110c36587"
-  },
-  {
-    "path": "website/neuralhub.html",
-    "bytes": 3320,
-    "sha256": "c62f79f29a93922d1d34e7a213a84d0fea5aa0db2dd70f5fbef1a303c452f9de"
-  },
-  {
-    "path": "website/oceanmercy.html",
-    "bytes": 3317,
-    "sha256": "ae7f463c618d1b059f643f7614fb37813d4b77c6cb0adbd400d4173c628bec3d"
-  },
-  {
-    "path": "website/onemany.html",
-    "bytes": 3339,
-    "sha256": "8337a4deb20d0ea8fa51db0c53d2216418baf0e2adce22ffd5c1e479b5ff218c"
-  },
-  {
-    "path": "website/originals.html",
-    "bytes": 3322,
-    "sha256": "f931146617496ab685a6e378457268fce6a3152b567dc5e04c4e5a593d74946e"
-  },
-  {
-    "path": "website/painfeeder.html",
-    "bytes": 3338,
-    "sha256": "e4cfcfa6df542d981346e8727266c9afb2bb89ca3d6c98b7c46b6ea383274d87"
-  },
-  {
-    "path": "website/painisgain.html",
-    "bytes": 3296,
-    "sha256": "2dc63160a518babb68a8c91481f2ac51c747bdd06e5a6a268f77f28a9644e680"
-  },
-  {
-    "path": "website/paradiselove.html",
-    "bytes": 3340,
-    "sha256": "83a75e48cc907ec383d1a43ccffa999fbc6a6ad41cbfc0edeca12e33dec6733b"
-  },
-  {
-    "path": "website/peacebeyondwords.html",
-    "bytes": 3340,
-    "sha256": "50134ec26388c696bb412ee9f253380a22fe423a31ee39b324b3b5f99c75f486"
-  },
-  {
-    "path": "website/petswildkin.html",
-    "bytes": 3308,
-    "sha256": "6661743392a55b36a180ba12db87f5a3796ceee0e22c3677a03af7f66f9c9d13"
-  },
-  {
-    "path": "website/phonefield.html",
-    "bytes": 3331,
-    "sha256": "6e75284b8d19716bac413673ab880e1d0e6e313196450507b87e18ee1a0ff03d"
-  },
-  {
-    "path": "website/polytheism.html",
-    "bytes": 3333,
-    "sha256": "208a3946326aa24ac6467dd054c34b2310b29bdee3360aa0e8a7b53e7c51cc76"
-  },
-  {
-    "path": "website/potentiallesson.html",
-    "bytes": 3356,
-    "sha256": "fdbb14a932ac69d3a9b4227329c2913fdaa9311f5310d22ebd73a9007e247efb"
-  },
-  {
-    "path": "website/prayersislam.html",
-    "bytes": 3317,
-    "sha256": "6ca6792a630cf409f12648a14db3d30832cd071b5cb680d4bc6bf4ed1b8a139a"
-  },
-  {
-    "path": "website/primality.html",
-    "bytes": 3346,
-    "sha256": "d91bb7c5640d567075d865c745ae5dc96e4439c09b1e8ed232ab3ecc21053d01"
-  },
-  {
-    "path": "website/problemsislam.html",
-    "bytes": 3324,
-    "sha256": "da12b771862affa50fd26c1865e100ece1ee266dd221e2a3d82839f0a5b9b69f"
-  },
-  {
-    "path": "website/protectivefear.html",
-    "bytes": 3333,
-    "sha256": "3832d997b9a9414dbe5823e9b7f20b6b3ccb968fdfaf0cc1fb76ff7b0acde7ec"
-  },
-  {
-    "path": "website/psychiatryrights.html",
-    "bytes": 3357,
-    "sha256": "01f6f876c64bd2c036acf8fae99442851758b6c6d4e5c684088ab605cb171aca"
-  },
-  {
-    "path": "website/randiseed.html",
-    "bytes": 3328,
-    "sha256": "5144d8782e084f3bff61c8459c1b62fa8912d3de707e90c05f31b312e889db53"
-  },
-  {
-    "path": "website/rhinoonemoment.html",
-    "bytes": 3325,
-    "sha256": "037cce53132dddaff87e82dfa983d7055000eccd7517086ace0ae35f0aced20e"
-  },
-  {
-    "path": "website/ritualbokken.html",
-    "bytes": 3328,
-    "sha256": "672da50214423e74a6361d0301b9e2f3a05a197ac5f891e875b5322e89e7234e"
-  },
-  {
-    "path": "website/robinscourt.html",
-    "bytes": 3338,
-    "sha256": "620409a550eb8f6953016fdfdfcebb9a81bc7dc580039b5c7d208ca84a06c811"
-  },
-  {
-    "path": "website/roomtothrive.html",
-    "bytes": 3309,
-    "sha256": "e47bea867c6143b5f4d94138a76831ae808e478abb452af46854c6be67611756"
-  },
-  {
-    "path": "website/runinplace.html",
-    "bytes": 3340,
-    "sha256": "2760f29c4988c2479675b79f226f7d7af38d9e7de9bac0a8870275bef8380733"
-  },
-  {
-    "path": "website/serpentlesson.html",
-    "bytes": 3324,
-    "sha256": "977ecfc79baebce283fa2ef7734dda2fd6be03bf5d2267889f49d00487dcea2e"
-  },
-  {
-    "path": "website/shamecleansing.html",
-    "bytes": 3337,
-    "sha256": "3212d3a07b7efe0615b343e479236915d26eaec085b22b8daf95a76a817bdda2"
-  },
-  {
-    "path": "website/shamegenie.html",
-    "bytes": 3334,
-    "sha256": "0c1d5c8d3a9a299d654c85c7a53e17906704bbc71b1e1bf864da49fc53707374"
-  },
-  {
-    "path": "website/sharedbeing.html",
-    "bytes": 3315,
-    "sha256": "10536cb39d60756be1baded54d1a014928e8cc3bc0fe4a5ebb5e7ae4c9cc10e0"
-  },
-  {
-    "path": "website/shepherdtools.html",
-    "bytes": 3322,
-    "sha256": "9ef6a7ab8f9f24c1632641cf8326f5afcbe2aa221a0daae3af65bd456af3e3f4"
-  },
-  {
-    "path": "website/sinlesson.html",
-    "bytes": 3316,
-    "sha256": "b22446acaed6633f30f9468e8d6de32b3bf5b26aa3df2a9d21f5c999c1bf894e"
-  },
-  {
-    "path": "website/souls.html",
-    "bytes": 3314,
-    "sha256": "37cbeaf9d7d33a075f86eb9e7b561ee8a873ecc53726215ea4f7512d5abf9b5c"
-  },
-  {
-    "path": "website/springrelease.html",
-    "bytes": 3322,
-    "sha256": "1c497eb9208ae03ea707136aa83f8f3395782b046964b68edbdec7b6dc05214d"
-  },
-  {
-    "path": "website/stonesbread.html",
-    "bytes": 3322,
-    "sha256": "532b026bbde166204c8da8d511581cd7d1343a648909b36d85c54201dd1dffff"
-  },
-  {
     "path": "website/swanlove.html",
-    "bytes": 3320,
-    "sha256": "06f90adee18f18c8853fcedf27a1c2c93342b1864d2b1f1a7b3b61d47f25bbf1"
+    "bytes": 3384,
+    "sha256": "5b047f370d1b71b09458800ba5d562d60158f4bea52c6047d6185c27850b2d4f"
   },
   {
     "path": "website/teslastudy.html",
-    "bytes": 3334,
-    "sha256": "f2bac6095e740154451e3d61f2192804def1b8a368414d00d4bc1f63dcd06b60"
+    "bytes": 3398,
+    "sha256": "7aa80a5b8f6763473dd9b464d9c0ffa20ae3e030aa1b59a3eeb32d1963c0f71a"
   },
   {
     "path": "website/thekey.html",
-    "bytes": 3287,
-    "sha256": "8b4a6d493207c250383811d9a7e2663255a50f8705c79e9990f9919e28793a9b"
+    "bytes": 3351,
+    "sha256": "9be83df21285f5a2ee6c9776014a28d6595feb4dc71b14f61bff52a873ea9432"
   },
   {
     "path": "website/theology.html",
-    "bytes": 3325,
-    "sha256": "8b1de6639374d717d9dd794af84e0e9b2b69ed0cc7bedf0369f4acf3f350f52b"
+    "bytes": 3389,
+    "sha256": "9c17a7be1f0fe076e65efbdb6acf22b8b8421d52f75eb88c3b0f3f0a4a6ea255"
+  },
+  {
+    "path": "website/theology.js",
+    "bytes": 4323,
+    "sha256": "5cef404f1cfa8c9193d61f3394f816bc5b532e0121ec1aa074c4f717c5eefdc5"
   },
   {
     "path": "website/tibetstudy.html",
-    "bytes": 3321,
-    "sha256": "5094b4a7cc0e15cfa557d30ff80142c9685c84eb3fef11695be67a9ed5b544af"
+    "bytes": 3385,
+    "sha256": "96fa75337ccfa998e877f30618c5a242520d805d60d80a84f4e4e75400a1565f"
   },
   {
     "path": "website/toruslesson.html",
-    "bytes": 3329,
-    "sha256": "3b83b96f2e9d313bee8641c2d69525f5c659b92bc00ccd9b17cfb270a485ebbe"
+    "bytes": 3393,
+    "sha256": "e517c906d1c4aca3e5ace419b065572d2ea9815cebfa062ec41d4dbe952ecdea"
+  },
+  {
+    "path": "website/truthwithoutconquest.html",
+    "bytes": 3391,
+    "sha256": "4e0c6b8a31cce4a7615ea85eb45230ac54c5abc626ecc71a5f712168c81d5591"
   },
   {
     "path": "website/truthwithoutcruelty.html",
-    "bytes": 3314,
-    "sha256": "d4cec7219db3d00d45ec6cc1da02a2eb5c21b01cc77e78e549b653e6229bb7ca"
+    "bytes": 3378,
+    "sha256": "bd3ba893c8917df8b626e6075ac0a9902e93214ba5429ed098776f5b122d68d5"
   },
   {
     "path": "website/unboughtconscience.html",
-    "bytes": 3328,
-    "sha256": "92a78e69e6bc438c653e0e41f0b3634b8ad6306b9190635c10e33e3f7efee2eb"
+    "bytes": 3392,
+    "sha256": "2568865ce0066661af5cf51a7f673bcd601880a978709b1b8bab70af2112c9da"
   },
   {
     "path": "website/urgentprotection.html",
-    "bytes": 3335,
-    "sha256": "bdd94fcad9814791b9b924c2d0fc7bf7623cbdc1584c5592ba949cdb6e5a6063"
+    "bytes": 3399,
+    "sha256": "9ace91f0e83d2c436b94616d3592f709d485986fae028bb50fe64a22b8110b65"
   },
   {
     "path": "website/userintent.html",
-    "bytes": 3321,
-    "sha256": "1f6246efb65e16f884e2b8db81b7346f28421f00fbfbc6b4916511aca329223c"
+    "bytes": 3385,
+    "sha256": "2bcabb83b1f5a298d9b3e497fadb053380ccad5a7ede09aebcb342dedee51476"
+  },
+  {
+    "path": "website/visitor-counter.php",
+    "bytes": 1514,
+    "sha256": "74f60f35fecffbe2f45e06a6b5ef5281a99f7ced880b53f3366f4672498bed67"
+  },
+  {
+    "path": "website/visual_atlas.css",
+    "bytes": 10983,
+    "sha256": "78244c86bde39555c29cd6c9792a5d136592a387d61f6c19fadefc7909bb3c45"
+  },
+  {
+    "path": "website/visual_atlas.js",
+    "bytes": 23408,
+    "sha256": "69a4dfd86a46e090379f584c7c4a3b2e7c3c3f6913a99cef94af8169472d4372"
+  },
+  {
+    "path": "website/watts_review.js",
+    "bytes": 2093,
+    "sha256": "562d19c92c3b8fb35259d98ca71144ee81ff91c3135e07f1219b3fc42f25650c"
+  },
+  {
+    "path": "website/watts_study.js",
+    "bytes": 6273,
+    "sha256": "791262243807746ead8d72646cc2af4857fd0b8a7383be788f59659cff05d2dd"
   },
   {
     "path": "website/wattsstudy.html",
-    "bytes": 3330,
-    "sha256": "5b033dc21f433e3babfdc2f086e48c4b3b7e90c00d7801a75140529d09e92869"
+    "bytes": 3394,
+    "sha256": "1db87c3a41242db149b986df397c2e40acf1c955fb976e4354483eadb854eaaf"
   },
   {
     "path": "website/wattsunity.html",
-    "bytes": 3327,
-    "sha256": "9f606c1b6ee8e31abe52927a02ae6b613b4d8a6d1c96b7879951021b0cf91e35"
+    "bytes": 3391,
+    "sha256": "8a1e2400882110fca32493dc159fc8a405a442fcbe70e27ba158cb529e05de51"
+  },
+  {
+    "path": "website/website-config.js",
+    "bytes": 65,
+    "sha256": "bff960b2ecd1207d5033fff4504b7ae82e2170ffcddee2a45a8579f21430ad6d"
+  },
+  {
+    "path": "website/website.css",
+    "bytes": 1302,
+    "sha256": "cab4bfbb49c35ff211f1f6d8c6bc8bf1408532dfb23f9bb7bb2c310a356f8267"
+  },
+  {
+    "path": "website/website.js",
+    "bytes": 33698,
+    "sha256": "41f0157ef0997a9712746fb7bd0e07dc2aa531340f7ee81d4b45068adbfd5f14"
   },
   {
     "path": "website/whereheavenbegins.html",
-    "bytes": 3324,
-    "sha256": "edb812f2f4c9a98e5585289fc447866c39834efcdf6f3a57d921ee343b788848"
+    "bytes": 3388,
+    "sha256": "582f426688d9fee83dea1c73b7661c17b121df72ff26d393e9f044346d6fde97"
   },
   {
     "path": "website/willgoodness.html",
-    "bytes": 3324,
-    "sha256": "e162e976a70d4ff4a77dc109d3520ed7f5e3dac6a7a4687c1820e4ff940fc88c"
+    "bytes": 3388,
+    "sha256": "02d318863e12f690ac4160ccd54b7668ffd6a63bc556953e5ff0bb3d718111c1"
   },
   {
     "path": "website/wolfmanfaith.html",
-    "bytes": 3333,
-    "sha256": "baf0f72884e38d93b6122b889dfb2eeca6a85d483ac2c5a0c5fcc902d5659fd8"
+    "bytes": 3397,
+    "sha256": "f9273c5255c502291aaef37d76f45d546dd02ce575455d17d9bf9da3bfe83f17"
+  },
+  {
+    "path": "website/wooden_cup.js",
+    "bytes": 200,
+    "sha256": "54b505ff288ceefc1cc0f4cd18ad8359e443b79c24dc48a49582ec52921c7fd9"
   },
   {
     "path": "website/woodencup.html",
-    "bytes": 3325,
-    "sha256": "ff4b49803c8bc22a68909cacc4e134232e0562624d7994c60521ed42cb9903f8"
+    "bytes": 3389,
+    "sha256": "9cc701f584f3e704c3b1c87d3501cf2bf858935fdec49494bac4a1db829f6d24"
   },
   {
     "path": "website/worksofwill.html",
-    "bytes": 3326,
-    "sha256": "2dcaef4b6d022a4638c1a4e516f40f862408cf28268be3d0728bf333917c0178"
+    "bytes": 3390,
+    "sha256": "dbe4babbc5baf6fe9e7c61cdf510f5f774d322f95affa2ecf2d4a88c8db76483"
+  },
+  {
+    "path": "website/x4_economy.js",
+    "bytes": 8213,
+    "sha256": "dd8fd4afa0c0edd28b60fa91a73f5448ba6d6358edae152d6e24de87bb2cd78a"
   },
   {
     "path": "website/zeitgeiststudy.html",
-    "bytes": 3335,
-    "sha256": "74a9efa8dbca97efda306b92810b562c45c85ed29ac2532af4bf2af4c22bec5a"
+    "bytes": 3399,
+    "sha256": "23c15aea291877d12564625147bf069db74d1119a98a06cc36b2a6a6782a9125"
   },
   {
     "path": "website/zhuan.html",
-    "bytes": 3313,
-    "sha256": "e04ad12db07c6e399f33f9ec8aefdb0b7bd54295ae7be16b9173f3ae1e5ce561"
+    "bytes": 3377,
+    "sha256": "32a28a979245a6e91d21040047b1585992b5820d66bc3dc8e57e8152d6d303e1"
   },
   {
-    "path": "assets/matter_antimatter_lesson.js",
-    "bytes": 10213,
-    "sha256": "656c5caa9842c521116b8c9ef44c0be2d544fd0e6f176e8ba3136e79342ba3b2"
-  },
-  {
-    "path": "website/assets/matter_antimatter_lesson.js",
-    "bytes": 10213,
-    "sha256": "656c5caa9842c521116b8c9ef44c0be2d544fd0e6f176e8ba3136e79342ba3b2"
-  },
-  {
-    "path": "website/matterantimatter.html",
-    "bytes": 3338,
-    "sha256": "8572c916e186903acf5cc92e14585caf16781cfd2d08d347348e6139b2358e64"
-  },
-  {
-    "path": "tools/build_desktop_launcher.py",
-    "bytes": 1520,
-    "sha256": "7cf97d34105349988849202458350c92d7d34b98af3c2b9e0128ff822db11b2d"
-  },
-  {
-    "path": "Start Neural App LAN.cmd",
-    "bytes": 619,
-    "sha256": "a9579ececd13f42683056528eff3f24c632b32c3814c2b018adb2e16bc090cf3"
-  },
-  {
-    "path": "DESKTOP_SCROLL_RECOVERY_2026-12-24.md",
-    "bytes": 2847,
-    "sha256": "4a43557c8002f98530d2c5d7f0cbd167114deff2903072669982dff96658ef7e"
-  },
-  {
-    "path": "assets/freud_jung_lesson.js",
-    "bytes": 15849,
-    "sha256": "ad200a79ad5ed60514d51e97fc9aff11ca04b3d0726dc8784612e6c703afecdd"
-  },
-  {
-    "path": "assets/inward_appearance_lesson.js",
-    "bytes": 5443,
-    "sha256": "76ace6876718c4ea620a2e659fac684cf5c4ad3d4494ff719cc2746b004b0cc4"
-  },
-  {
-    "path": "assets/shared_being_lesson.js",
-    "bytes": 5439,
-    "sha256": "a0743445ab0da89a583c5d20f97adbf001d27797afe93c986a9769a8cc56c231"
-  },
-  {
-    "path": "academy.js",
-    "bytes": 88142,
-    "sha256": "bfb3c3d9193410f6e48353935d6bb3b3d507142a029ba480a868aea79d3997f5"
-  },
-  {
-    "path": "website/academy.js",
-    "bytes": 88143,
-    "sha256": "897895260091646170d2581016ab05514ca6025df0b99f008b19203edf8d2111"
-  },
-  {
-    "path": "website/assets/ambient_field_study.js",
-    "bytes": 19269,
-    "sha256": "60dcceb02a901c658702fd523703267bbceed64330f8872c9c7ecf905f4feac3"
-  },
-  {
-    "path": "website/assets/freud_jung_lesson.js",
-    "bytes": 15849,
-    "sha256": "ad200a79ad5ed60514d51e97fc9aff11ca04b3d0726dc8784612e6c703afecdd"
-  },
-  {
-    "path": "website/assets/inward_appearance_lesson.js",
-    "bytes": 5443,
-    "sha256": "76ace6876718c4ea620a2e659fac684cf5c4ad3d4494ff719cc2746b004b0cc4"
-  },
-  {
-    "path": "website/assets/shared_being_lesson.js",
-    "bytes": 5439,
-    "sha256": "a0743445ab0da89a583c5d20f97adbf001d27797afe93c986a9769a8cc56c231"
-  },
-  {
-    "path": "assets/fresh_module.js",
-    "bytes": 1105,
-    "sha256": "5c106c2f1cdf51309f9f03c900abb73567ce5af4f05ce609ad2ab85a19a2d544"
-  },
-  {
-    "path": "assets/module_loader.js",
-    "bytes": 1346,
-    "sha256": "5e058b10ee62dd1dee73572f27fcb74c71ba3deceb1b7459f883e4f8aed54670"
-  },
-  {
-    "path": "assets/lesson_registry.js",
-    "bytes": 3458,
-    "sha256": "fabef98ec7f5d8f55a650c5e927ceb75a40f08fea658f57ae42ccd59d8539f1a"
-  },
-  {
-    "path": "app.js",
-    "bytes": 120906,
-    "sha256": "9277709936de4cbd3399fe094024dae55916edebb5464f3c14adc72edeef18a5"
-  },
-  {
-    "path": "index.html",
-    "bytes": 6717,
-    "sha256": "7a5f218d0a2a5b032ff337f2151b5e6f98f3418de965aa930e798ed3a43d38ba"
-  },
-  {
-    "path": "website/assets/fresh_module.js",
-    "bytes": 1105,
-    "sha256": "5c106c2f1cdf51309f9f03c900abb73567ce5af4f05ce609ad2ab85a19a2d544"
-  },
-  {
-    "path": "website/assets/module_loader.js",
-    "bytes": 1346,
-    "sha256": "5e058b10ee62dd1dee73572f27fcb74c71ba3deceb1b7459f883e4f8aed54670"
-  },
-  {
-    "path": "website/assets/lesson_registry.js",
-    "bytes": 3458,
-    "sha256": "fabef98ec7f5d8f55a650c5e927ceb75a40f08fea658f57ae42ccd59d8539f1a"
-  },
-  {
-    "path": "tools/test-lesson-freshness.mjs",
-    "bytes": 1858,
-    "sha256": "35326136aad62c7fc550599e58fbf265d951db72a0dcba183294ca9d222243b7"
+    "path": "website/zhuan_falun.js",
+    "bytes": 8959,
+    "sha256": "5f1f55d5f361beabbf2701e7b71e571845b47cc14ca66fc0722026a2f495b9cb"
   }
 ]

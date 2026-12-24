@@ -1,6 +1,6 @@
-export const CURRICULUM_REVISION='20261224-matter-antimatter';
+export const CURRICULUM_REVISION='20261224-guided-progress';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const stage=(id,title,why,goal,practice,question,routes)=>({id,title,why,goal,practice,question,routes:routes.split(' ')});
+const stage=(id,title,why,goal,practice,question,routes)=>({id,title,why,goal,practice,question,routes:routes.split(' ').filter(Boolean)});
 export const curriculumStages=[
  stage("ground","Begin with friendship, dignity and care","Start with the author’s purpose and the worth of every life before introducing difficult experiences or power.","Explain the shared ethical foundation.","Choose one small act of care.","Whose needs can I meet today?","beginnerpath glossary friendteacher authormace swanlove souls woodencup userintent care faithlistening"),
  stage("self","Belonging, the mustard seed and growth","Build belonging and hope before exploring challenge.","Connect the Flower Monkey, shared experience and growing faith.","Write an intention and one action expressing it.","How does growth affect how I treat another being?","flowermonkey flowerheart onemany sharedbeing mustardseed ladderfaith potentiallesson celestialladder thekey faithemanation empowerher landbeforetime loveforducky beliefkarma faithpractice wattsunity emergentmoment"),
@@ -180,32 +180,373 @@ hearingsuffering:["The author’s theological centre", "Hear carefully, then exa
  primality:['Habitats and movement','Deficiency and need','Life feeding into life','Prey and predator held in love'],
  chaoswill:['Light–0–Chaos and world sense map','Greek Chaos to Cosmos: measure, proportion and logos','Enemies That Are Your Friends','Horror stories: encounter, courage and faith','Protective fear, wise bravery and outward expression']
 };
-const css=`.gc{--gc-ink:#d8e8f0;--gc-muted:#b4c9d5;--gc-line:#8aa9bc45;max-width:1400px;margin:auto}.gc *{box-sizing:border-box}.gc-hero{padding:30px;border:1px solid var(--gc-line);border-radius:22px;background:linear-gradient(125deg,#102737,#2c4a5b);color:var(--gc-ink)}.gc-hero h2{font:clamp(28px,4vw,48px)/1.15 Georgia,serif;color:#f0f6f9!important;margin:12px 0}.gc-hero p{max-width:850px;color:#d0e0e9!important;line-height:1.75}.gc-kicker{letter-spacing:2px;font-size:11px}.gc-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.gc a{color:#a9d6f1}.gc-hero a,.gc-open{display:inline-block;padding:10px 15px;border:1px solid #9bbccd77;border-radius:10px;text-decoration:none;background:#263e4e}.gc progress{width:100%;height:9px;accent-color:#a4c9b7}.gc-map{width:100%;max-height:130px;display:block;margin-top:20px}.gc-map text{font:11px system-ui;fill:#d1e4ed}.gc-map .gc-flow{stroke-dasharray:5 9;animation:gcflow 18s linear infinite}.gc-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;margin-top:22px}.gc-rail{align-self:start;position:sticky;top:14px;max-height:80vh;overflow:auto;border:1px solid var(--gc-line);border-radius:16px;padding:10px}.gc-rail button{display:block;width:100%;text-align:left;padding:13px;margin:4px 0;border:1px solid transparent;background:transparent;white-space:normal}.gc-rail button[aria-current=true]{background:#284758;color:#eaf6ff;border-color:#84b4c9}.gc-rail small{display:block;opacity:.75;margin-top:5px}.gc-controls{display:grid;grid-template-columns:1fr 210px;gap:12px;margin:20px 0}.gc-controls input,.gc-controls select,.gc textarea{width:100%;padding:12px;border:1px solid var(--gc-line);border-radius:10px;font:inherit}.gc-stage{border:1px solid var(--gc-line);border-radius:18px;padding:25px;min-width:0}.gc-stage h3{font:29px/1.3 Georgia,serif}.gc p{line-height:1.8}.gc-reason{border-left:3px solid #86abbf;padding:0 16px}.gc-lessons{display:grid;gap:14px;margin:22px 0}.gc-lesson{padding:20px;border:1px solid var(--gc-line);border-radius:14px;background:linear-gradient(120deg,#7297ad10,transparent)}.gc-lesson h4{font-size:18px;margin:6px 0 10px}.gc-lesson label{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.gc-lesson input{width:18px;height:18px;accent-color:#99b9aa}.gc-meta{font-size:12px;color:var(--gc-muted)}.gc textarea{min-height:115px;resize:vertical}.gc-reflection{border-top:1px solid var(--gc-line);padding-top:18px}.gc-progress{font-variant-numeric:tabular-nums}.gc-status{font-size:12px;min-height:18px}.gc.focus .gc-rail{display:none}.gc.focus .gc-layout{grid-template-columns:1fr}.gc-stage:focus{outline:2px solid #8cbad0;outline-offset:4px}.gc.paused .gc-flow{animation-play-state:paused}.gc-empty{padding:24px;border:1px dashed var(--gc-line);border-radius:14px}@keyframes gcflow{to{stroke-dashoffset:-280}}@media(max-width:850px){.gc-layout{grid-template-columns:1fr}.gc-rail{position:static;max-height:240px}.gc-controls{grid-template-columns:1fr}.gc-stage{padding:18px}}@media(prefers-reduced-motion:reduce){.gc-flow{animation:none!important}}`;
+// Guided reading is shared across editions. Desktop tools can appear within a
+// stage without adding prerequisites or changing the reader's next lesson.
+const desktopStudies=new Set(['sphereintent','livingcircuit','scenario','karmic_welfare','unified']);
+export const guidedIds=[...new Set(curriculumStages
+ .slice(0,curriculumStages.findIndex(s=>s.id==='systems'))
+ .flatMap(s=>s.routes).filter(id=>!desktopStudies.has(id)))];
+const guided=new Set(guidedIds);
 const KEY='neural-guided-curriculum-v1';
-const railContrast=`.gc-rail button{color:#d7e7f0!important;background:transparent!important}.gc-rail button:hover,.gc-rail button:focus-visible{color:#f3faff!important;background:#355466!important}.gc-rail button[aria-current=true]{background:#284758!important;color:#f3faff!important}.gc-rail small{color:#c0d2dd!important;opacity:1}`;
+const memory=Symbol.for(KEY);
+const isRecord=value=>!!value && typeof value==='object' && !Array.isArray(value);
+const blank=()=>({done:{},notes:{},selected:'ground'});
+
+// Share the same state with the lesson footer even if the module is loaded at
+// two different release URLs. Never overwrite unreadable storage on mount.
+export function readProgress(){
+ if(globalThis[memory])return globalThis[memory];
+ try{
+  const raw=localStorage.getItem(KEY);
+  const data=raw===null?blank():JSON.parse(raw);
+  if(!isRecord(data)||!isRecord(data.done)||!isRecord(data.notes))throw Error();
+  return {data,temporary:false};
+ }catch{
+  return globalThis[memory]={data:blank(),temporary:true};
+ }
+}
+export function updateProgress(change){
+ const state=readProgress();
+ change(state.data);
+ if(!state.temporary){
+  try{localStorage.setItem(KEY,JSON.stringify(state.data));}
+  catch{state.temporary=true;globalThis[memory]=state;}
+ }
+ return state;
+}
+export function recordReview(id,checked,stageId){
+ return updateProgress(data=>{
+  data.done[id]=checked===true;
+  data.selected=stageId;
+ });
+}
+
+// Only add matching reviews and empty reflections. A backup from the other
+// edition can contain additional engine sections and different stage names.
+export function mergeProgress(data,file,stages){
+ if(file?.format!==KEY||!isRecord(file.done)||!isRecord(file.notes))throw Error();
+ const result={reviews:0,notes:0,conflicts:0};
+ for(const stage of stages){
+  for(const lesson of stage.lessons){
+   if(file.done[lesson.id]===true&&data.done[lesson.id]!==true){
+    data.done[lesson.id]=true;
+    result.reviews++;
+   }
+  }
+  const note=file.notes[stage.id];
+  if(typeof note!=='string'||!note.trim()||note===data.notes[stage.id])continue;
+  if(data.notes[stage.id]||note.length>12000){result.conflicts++;continue;}
+  data.notes[stage.id]=note;
+  result.notes++;
+ }
+ return result;
+}
+
+const css=`
+.gc{--gc-ink:#213e48;--gc-text:#384d51;--gc-line:#cec7b8;--gc-teal:#225753;max-width:1360px;margin:auto;color:var(--gc-ink);font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.gc *{box-sizing:border-box;min-width:0}
+.gc [hidden]{display:none!important}
+.gc p,.gc label,.gc li{color:var(--gc-text);font-size:inherit}
+.gc button,.gc .gc-open,.gc-hero a{display:inline-flex;align-items:center;justify-content:center;white-space:normal;min-height:42px;padding:9px 14px;font:600 14px/1.45 system-ui;border-radius:9px;text-decoration:none}
+.gc button{color:#193d43;border:1px solid #a8bab9;background:#f8faf7}
+.gc button:hover{background:#e6efea}
+.gc .gc-open{background:var(--gc-teal);color:#fff}
+.gc .gc-open:hover{background:#183e40}
+.gc button:focus-visible,.gc a:focus-visible,.gc textarea:focus-visible,.gc input:focus-visible,.gc select:focus-visible,.gc [tabindex="-1"]:focus-visible{outline:3px solid #b58638;outline-offset:3px}
+.gc .gc-hero{display:block;background:linear-gradient(120deg,#143543,#254d50) #183643;border-radius:20px;color:#f9f7ee;padding:clamp(18px,3.5vw,38px);margin:0}
+.gc .gc-hero h2{font:400 clamp(28px,3.5vw,45px)/1.15 Georgia,serif;color:#fffaf0;margin:6px 0 12px}
+.gc .gc-hero p{max-width:78ch;color:#e1edf0;margin:8px 0}
+.gc .gc-hero a{color:#f7fbff;border:1px solid #95adb1}
+.gc .gc-hero a:hover{background:#355968}
+.gc-kicker,.gc-meta{font:600 12px/1.5 system-ui;letter-spacing:.07em;color:#455f65}
+.gc-hero .gc-kicker{color:#efd596}
+.gc-actions,.gc-tools,.gc-pager{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.gc .gc-resume{background:#f5dda7;color:#233743;border-color:#e9ce91}
+.gc .gc-resume:hover{background:#fff0cb}
+.gc .gc-progress{font-weight:600;font-variant-numeric:tabular-nums}
+.gc progress{display:block;width:100%;height:12px;accent-color:#a7dcc0;margin:7px 0 10px}
+.gc-map{display:flex;gap:5px;list-style:none;padding:0;margin:0 0 12px}
+.gc-map li{flex:1;background:#729096;border-radius:10px;height:5px}
+.gc-map .reviewed{background:#b4e8c9}
+.gc-map .current{background:linear-gradient(105deg,#e1b963 20%,#fff1c8 50%,#e1b963 80%);background-size:220%;animation:gcflow 5s linear infinite}
+.gc.paused .current{animation-play-state:paused}
+@keyframes gcflow{to{background-position:220% 0}}
+.gc .gc-tools{gap:7px 14px;border-bottom:1px solid var(--gc-line);padding:0 0 12px;margin-top:12px}
+.gc .gc-tools button{min-height:36px;font-size:13px;padding:6px 10px}
+.gc .gc-status,.gc .gc-message{font-size:13px;color:#3d5359}
+.gc .gc-message:empty{display:none}
+.gc .gc-message{background:#ecf5ed;padding:12px}
+.gc .gc-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,25%) auto;gap:10px;align-items:end}
+.gc .gc-controls input,.gc .gc-controls select,.gc textarea{display:block;width:100%;padding:10px;border-radius:9px;font:400 16px/1.45 system-ui;background:#fffefb;color:#26454e}
+.gc .gc-controls label{font-weight:600;font-size:14px}
+.gc .gc-results{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:10px 0 0}
+.gc-layout{display:grid;grid-template-columns:clamp(215px,23%,290px) minmax(0,1fr);gap:20px;margin-top:16px}
+.gc .gc-rail{align-self:start;position:sticky;top:14px;max-height:80vh;overflow:auto;border-radius:16px;background:#153645;padding:9px;scrollbar-gutter:stable}
+.gc .gc-rail button{display:block;width:100%;text-align:left;padding:11px 13px;margin:4px 0;border:1px solid transparent;background:transparent;color:#e0edf3;font-size:14px;font-weight:400}
+.gc .gc-rail button[aria-current=true],.gc .gc-rail button:hover{background:#315664;color:#fff;border-color:#94b9c2}
+.gc .gc-rail button[aria-current=true]{border-left:4px solid #efcf90}
+.gc .gc-rail small{display:block;color:#c9e0df;margin-top:5px;font-size:12px}
+.gc-stage{border:1px solid var(--gc-line);border-radius:16px;padding:clamp(16px,2.5vw,28px);background:#fcfaf5}
+.gc-stage,.gc-lesson,.gc-lessons{scroll-margin-top:24px}
+.gc .gc-stage h3{font:400 clamp(24px,3vw,32px)/1.25 Georgia,serif;color:var(--gc-ink);margin:8px 0 16px}
+.gc .gc-stage h4{font:600 19px/1.35 system-ui;color:var(--gc-ink);margin:6px 0 10px}
+.gc .gc-reason{border-left:3px solid #96b7ab;padding:0 14px}
+.gc-lessons{display:grid;gap:14px;margin:18px 0}
+.gc-lesson{padding:clamp(14px,2vw,22px);border:1px solid var(--gc-line);border-radius:13px;background:#fff}
+.gc-lesson.reviewed{background:#f0f6ef;border-color:#a2bbaa}
+.gc .gc-lesson label{display:flex;gap:10px;align-items:center;margin-top:12px;cursor:pointer;line-height:1.5;min-height:40px}
+.gc .gc-lesson input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--gc-teal)}
+.gc textarea{min-height:115px;resize:vertical}
+.gc-reflection{border-top:1px solid var(--gc-line);padding-top:18px}
+.gc.focus .gc-rail{display:none}
+.gc.focus .gc-layout{grid-template-columns:1fr}
+.gc-empty{padding:18px;border:1px dashed var(--gc-line);border-radius:12px}
+@media(max-width:940px){.gc-layout{grid-template-columns:1fr}.gc .gc-rail{position:static;max-height:210px}}
+@media(max-width:660px){.gc .gc-controls{grid-template-columns:1fr 1fr}.gc .gc-controls label:first-child{grid-column:1/-1}.gc .gc-hero .gc-actions>*{width:100%}.gc .gc-stage{padding:14px}.gc .gc-lesson{padding:12px}.gc .gc-pager button{flex:1}}
+@media(prefers-reduced-motion:reduce){.gc-map .current{animation:none!important}.gc .gc-motion{display:none}}
+`;
 export function buildCurriculum(sections){
  const unique=new Map(sections.filter(x=>x.id!=='curriculum').map(x=>[x.id,x]));const seen=new Set();
  const stages=curriculumStages.map(s=>({...s,lessons:s.routes.filter(id=>unique.has(id)&&!seen.has(id)&&seen.add(id)).map(id=>({...unique.get(id),id}))})).filter(s=>s.lessons.length||s.id==='apply');
  const extra=[...unique.values()].filter(x=>!seen.has(x.id));if(extra.length)stages.splice(stages.length-1,0,{id:'further',title:'Optional engine study and further sections',why:'The spiritual path stands on its own. These additional sections include optional computational studies and newly added material; they are not prerequisites for faith or compassion.',goal:'Review newly available material in the context of the preceding stages.',practice:'Choose a new section and relate it to a stage already studied.',question:'Where does this belong in my learning?',lessons:extra});return stages;
 }
+const PAGE_SIZE=10;
+const normalise=text=>text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const pad=n=>String(n).padStart(2,'0');
+
 export function mountGuidedCurriculum(host,sections){
- const stages=buildCurriculum(sections),all=stages.flatMap(s=>s.lessons);let saved={done:{},notes:{},selected:stages[0].id};let available=true;
- try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&typeof raw==='object'){saved.done=raw.done&&typeof raw.done==='object'?raw.done:{};saved.notes=raw.notes&&typeof raw.notes==='object'?raw.notes:{};if(stages.some(s=>s.id===raw.selected))saved.selected=raw.selected;}}catch{available=false;}
- let query='',mode='all',paused=matchMedia('(prefers-reduced-motion: reduce)').matches,focused=false;
- const count=()=>all.filter(l=>saved.done[l.id]===true).length;
- const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved));available=true;}catch{available=false;}const status=host.querySelector('.gc-status');if(status)status.textContent=available?'Progress and reflections saved only in this browser on this device.':'Browser storage is unavailable. Your current progress is held for this visit; export it to keep a copy.';};
- const next=()=>stages.find(s=>s.lessons.some(l=>!saved.done[l.id]))||stages.at(-1);
- const matches=l=>(mode!=='remaining'||!saved.done[l.id])&&(!query||`${l.title} ${l.subtitle||''} ${l.id} ${(topicIndex[l.id]||[]).join(' ')}`.toLowerCase().includes(query));
- host.innerHTML=`<style>${css}</style><article class="gc"><header class="gc-hero"><span class="gc-kicker">ALL LESSONS · AN ORDERED PATH · OPTIONAL ENGINE STUDY</span><p class="gc-edition">Curriculum edition · ${e(CURRICULUM_REVISION)} · ${all.length} available lessons and studies</p><h2>From understanding<br>to a useful life.</h2><p>A recommended path through every lesson, followed by optional design and engine study: begin with dignity and compassion, develop faith and discernment, study the traditions, then apply learning through design, computation and responsible connection.</p><p>Move at your own pace. Each stage explains its place in the journey and gives you a task to carry into life. Progress records your own review of a lesson; it is not a measure of faith, moral worth or model training.</p><div class="gc-actions"><a href="#beginnerpath">New here? Eight-step beginner path →</a><a href="#glossary">Glossary →</a><button class="gc-resume">Continue my journey →</button><button class="gc-expand" aria-pressed="false">Expand reading panel</button><button class="gc-motion">${paused?'Resume':'Pause'} motion</button><button class="gc-export">Export my progress</button></div><div class="gc-progress" aria-live="polite"></div><progress aria-label="Curriculum lessons reviewed" max="${all.length}" value="${count()}"></progress><svg class="gc-map" viewBox="0 0 1100 100" role="img" aria-label="The learning journey from purpose and faith through discernment, study, life, design, computation and service"><path class="gc-flow" d="M40 35H1060" fill="none" stroke="#8db3c9" stroke-width="2"/>${['PURPOSE','FAITH','DISCERN','STUDY','PRACTICE','FIELD','LIFE','DESIGN','SYSTEMS','BITS','ENGINES','CONNECT','ADVANCED','SERVICE'].map((x,i)=>`<circle cx="${40+i*(1020/13)}" cy="35" r="${i===0?10:6}" fill="${i===13?'#b2cdb8':'#9bbdce'}"/><text x="${40+i*(1020/13)}" y="75" text-anchor="middle">${x}</text>`).join('')}</svg><div class="gc-status"></div></header><div class="gc-controls"><label>Find a lesson<input class="gc-search" type="search" placeholder="Search section titles or topics…"></label><label>Show<select class="gc-filter"><option value="all">All lessons</option><option value="remaining">Not yet reviewed</option></select></label></div><div class="gc-layout"><nav class="gc-rail" aria-label="Curriculum stages"></nav><section class="gc-stage" tabindex="-1" aria-label="Expanded curriculum stage"></section></div></article>`;
- const extraStyle=document.createElement('style');extraStyle.textContent=railContrast;host.prepend(extraStyle);
- const root=host.querySelector('.gc'),rail=host.querySelector('.gc-rail'),detail=host.querySelector('.gc-stage');
- function progress(){host.querySelector('.gc-progress').textContent=`${count()} / ${all.length} lessons reviewed · ${stages.length} stages · lessons and optional studies`;host.querySelector('progress').value=count();}
- function paintRail(){rail.innerHTML=stages.map((s,i)=>{const n=s.lessons.filter(l=>saved.done[l.id]).length;return `<button data-stage="${s.id}" aria-current="${s.id===saved.selected}"><strong>${String(i+1).padStart(2,'0')} · ${e(s.title)}</strong><small>${s.lessons.length?`${n} / ${s.lessons.length} reviewed`:'Final project'}${query||mode!=='all'?` · ${s.lessons.filter(matches).length} matching`:''}</small></button>`;}).join('');}
- function paintDetail(){const s=stages.find(x=>x.id===saved.selected)||stages[0],index=stages.indexOf(s),lessons=s.lessons.filter(matches);detail.innerHTML=`<span class="gc-kicker">STAGE ${String(index+1).padStart(2,'0')} / ${stages.length}</span><h3>${e(s.title)}</h3><p class="gc-reason"><strong>Why this comes here</strong><br>${e(s.why)}</p><p><strong>By the end</strong><br>${e(s.goal)}</p><div class="gc-lessons">${lessons.length?lessons.map(l=>{const p=prompts[l.id]||[l.subtitle||'Read the central teaching and identify the voice or source behind it.',`${s.practice} Afterwards ask: ${s.question}`];return `<article class="gc-lesson"><span class="gc-meta">LESSON ${String(all.indexOf(l)+1).padStart(2,'0')} · ${saved.done[l.id]?'REVIEWED':'READY TO EXPLORE'}</span><h4>${e(l.title)}</h4><p>${e(p[0])}</p>${topicIndex[l.id]?`<div class="gc-topics"><strong>Included studies</strong><ul>${topicIndex[l.id].map(t=>`<li>${e(t)}</li>`).join('')}</ul></div>`:''}<p><strong>Try / reflect</strong><br>${e(p[1])}</p><a class="gc-open" href="#${e(l.id)}">Open lesson →</a><label><input type="checkbox" data-done="${e(l.id)}" ${saved.done[l.id]?'checked':''}> I have explored and reflected on this lesson</label></article>`;}).join(''):s.lessons.length?'<p class="gc-empty">No lessons in this stage match the current search or progress filter. Choose another stage or change the filter.</p>':'<p class="gc-empty">This final stage is your own contribution. Use the project brief below and revisit the relevant sections as needed.</p>'}</div><div class="gc-reflection"><h4>Put it into practice</h4><p>${e(s.practice)}</p><h4>Pause and reflect</h4><p>${e(s.question)}</p><label>My stage reflection<textarea class="gc-notes" maxlength="12000" placeholder="Keep a short reflection, comparison or next action…">${e(typeof saved.notes[s.id]==='string'?saved.notes[s.id]:'')}</textarea></label><div class="gc-actions">${index?`<button data-stage="${stages[index-1].id}">← Previous stage</button>`:''}${index<stages.length-1?`<button data-stage="${stages[index+1].id}">Next stage →</button>`:'<a href="#souls">Return to the purpose →</a>'}</div></div>`;}
- function select(id){saved.selected=id;store();paintRail();paintDetail();detail.focus({preventScroll:true});detail.scrollIntoView({behavior:'auto',block:'start'});}
- function search(){const first=stages.find(s=>s.lessons.some(matches));if(first&&!stages.find(s=>s.id===saved.selected).lessons.some(matches))saved.selected=first.id;paintRail();paintDetail();store();}
- root.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.stage)select(b.dataset.stage);else if(b.classList.contains('gc-resume'))select(next().id);else if(b.classList.contains('gc-expand')){focused=!focused;root.classList.toggle('focus',focused);b.setAttribute('aria-pressed',String(focused));b.textContent=focused?'Restore stage list':'Expand reading panel';}else if(b.classList.contains('gc-motion')){paused=!paused;motion();}else if(b.classList.contains('gc-export')){const blob=new Blob([JSON.stringify({format:KEY,exported:new Date().toISOString(),...saved},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='neural-curriculum-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}});
- root.addEventListener('change',ev=>{if(ev.target.matches('[data-done]')){saved.done[ev.target.dataset.done]=ev.target.checked;const meta=ev.target.closest('.gc-lesson').querySelector('.gc-meta');meta.textContent=meta.textContent.replace(/READY TO EXPLORE|REVIEWED/,ev.target.checked?'REVIEWED':'READY TO EXPLORE');store();progress();paintRail();if(mode==='remaining')paintDetail();}else if(ev.target.matches('.gc-filter')){mode=ev.target.value;search();}});
- root.addEventListener('input',ev=>{if(ev.target.matches('.gc-notes')){saved.notes[saved.selected]=ev.target.value;store();}else if(ev.target.matches('.gc-search')){query=ev.target.value.toLowerCase().trim();search();}});
- const motion=()=>{root.classList.toggle('paused',paused||document.hidden);host.querySelector('.gc-motion').textContent=paused?'Resume motion':'Pause motion';};document.addEventListener('visibilitychange',motion);motion();progress();paintRail();paintDetail();store();return ()=>document.removeEventListener('visibilitychange',motion);
+ const stages=buildCurriculum(sections);
+ const all=stages.flatMap(stage=>stage.lessons);
+ const lessons=all.filter(l=>guided.has(l.id)),studies=all.filter(l=>!guided.has(l.id));
+ const numbers=new Map([lessons,studies].flatMap(list=>list.map((l,i)=>[l.id,i+1])));
+ const index=new Map(all.map(l=>[l.id,normalise([l.id,l.title,l.subtitle,...(prompts[l.id]||[]),...(topicIndex[l.id]||[])].join(' '))]));
+ let state=readProgress();
+ const current=()=>stages.find(s=>s.id===selected)||stages[0];
+ let selected=state.data.selected,page=0,terms=[],mode='all';
+ let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reviewed=l=>state.data.done[l.id]===true;
+ const matches=l=>(mode==='all'||reviewed(l)===(mode==='reviewed'))&&terms.every(word=>index.get(l.id).includes(word));
+ const filtered=()=>mode!=='all'||terms.length>0;
+ const next=list=>list.find(l=>!reviewed(l));
+ const has=id=>numbers.has(id);
+ host.innerHTML=`<style>${css}</style>
+  <article class="gc">
+   <header class="gc-hero">
+    <span class="gc-kicker">GUIDED CURRICULUM · ${stages.length} STAGES</span>
+    <h2>From understanding to a useful life.</h2>
+    <p>Start with friendship and care. Read at your own pace, try one practice and mark a lesson when you’ve reflected on it. Your checkmarks are a reading record. They carry no grade or judgement of faith.</p>
+    <div class="gc-actions">
+     <button class="gc-resume"></button>
+     ${has('beginnerpath')?'<a href="#beginnerpath">Eight-step beginner path →</a>':''}
+     ${has('glossary')?'<a href="#glossary">Glossary →</a>':''}
+    </div>
+    <div class="gc-progress" aria-live="polite"></div>
+    <progress aria-label="Guided lessons reviewed" max="${lessons.length||1}" value="0"></progress>
+    <ol class="gc-map" aria-hidden="true"></ol>
+    <div class="gc-edition">${all.length} lessons and studies · Design and engine studies are optional.</div>
+   </header>
+   <div class="gc-tools">
+    <button class="gc-expand" aria-pressed="false">Expand reading panel</button>
+    <button class="gc-motion"></button>
+    <button class="gc-export">Export my progress</button>
+    <button class="gc-import" aria-describedby="gc-storage">Import progress</button>
+    <input class="gc-file" type="file" accept=".json,application/json" hidden>
+    <div id="gc-storage" class="gc-status"></div>
+   </div>
+   <div class="gc-message" role="status"></div>
+   <div class="gc-controls">
+    <label>Find a lesson<input class="gc-search" type="search" placeholder="Search titles, topics and practices…"></label>
+    <label>Show<select class="gc-filter"><option value="all">All lessons</option><option value="remaining">Not yet reviewed</option><option value="reviewed">Reviewed</option></select></label>
+    <button class="gc-clear">Clear filters</button>
+   </div>
+   <div class="gc-results" role="status"></div>
+   <div class="gc-layout">
+    <nav class="gc-rail" aria-label="Curriculum stages"></nav>
+    <section class="gc-stage" tabindex="-1" aria-label="Expanded curriculum stage"></section>
+   </div>
+  </article>`;
+ const root=host.querySelector('.gc');
+ const el=selector=>root.querySelector(selector);
+ const rail=el('.gc-rail'),detail=el('.gc-stage');
+ function updateStatus(){
+  const help=state.temporary?'Changes last only in this tab. Export before leaving.':'Progress and reflections stay in this browser.';
+  el('.gc-status').textContent=help+' Exports include reflections. Imports add reviews and fill empty reflections only.';
+ }
+ function save(change){
+  const wasTemporary=state.temporary;
+  state=updateProgress(change);
+  if(wasTemporary!==state.temporary)updateStatus();
+ }
+ function progress(){
+  const n=lessons.filter(reviewed).length;
+  const optional=studies.length?` · ${studies.filter(reviewed).length} / ${studies.length} optional studies`:'';
+  el('.gc-progress').textContent=`${n} / ${lessons.length} guided lessons reviewed${optional}`;
+  el('progress').value=n;
+  const target=next(lessons);
+  el('.gc-resume').textContent=target?`${n?'Continue':'Begin'} · ${target.title.replace(/^✦\s*(?:BEGIN HERE\s*·\s*)?/i,'')} →`:'Open the final project →';
+ }
+ function nav(){
+  let total=0,groups=0;
+  rail.innerHTML=stages.map((s,i)=>{
+   const count=s.lessons.filter(reviewed).length,found=s.lessons.filter(matches).length;
+   total+=found;
+   if(found)groups++;
+   const caption=s.lessons.length?`${count} / ${s.lessons.length} reviewed${filtered()?' · '+found+' matching':''}`:'Final project';
+   return `<button data-stage="${s.id}" aria-current="${current()===s}"><strong>${pad(i+1)} · ${e(s.title)}</strong><small>${caption}</small></button>`;
+  }).join('');
+  const active=rail.querySelector('[aria-current=true]');
+  if(active.offsetTop<rail.scrollTop||active.offsetTop+active.offsetHeight>rail.scrollTop+rail.clientHeight){
+   rail.scrollTop=active.offsetTop-rail.clientHeight/2;
+  }
+  el('.gc-map').innerHTML=stages.map(s=>`<li class="${s===current()?'current':s.lessons.length&&s.lessons.every(reviewed)?'reviewed':''}"></li>`).join('');
+  el('.gc-results').textContent=filtered()?`${total} matching ${total===1?'entry':'entries'} across ${groups} ${groups===1?'stage':'stages'}`:'';
+ }
+ function lessonCard(l,s){
+  const [intro,exercise]=prompts[l.id]||[l.subtitle||'Identify the main teaching and its source.',s.practice];
+  const kind=guided.has(l.id)?'LESSON':'OPTIONAL STUDY';
+  return `<article class="gc-lesson${reviewed(l)?' reviewed':''}" tabindex="-1" data-lesson="${e(l.id)}" aria-label="${e(l.title)}">
+   <span class="gc-meta">${kind} ${pad(numbers.get(l.id))} · ${reviewed(l)?'REVIEWED':'READY TO EXPLORE'}</span>
+   <h4>${e(l.title)}</h4>
+   <p>${e(intro)}</p>
+   ${topicIndex[l.id]?`<div class="gc-topics"><strong>Included studies</strong><ul>${topicIndex[l.id].map(t=>`<li>${e(t)}</li>`).join('')}</ul></div>`:''}
+   <p><strong>Try or reflect</strong><br>${e(exercise)}</p>
+   <a class="gc-open" href="#${e(l.id)}" aria-label="Open lesson · ${e(l.title)}">Open lesson →</a>
+   <label><input type="checkbox" data-done="${e(l.id)}" ${reviewed(l)?'checked':''}> I have explored and reflected on this lesson</label>
+  </article>`;
+ }
+ function paintDetail(){
+  const s=current(),i=stages.indexOf(s),list=s.lessons.filter(matches);
+  const note=state.data.notes[s.id];
+  page=Math.min(Math.max(page,0),Math.max(0,Math.ceil(list.length/PAGE_SIZE)-1));
+  const start=page*PAGE_SIZE;
+  const paging=list.length>PAGE_SIZE?`<div class="gc-pager">
+    ${page>0?'<button data-page="-1">← Previous lessons</button>':''}
+    <span>${start+1}–${Math.min(start+PAGE_SIZE,list.length)} of ${list.length}</span>
+    ${start+PAGE_SIZE<list.length?'<button data-page="1">More lessons →</button>':''}
+   </div>`:'';
+  const neighbours=filtered()?stages.filter(stage=>stage===s||stage.lessons.some(matches)):stages;
+  const n=neighbours.indexOf(s),back=neighbours[n-1],ahead=neighbours[n+1];
+  const link=(stage,caption)=>stage?`<button data-stage="${stage.id}">${caption}</button>`:'';
+  const pending=next(s.lessons);
+  detail.innerHTML=`<span class="gc-kicker">STAGE ${pad(i+1)} / ${stages.length}</span>
+   <h3>${e(s.title)}</h3>
+   <p class="gc-reason"><strong>Why this comes here</strong><br>${e(s.why)}</p>
+   <p><strong>By the end</strong><br>${e(s.goal)}</p>
+   ${pending&&!filtered()&&pending!==list[start]?`<button data-jump="${e(pending.id)}">Next in this stage · ${e(pending.title)} →</button>`:''}
+   ${paging}
+   <div class="gc-lessons">
+    ${list.length?list.slice(start,start+PAGE_SIZE).map(l=>lessonCard(l,s)).join(''):
+     s.lessons.length?'<div class="gc-empty">No matches in this stage. <button class="gc-clear">Clear filters</button></div>':
+     '<p class="gc-empty">Use the project brief below and revisit the sections you need.</p>'}
+   </div>
+   ${paging}
+   <div class="gc-reflection">
+    <h4>Put it into practice</h4><p>${e(s.practice)}</p>
+    <h4>Pause and reflect</h4><p>${e(s.question)}</p>
+    <label>My stage reflection<textarea class="gc-notes" maxlength="12000" placeholder="Keep a short reflection, comparison or next action…">${e(typeof note==='string'?note:'')}</textarea></label>
+    <div class="gc-actions">
+     ${link(back,filtered()?'← Previous matching stage':'← Previous stage')}
+     ${link(ahead,filtered()?'Next matching stage →':'Next stage →')}
+     ${!ahead&&filtered()?'<button class="gc-clear">Show full curriculum</button>':''}
+     ${s.id==='apply'&&has('souls')?'<a href="#souls">Return to the purpose →</a>':''}
+    </div>
+   </div>`;
+ }
+ function focusOn(node){
+  node.focus({preventScroll:true});
+  node.scrollIntoView({behavior:'auto',block:'start'});
+ }
+ function select(id,offset=0,target=null){
+  selected=id;
+  page=offset;
+  save(data=>{data.selected=id;});
+  nav();paintDetail();
+  const card=target&&[...detail.querySelectorAll('.gc-lesson')].find(c=>c.dataset.lesson===target);
+  focusOn(card||detail);
+ }
+ function reset(){
+  el('.gc-search').value='';el('.gc-filter').value=mode='all';terms=[];
+ }
+ function resume(target){
+  reset();
+  if(!target){select('apply');return;}
+  const s=stages.find(s=>s.lessons.includes(target));
+  select(s.id,Math.floor(s.lessons.indexOf(target)/PAGE_SIZE),target.id);
+ }
+ function search(){
+  terms=normalise(el('.gc-search').value).split(' ').filter(Boolean);
+  mode=el('.gc-filter').value;
+  if(!filtered())selected=state.data.selected;
+  else if(!current().lessons.some(matches))selected=stages.find(s=>s.lessons.some(matches))?.id||current().id;
+  page=0;
+  nav();paintDetail();
+ }
+ function download(){
+  const file={...state.data,format:KEY,exported:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='neural-curriculum-progress.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ async function restore(file){
+  if(!file)return;
+  const message=el('.gc-message');
+  try{
+   if(file.size>2*1024*1024)throw Error();
+   const imported=JSON.parse(await file.text());
+   if(!root.isConnected)return;
+   let added;
+   save(data=>{added=mergeProgress(data,imported,stages);});
+   progress();nav();paintDetail();
+   message.textContent=`Imported ${added.reviews} reviews and ${added.notes} reflections.${added.conflicts?' Skipped '+added.conflicts+' conflicting or oversized reflections.':''}`;
+  }catch{
+   message.textContent='Choose a curriculum progress JSON export up to 2 MB. No changes made.';
+  }
+ }
+ function motion(){
+  root.classList.toggle('paused',paused||document.hidden);
+  el('.gc-motion').textContent=paused?'Resume motion':'Pause motion';
+ }
+ root.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');
+  if(!b)return;
+  if(b.dataset.stage)select(b.dataset.stage);
+  else if(b.dataset.page)select(current().id,page+Number(b.dataset.page));
+  else if(b.dataset.jump)resume(all.find(l=>l.id===b.dataset.jump));
+  else if(b.matches('.gc-resume'))resume(next(lessons));
+  else if(b.matches('.gc-clear')){reset();search();el('.gc-search').focus();}
+  else if(b.matches('.gc-expand')){
+   const expanded=root.classList.toggle('focus');
+   b.setAttribute('aria-pressed',String(expanded));
+   b.textContent=expanded?'Restore stage list':'Expand reading panel';
+  }else if(b.matches('.gc-motion')){paused=!paused;motion();}
+  else if(b.matches('.gc-export'))download();
+  else if(b.matches('.gc-import'))el('.gc-file').click();
+ });
+ root.addEventListener('change',ev=>{
+  const field=ev.target;
+  if(field.matches('[data-done]')){
+   const s=current(),id=field.dataset.done;
+   const list=[...detail.querySelectorAll('[data-done]')],pos=list.indexOf(field);
+   save(data=>{data.done[id]=field.checked;data.selected=s.id;});
+   progress();
+   if(mode!=='all'&&!s.lessons.some(matches)){
+    const i=stages.indexOf(s);
+    const target=[...stages.slice(i+1),...stages.slice(0,i)].find(stage=>stage.lessons.some(matches));
+    if(target){select(target.id);return;}
+   }
+   nav();paintDetail();
+   const boxes=detail.querySelectorAll('[data-done]');
+   (boxes[Math.min(pos,boxes.length-1)]||detail).focus({preventScroll:mode==='all'});
+  }else if(field.matches('.gc-filter'))search();
+  else if(field.matches('.gc-file')){restore(field.files[0]);field.value='';}
+ });
+ root.addEventListener('input',ev=>{
+  if(ev.target.matches('.gc-notes')){
+   save(data=>{data.notes[current().id]=ev.target.value;data.selected=current().id;});
+  }else if(ev.target.matches('.gc-search'))search();
+ });
+ document.addEventListener('visibilitychange',motion);
+ motion();progress();updateStatus();nav();paintDetail();
+ return ()=>document.removeEventListener('visibilitychange',motion);
 }
