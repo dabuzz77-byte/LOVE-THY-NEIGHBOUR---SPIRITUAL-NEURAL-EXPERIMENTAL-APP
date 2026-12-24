@@ -1,0 +1,69 @@
+export function mountNotebookCentre(host) {
+  host.innerHTML = `<article class="panel pad">
+    <p class="kicker">THE AUTHOR’S NOTEBOOK · CLOSE READING</p>
+    <h2>God at the Centre · Order, Chaos and the Work of Faith</h2>
+    <figure style="margin:1.4rem 0">
+      <svg viewBox="0 0 760 680" role="img" aria-labelledby="notebook-title notebook-desc" style="display:block;width:100%;height:auto;background:#102a33;border:1px solid #6d6247;border-radius:18px">
+        <title id="notebook-title">Notebook reconstruction of the triangle and surrounding fields</title>
+        <desc id="notebook-desc">A triangle with three circled vertices connects to God at the centre. The left side is labelled Order, the right Chaos and the base Harmony. Dotted outlines identify tentative transcriptions. A lower panel shows the notebook’s prayer and Bushido layer with circles, rails and a yin-yang mark.</desc>
+        <rect x="18" y="18" width="724" height="644" rx="20" fill="none" stroke="#45626a"/>
+        <g fill="#f6e1ac" font-family="system-ui" text-anchor="middle">
+          <text x="380" y="54" font-size="20" letter-spacing="3">THE TRIANGLE AND ITS CENTRE</text>
+          <text x="380" y="87" font-size="17" fill="#bcd8d7">0 – 1  /  − 0 +</text>
+        </g>
+        <g stroke="#d5ae69" stroke-width="4" fill="none">
+          <path d="M380 152 L185 374 H575 Z"/>
+          <path d="M380 152V409 M185 374L380 278L575 374" stroke-width="2"/>
+        </g>
+        <g fill="#193b43" stroke="#e3bb72" stroke-width="3">
+          <circle cx="380" cy="152" r="25"/><circle cx="185" cy="374" r="25"/><circle cx="575" cy="374" r="25"/>
+          <circle cx="380" cy="278" r="46"/>
+        </g>
+        <g fill="#eed296"><circle cx="380" cy="152" r="7"/><circle cx="185" cy="374" r="7"/><circle cx="575" cy="374" r="7"/></g>
+        <g fill="#fbebc8" font-family="system-ui" text-anchor="middle">
+          <text x="380" y="287" font-size="26">God</text>
+          <text x="380" y="116" font-size="16" fill="#bbd4d2">“Demi…” · uncertain</text>
+          <text x="106" y="258" font-size="20">Order</text>
+          <text x="649" y="258" font-size="20">Chaos</text>
+          <text x="380" y="430" font-size="21">Harmony</text>
+          <text x="169" y="417" font-size="15" fill="#bbd4d2">Demiurge [root?]</text>
+          <text x="590" y="417" font-size="15" fill="#bbd4d2">Satan?</text>
+        </g>
+        <g fill="none" stroke="#92b9b7" stroke-width="2" stroke-dasharray="6 5">
+          <path d="M130 252L253 288M629 252L506 288"/>
+          <rect x="64" y="153" width="144" height="47" rx="8"/><rect x="550" y="153" width="146" height="47" rx="8"/>
+        </g>
+        <g fill="#cfe6de" font-family="system-ui" font-size="15" text-anchor="middle">
+          <text x="136" y="182">“Negate evil”?</text><text x="623" y="182">“Matter key”?</text>
+        </g>
+        <rect x="47" y="460" width="666" height="165" rx="14" fill="#173741" stroke="#627f80"/>
+        <g fill="#f6e1ac" font-family="system-ui" text-anchor="middle">
+          <text x="380" y="493" font-size="17" letter-spacing="2">THE PRACTICE BAND</text>
+          <text x="192" y="591" font-size="19">Zhen · Shan</text>
+          <text x="380" y="591" font-size="19">Jedi · prayer</text>
+          <text x="573" y="591" font-size="19">“Divine Bushido”?</text>
+        </g>
+        <g stroke="#d8b776" stroke-width="2" fill="none"><path d="M100 537H660M140 522V552M242 522V552M327 520V555M432 520V555M521 522V552M615 522V552"/><circle cx="192" cy="537" r="14"/><circle cx="573" cy="537" r="14"/></g>
+        <text x="380" y="551" font-size="38" fill="#d8b776" text-anchor="middle">☯</text>
+        <text x="380" y="648" font-size="13" fill="#bcd8d7" text-anchor="middle" font-family="system-ui">Clean reconstruction · question marks mark uncertain readings</text>
+      </svg>
+      <figcaption style="padding:.7rem 0">The upper geometry follows the notebook. The lower band groups related marks for readability. Its arrangement is an editorial reconstruction.</figcaption>
+    </figure>
+    <h3>What the page shows</h3>
+    <ul>
+      <li><strong>Upper left.</strong> A phrase resembling “Negate evil,” with crosses, rails and boxed marks. “Order” is clearer beside the triangle. A dark, slanted lattice appears farther down.</li>
+      <li><strong>Upper centre.</strong> A three-cornered figure with a circled dot at each vertex. The lines from the vertices meet a larger circle marked “God.” A vertical line continues below the base. Above the apex are marks resembling 0–1 and − 0 +. The apex begins “Demi…” and the lower-left label appears to read “Demiurge,” possibly with “root” beneath it. The lower-right name looks like “Satan.” “Harmony” appears by the base.</li>
+      <li><strong>Upper right.</strong> “Chaos” sits alongside the triangle. A note resembles “Matter key,” near a radial figure, two zigzag lines and a double-headed arrow. “Believe” or “Belief” may be written farther right. The underlined top heading remains unclear.</li>
+      <li><strong>Middle.</strong> “Zhen” and “Shan” sit over a ruled path with circles and ticks. “Jedi,” “prayer” and a phrase resembling “Divine Bushido” sit nearby. A dotted circle has an adjacent note beginning “orb of,” with the remaining wording uncertain. A yin-yang-like mark appears below the rails. The app’s header supplies Ren as the third virtue for this lesson.</li>
+      <li><strong>Lower half.</strong> Parallel rails cross other lines and meet loops, boxes, X-shaped marks and repeated peaked or diamond-like forms. A circled cross stands on the left; lighter boxes and arcs fill the right. The diagram preserves this as a field of repeated forms. Their labels and exact functions remain open.</li>
+    </ul>
+    <h3>Keep the centre while the conditions change</h3>
+    <p>Read through the app’s teaching, Order and Chaos name two conditions in which faith has to act. Order can make room for life through a promise, a boundary or a reliable practice. It can also close around what it was meant to protect. Chaos can scatter attention and stir fear, and it can expose what a rigid structure has failed to see. In the drawing their lines meet at “God.” In the lesson that centre asks what each condition is doing to the lives within it.</p>
+    <h3>Negating evil and practising harmony</h3>
+    <p>The possible words “Negate evil” give the reading a direction. Name the harm and interrupt what allows it to continue. Then ask what can grow in the space you have made. Harmony takes work: truthfulness to see what is happening, compassion to remember who bears it, and forbearance to stay with the work after its first urgency has passed.</p>
+    <p>The repeated marks and alternate paths suggest an exercise in choice. At each junction, return to prayer. Ask what a truthful, compassionate response would look like there. Carry it out, observe who was helped, and return to the centre when you need to correct course. The app’s Souls over Digits law gives the check a human measure: a neat pattern counts for little if the people or creatures inside it have been forgotten.</p>
+    <h3>A practice for one real choice</h3>
+    <p>Draw a circle for the centre and two lines for the pressures you feel. Give each pressure a plain name. Beside the first write something worth preserving. Beside the second write something that needs to change. At the centre write one act of care you can actually do. Afterward, ask who benefited and what you missed.</p>
+    <p><strong>Prayer.</strong> Father, keep truth at the centre of what I do. Give me courage to interrupt harm, compassion for those who bear it, and patience to build what gives them room to live. Amen.</p>
+  </article>`;
+}

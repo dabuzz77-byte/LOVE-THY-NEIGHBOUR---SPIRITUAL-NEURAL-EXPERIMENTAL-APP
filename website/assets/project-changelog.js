@@ -4,7 +4,7 @@ if (header && !header.querySelector('.project-changelog')) {
   menu.className = 'project-changelog';
   menu.innerHTML = `<summary>Changelog</summary>
     <section aria-label="Project changelog">
-      <h2>What’s changed</h2>
+      <h2>What’s changed</h2><p>Added God at the Centre, an annotated notebook reconstruction and lesson on order, chaos and the work of faith.</p>
       <p><strong>Latest lessons.</strong> The Soldier and Death joined the guided curriculum, exploring faith under pressure and the limits of control. The Fishing Stone joined the guided curriculum with an embedded story player. Desktop playback was verified using the standard YouTube player. The Windows launchers now use the compatible Python runtime directly, and starting a client no longer appends to the shared data lock. Fixed desktop routing for The Fishing Stone, John Coffey and The Maze and the Minotaur. The John Coffey and Minotaur lessons received original artwork and diagrams.</p>
       <p><strong>Reading and navigation.</strong> Search, bookmarks, focus reading, saved progress, faster loading and a return from engines to your place. The original centered faith header was restored.</p>
       <p><strong>Engines and reasoning.</strong> A public signal workspace, desktop broadcast controls, ambient forecast evaluation and native reasoning updates.</p>
