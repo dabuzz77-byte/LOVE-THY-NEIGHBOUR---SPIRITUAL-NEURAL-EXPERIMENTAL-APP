@@ -1051,8 +1051,8 @@
   },
   {
     "path": "assets/lesson-routes.json",
-    "bytes": 6945,
-    "sha256": "9474f0a331084affc83bb078af1d077a2a228815b96d021fa5b62e0f9d13e8d7"
+    "bytes": 6960,
+    "sha256": "cac0d9a840f4ca0b6734a9038a9be9d602024e2a41c9c480943dd4a4075099bb"
   },
   {
     "path": "assets/lessons/aughra-official-observatory.jpg",
@@ -1576,8 +1576,8 @@
   },
   {
     "path": "assets/spiritual_arc_lesson.js",
-    "bytes": 10799,
-    "sha256": "8a21c8fe5acc4f9a6889bdf0c5a9d91ddf2c650593829889f0fc91d2db3c62b7"
+    "bytes": 13648,
+    "sha256": "8981f1d4c21becc28742485f7024a54496c6dbd2757a0801044e1f44b858a803"
   },
   {
     "path": "assets/star-earth-human-cosmos.svg",
@@ -16431,8 +16431,8 @@
   },
   {
     "path": "website/assets/lesson-routes.json",
-    "bytes": 6922,
-    "sha256": "f6388bc3419a6d4cd8635ce75446841b90ad9cac958bdb3dfa1bda9109074cb6"
+    "bytes": 6937,
+    "sha256": "fb0a9a6c8e4c85dc63d9ce03d16a5c8617c649d2d976054de861c3c41a96c010"
   },
   {
     "path": "website/assets/provision_public_adapter.js",
@@ -16446,8 +16446,8 @@
   },
   {
     "path": "website/assets/spiritual_arc_lesson.js",
-    "bytes": 10799,
-    "sha256": "8a21c8fe5acc4f9a6889bdf0c5a9d91ddf2c650593829889f0fc91d2db3c62b7"
+    "bytes": 13648,
+    "sha256": "8981f1d4c21becc28742485f7024a54496c6dbd2757a0801044e1f44b858a803"
   },
   {
     "path": "website/index.html",
