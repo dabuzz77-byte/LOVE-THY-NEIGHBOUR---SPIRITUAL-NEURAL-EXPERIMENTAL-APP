@@ -1,3 +1,4 @@
+import { mountSevenChakras } from './seven_chakras_animation.js?v=1';
 export function mountHumanFieldGuidance(host) {
   const original = new URL('./notebook-original-214030.jpg', import.meta.url).href;
   host.innerHTML = `<article class="panel pad">
@@ -36,6 +37,14 @@ export function mountHumanFieldGuidance(host) {
 <text x="450" y="1005" font-size="14">Solid shapes echo the notebook · Dotted paths show the interpretation</text></g>
 </svg>
 <figcaption>The redraw preserves the central circle and selected margin shapes. The dotted paths give the lesson’s reading of the lower notes.</figcaption></figure>
+    <details data-chakra-diagram>
+      <summary>Alternate diagram · Seven Chakras</summary>
+      <p>The blue cube, green pyramid and smaller red sphere rotate within seven white rings, from crown to root.</p>
+      <div style="max-width:720px;margin:1rem auto">
+        <button type="button">Pause</button>
+        <canvas width="720" height="960" style="display:block;width:100%;height:auto;border-radius:20px;margin-top:.6rem" role="img" aria-label="Seven white chakra rings, each containing a rotating blue cube, green pyramid and small red sphere"></canvas>
+      </div>
+    </details>
     <h3>Original notebook diagram</h3>
     <figure style="margin:1.4rem 0"><a href="${original}" target="_blank" rel="noopener"><img src="${original}" alt="Original Human Field Science notebook page" decoding="async" width="3000" height="4000" style="display:block;width:min(100%,42rem);height:auto;border-radius:12px"></a><figcaption><a href="${original}" target="_blank" rel="noopener">Open the full-size notebook photograph</a></figcaption></figure>
     <h3>Read the page from top to bottom</h3>
@@ -52,4 +61,5 @@ export function mountHumanFieldGuidance(host) {
     <p>Think of someone who is facing a choice. Write down what they have said, what you are assuming, and one honest question you could ask. Try asking whether they want your view. Afterward, ask whether the conversation gave them more room to think and choose. Bring the result back to the question at the centre.</p>
     <p><strong>Prayer.</strong> Father, give me patience to listen, courage to speak clearly, and humility about what I see. Let my guidance give another person room to choose wisely. Amen.</p>
   </article>`;
+  return mountSevenChakras(host.querySelector('[data-chakra-diagram]'));
 }
