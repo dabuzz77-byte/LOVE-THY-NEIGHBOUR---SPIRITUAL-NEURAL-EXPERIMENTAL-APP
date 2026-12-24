@@ -59,7 +59,7 @@ def main():
     lockfile=ROOT/'data'/'instance.lock';lockfile.parent.mkdir(exist_ok=True);lock=lockfile.open('a+b')
     if os.name=='nt':
         import msvcrt
-        lock.seek(0);lock.write(b'0');lock.flush();lock.seek(0)
+        lock.seek(0)
         try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
         except OSError:
             lock.close()

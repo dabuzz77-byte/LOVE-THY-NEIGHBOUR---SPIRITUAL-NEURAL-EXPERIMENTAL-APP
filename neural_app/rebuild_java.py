@@ -1,20 +1,18 @@
 """Rebuild the app-owned windowless Java libraries after an approved source edit."""
-import json,os,subprocess,time,re,shutil
+import json,os,subprocess,time,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
- (ROOT/'data').mkdir(parents=True,exist_ok=True)
  lock=(ROOT/'data'/'instance.lock').open('a+b')
  try:
   if os.name=='nt':
    import msvcrt
-   lock.seek(0);lock.write(b'0');lock.flush();lock.seek(0)
+   lock.seek(0)
    try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
    except OSError:raise RuntimeError('Close Neural App before rebuilding its Java sections.')
   compilers=sorted(Path('C:/Program Files/Java').glob('jdk-*/bin/javac.exe'),reverse=True)
-  if not compilers and shutil.which('javac'):compilers=[Path(shutil.which('javac'))]
-  if not compilers:raise RuntimeError('A Java development kit was not found. Install a JDK and add javac to PATH.')
+  if not compilers:raise RuntimeError('A Java development kit was not found.')
   library=ROOT/'neural_app'/'java_library';work=ROOT/'data'/'java-build';work.mkdir(parents=True,exist_ok=True);report=[]
   imported_manifest=ROOT/'references'/'desktop-java'/'manifest.json'
   imported={p['family']:p for p in json.loads(imported_manifest.read_text(encoding='utf-8'))['projects']} if imported_manifest.exists() else {}
