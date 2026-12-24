@@ -971,8 +971,8 @@
   },
   {
     "path": "assets/guided_curriculum.js",
-    "bytes": 49436,
-    "sha256": "c4dc45040a30916f2757a1af06642254b654c36a730378cde31059a4293b8cb4"
+    "bytes": 49515,
+    "sha256": "61ecf461f737ccc30d5e0caad8f9b369b4cfc47dc49d162cf719576c8ba1d275"
   },
   {
     "path": "assets/hydra_fear.js",
@@ -1051,8 +1051,8 @@
   },
   {
     "path": "assets/lesson-routes.json",
-    "bytes": 7076,
-    "sha256": "5e623e8f4a11d0d2975e9816d90ea5f367a7de736b9058abcaf3d4a6a6724ffe"
+    "bytes": 7610,
+    "sha256": "9b88abceb9cb65b89f1968b9dec23c60e63b4154e91362c28c060d91325dd4ff"
   },
   {
     "path": "assets/lessons/aughra-official-observatory.jpg",
@@ -1256,8 +1256,8 @@
   },
   {
     "path": "assets/navigation_groups.js",
-    "bytes": 5333,
-    "sha256": "a542dbb84b840226d3e9796aaf4414f9df69555d79c7fa674625d8f4a5e84f6e"
+    "bytes": 5410,
+    "sha256": "8083621b3c5a46341bdecdff16b7cb85888162d2f2492aec14e57810f657adbb"
   },
   {
     "path": "assets/nde-common-light-still.svg",
@@ -16151,8 +16151,8 @@
   },
   {
     "path": "ui/app.js",
-    "bytes": 118772,
-    "sha256": "9a501e003687be59022db7248c3174f09db18d8c448c164fcea6f82adb1b7e5a"
+    "bytes": 120180,
+    "sha256": "5b4a03759ffd9b78b6ae2965ffd2ae2c830d8f291f4540887d33706101486054"
   },
   {
     "path": "ui/automatic_flow.js",
@@ -16231,8 +16231,8 @@
   },
   {
     "path": "ui/index.html",
-    "bytes": 6413,
-    "sha256": "1272982067cf5d794a375331ca5aff36dac504772d350a6a542e10fc4caa8ca2"
+    "bytes": 6693,
+    "sha256": "2ef2e86e7acabbc852bb99686f3c5251115289b4e78eb5719de530889c3fd525"
   },
   {
     "path": "ui/inference_beacon.js",
@@ -16421,8 +16421,8 @@
   },
   {
     "path": "website/assets/guided_curriculum.js",
-    "bytes": 49436,
-    "sha256": "c4dc45040a30916f2757a1af06642254b654c36a730378cde31059a4293b8cb4"
+    "bytes": 49515,
+    "sha256": "61ecf461f737ccc30d5e0caad8f9b369b4cfc47dc49d162cf719576c8ba1d275"
   },
   {
     "path": "website/assets/kingdom_circle_lesson.js",
@@ -16431,8 +16431,8 @@
   },
   {
     "path": "website/assets/lesson-routes.json",
-    "bytes": 7053,
-    "sha256": "8b0f12cd59d8690de3e6506eb815c826e8d6575026512a96cb5b6dca0cb21b54"
+    "bytes": 7587,
+    "sha256": "e2d9ca3c7fbb8c2ea283b0e68e83ef5422d421fbe3338b988ae731aaa9341727"
   },
   {
     "path": "website/assets/provision_public_adapter.js",
@@ -16452,22 +16452,22 @@
   {
     "path": "website/index.html",
     "bytes": 3240,
-    "sha256": "802d72bc8b0c24949b6d370eaa7cd77b6158d8c34ce024954c12ab1251dd01bb"
+    "sha256": "30beb3fa9da812e092ed645572c5388ad46e799063c699e753589312468dcbb2"
   },
   {
     "path": "website/lesson-catalogue-release-20261222.json",
-    "bytes": 58471,
-    "sha256": "271df083db1781e5c53e254f2b4d36f483e8f6a93c128dfd48d2c072be6db4a9"
+    "bytes": 59187,
+    "sha256": "48d1637c47667cc8f03d8b3283475ee1a52f843e1f7c920e8fde642469205d47"
   },
   {
     "path": "website/lesson-catalogue.json",
-    "bytes": 58471,
-    "sha256": "271df083db1781e5c53e254f2b4d36f483e8f6a93c128dfd48d2c072be6db4a9"
+    "bytes": 59187,
+    "sha256": "48d1637c47667cc8f03d8b3283475ee1a52f843e1f7c920e8fde642469205d47"
   },
   {
     "path": "website/website.js",
-    "bytes": 32313,
-    "sha256": "2ea7d9f8cddef9aef76e3ceb7e0b3bb0a41742b79eae6207ff6ccda475084313"
+    "bytes": 32407,
+    "sha256": "5c22077a60274f4dd5c85473bf9e6cb38ca9aa1984599bc7d9f46b0488ec02a9"
   },
   {
     "path": "assets/smallest_life_lesson.js",
@@ -16478,5 +16478,40 @@
     "path": "website/assets/smallest_life_lesson.js",
     "bytes": 9506,
     "sha256": "719840d7b4a414c9edff184127b72064ff6b15118bfd23cbe10ba972ca514e5e"
+  },
+  {
+    "path": "assets/conscience_four_lessons.js",
+    "bytes": 17093,
+    "sha256": "4ea6b30c27acc7c998a3448350f64bf1f0a3fe7e4a3f3184f6ee92fe9b89382a"
+  },
+  {
+    "path": "website/assets/conscience_four_lessons.js",
+    "bytes": 17093,
+    "sha256": "4ea6b30c27acc7c998a3448350f64bf1f0a3fe7e4a3f3184f6ee92fe9b89382a"
+  },
+  {
+    "path": "website/inheritedconscience.html",
+    "bytes": 3309,
+    "sha256": "a43fc8c79b1c46dcd6cbaed402588ca2edca5822a51544f72f94b27709248400"
+  },
+  {
+    "path": "website/truthwithoutconquest.html",
+    "bytes": 3303,
+    "sha256": "f6fa70249903ead9aa72d74365c62380e0555f58e8b147a08a9bdce508d9b976"
+  },
+  {
+    "path": "website/ordinarysanctuary.html",
+    "bytes": 3303,
+    "sha256": "392efd7583eaa97b63324c1fdeb955058382627ba23fa2c98f3369e3b6f2b1b2"
+  },
+  {
+    "path": "website/correctionreturns.html",
+    "bytes": 3305,
+    "sha256": "14d01b608a0c6bcb0f6e3258a0708f0e19853be4f2199d020c705258937e94ba"
+  },
+  {
+    "path": "website/curriculum.html",
+    "bytes": 3310,
+    "sha256": "ce61385d2b585fcc1f6a2975e2e8e98aab9cdd3fab77f4defecee79451fdbe05"
   }
 ]
