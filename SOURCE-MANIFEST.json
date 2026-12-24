@@ -971,8 +971,8 @@
   },
   {
     "path": "assets/guided_curriculum.js",
-    "bytes": 49515,
-    "sha256": "61ecf461f737ccc30d5e0caad8f9b369b4cfc47dc49d162cf719576c8ba1d275"
+    "bytes": 49528,
+    "sha256": "61a8dda4eb1493a8a7046310fba524bdd69b3ff33e7e7d046247d53b674aa64a"
   },
   {
     "path": "assets/hydra_fear.js",
@@ -1051,8 +1051,8 @@
   },
   {
     "path": "assets/lesson-routes.json",
-    "bytes": 7610,
-    "sha256": "9b88abceb9cb65b89f1968b9dec23c60e63b4154e91362c28c060d91325dd4ff"
+    "bytes": 7730,
+    "sha256": "fc6ff22fec0722a01f4ad1ec40b7db71d9c69ff397010e3d0ca89222a346eb7d"
   },
   {
     "path": "assets/lessons/aughra-official-observatory.jpg",
@@ -1256,8 +1256,8 @@
   },
   {
     "path": "assets/navigation_groups.js",
-    "bytes": 5410,
-    "sha256": "8083621b3c5a46341bdecdff16b7cb85888162d2f2492aec14e57810f657adbb"
+    "bytes": 5424,
+    "sha256": "582605c3ff237115046f6d13fe24c5172b69e0c8546a3bd10d22cba130904967"
   },
   {
     "path": "assets/nde-common-light-still.svg",
@@ -16151,8 +16151,8 @@
   },
   {
     "path": "ui/app.js",
-    "bytes": 120180,
-    "sha256": "5b4a03759ffd9b78b6ae2965ffd2ae2c830d8f291f4540887d33706101486054"
+    "bytes": 120531,
+    "sha256": "215173965c25763fbfcad64a17c0c2c94ee5493e3236ec01718f54f4be7cb588"
   },
   {
     "path": "ui/automatic_flow.js",
@@ -16231,8 +16231,8 @@
   },
   {
     "path": "ui/index.html",
-    "bytes": 6693,
-    "sha256": "2ef2e86e7acabbc852bb99686f3c5251115289b4e78eb5719de530889c3fd525"
+    "bytes": 6692,
+    "sha256": "b6d161686146df6c6dc0becadce66cdc44c1caa4068c28e747d7a32b6d26a963"
   },
   {
     "path": "ui/inference_beacon.js",
@@ -16421,8 +16421,8 @@
   },
   {
     "path": "website/assets/guided_curriculum.js",
-    "bytes": 49515,
-    "sha256": "61ecf461f737ccc30d5e0caad8f9b369b4cfc47dc49d162cf719576c8ba1d275"
+    "bytes": 49528,
+    "sha256": "61a8dda4eb1493a8a7046310fba524bdd69b3ff33e7e7d046247d53b674aa64a"
   },
   {
     "path": "website/assets/kingdom_circle_lesson.js",
@@ -16431,8 +16431,8 @@
   },
   {
     "path": "website/assets/lesson-routes.json",
-    "bytes": 7587,
-    "sha256": "e2d9ca3c7fbb8c2ea283b0e68e83ef5422d421fbe3338b988ae731aaa9341727"
+    "bytes": 7707,
+    "sha256": "907c34cb1ea1cb064a1f5c071830c245f855d286798b2c1620abb74c714d2e96"
   },
   {
     "path": "website/assets/provision_public_adapter.js",
@@ -16451,23 +16451,23 @@
   },
   {
     "path": "website/index.html",
-    "bytes": 3240,
-    "sha256": "30beb3fa9da812e092ed645572c5388ad46e799063c699e753589312468dcbb2"
+    "bytes": 3239,
+    "sha256": "7c1a6f3849e9bbf0b78e3c3a0ef19a57acd346975e03ed1c709fa38d80c48ac5"
   },
   {
     "path": "website/lesson-catalogue-release-20261222.json",
-    "bytes": 59187,
-    "sha256": "48d1637c47667cc8f03d8b3283475ee1a52f843e1f7c920e8fde642469205d47"
+    "bytes": 59384,
+    "sha256": "f0ccd2f796a0f315cde0726fba6d7eec6db8713d562eaa14d3bbe267e1c8e7dd"
   },
   {
     "path": "website/lesson-catalogue.json",
-    "bytes": 59187,
-    "sha256": "48d1637c47667cc8f03d8b3283475ee1a52f843e1f7c920e8fde642469205d47"
+    "bytes": 59384,
+    "sha256": "f0ccd2f796a0f315cde0726fba6d7eec6db8713d562eaa14d3bbe267e1c8e7dd"
   },
   {
     "path": "website/website.js",
-    "bytes": 32407,
-    "sha256": "5c22077a60274f4dd5c85473bf9e6cb38ca9aa1984599bc7d9f46b0488ec02a9"
+    "bytes": 32405,
+    "sha256": "f60013075b48073bff1687bd34ffa8a9c5b44e921952cfad81e3a8bd1679f64f"
   },
   {
     "path": "assets/smallest_life_lesson.js",
@@ -16511,7 +16511,22 @@
   },
   {
     "path": "website/curriculum.html",
-    "bytes": 3310,
-    "sha256": "ce61385d2b585fcc1f6a2975e2e8e98aab9cdd3fab77f4defecee79451fdbe05"
+    "bytes": 3309,
+    "sha256": "7a4409dae7a09272f523cc2d7244379afb4b14fd363f66cb700429aa9bb16f88"
+  },
+  {
+    "path": "assets/samael_account_lesson.js",
+    "bytes": 9345,
+    "sha256": "2e3cae55c838384e3d62f149cd05abc638d94a015980a5e46a55afe994cfdd48"
+  },
+  {
+    "path": "website/assets/samael_account_lesson.js",
+    "bytes": 9345,
+    "sha256": "2e3cae55c838384e3d62f149cd05abc638d94a015980a5e46a55afe994cfdd48"
+  },
+  {
+    "path": "website/samaelaccount.html",
+    "bytes": 3306,
+    "sha256": "a99a9f8ff16f65918a9b5f16da6eebc671cd13debec936d78622e47e88ed4a3f"
   }
 ]
