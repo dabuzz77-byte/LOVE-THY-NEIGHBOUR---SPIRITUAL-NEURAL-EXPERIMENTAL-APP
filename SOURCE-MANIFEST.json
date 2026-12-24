@@ -11,8 +11,8 @@
   },
   {
     "path": ".gitignore",
-    "bytes": 498,
-    "sha256": "8e35d5b87030cad45bb1698c01eedb613e3e3b7ef2c616b83963397553347625"
+    "bytes": 51,
+    "sha256": "62bf7feb68a3977518613d87a847973551fb2f542611723412db52dcd930087c"
   },
   {
     "path": "CONTRIBUTING.md",
@@ -51,8 +51,8 @@
   },
   {
     "path": "Start Neural App.cmd",
-    "bytes": 203,
-    "sha256": "734e1b312a3c875724da81bbad5d94d0422ad84dc7ab12fb22d0d14129f3db8b"
+    "bytes": 601,
+    "sha256": "07ed87be34f344268cc6e36e8436c93f25541ad07d177970adf89a5b8e57f292"
   },
   {
     "path": "THIRD_PARTY_NOTICES.md",
@@ -1821,8 +1821,8 @@
   },
   {
     "path": "desktop.py",
-    "bytes": 6017,
-    "sha256": "3ea817d8c0e65ffc9dc0276f544b292b6cc81fde59ade670b1b5621459686459"
+    "bytes": 6350,
+    "sha256": "6824412e9e73aad96c4c6e6b4d5ec90f149821a9fc68815b7e31e43fd8092c6b"
   },
   {
     "path": "desktop_control.ps1",
@@ -17228,5 +17228,20 @@
     "path": "website/matterantimatter.html",
     "bytes": 3343,
     "sha256": "8910e5c2f8c24db25380cb00cab34bbf74e6c4fb324a37e4dc204974acb6012c"
+  },
+  {
+    "path": "tools/build_desktop_launcher.py",
+    "bytes": 1520,
+    "sha256": "7cf97d34105349988849202458350c92d7d34b98af3c2b9e0128ff822db11b2d"
+  },
+  {
+    "path": "Start Neural App LAN.cmd",
+    "bytes": 619,
+    "sha256": "a9579ececd13f42683056528eff3f24c632b32c3814c2b018adb2e16bc090cf3"
+  },
+  {
+    "path": "DESKTOP_SCROLL_RECOVERY_2026-12-24.md",
+    "bytes": 2847,
+    "sha256": "4a43557c8002f98530d2c5d7f0cbd167114deff2903072669982dff96658ef7e"
   }
 ]

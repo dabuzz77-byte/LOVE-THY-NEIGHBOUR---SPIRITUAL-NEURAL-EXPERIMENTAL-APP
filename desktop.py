@@ -25,12 +25,19 @@ def existing_service_url(port, attempts=12):
 
 def open_desktop_window(url, connected=False):
     """A second launch is a client window, never another state-writing runtime."""
+    configure_desktop_identity()
     import webview
     files=DesktopFiles()
     window=webview.create_window('Neural App · Integrated Neural Studio',url,width=1520,height=980,min_size=(1060,700),background_color='#080d16',js_api=files)
     files._window=window
     profile='desktop-client-profile' if connected else 'desktop-profile'
     webview.start(gui='edgechromium',private_mode=False,storage_path=str(ROOT/'data'/profile),icon=str(ROOT/'nexus.ico'))
+
+def configure_desktop_identity():
+    """Keep the app distinct from Python/IDLE in the Windows shell."""
+    if os.name=='nt':
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Buzdygan.NeuralApp.IntegratedStudio')
 
 class DesktopFiles:
     def __init__(self):self._window=None
@@ -42,6 +49,7 @@ class DesktopFiles:
         return result[0] if result else None
 
 def main():
+    configure_desktop_identity()
     parser=argparse.ArgumentParser();parser.add_argument('--headless',action='store_true');parser.add_argument('--port',type=int,default=8797);parser.add_argument('--bus-port',type=int,default=None);parser.add_argument('--discovery-port',type=int,default=8799);parser.add_argument('--lan',action='store_true');args=parser.parse_args()
     if args.bus_port is None:
         try:args.bus_port=int(json.loads((ROOT/'data'/'engine-control-transport.json').read_text(encoding='utf-8')).get('tcp_port',8798))
