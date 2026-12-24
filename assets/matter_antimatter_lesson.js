@@ -41,7 +41,7 @@ export function mountMatterAntimatter(host){
 
  <h3>The author’s account · a phase of the soul</h3>
  <blockquote style="margin:1.2rem 0;padding:1rem 1.3rem;border-left:3px solid #c5af84;background:rgba(145,160,160,.1)">The author describes experiences he calls an “antimatter phase of the soul.” He associates this phrase with what he experienced as the heavy sin of the heavily sinful in the world, and with experiences he places at “the core of hell,” where he felt his soul bound to hellish places and sought liberation.</blockquote>
- <p>This is the author’s personal spiritual vocabulary for those experiences. In the lesson, it opens questions about captivity, conscience and freedom. It does not make someone else’s moral character something we can determine from an inward sensation.</p>
+ <p>This is the author’s personal spiritual vocabulary for those experiences. In the lesson, it opens questions about captivity, conscience and freedom. Notice what arises inwardly, then consider the person’s conduct and the context before judging their character.</p>
  <h3>Liberation as a direction of life</h3>
  <p>Let release lead toward a life with more room for love: truthfulness about one’s actions, repair where harm occurred, freedom from coercion, rest and dependable support. One can take an experience seriously while leaving its unanswered questions open. No one needs to reproduce frightening experiences or intensify suffering to study this teaching.</p>
  <section style="padding:1rem;border-left:3px solid #b4c6bd"><strong>Reflection.</strong> Describe an experience in your own words. Distinguish what you experienced from what you believe explains it. Then choose one concrete act that reduces suffering in the life before you.</section>

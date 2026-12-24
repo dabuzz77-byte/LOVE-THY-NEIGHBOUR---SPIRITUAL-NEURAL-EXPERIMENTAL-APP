@@ -281,8 +281,8 @@
   },
   {
     "path": "assets/ambient_field_study.js",
-    "bytes": 19233,
-    "sha256": "207558964dd64dc4c852c68cd2f86ea2d7004a3f305e071b4d538f8e13997bb7"
+    "bytes": 19269,
+    "sha256": "60dcceb02a901c658702fd523703267bbceed64330f8872c9c7ecf905f4feac3"
   },
   {
     "path": "assets/ambient_flow_summary.js",
@@ -17216,13 +17216,13 @@
   },
   {
     "path": "assets/matter_antimatter_lesson.js",
-    "bytes": 10173,
-    "sha256": "345564b534904c9baca89318718b39d16e49be2ef48d98841feb3cb188730f3b"
+    "bytes": 10184,
+    "sha256": "c929f7d10bbab296ca2ab59a549185480131a7ad0405f36b914da130cdae6a62"
   },
   {
     "path": "website/assets/matter_antimatter_lesson.js",
-    "bytes": 10173,
-    "sha256": "345564b534904c9baca89318718b39d16e49be2ef48d98841feb3cb188730f3b"
+    "bytes": 10184,
+    "sha256": "c929f7d10bbab296ca2ab59a549185480131a7ad0405f36b914da130cdae6a62"
   },
   {
     "path": "website/matterantimatter.html",
@@ -17243,5 +17243,50 @@
     "path": "DESKTOP_SCROLL_RECOVERY_2026-12-24.md",
     "bytes": 2847,
     "sha256": "4a43557c8002f98530d2c5d7f0cbd167114deff2903072669982dff96658ef7e"
+  },
+  {
+    "path": "assets/freud_jung_lesson.js",
+    "bytes": 15849,
+    "sha256": "ad200a79ad5ed60514d51e97fc9aff11ca04b3d0726dc8784612e6c703afecdd"
+  },
+  {
+    "path": "assets/inward_appearance_lesson.js",
+    "bytes": 5443,
+    "sha256": "76ace6876718c4ea620a2e659fac684cf5c4ad3d4494ff719cc2746b004b0cc4"
+  },
+  {
+    "path": "assets/shared_being_lesson.js",
+    "bytes": 5439,
+    "sha256": "a0743445ab0da89a583c5d20f97adbf001d27797afe93c986a9769a8cc56c231"
+  },
+  {
+    "path": "academy.js",
+    "bytes": 88142,
+    "sha256": "bfb3c3d9193410f6e48353935d6bb3b3d507142a029ba480a868aea79d3997f5"
+  },
+  {
+    "path": "website/academy.js",
+    "bytes": 88143,
+    "sha256": "897895260091646170d2581016ab05514ca6025df0b99f008b19203edf8d2111"
+  },
+  {
+    "path": "website/assets/ambient_field_study.js",
+    "bytes": 19269,
+    "sha256": "60dcceb02a901c658702fd523703267bbceed64330f8872c9c7ecf905f4feac3"
+  },
+  {
+    "path": "website/assets/freud_jung_lesson.js",
+    "bytes": 15849,
+    "sha256": "ad200a79ad5ed60514d51e97fc9aff11ca04b3d0726dc8784612e6c703afecdd"
+  },
+  {
+    "path": "website/assets/inward_appearance_lesson.js",
+    "bytes": 5443,
+    "sha256": "76ace6876718c4ea620a2e659fac684cf5c4ad3d4494ff719cc2746b004b0cc4"
+  },
+  {
+    "path": "website/assets/shared_being_lesson.js",
+    "bytes": 5439,
+    "sha256": "a0743445ab0da89a583c5d20f97adbf001d27797afe93c986a9769a8cc56c231"
   }
 ]
