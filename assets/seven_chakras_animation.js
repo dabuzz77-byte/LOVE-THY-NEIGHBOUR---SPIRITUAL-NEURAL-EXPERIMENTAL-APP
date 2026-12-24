@@ -2,6 +2,8 @@ export function mountSevenChakras(details) {
   const canvas = details.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const toggle = details.querySelector('button');
+  const showFigure = details.querySelector('[data-show-figure]');
+  showFigure.onclick = () => canvas.scrollIntoView({block:'start'});
   const names = ['Crown','Brow','Throat','Heart','Solar plexus','Sacral','Root'];
   const colors = ['#b693ef','#8289f5','#68d0f5','#7ee6a7','#f7d671','#f7a565','#f3798a'];
   const cube = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
@@ -80,13 +82,33 @@ export function mountSevenChakras(details) {
   function drawBody() {
     ctx.save();
     ctx.translate(333, 0);
-    const outline = new Path2D('M 0 121 C -47 121 -69 154 -69 200 C -69 234 -54 267 -31 284 L -34 309 C -47 320 -76 324 -100 338 C -127 354 -139 384 -145 423 L -171 559 L -185 655 C -189 682 -202 706 -190 718 C -180 729 -158 707 -152 685 L -131 615 L -96 484 C -91 540 -89 591 -100 646 C -110 696 -108 732 -94 771 L -68 914 Q -63 942 -49 944 L -26 944 Q -20 938 -22 922 L -32 810 Q -32 787 0 768 Q 32 787 32 810 L 22 922 Q 20 938 26 944 L 49 944 Q 63 942 68 914 L 94 771 C 108 732 110 696 100 646 C 89 591 91 540 96 484 L 131 615 L 152 685 C 158 707 180 729 190 718 C 202 706 189 682 185 655 L 171 559 L 145 423 C 139 384 127 354 100 338 C 76 324 47 320 34 309 L 31 284 C 54 267 69 234 69 200 C 69 154 47 121 0 121 Z');
-    const fill = ctx.createLinearGradient(-192,0,192,0);
-    fill.addColorStop(0,'#172b45'); fill.addColorStop(.5,'#304966'); fill.addColorStop(1,'#172b45');
-    ctx.fillStyle=fill; ctx.fill(outline);
-    ctx.strokeStyle='#9fbada'; ctx.lineWidth=1.6; ctx.shadowColor='#73a6f2';ctx.shadowBlur=13;ctx.stroke(outline);ctx.shadowBlur=0;
-    const contours = new Path2D('M -30 290 Q 0 305 30 290 M -112 361 Q -64 340 -34 350 M 112 361 Q 64 340 34 350 M -85 533 Q -58 555 -38 552 M 85 533 Q 58 555 38 552 M -92 691 Q -68 706 -47 706 M 92 691 Q 68 706 47 706');
-    ctx.strokeStyle='#9fbada60';ctx.lineWidth=1.1;ctx.stroke(contours);
+    const silhouette = new Path2D('M 0 126 C -37 126 -58 152 -59 187 L -58 207 Q -72 201 -68 221 Q -65 239 -54 240 Q -47 264 -25 279 L -28 309 Q -41 323 -73 332 Q -109 339 -122 365 Q -138 386 -142 432 L -155 510 Q -163 544 -166 581 L -173 633 Q -192 656 -199 681 Q -205 696 -198 698 L -183 679 Q -190 710 -181 710 L -168 687 Q -168 706 -163 705 L -155 685 Q -143 679 -144 660 L -132 624 L -113 562 Q -103 529 -100 500 L -88 425 Q -85 472 -75 521 Q -73 557 -88 597 Q -103 641 -104 695 Q -103 735 -88 778 L -74 825 Q -73 850 -67 883 L -63 914 Q -72 925 -76 940 Q -76 949 -60 949 L -29 949 Q -19 949 -18 940 Q -18 931 -28 919 L -27 881 Q -25 855 -30 826 L -26 791 Q -24 770 0 756 Q 24 770 26 791 L 30 826 Q 25 855 27 881 L 28 919 Q 18 931 18 940 Q 19 949 29 949 L 60 949 Q 76 949 76 940 Q 72 925 63 914 L 67 883 Q 73 850 74 825 L 88 778 Q 103 735 104 695 Q 103 641 88 597 Q 73 557 75 521 Q 85 472 88 425 L 100 500 Q 103 529 113 562 L 132 624 L 144 660 Q 143 679 155 685 L 163 705 Q 168 706 168 687 L 181 710 Q 190 710 183 679 L 198 698 Q 205 696 199 681 Q 192 656 173 633 L 166 581 Q 163 544 155 510 L 142 432 Q 138 386 122 365 Q 109 339 73 332 Q 41 323 28 309 L 25 279 Q 47 264 54 240 Q 65 239 68 221 Q 72 201 58 207 L 59 187 C 58 152 37 126 0 126 Z');
+    const fill = ctx.createLinearGradient(-170,0,170,0);
+    fill.addColorStop(0,'#283449'); fill.addColorStop(.34,'#60788b'); fill.addColorStop(.59,'#9daaaa'); fill.addColorStop(.8,'#52677a'); fill.addColorStop(1,'#263549');
+    ctx.fillStyle=fill; ctx.fill(silhouette);
+    ctx.save(); ctx.clip(silhouette);
+    function model(x,y,rx,ry,color) {
+      ctx.save(); ctx.translate(x,y);ctx.scale(rx,ry);
+      const light=ctx.createRadialGradient(0,0,0,0,0,1);
+      light.addColorStop(0,color);light.addColorStop(1,color.slice(0,7)+'00');
+      circle(0,0,1,light);ctx.restore();
+    }
+    for (const side of [-1,1]) {
+      model(side*92,372,53,49,'#dae0d755');
+      model(side*59,438,58,90,'#cad6d534');
+      model(side*74,563,32,120,'#0b162982');
+      model(side*125,455,34,98,'#d1dad844');
+      model(side*151,588,27,77,'#121d3266');
+      model(side*55,711,48,116,'#d6e1df42');
+      model(side*57,854,26,77,'#131e385f');
+    }
+    model(-21,187,39,66,'#e3dfcf78');
+    model(0,294,44,35,'#1a243b70');
+    model(0,559,75,155,'#bbc7c433');
+    ctx.restore();
+    ctx.strokeStyle='#b5cee2aa';ctx.lineWidth=1.4;ctx.stroke(silhouette);
+    const contours=new Path2D('M -47 192 Q -32 187 -22 194 M 22 194 Q 32 187 47 192 M -39 243 Q 0 267 39 243 M -29 291 Q -20 317 -5 332 M 29 291 Q 20 317 5 332 M -93 352 Q -61 330 -17 350 M 93 352 Q 61 330 17 350 M -82 460 Q -58 478 -31 474 M 82 460 Q 58 478 31 474 M -86 625 Q -66 647 -43 645 M 86 625 Q 66 647 43 645 M -71 811 Q -53 824 -34 817 M 71 811 Q 53 824 34 817');
+    ctx.strokeStyle='#202b3e60';ctx.lineWidth=2;ctx.stroke(contours);
     ctx.restore();
   }
   function draw(t) {
@@ -122,5 +144,6 @@ export function mountSevenChakras(details) {
     if (frame !== null) cancelAnimationFrame(frame);
     details.removeEventListener('toggle', update);
     toggle.onclick = null;
+    showFigure.onclick = null;
   };
 }
