@@ -1,4 +1,4 @@
-import { mountSevenChakras } from './seven_chakras_animation.js?v=1';
+import { mountSevenChakras } from './seven_chakras_animation.js?v=2';
 export function mountHumanFieldGuidance(host) {
   const original = new URL('./notebook-original-214030.jpg', import.meta.url).href;
   host.innerHTML = `<article class="panel pad">
@@ -39,10 +39,10 @@ export function mountHumanFieldGuidance(host) {
 <figcaption>The redraw preserves the central circle and selected margin shapes. The dotted paths give the lesson’s reading of the lower notes.</figcaption></figure>
     <details data-chakra-diagram>
       <summary>Alternate diagram · Seven Chakras</summary>
-      <p>The blue cube, green pyramid and smaller red sphere rotate within seven white rings, from crown to root.</p>
+      <p>The blue cube, green pyramid and smaller red sphere rotate within seven white rings positioned on the human figure, from crown to root.</p>
       <div style="max-width:720px;margin:1rem auto">
         <button type="button">Pause</button>
-        <canvas width="720" height="960" style="display:block;width:100%;height:auto;border-radius:20px;margin-top:.6rem" role="img" aria-label="Seven white chakra rings, each containing a rotating blue cube, green pyramid and small red sphere"></canvas>
+        <canvas width="720" height="960" style="display:block;width:100%;height:auto;border-radius:20px;margin-top:.6rem" role="img" aria-label="Seven white chakra rings positioned on a human body, each containing a rotating blue cube, green pyramid and small red sphere"></canvas>
       </div>
     </details>
     <h3>Original notebook diagram</h3>

@@ -42,7 +42,7 @@ export function mountSevenChakras(details) {
     ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle=fill; ctx.fill();
   }
   function chamber(index,t) {
-    const y = 90 + index*130;
+    const y = [92, 205, 322, 435, 547, 665, 773][index];
     ctx.save();
     ctx.translate(333,y);
     const ambient = ctx.createRadialGradient(0,0,12,0,0,95);
@@ -74,7 +74,20 @@ export function mountSevenChakras(details) {
     ctx.save(); ctx.shadowColor='#eef4ff'; ctx.shadowBlur=17;
     ctx.beginPath(); ctx.arc(333,y,52,0,Math.PI*2);
     ctx.strokeStyle='#f8fbff'; ctx.lineWidth=2.4; ctx.stroke(); ctx.restore();
-    ctx.font='24px Georgia'; ctx.fillStyle='#f2f2fa'; ctx.fillText(names[index],415,y+8);
+    ctx.beginPath(); ctx.moveTo(389,y); ctx.lineTo(503,y); ctx.strokeStyle='#9fbada70'; ctx.stroke();
+    ctx.font='22px Georgia'; ctx.fillStyle='#f2f2fa'; ctx.fillText(names[index],514,y+7);
+  }
+  function drawBody() {
+    ctx.save();
+    ctx.translate(333, 0);
+    const outline = new Path2D('M 0 121 C -47 121 -69 154 -69 200 C -69 234 -54 267 -31 284 L -34 309 C -47 320 -76 324 -100 338 C -127 354 -139 384 -145 423 L -171 559 L -185 655 C -189 682 -202 706 -190 718 C -180 729 -158 707 -152 685 L -131 615 L -96 484 C -91 540 -89 591 -100 646 C -110 696 -108 732 -94 771 L -68 914 Q -63 942 -49 944 L -26 944 Q -20 938 -22 922 L -32 810 Q -32 787 0 768 Q 32 787 32 810 L 22 922 Q 20 938 26 944 L 49 944 Q 63 942 68 914 L 94 771 C 108 732 110 696 100 646 C 89 591 91 540 96 484 L 131 615 L 152 685 C 158 707 180 729 190 718 C 202 706 189 682 185 655 L 171 559 L 145 423 C 139 384 127 354 100 338 C 76 324 47 320 34 309 L 31 284 C 54 267 69 234 69 200 C 69 154 47 121 0 121 Z');
+    const fill = ctx.createLinearGradient(-192,0,192,0);
+    fill.addColorStop(0,'#172b45'); fill.addColorStop(.5,'#304966'); fill.addColorStop(1,'#172b45');
+    ctx.fillStyle=fill; ctx.fill(outline);
+    ctx.strokeStyle='#9fbada'; ctx.lineWidth=1.6; ctx.shadowColor='#73a6f2';ctx.shadowBlur=13;ctx.stroke(outline);ctx.shadowBlur=0;
+    const contours = new Path2D('M -30 290 Q 0 305 30 290 M -112 361 Q -64 340 -34 350 M 112 361 Q 64 340 34 350 M -85 533 Q -58 555 -38 552 M 85 533 Q 58 555 38 552 M -92 691 Q -68 706 -47 706 M 92 691 Q 68 706 47 706');
+    ctx.strokeStyle='#9fbada60';ctx.lineWidth=1.1;ctx.stroke(contours);
+    ctx.restore();
   }
   function draw(t) {
     const background=ctx.createLinearGradient(0,0,720,960);
@@ -82,7 +95,8 @@ export function mountSevenChakras(details) {
     ctx.fillStyle=background; ctx.fillRect(0,0,720,960);
     ctx.fillStyle='#afbad455';
     for(let i=0;i<145;i++)ctx.fillRect((i*173+53)%720,(i*271+11)%960,i%6===0?2:1,1);
-    ctx.beginPath(); ctx.moveTo(333,36); ctx.lineTo(333,924); ctx.strokeStyle='#b3bfd75e'; ctx.stroke();
+    drawBody();
+    ctx.beginPath(); ctx.moveTo(333,43); ctx.lineTo(333,779); ctx.strokeStyle='#b3bfd75e'; ctx.stroke();
     names.forEach((_,i)=>chamber(i,t));
   }
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
