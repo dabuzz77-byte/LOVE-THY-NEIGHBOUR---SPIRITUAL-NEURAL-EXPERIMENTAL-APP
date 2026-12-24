@@ -39,6 +39,7 @@ export function mountNotebookFaith(host) {
       </svg>
       <figcaption style="padding:.7rem 0">This redraw preserves the repeated triangles, tapering centre, paired frames, yin-yang and bottom figure. Spacing is simplified so the relationships can be read.</figcaption>
     </figure>
+    <section aria-label="Original notebook diagrams"><h3>Original notebook diagram</h3><figure style="margin:1rem 0"><a href="${new URL("./notebook-original-131644.jpg", import.meta.url).href}" target="_blank" rel="noopener"><img src="${new URL("./notebook-original-131644.jpg", import.meta.url).href}" loading="lazy" decoding="async" alt="Faith / Belief notebook page" style="display:block;width:min(100%,42rem);height:auto;border-radius:12px"></a><figcaption>Faith / Belief notebook page · <a href="${new URL("./notebook-original-131644.jpg", import.meta.url).href}" target="_blank" rel="noopener">Open full-size photograph</a></figcaption></figure></section>
     <section style="margin:1.6rem 0" data-open-arms-practice>
       <h3>Open the arms · express fear · replace it with faith</h3>
       <p>Stand or sit with room to open your arms. Keep the shoulders easy and the palms open. Bring to mind the fear of chaos you are carrying. Let it take shape in front of you as a projected map in your imagination. A jagged line might show where the fear rises, a knot where it gathers, and a gap where you cannot see what comes next. Name the parts in plain words.</p>
