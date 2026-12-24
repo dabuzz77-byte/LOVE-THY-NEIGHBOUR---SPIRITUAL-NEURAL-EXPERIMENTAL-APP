@@ -1,13 +1,43 @@
 import {requestJSON} from './request_json.js?v=20261212-response-recovery';
-import {loadModule} from './module_loader.js?v=20261212-response-recovery';
-let cached=null,loadedAt=0;
-export async function loadRegisteredLesson(id){
- if(!cached||Date.now()-loadedAt>30000){
-  cached=await requestJSON(new URL('./lesson-routes.json',import.meta.url),{cache:'no-store'});loadedAt=Date.now();
- }
- const entry=cached.routes?.[id];if(!entry)return null;
+import {loadFreshModule} from './fresh_module.js?v=20261224-live-lessons';
+async function readLesson(id){
+ const catalogue=await requestJSON(new URL('./lesson-routes.json',import.meta.url),{cache:'no-store',timeoutMs:10000});
+ const entry=catalogue.routes?.[id];if(!entry)return null;
  if(!/^[a-z0-9_-]+\.js$/.test(entry.module)||!/^mount[A-Za-z0-9]+$/.test(entry.mount))throw Error('Invalid lesson registration: '+id);
- const url=new URL('./'+entry.module,import.meta.url);url.searchParams.set('v',entry.revision||cached.revision);
- const module=await loadModule(url.href);if(typeof module[entry.mount]!=='function')throw Error('The lesson module is incomplete: '+id);
- return module[entry.mount];
+ const result=await loadFreshModule(new URL('./'+entry.module,import.meta.url));
+ if(typeof result.module[entry.mount]!=='function')throw Error('The lesson module is incomplete: '+id);
+ return {mount:result.module[entry.mount],version:entry.module+':'+entry.mount+':'+result.version};
+}
+export async function loadRegisteredLesson(id){
+ const initial=await readLesson(id);if(!initial)return null;
+ return async function mountUpdatingLesson(host,...args){
+  let stopped=false,busy=false,dirty=false,current=initial,dispose=null,pending=null;
+  const content=document.createElement('div'),notice=document.createElement('div');
+  notice.setAttribute('role','status');notice.hidden=true;host.replaceChildren(notice,content);
+  dispose=await current.mount(content,...args);
+  const changed=()=>{dirty=true;};content.addEventListener('input',changed);content.addEventListener('change',changed);
+  async function apply(next){
+   const draft=document.createElement('div');let nextDispose;
+   try{nextDispose=await next.mount(draft,...args);}catch(error){draft.remove();throw error;}
+   if(stopped){if(typeof nextDispose==='function')nextDispose();return;}
+   const x=window.scrollX,y=window.scrollY;
+   if(typeof dispose==='function')try{dispose();}catch(error){console.warn('Lesson cleanup:',error);}
+   dispose=nextDispose;content.replaceChildren(draft);current=next;pending=null;dirty=false;notice.hidden=true;
+   window.scrollTo(x,y);
+  }
+  async function check(){
+   if(stopped||busy||document.hidden||!host.isConnected)return;busy=true;
+   try{
+    const next=await readLesson(id);if(stopped||!next)return;if(next.version===current.version){if(!pending)notice.hidden=true;return;}
+    pending=next;
+    if(dirty||content.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]')){
+     notice.replaceChildren(document.createTextNode('Updated lesson wording is available. Your current response has been kept. '));
+     const button=document.createElement('button');button.textContent='Load updated lesson';button.onclick=()=>apply(pending).catch(showError);notice.append(button);notice.hidden=false;
+    }else await apply(next);
+   }catch(error){showError(error);}finally{busy=false;}
+  }
+  function showError(error){if(stopped)return;notice.textContent='Update check unavailable. The current lesson remains open; checking again automatically.';notice.hidden=false;console.warn('Lesson freshness:',error);}
+  const timer=setInterval(check,15000);window.addEventListener('focus',check);window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',check);
+  return ()=>{stopped=true;clearInterval(timer);window.removeEventListener('focus',check);window.removeEventListener('pageshow',check);document.removeEventListener('visibilitychange',check);content.removeEventListener('input',changed);content.removeEventListener('change',changed);if(typeof dispose==='function')dispose();};
+ };
 }

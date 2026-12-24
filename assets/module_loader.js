@@ -1,6 +1,8 @@
+import {loadFreshModule} from './fresh_module.js?v=20261224-live-lessons';
 const release='20261212-response-recovery';
 const pending=new Map();
 export async function loadModule(specifier,baseURL=import.meta.url,options={}){
+ if(!options.importer)return (await loadFreshModule(specifier,baseURL,options)).module;
  const importer=options.importer||(url=>import(url));const url=new URL(specifier,baseURL);url.searchParams.set('release',release);const key=url.href;
  if(!options.importer&&pending.has(key))return pending.get(key);
  const operation=(async()=>{let last;for(let attempt=0;attempt<2;attempt++){

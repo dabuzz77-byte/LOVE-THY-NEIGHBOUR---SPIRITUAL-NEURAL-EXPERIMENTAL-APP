@@ -1,6 +1,6 @@
-import {loadModule} from './assets/module_loader.js?v=20261212-chno-breath';
+import {loadModule} from './assets/module_loader.js?v=20261224-live-lessons';
 const loadWebsiteModule=specifier=>loadModule(specifier,import.meta.url);
-import {loadRegisteredLesson} from './assets/lesson_registry.js?v=20261212-chno-breath';
+import {loadRegisteredLesson} from './assets/lesson_registry.js?v=20261224-live-lessons';
 import {requestJSON} from './assets/request_json.js?v=20261212-chno-breath';
 import {installLessonCompanion} from './assets/learning_support.js?v=20261218-cat-history';
 async function retainWebsiteSection(pending,id,generation){const dispose=await pending;if(generation!==epoch||id!==view){if(typeof dispose==='function')try{dispose();}catch(error){console.warn('Late section cleanup:',error);}return;}if(typeof dispose==='function')sectionDisposers.add(dispose);}
