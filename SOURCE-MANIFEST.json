@@ -971,8 +971,8 @@
   },
   {
     "path": "assets/guided_curriculum.js",
-    "bytes": 49417,
-    "sha256": "86c72210c49b50d1e01a423c967f85018a649c9d3279ce80ee05a25c471bb87c"
+    "bytes": 49436,
+    "sha256": "c4dc45040a30916f2757a1af06642254b654c36a730378cde31059a4293b8cb4"
   },
   {
     "path": "assets/hydra_fear.js",
@@ -1051,8 +1051,8 @@
   },
   {
     "path": "assets/lesson-routes.json",
-    "bytes": 6960,
-    "sha256": "cac0d9a840f4ca0b6734a9038a9be9d602024e2a41c9c480943dd4a4075099bb"
+    "bytes": 7076,
+    "sha256": "5e623e8f4a11d0d2975e9816d90ea5f367a7de736b9058abcaf3d4a6a6724ffe"
   },
   {
     "path": "assets/lessons/aughra-official-observatory.jpg",
@@ -1256,8 +1256,8 @@
   },
   {
     "path": "assets/navigation_groups.js",
-    "bytes": 5321,
-    "sha256": "65df1c219849a4ddf9c1d5e36c6ac8fbf1ed7388dc94a99d019220ec9ffe5d2f"
+    "bytes": 5333,
+    "sha256": "a542dbb84b840226d3e9796aaf4414f9df69555d79c7fa674625d8f4a5e84f6e"
   },
   {
     "path": "assets/nde-common-light-still.svg",
@@ -16151,8 +16151,8 @@
   },
   {
     "path": "ui/app.js",
-    "bytes": 118792,
-    "sha256": "b22fd3d733f58e672aaf9e9b4e706e2e09d7e964514428e9ababea706dad0b9e"
+    "bytes": 118772,
+    "sha256": "9a501e003687be59022db7248c3174f09db18d8c448c164fcea6f82adb1b7e5a"
   },
   {
     "path": "ui/automatic_flow.js",
@@ -16421,8 +16421,8 @@
   },
   {
     "path": "website/assets/guided_curriculum.js",
-    "bytes": 49417,
-    "sha256": "86c72210c49b50d1e01a423c967f85018a649c9d3279ce80ee05a25c471bb87c"
+    "bytes": 49436,
+    "sha256": "c4dc45040a30916f2757a1af06642254b654c36a730378cde31059a4293b8cb4"
   },
   {
     "path": "website/assets/kingdom_circle_lesson.js",
@@ -16431,8 +16431,8 @@
   },
   {
     "path": "website/assets/lesson-routes.json",
-    "bytes": 6937,
-    "sha256": "fb0a9a6c8e4c85dc63d9ce03d16a5c8617c649d2d976054de861c3c41a96c010"
+    "bytes": 7053,
+    "sha256": "8b0f12cd59d8690de3e6506eb815c826e8d6575026512a96cb5b6dca0cb21b54"
   },
   {
     "path": "website/assets/provision_public_adapter.js",
@@ -16456,17 +16456,27 @@
   },
   {
     "path": "website/lesson-catalogue-release-20261222.json",
-    "bytes": 58280,
-    "sha256": "6f0b6d29e11fe726aa113ed499632d850af6c2a56223f0a6002df9f61df9231c"
+    "bytes": 58471,
+    "sha256": "271df083db1781e5c53e254f2b4d36f483e8f6a93c128dfd48d2c072be6db4a9"
   },
   {
     "path": "website/lesson-catalogue.json",
-    "bytes": 58280,
-    "sha256": "6f0b6d29e11fe726aa113ed499632d850af6c2a56223f0a6002df9f61df9231c"
+    "bytes": 58471,
+    "sha256": "271df083db1781e5c53e254f2b4d36f483e8f6a93c128dfd48d2c072be6db4a9"
   },
   {
     "path": "website/website.js",
-    "bytes": 32315,
-    "sha256": "73c4837a0701802691781e03e1cd5a5fceaf431a04d07ddba3e96574c439034b"
+    "bytes": 32313,
+    "sha256": "2ea7d9f8cddef9aef76e3ceb7e0b3bb0a41742b79eae6207ff6ccda475084313"
+  },
+  {
+    "path": "assets/smallest_life_lesson.js",
+    "bytes": 9506,
+    "sha256": "719840d7b4a414c9edff184127b72064ff6b15118bfd23cbe10ba972ca514e5e"
+  },
+  {
+    "path": "website/assets/smallest_life_lesson.js",
+    "bytes": 9506,
+    "sha256": "719840d7b4a414c9edff184127b72064ff6b15118bfd23cbe10ba972ca514e5e"
   }
 ]
