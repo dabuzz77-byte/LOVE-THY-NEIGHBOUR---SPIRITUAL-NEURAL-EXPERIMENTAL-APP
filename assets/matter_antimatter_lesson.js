@@ -36,7 +36,7 @@ export function mountMatterAntimatter(host){
  <p>The author asks: if we imagine our matter-based world as a realm oriented toward heaven, what might its counterpart mean spiritually? This is a theological thought experiment. The premise itself is an interpretation, and several spiritual readings remain possible.</p>
  <h3>Could the mirror mean a realm of consequences?</h3>
  <p>One reading treats the mirror as the return of what a person refuses to face: the suffering they caused, the dependency they ignored, or the conscience they silenced. In that reflection, “hell” names an experience of alienation and bondage to destructive conduct. The useful question becomes what truth, responsibility and repair would require.</p>
- <h3>The author’s account of the encounters</h3>
+ <h3>The author’s account · encounters experienced as demons and devils</h3>
  <p>The author describes encounters he experienced as demons and devils, which he associates with what he calls an “antimatter phase of the soul.”</p>
 
  <h3>The author’s account · a phase of the soul</h3>
