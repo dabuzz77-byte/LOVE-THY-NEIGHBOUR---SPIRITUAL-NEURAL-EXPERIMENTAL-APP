@@ -79,6 +79,35 @@ export function mountNotebookCentre(host) {
         </svg>
         <figcaption style="padding:.7rem 0">The dotted outline shows where the dark fear was. The gold line shows faith drawn directly into those same places.</figcaption>
       </figure>
+      <h3>Map protective fear · find where it meets faith</h3>
+      <p>Draw a second map beside the first. Protective fear can carry wisdom: a boundary is being crossed, someone is exposed, or something needs checking. On this map, name the <strong>warning</strong>, the <strong>life or boundary it protects</strong>, and the <strong>smallest useful response</strong>. Ask what you can observe or check. If the danger is immediate, move to safety or get help first.</p>
+      <p><strong>The two maps meet at the act of protection.</strong> Suppose the map of chaos says, “Danger is everywhere.” Protective fear points to one specific concern: “The person beside me may be unsafe.” Put faith in the place of the first fear, and keep the wisdom of the second. Your next act might be to ask the person what they need, make space, or get help. Faith gives you the steadiness to act on the warning with care.</p>
+      <figure style="margin:1rem 0">
+        <svg viewBox="0 0 720 450" role="img" aria-label="Protective fear identifies a warning, whom it protects and a practical response. Faith gives steadiness. Both pathways meet in one act that protects life." style="display:block;width:100%;height:auto;background:#102b34;border-radius:16px">
+          <rect x="16" y="16" width="688" height="418" rx="15" fill="none" stroke="#56767a"/>
+          <text x="360" y="53" font-family="system-ui" text-anchor="middle" fill="#f6e6bc" font-size="25">Protective Fear Map</text>
+          <g stroke="#799596" stroke-width="2">
+            <rect x="46" y="76" width="290" height="190" rx="14" fill="#203d46"/>
+            <rect x="384" y="76" width="290" height="190" rx="14" fill="#2a3d3c"/>
+            <rect x="142" y="316" width="436" height="86" rx="14" fill="#31474a"/>
+          </g>
+          <g fill="#f4eddb" font-family="system-ui" text-anchor="middle">
+            <text x="191" y="111" font-size="20" fill="#a6e2dc">Protective fear</text>
+            <text x="191" y="151" font-size="17">What is the specific warning?</text>
+            <text x="191" y="187" font-size="17">Whom or what does it protect?</text>
+            <text x="191" y="223" font-size="17">What can I check or do now?</text>
+            <text x="529" y="111" font-size="20" fill="#ffe1a7">Faith</text>
+            <text x="529" y="151" font-size="17">Where did chaos overwhelm me?</text>
+            <text x="529" y="187" font-size="17">What faith goes in that place?</text>
+            <text x="529" y="223" font-size="17">How can I act steadily?</text>
+            <text x="360" y="349" font-size="20" fill="#ffe1a7">Where they meet</text>
+            <text x="360" y="379" font-size="17">One proportionate act that protects life</text>
+          </g>
+          <path d="M191 267v18l110 30m228-48v18l-110 30" fill="none" stroke="#dcb976" stroke-width="3"/>
+          <circle cx="301" cy="315" r="4" fill="#ecd49e"/><circle cx="419" cy="315" r="4" fill="#ecd49e"/>
+        </svg>
+        <figcaption style="padding:.7rem 0">Respect the wisdom in the warning. Let faith steady the response.</figcaption>
+      </figure>
     </section>
     <h3>What the page shows</h3>
     <ul>
