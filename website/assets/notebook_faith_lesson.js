@@ -39,6 +39,37 @@ export function mountNotebookFaith(host) {
       </svg>
       <figcaption style="padding:.7rem 0">This redraw preserves the repeated triangles, tapering centre, paired frames, yin-yang and bottom figure. Spacing is simplified so the relationships can be read.</figcaption>
     </figure>
+    <section style="margin:1.6rem 0" data-open-arms-practice>
+      <h3>Open the arms · express fear · replace it with faith</h3>
+      <p>Stand or sit with room to open your arms. Keep the shoulders easy and the palms open. Bring to mind the fear of chaos you are carrying. Let it take shape in front of you as a projected map in your imagination. A jagged line might show where the fear rises, a knot where it gathers, and a gap where you cannot see what comes next. Name the parts in plain words.</p>
+      <p>Keep the map in view. Where you drew the dark fear, draw faith directly into its place. Picture a clear line through the same point, and speak the faith you are choosing there. For example, at the point marked “Everything may fall apart,” say, “God, I trust you to guide the next act of care I can take.” Repeat at each point you choose to work with.</p>
+      <p>Bring your arms back to rest. Read the changed map as a guide to one act of truth, compassion or forbearance you can take now.</p>
+      <figure style="margin:1rem 0">
+        <svg viewBox="0 0 720 370" role="img" aria-label="Open arms, express fear as a map, then replace the fear on the same map with faith." style="display:block;width:100%;height:auto;background:#102b34;border-radius:16px">
+          <rect x="16" y="16" width="688" height="338" rx="15" fill="none" stroke="#56767a"/>
+          <g fill="#f6e6bc" font-family="system-ui" text-anchor="middle" font-size="20">
+            <text x="360" y="54" font-size="24">From fear of chaos to faith</text>
+            <text x="137" y="105">Open the arms</text>
+            <text x="360" y="105">Express fear as a map</text>
+            <text x="586" y="105">Put faith in its place</text>
+          </g>
+          <g fill="none" stroke="#eac276" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="137" cy="158" r="16"/><path d="M137 176v65m0-49-43 15-36-22m79 7 43 15 36-22m-79 56-27 38m27-38 27 38"/>
+            <path d="M218 226h36m-10-8 10 8-10 8m200-8h36m-10-8 10 8-10 8" stroke-width="3"/>
+          </g>
+          <g fill="#193b46" stroke="#5d7f85" stroke-width="2">
+            <rect x="272" y="128" width="176" height="154" rx="14"/><rect x="499" y="128" width="176" height="154" rx="14"/>
+          </g>
+          <path d="M288 235l22-46 29 31 24-49 25 53 18-29 25 32" fill="none" stroke="#dc91a0" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M515 235l22-46 29 31 24-49 25 53 18-29 25 32" fill="none" stroke="#dc91a0" opacity=".5" stroke-width="2" stroke-dasharray="4 6"/>
+          <path d="M515 235q24-14 42-15t33-49q10 1 25 53 10-8 43 3" fill="none" stroke="#ffe0a0" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#e6f1eb" font-family="system-ui" text-anchor="middle" font-size="16">
+            <text x="137" y="315">Make room to express it</text><text x="360" y="315">Name where fear gathers</text><text x="586" y="315">Trace faith through those points</text>
+          </g>
+        </svg>
+        <figcaption style="padding:.7rem 0">The dotted outline shows where the dark fear was. The gold line shows faith drawn directly into those same places.</figcaption>
+      </figure>
+    </section>
     <h3>What can be read on the page</h3>
     <ul>
       <li><strong>Upper band.</strong> Two slanted lines form a triangle at upper left, with small circular marks around it. The centre has successive labels resembling “Demiurge,” “Demiurge root” and “Satan.” “Faith / Belief” appears at upper right. A short stack below may read “No to sin.” The small script beside it and the heading along the very top are too faint for a reliable reading.</li>
