@@ -2,6 +2,16 @@ export function mountMazeMinotaur(host) {
   host.innerHTML = `<article class="panel pad">
     <p class="kicker">THE AUTHOR’S ACCOUNT · THESEUS AND ARIADNE</p>
     <h2>The Maze and the Minotaur</h2>
+    <figure style="margin:1.5rem 0;background:#12252c;color:#f6efd9;border:1px solid #6c624c;border-radius:16px;overflow:hidden">
+      <img src="assets/maze_minotaur_art.webp" alt="A luminous thread winds through a stone labyrinth, past the Minotaur at its centre and toward daylight" loading="lazy" style="display:block;width:100%;height:auto">
+      <figcaption style="padding:1rem 1.25rem">Ariadne’s thread joins the entrance, the encounter and the return. In the author’s account, it also carries the promise of mercy through the rage of the encounter.</figcaption>
+    </figure>
+    <section aria-label="Follow Ariadne’s thread" style="background:#142c32;color:#f6efd9;border:1px solid #675c45;border-radius:16px;padding:clamp(16px,4vw,28px);margin:1.5rem 0">
+      <h3 style="color:#ffe2a9;margin-top:0">Follow Ariadne’s thread</h3>
+      <ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:12px;margin:0;padding:0 0 0 1.4rem">
+        <li style="border-top:3px solid #d6ac66;background:linear-gradient(145deg,#28464b,#1b343a);padding:14px 16px;border-radius:4px 4px 10px 10px;line-height:1.5"><strong>Entrance</strong><br>Carry the promise of mercy</li><li style="border-top:3px solid #d6ac66;background:linear-gradient(145deg,#28464b,#1b343a);padding:14px 16px;border-radius:4px 4px 10px 10px;line-height:1.5"><strong>The bends</strong><br>Faith seeks a way through the body</li><li style="border-top:3px solid #d6ac66;background:linear-gradient(145deg,#28464b,#1b343a);padding:14px 16px;border-radius:4px 4px 10px 10px;line-height:1.5"><strong>The centre</strong><br>Fear and bargains test the promise</li><li style="border-top:3px solid #d6ac66;background:linear-gradient(145deg,#28464b,#1b343a);padding:14px 16px;border-radius:4px 4px 10px 10px;line-height:1.5"><strong>The return</strong><br>Face what happened and carry faith into service</li>
+      </ol>
+    </section>
     <h3>The Greek story</h3>
     <p>In the <em>Epitome</em>, Theseus goes to Crete among the Athenian tribute. Ariadne helps him by giving him a thread. He ties it at the entrance, follows the labyrinth to its depths, slays the Minotaur and follows the thread back out. Earlier, his father Aegeus had asked him to raise white sails if he returned alive. Theseus forgets, and Aegeus dies believing his son is lost. The story carries the cost of a forgotten obligation beyond the moment of victory. <a href="https://www.theoi.com/Text/ApollodorusE.html">Apollodorus, Epitome 1.7–1.10</a></p>
     <h3>Faith finds a way through the body</h3>

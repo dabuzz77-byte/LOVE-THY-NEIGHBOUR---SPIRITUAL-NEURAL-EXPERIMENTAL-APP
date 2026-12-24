@@ -3,6 +3,16 @@ export function mountJohnCoffey(host) {
     <p class="kicker">THE AUTHOR’S ACCOUNT · THE GREEN MILE</p>
     <h2>The John Coffey Aspect · The Channel and the Lion</h2>
     <p>John Coffey draws another person’s hurt through himself. The audience sees what the person who receives relief may never see: what leaves one life must pass through another. In Coffey I recognize something of my own journey, including the part that costs me.</p>
+    <figure style="margin:1.5rem 0;background:#12252c;color:#f6efd9;border:1px solid #6c624c;border-radius:16px;overflow:hidden">
+      <img src="assets/john_coffey_art.webp" alt="A seated man in a shadowed corridor, with light on his open hands and the silhouette of a lion on the wall" loading="lazy" style="display:block;width:100%;height:auto">
+      <figcaption style="padding:1rem 1.25rem">The light on the open hands marks the burden Coffey takes on. The lion in the shadow evokes the author’s account of what follows the eclipse.</figcaption>
+    </figure>
+    <section aria-label="From the channel to the Lion" style="background:#142c32;color:#f6efd9;border:1px solid #675c45;border-radius:16px;padding:clamp(16px,4vw,28px);margin:1.5rem 0">
+      <h3 style="color:#ffe2a9;margin-top:0">From the channel to the Lion</h3>
+      <ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:12px;margin:0;padding:0 0 0 1.4rem">
+        <li style="border-top:3px solid #d6ac66;background:linear-gradient(145deg,#28464b,#1b343a);padding:14px 16px;border-radius:4px 4px 10px 10px;line-height:1.5"><strong>The channel</strong><br>Another’s suffering passes through</li><li style="border-top:3px solid #d6ac66;background:linear-gradient(145deg,#28464b,#1b343a);padding:14px 16px;border-radius:4px 4px 10px 10px;line-height:1.5"><strong>The eclipse</strong><br>God bears the harm he could not stop</li><li style="border-top:3px solid #d6ac66;background:linear-gradient(145deg,#28464b,#1b343a);padding:14px 16px;border-radius:4px 4px 10px 10px;line-height:1.5"><strong>The Lion</strong><br>Rage rises in defence of those harmed</li><li style="border-top:3px solid #d6ac66;background:linear-gradient(145deg,#28464b,#1b343a);padding:14px 16px;border-radius:4px 4px 10px 10px;line-height:1.5"><strong>The response</strong><br>Protect, witness and seek accountability</li>
+      </ol>
+    </section>
     <h3>I gave my will to Christ</h3>
     <p>I use the channeling rods described in these lessons as part of my prayer and practice. I give my will to Christ to bring another person’s sin into the channel and purge it. I experience that passage as something I bear, sometimes painfully. I pray that the person comes to Christ, faces what they have done and can turn from it. I also remember the one who has already paid for that wrong in their own body or life.</p>
     <h3>The eclipse and the Lion</h3>
