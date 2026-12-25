@@ -9,20 +9,20 @@ const sample = {
 
 export function mountDeliberationPanels(host) {
   host.insertAdjacentHTML('afterbegin', `
-    <section id="deliberation"><p class="eyebrow">Python · Task deliberation</p><h2>Predict, check and revise</h2>
+    <section id="deliberation"><p class="eyebrow">Browser · Task deliberation</p><h2>Predict, check and revise</h2>
       <p>Give the engine example inputs and outputs. It tests short sequences of operations, checks promising branches on separate acceptance cases, and shows why branches were rejected.</p>
       <div class="columns"><form><label>Task contract (JSON)<textarea name="contract" rows="12" maxlength="16000" required></textarea></label>
         <details><summary>Available operations</summary><p>strip, lower, upper, reverse, to-lines, join-lines, sort, unique, words, length, increment, double, absolute, negate, sum, sort-numbers</p></details>
         <button>Run deliberation</button></form><div class="result" aria-live="polite"></div></div>
     </section>
-    <section id="feedback"><p class="eyebrow">Java · SelfReflectiveCognition</p><h2>Binary feedback inference</h2>
+    <section id="feedback"><p class="eyebrow">Browser · Binary feedback simulation</p><h2>Binary feedback inference</h2>
       <p>Watch how individual feedback bits change the confidence score for each simulated node.</p>
       <div class="columns"><form><label>Feedback bits (1–6)<input name="signal" value="101100" maxlength="6" required></label>
         <label>Simulation clock (ms)<input name="clock" type="number" min="0" max="10000000" value="250" required></label>
         <label>Noise sample (0–1)<input name="noise" type="number" min="0" max="1" step="any" value="0.25" required></label>
         <button>Trace feedback</button></form><div class="result" aria-live="polite"></div></div>
     </section>
-    <section id="spectral"><p class="eyebrow">Java · AethericCognitionLoop</p><h2>Spectral response</h2>
+    <section id="spectral"><p class="eyebrow">Browser · Spectral simulation</p><h2>Spectral response</h2>
       <p>Compare simulated node responses to six amplitudes or fewer. Keep the clock and noise fixed to replay a result.</p>
       <div class="columns"><form><label>Amplitudes (0–1, separated by commas)<input name="signal" value="0, 0.05, 0.15, 0.4" maxlength="120" required></label>
         <label>Simulation clock (ms)<input name="clock" type="number" min="0" max="10000000" value="250" required></label>

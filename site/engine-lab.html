@@ -3,18 +3,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Engine Lab · Neural App</title>
-<link rel="stylesheet" href="assets/engine-lab.css?v=2">
+<link rel="stylesheet" href="assets/engine-lab.css?v=runtime-labels">
 <link rel="stylesheet" href="assets/desktop-engine-bridge.css?v=2">
 <main>
   <nav aria-label="Site navigation"><a href="index.html">Neural App</a><a href="neuralhub.html#neuralhub">Public neural workspace</a></nav>
   <header>
     <p class="eyebrow">Neural App · Browser workspace</p>
     <h1>Deep Engine Lab</h1>
-    <p>Test a task contract, find an optimal assignment, and explore Java inference and signal simulations. Every calculation runs in this browser.</p>
+    <p>Run six examples in your browser, including a task search, a constraint solver and signal simulations. Each example shows its inputs and results.</p>
   </header>
+  <section class="runtime-guide" aria-labelledby="runtime-heading">
+    <h2 id="runtime-heading">Where the calculations run</h2>
+    <p><strong>Browser examples.</strong> JavaScript runs the six examples here. The Python and Java names identify the desktop algorithms the examples are based on.</p>
+    <p><strong>Desktop connection.</strong> Choose Connect desktop app to approve a separate run on your computer. The desktop result appears in both windows. The browser examples remain available when the app is offline.</p>
+    <details><summary>Check a result yourself</summary>
+      <ul>
+        <li>In Task deliberation, the supplied examples accept trimming and lowercasing. The result reports whether the separate test cases pass.</li>
+        <li>In Qutrit encoding, the supplied binary input 0010 1101 converts to 1200 in base three. The round-trip check reconstructs the original binary input, including the leading zeros.</li>
+        <li>In the Constraint solver, compare the returned values with the distinct-slot rule and the requirement that morning is no later than evening. The report displays the objective score and whether the search reached its budget.</li>
+      </ul>
+    </details>
+  </section>
   <nav class="jump" aria-label="Engines"><a href="#desktop-bridge">Connect desktop app</a><a href="#deliberation">Task deliberation</a><a href="#feedback">Binary feedback</a><a href="#spectral">Spectral response</a><a href="#constraints">Constraint solver</a><a href="#inference">Ternary inference</a><a href="#encoding">Qutrit encoding</a></nav>
   <div id="lab"></div>
   <noscript>Enable JavaScript to run the engines.</noscript>
 </main>
-<script type="module" src="assets/engine-lab.js?v=4"></script>
+<script type="module" src="assets/engine-lab.js?v=runtime-labels"></script>
 </html>

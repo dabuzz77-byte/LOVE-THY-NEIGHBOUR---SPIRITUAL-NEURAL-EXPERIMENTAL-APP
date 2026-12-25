@@ -1,5 +1,5 @@
 import {solveConstraints} from './constraint-lab.js?v=1';
-import {mountDeliberationPanels} from './deliberation-panels.js?v=1';
+import {mountDeliberationPanels} from './deliberation-panels.js?v=runtime-labels';
 import {mountDesktopBridge} from './desktop-engine-bridge.js?v=2';
 
 // Numerical stages of the desktop QBiTerEngine, using an explicit sample for replay.
@@ -43,19 +43,19 @@ const example = {
 const lab = typeof document === 'undefined' ? null : document.querySelector('#lab');
 if (lab) {
   lab.innerHTML = `
-  <section id="constraints"><p class="eyebrow">Python · Exact search</p><h2>Constraint solver</h2>
+  <section id="constraints"><p class="eyebrow">Browser · Constraint search</p><h2>Constraint solver</h2>
     <p>Assign three jobs to different time slots and maximise the score. Change the domains, constraints or objective to explore other schedules.</p>
     <div class="columns"><form><label>Constraint problem (JSON)<textarea name="problem" rows="12" maxlength="16000" required></textarea></label><button>Find assignment</button></form>
     <div class="result" aria-live="polite"></div></div>
   </section>
-  <section id="inference"><p class="eyebrow">Java · QBiTer simulation</p><h2>Ternary inference</h2>
+  <section id="inference"><p class="eyebrow">Browser · QBiTer simulation</p><h2>Ternary inference</h2>
     <p>Move the input and replay the same sample to see how a nine-level score becomes a distribution over three simulated states.</p>
     <div class="columns"><form><label for="clarity">Clarity <output id="clarity-value" for="clarity"></output></label><input id="clarity" name="clarity" type="range" min="0" max="1" step=".01" value=".82">
     <label for="floor">Apply the floor condition</label><input id="floor" name="floor" type="checkbox" checked>
     <label for="sample">Reproducible sample (0 to below 1)</label><input id="sample" name="sample" type="number" min="0" max="0.9999" step="any" value=".5" required><button>Simulate state</button></form>
     <div class="result" aria-live="polite"></div></div>
   </section>
-  <section id="encoding"><p class="eyebrow">Java · Fourier encoding</p><h2>Binary to qutrit phases</h2>
+  <section id="encoding"><p class="eyebrow">Browser · Fourier encoding</p><h2>Binary to qutrit phases</h2>
     <p>See the three complex-amplitude directions for each of the first eight trits. These are classical calculations of encoded states.</p>
     <div class="columns"><form><label>Binary digits<textarea name="bits" rows="3" maxlength="8192" required>0010 1101</textarea></label><button>Encode and verify</button></form>
     <div class="result" aria-live="polite"></div></div>
