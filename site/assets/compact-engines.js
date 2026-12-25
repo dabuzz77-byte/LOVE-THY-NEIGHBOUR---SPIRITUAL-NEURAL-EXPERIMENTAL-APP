@@ -1,3 +1,5 @@
+import {deduction, counterfactual, classifyActivity} from './compact-reasoning.js?v=2';
+
 export function forecast(values) {
   const errors = { persistence: [], trend: [] };
   let previous;
@@ -39,6 +41,26 @@ export function resonance(cycles) {
 }
 
 const modes = {
+  deduction: {
+    sample: JSON.stringify({premises: [{implies: ['rain', 'wet']}, 'rain'], query: 'wet'}, null, 2),
+    label: 'Premises and query (JSON)',
+    hint: 'Checks up to 4,096 truth assignments. Operators are all, any, not, implies, iff and xor. Results include a supporting assignment or counterexample when one exists.',
+    run: raw => JSON.stringify(deduction(JSON.parse(raw)), null, 2),
+  },
+  counterfactual: {
+    sample: JSON.stringify({values: {rain: true, sprinkler: false}, equations: {wet: {any: ['rain', 'sprinkler']}}, outcome: 'wet', interventions: [{name: 'Without rain', set: {rain: false}}]}, null, 2),
+    label: 'Inputs, equations and interventions (JSON)',
+    hint: 'Compare the baseline with changes you explicitly make. The result follows the supplied equations. The engine checks for cycles before evaluating them.',
+    run: raw => JSON.stringify(counterfactual(JSON.parse(raw)), null, 2),
+  },
+  activity: {
+    sample: '0.9, 0.4, 0.05', label: 'CPU, memory and network activity (0 to 1)',
+    hint: 'Runs the Java engine’s 3–10–4 neural classifier with weights trained on synthetic activity examples. Enter three sample readings. The page does not read your device telemetry.',
+    run(raw) {
+      const {winner, scores} = classifyActivity(raw.trim().split(/[\s,]+/).map(number));
+      return `Predicted activity: ${winner}\n\n${Object.entries(scores).map(([label, score]) => `${label}: ${(100 * score).toFixed(2)}%`).join('\n')}`;
+    },
+  },
   forecast: {
     sample: '3, 5, 7, 9, 11, 13, 15, 17', label: 'Measurements in time order',
     hint: 'The Python forecasting lane compares the last value with the last observed trend. After six tests it selects the lower rolling mean absolute error, using up to sixteen previous errors.',
@@ -84,7 +106,7 @@ export function mountCompactEngines(host) {
   host.innerHTML = `<h2 id="compact-engines">Compact desktop engines</h2>
   <p>Run Python and Java engine calculations in your browser. Inputs stay in this panel. The desktop app provides the wider reasoning workspace, source libraries and background services.</p>
   <form>
-    <label>Engine <select><option value="forecast">Rolling forecast · Python</option><option value="rotation">Thinking-plane rotation · Python</option><option value="resonance">Resonant compute kernel · Java</option></select></label>
+    <label>Engine <select><option value="forecast">Rolling forecast · Python</option><option value="deduction">Logical deduction · Python</option><option value="counterfactual">Counterfactual reasoning · Python</option><option value="activity">Neural activity classifier · Java</option><option value="rotation">Thinking-plane rotation · Python</option><option value="resonance">Resonant compute kernel · Java</option></select></label>
     <p data-engine-hint></p>
     <label><span data-input-label></span><textarea rows="2" maxlength="4096" style="display:block;width:100%" spellcheck="false"></textarea></label>
     <div class="actions"><button type="submit">Run engine</button><button type="button">Load example</button></div>
@@ -106,6 +128,7 @@ export function mountCompactEngines(host) {
     host.querySelector('[data-engine-hint]').textContent = mode.hint;
     host.querySelector('[data-input-label]').textContent = mode.label;
     input.value = mode.sample;
+    input.rows = select.value === 'deduction' || select.value === 'counterfactual' ? 12 : 2;
     clearResult();
   }
   select.addEventListener('change', loadExample);

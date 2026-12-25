@@ -1,7 +1,7 @@
 import {mountAppActivity} from './app-activity-view.js?v=20261224-broadcast-1';
 import {requestJSON} from './request_json.js?v=20261212-fetch-recovery';
 import {PublicSignalEngine} from './public-signal-core.js?v=20261205';
-import {mountCompactEngines} from './compact-engines.js?v=1';
+import {mountCompactEngines} from './compact-engines.js?v=2';
 let shared;
 async function engine(){if(!shared)shared=new PublicSignalEngine(await requestJSON(new URL('./public-engine-sections.json',import.meta.url)));return shared;}
 export async function mountPublicEngine(host,selected='all'){
