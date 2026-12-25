@@ -29,6 +29,9 @@ strong{color:#fff}
 <p><strong>Look for the white glints.</strong> The lighthouse can shine while standing still. The Roadrunner carries the reflection into motion. Take one concrete act of repair out of the cave, and let another person choose whether to receive it. Practice truthfulness in what you say, compassion in whom you hear, and forbearance when change takes time.</p>
 </article>
 </main>`;
+  const reflection = root.querySelector('article');
+  reflection.replaceWith(document.createElement('slot'));
+  player.append(reflection);
   host.replaceChildren(player);
   const canvas = root.querySelector('#motion');
   const ctx = canvas.getContext('2d');

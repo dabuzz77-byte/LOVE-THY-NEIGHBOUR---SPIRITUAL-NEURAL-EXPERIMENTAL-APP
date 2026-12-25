@@ -17,10 +17,13 @@ export function mountCrescentCrossAtlas(host) {
 <div class="phase">Release shame · Receive the cross · Bear the world</div>
 </div>
 <div class="controls"><button type="button" id="toggle">Pause animation</button></div>
-<h2>Why this image</h2>
+<article><h2>Why this image</h2>
 <p>In this Christian allegory, “Allah the Shame Genie” is the author’s image for shame that keeps harm hidden. The cross marks the turn toward mercy and accountability. Atlas gives that turn a visible form. The same strength that hid the burden now carries it in service of the world.</p>
-<p class="guide">Watch one loop. Name one burden you can take responsibility for today, and one act of repair you can begin.</p>
+<p class="guide">Watch one loop. Name one burden you can take responsibility for today, and one act of repair you can begin.</p></article>
 </main>`;
+  const reflection = root.querySelector('article');
+  reflection.replaceWith(document.createElement('slot'));
+  player.append(reflection);
   host.replaceChildren(player);
   const scene = root.querySelector('#scene');
   const button = root.querySelector('#toggle');
