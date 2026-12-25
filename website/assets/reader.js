@@ -42,6 +42,30 @@ export function installReader(descriptions){
   filter.append(archive);
   const entry=document.createElement('div');entry.innerHTML="<section class=\"study-entry\" aria-label=\"Start learning\">\n  <h2>Begin with one lesson</h2>\n  <p>Read a short lesson, try its practice, and save your place in this browser.</p>\n  <div class=\"study-entry-links\"><a class=\"study-entry-primary\" href=\"#beginnerpath\">Begin the eight-step path</a><a href=\"#glossary\">Open the glossary</a></div>\n</section>";
   const start=entry.firstElementChild;start.hidden=true;header.after(start);
+  const lessonContext=document.createElement('aside');lessonContext.className='study-lesson-context';
+  lessonContext.hidden=true;start.after(lessonContext);
+  const contexts={
+  "paradiselove": [
+    "Author’s theological reflection",
+    "This lesson gives the author’s reading of accounts of paradise. Historical and doctrinal claims should be read alongside the cited sources."
+  ],
+  "problemsislam": [
+    "Author’s theological critique",
+    "Read this as the author’s argument about doctrine, conscience and mercy. The critique concerns claims and interpretations."
+  ],
+  "monad-first-light": [
+    "Supplied passage and author’s reflection",
+    "The quoted passage is reproduced as supplied. The artwork and inward practice express the lesson’s interpretation."
+  ],
+  "truth-in-other-names": [
+    "Comparative study",
+    "The linked speakers and institutions explain the traditions. The reflection prompts connect those accounts to this curriculum."
+  ],
+  "little-hungry-people": [
+    "Practitioner teaching and reflection",
+    "Wally Brown’s video and the Navajo Nation references provide the Diné context. The closing reflection uses the author’s spiritual language."
+  ]
+};
   const search=filter.querySelector('input'),[all,saved]=filter.querySelectorAll('button'), count=filter.querySelector('span'),empty=filter.querySelector('p');
   const bar=document.createElement('div');bar.id='studyTools';bar.setAttribute('role','group');bar.setAttribute('aria-label','Reading tools');
   bar.innerHTML='<button data-tool="list" aria-label="Find a lesson" title="Find a lesson (/)">'+icon('list')+'</button>'+
@@ -60,7 +84,7 @@ export function installReader(descriptions){
   const enginePanel=engine?.closest('.website-engine-navigation,.engine-navigation')||engine?.parentElement;
   if(enginePanel && main.contains(enginePanel)){
     const toolbox=document.createElement('details');toolbox.className='study-toolbox';
-    toolbox.innerHTML="<summary>Explore tools and visualizations</summary><div class=\"study-tools-info\">\n  <p>Choose a tool to see its controls and results. Diagrams illustrate an idea. Simulations generate results from a model.</p>\n  <p>Tools that use a local service or model need that service to be running. An unavailable service means the live result is unavailable.</p>\n</div>";
+    toolbox.innerHTML="<summary>Explore tools and visualizations</summary><div class=\"study-tools-info\">\n  <p>Choose a tool to see its controls and results. Diagrams illustrate an idea. Simulations generate results from a model.</p>\n  <p>Tools that use a local service or model need that service to be running. An unavailable service means the live result is unavailable.</p><p>Curriculum notes are saved in this browser. The optional public signal workspace sends submitted text to the site server and keeps recent submissions in the session. To see what it computes, <a href='https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/blob/main/site/public-engine.php'>read the signal workspace source</a>.</p>\n</div>";
     start.after(toolbox);toolbox.append(enginePanel);
   }
   // Put the two interfaces' optional resources together without recreating a player, canvas or form.
@@ -186,6 +210,12 @@ export function installReader(descriptions){
     if(returning!==id)returning=null;
     current=id;
     start.hidden=id!=='curriculum';
+    const context=Object.hasOwn(contexts,id)?contexts[id]:null;
+    lessonContext.hidden=!context;
+    if(context){
+      const kind=document.createElement('strong');kind.textContent=context[0];
+      lessonContext.replaceChildren(kind,document.createTextNode(' '+context[1]));
+    }else lessonContext.replaceChildren();
     filter.classList.toggle('study-curriculum-search',id==='curriculum'&&!filtered);
     const row=byId.get(id);
     if(row&&row.button.hidden)chooseOnlySaved(false);

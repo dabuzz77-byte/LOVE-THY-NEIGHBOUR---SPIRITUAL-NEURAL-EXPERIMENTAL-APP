@@ -125,3 +125,5 @@ body.study-ready .study-start{height:1px;pointer-events:none}
 .study-toolbox{margin:.5rem 0 .85rem;color:#f1f1e9}.study-toolbox summary{cursor:pointer;width:max-content;max-width:100%;padding:.45rem 0}.study-tools-info{max-width:68ch;font-size:.94rem}
 .study-entry a:focus-visible,.study-toolbox summary:focus-visible{outline:3px solid #edcc83;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.study-ready *, .study-ready *::before,.study-ready *::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.study-lesson-context{padding:.65rem .85rem;margin:.5rem 0 1rem;border-inline-start:3px solid #cbaa68;color:#eaf2ee;background:#1d393c;font-size:.92rem}.study-lesson-context[hidden]{display:none!important}.study-toolbox a{color:#f1dda8}

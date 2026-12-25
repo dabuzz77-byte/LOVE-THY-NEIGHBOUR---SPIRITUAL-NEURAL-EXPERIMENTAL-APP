@@ -139,7 +139,7 @@ enginePanel.before(downloads);
 document.addEventListener('click',e=>{const b=e.target.closest?.('#nav button[data-view]');if(!b)return;e.preventDefault();e.stopPropagation();navigate(b.dataset.view);},true);
 window.addEventListener('hashchange',()=>{const next=location.hash.slice(1)||'curriculum';if(next!==view)navigate(next);});
 try{await loadWebsiteModule('./visual_atlas.js?v=20261202-2');}catch(error){console.warn('Visual atlas unavailable:',error);}
-try{(await import('./assets/reader.js?v=20261226-onboarding')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
+try{(await import('./assets/reader.js?v=20261226-reading-details')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
 await navigate(view);
 // Visitor counting: hosted total when configured; honest local fallback otherwise.
 const releaseNote=$('#visitorCounter');if(releaseNote){releaseNote.removeAttribute('role');releaseNote.textContent='Curriculum edition';}
