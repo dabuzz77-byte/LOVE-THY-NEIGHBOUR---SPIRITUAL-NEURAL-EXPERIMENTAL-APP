@@ -1,5 +1,21 @@
 import {requestJSON} from './request_json.js?v=20261212-response-recovery';
 import {loadFreshModule} from './fresh_module.js?v=20261224-reader-2';
+function prepareLessonVideos(host){
+ for(const frame of host.querySelectorAll('iframe[data-lesson-video]')){
+  const src=frame.getAttribute('data-lesson-video');let url;
+  try{url=new URL(src,document.baseURI);}catch{continue;}
+  if(!['www.youtube.com','www.youtube-nocookie.com'].includes(url.hostname)||!url.pathname.startsWith('/embed/'))continue;
+  const label=frame.title||'lesson video';
+  const button=document.createElement('button');button.type='button';button.className='study-video-start';
+  button.textContent='Load '+label;
+  frame.replaceWith(button);
+  button.onclick=()=>{
+   url.searchParams.set('autoplay','1');
+   frame.setAttribute('allow',[(frame.getAttribute('allow')||''),'autoplay'].filter(Boolean).join('; '));
+   frame.src=url.href;button.replaceWith(frame);frame.focus();
+  };
+ }
+}
 async function readLesson(id){
  const catalogue=await requestJSON(new URL('./lesson-routes.json',import.meta.url),{cache:'no-store',timeoutMs:10000});
  const entry=catalogue.routes?.[id];if(!entry)return null;
@@ -14,11 +30,11 @@ export async function loadRegisteredLesson(id){
   let stopped=false,busy=false,dirty=false,current=initial,dispose=null,pending=null;
   const content=document.createElement('div'),notice=document.createElement('div');
   notice.setAttribute('role','status');notice.hidden=true;host.replaceChildren(notice,content);
-  dispose=await current.mount(content,...args);
+  dispose=await current.mount(content,...args);prepareLessonVideos(content);
   const changed=()=>{dirty=true;};content.addEventListener('input',changed);content.addEventListener('change',changed);
   async function apply(next){
    const draft=document.createElement('div');let nextDispose;
-   try{nextDispose=await next.mount(draft,...args);}catch(error){draft.remove();throw error;}
+   try{nextDispose=await next.mount(draft,...args);prepareLessonVideos(draft);}catch(error){draft.remove();throw error;}
    if(stopped||!host.isConnected){if(typeof nextDispose==='function')nextDispose();return;}
    const x=window.scrollX,y=window.scrollY,top=content.getBoundingClientRect().top;
    if(typeof dispose==='function')try{dispose();}catch(error){console.warn('Lesson cleanup:',error);}
@@ -38,6 +54,6 @@ export async function loadRegisteredLesson(id){
   }
   function showError(error){if(stopped)return;notice.textContent='Update check unavailable. The current lesson remains open; checking again automatically.';notice.hidden=false;console.warn('Lesson freshness:',error);}
   const timer=setInterval(check,15000);window.addEventListener('focus',check);window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',check);
-  return ()=>{stopped=true;clearInterval(timer);window.removeEventListener('focus',check);window.removeEventListener('pageshow',check);document.removeEventListener('visibilitychange',check);content.removeEventListener('input',changed);content.removeEventListener('change',changed);if(typeof dispose==='function')dispose();};
+  return ()=>{stopped=true;clearInterval(timer);window.removeEventListener('focus',check);window.removeEventListener('pageshow',check);document.removeEventListener('visibilitychange',check);content.removeEventListener('input',changed);content.removeEventListener('change',changed);for(const frame of content.querySelectorAll('iframe[data-lesson-video]'))frame.remove();if(typeof dispose==='function')dispose();};
  };
 }

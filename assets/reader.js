@@ -27,7 +27,7 @@ export function installReader(descriptions){
   });
   const byId=new Map(rows.map(row=>[row.id,row]));
   const prefs=readPreferences();
-  let filtered=false, current, last, offset=0, returning=null, raf=0, firstEvent=!body.dataset.view;
+  let archiveOpen=false, filtered=false, current, last, offset=0, returning=null, raf=0, firstEvent=!body.dataset.view;
   nav.setAttribute('aria-label','Lessons and studies');
   header.tabIndex=-1;
   const filter=document.createElement('div');
@@ -36,6 +36,12 @@ export function installReader(descriptions){
     '<div class="sf-switch"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Saved</button><span role="status" aria-live="polite"></span></div>'+
     '<p hidden></p>';
   nav.before(filter);
+  const archive=document.createElement('button');
+  archive.type='button';archive.className='study-archive-toggle';
+  archive.setAttribute('aria-controls','nav');
+  filter.append(archive);
+  const entry=document.createElement('div');entry.innerHTML="<section class=\"study-entry\" aria-label=\"Start learning\">\n  <h2>Begin with one lesson</h2>\n  <p>Read a short lesson, try its practice, and save your place in this browser.</p>\n  <div class=\"study-entry-links\"><a class=\"study-entry-primary\" href=\"#beginnerpath\">Begin the eight-step path</a><a href=\"#glossary\">Open the glossary</a></div>\n</section>";
+  const start=entry.firstElementChild;start.hidden=true;header.after(start);
   const search=filter.querySelector('input'),[all,saved]=filter.querySelectorAll('button'), count=filter.querySelector('span'),empty=filter.querySelector('p');
   const bar=document.createElement('div');bar.id='studyTools';bar.setAttribute('role','group');bar.setAttribute('aria-label','Reading tools');
   bar.innerHTML='<button data-tool="list" aria-label="Find a lesson" title="Find a lesson (/)">'+icon('list')+'</button>'+
@@ -51,6 +57,12 @@ export function installReader(descriptions){
   body.prepend(skip);skip.onclick=()=>goToReading(true);
   body.classList.add('study-ready');
   const engine=document.querySelector('#engineNavigation,#websiteEngineNavigation');
+  const enginePanel=engine?.closest('.website-engine-navigation,.engine-navigation')||engine?.parentElement;
+  if(enginePanel && main.contains(enginePanel)){
+    const toolbox=document.createElement('details');toolbox.className='study-toolbox';
+    toolbox.innerHTML="<summary>Explore tools and visualizations</summary><div class=\"study-tools-info\">\n  <p>Choose a tool to see its controls and results. Diagrams illustrate an idea. Simulations generate results from a model.</p>\n  <p>Tools that use a local service or model need that service to be running. An unavailable service means the live result is unavailable.</p>\n</div>";
+    start.after(toolbox);toolbox.append(enginePanel);
+  }
   // Put the two interfaces' optional resources together without recreating a player, canvas or form.
   const extras=document.createElement('details');extras.id='studyExtras';
   extras.innerHTML='<summary>Prayer, visual atlas &amp; research</summary>';
@@ -65,10 +77,14 @@ export function installReader(descriptions){
   }
   function filterRows(){
     const terms=normalize(search.value).split(' ').filter(Boolean);
+    const expanded=archiveOpen||filtered||terms.length>0;
+    archive.setAttribute('aria-expanded',String(expanded));
+    archive.textContent=archiveOpen?'Show navigation essentials':'Browse all lessons';
     let visible=0;
     for(const row of rows){
       const marked=prefs.saved.has(row.id);
-      row.button.hidden=(filtered&&!marked)||!terms.every(t=>row.text.includes(t));
+      row.button.hidden=(filtered&&!marked)||!terms.every(t=>row.text.includes(t))||
+        (!expanded&&!['curriculum','beginnerpath','glossary',current].includes(row.id));
       row.button.classList.toggle('study-marked',marked);
       if(!row.button.hidden)visible++;
     }
@@ -80,10 +96,12 @@ export function installReader(descriptions){
     all.setAttribute('aria-pressed',String(!filtered));saved.setAttribute('aria-pressed',String(filtered));
     empty.hidden=!!visible;
     empty.textContent=visible?'':filtered&&!terms.length?'Select Save in a lesson to keep it here.':'No match. Try a shorter title or clear the search.';
-    count.textContent=visible+(visible===1?' entry':' entries');
+    count.textContent=expanded?visible+(visible===1?' entry':' entries'):'';
     aside.classList.toggle('study-filtering',filtered||terms.length>0);
+    filter.classList.toggle('study-curriculum-search',current==='curriculum'&&!filtered);
   }
   function chooseOnlySaved(value){filtered=value;search.value='';filterRows();nav.scrollTop=0;}
+  archive.onclick=()=>{archiveOpen=!archiveOpen;chooseOnlySaved(false);};
   all.onclick=()=>chooseOnlySaved(false);saved.onclick=()=>chooseOnlySaved(true);
   search.oninput=()=>{filterRows();nav.scrollTop=0;};
   const first=()=>rows.find(r=>!r.button.hidden)?.button;
@@ -101,6 +119,8 @@ export function installReader(descriptions){
     options[e.key==='Home'?0:e.key==='End'?options.length-1:i+(e.key==='ArrowUp'?-1:1)]?.focus();
   });
   function showFind(){
+    const curriculumSearch=current==='curriculum'&&content.querySelector('.gc-search');
+    if(curriculumSearch){curriculumSearch.focus();curriculumSearch.select();return;}
     if(small.matches)window.scrollTo(0,0);
     search.focus({preventScroll:true});search.select();
   }
@@ -165,8 +185,11 @@ export function installReader(descriptions){
     if(byId.has(previous))last=previous;
     if(returning!==id)returning=null;
     current=id;
+    start.hidden=id!=='curriculum';
+    filter.classList.toggle('study-curriculum-search',id==='curriculum'&&!filtered);
     const row=byId.get(id);
     if(row&&row.button.hidden)chooseOnlySaved(false);
+    filterRows();
     if(row&&previous!==id&&!returning)offset=0;
     if(small.matches&&row)chooseOnlySaved(false);
     for(const item of rows){

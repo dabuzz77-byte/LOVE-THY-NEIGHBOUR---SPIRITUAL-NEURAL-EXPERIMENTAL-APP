@@ -1,6 +1,6 @@
 import {loadModule} from './assets/module_loader.js?v=20261224-reader-2';
 const loadWebsiteModule=specifier=>loadModule(specifier,import.meta.url);
-import {loadRegisteredLesson} from './assets/lesson_registry.js?v=20261224-reader-2';
+import {loadRegisteredLesson} from './assets/lesson_registry.js?v=20261226-onboarding';
 import {requestJSON} from './assets/request_json.js?v=20261212-chno-breath';
 import {installLessonCompanion} from './assets/learning_support.js?v=20261224-guided-progress';
 async function retainWebsiteSection(pending,id,generation){const dispose=await pending;if(generation!==epoch||id!==view){if(typeof dispose==='function')try{dispose();}catch(error){console.warn('Late section cleanup:',error);}return;}if(typeof dispose==='function')sectionDisposers.add(dispose);}
@@ -139,13 +139,11 @@ enginePanel.before(downloads);
 document.addEventListener('click',e=>{const b=e.target.closest?.('#nav button[data-view]');if(!b)return;e.preventDefault();e.stopPropagation();navigate(b.dataset.view);},true);
 window.addEventListener('hashchange',()=>{const next=location.hash.slice(1)||'curriculum';if(next!==view)navigate(next);});
 try{await loadWebsiteModule('./visual_atlas.js?v=20261202-2');}catch(error){console.warn('Visual atlas unavailable:',error);}
-try{(await import('./assets/reader.js?v=20261224-reader-2')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
+try{(await import('./assets/reader.js?v=20261226-onboarding')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
 await navigate(view);
 // Visitor counting: hosted total when configured; honest local fallback otherwise.
-async function visitorCounter(){const el=$('#visitorCounter');try{const endpoint=window.NEURAL_WEBSITE?.counterEndpoint;if(!endpoint)throw Error();const r=await originalFetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'});const d=await r.json();if(!r.ok||!Number.isSafeInteger(d.visitors))throw Error();el.textContent='Visitors: '+d.visitors.toLocaleString();}catch{let count=0;try{count=Number(localStorage.getItem('neural-lessons-local-visits')||0)+1;localStorage.setItem('neural-lessons-local-visits',String(count));}catch{}el.textContent=count?'Visits on this browser: '+count.toLocaleString():'Visitor counter unavailable';el.title='A shared visitor total requires the included PHP endpoint or another configured counter service.';}}
-visitorCounter();
+const releaseNote=$('#visitorCounter');if(releaseNote){releaseNote.removeAttribute('role');releaseNote.textContent='Curriculum edition';}
 
 loadWebsiteModule('./assets/faith_discernment_note.js?v=20261210-navigation').then(m=>m.installFaithDiscernmentNote()).catch(console.error);
-
 
 

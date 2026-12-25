@@ -1,0 +1,221 @@
+// Shared by the desktop studio and the public edition. No account or network storage.
+const key = 'neural.reader.v1';
+const normalize = value => String(value ?? '').normalize('NFKD').toLowerCase()
+  .replace(/\p{M}/gu,'').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const icons = {
+  save:'M6 3h12v18l-6-4-6 4V3Z', search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
+  read:'M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14',
+  top:'M5 12l7-7 7 7M12 5v15', back:'M9 4l-6 6 6 6M3 10h12a6 6 0 0 1 6 6v3',
+  list:'M3 5h18M3 12h18M3 19h18'
+};
+const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>';
+function readPreferences(){
+  try{
+    const value=JSON.parse(localStorage.getItem(key));
+    return {saved:new Set(Array.isArray(value?.saved)?value.saved.filter(x=>typeof x==='string'):[]),focus:value?.focus===true,large:value?.large===true};
+  }catch{return {saved:new Set(),focus:false,large:false};}
+}
+export function installReader(descriptions){
+  const nav=document.getElementById('nav'), main=document.querySelector('body > main');
+  if(!nav || !main || document.getElementById('studyTools'))return;
+  const body=document.body, aside=nav.parentElement, content=document.getElementById('content');
+  const header=main.querySelector(':scope > header');
+  const small=matchMedia('(max-width:850px)');
+  const rows=[...nav.querySelectorAll('button[data-view]')].map(button=>{
+    const id=button.dataset.view, name=button.textContent.trim();
+    return {id,button,name,text:normalize([id,name,...(descriptions[id]||[])].join(' '))};
+  });
+  const byId=new Map(rows.map(row=>[row.id,row]));
+  const prefs=readPreferences();
+  let archiveOpen=false, filtered=false, current, last, offset=0, returning=null, raf=0, firstEvent=!body.dataset.view;
+  nav.setAttribute('aria-label','Lessons and studies');
+  header.tabIndex=-1;
+  const filter=document.createElement('div');
+  filter.id='studyFilter';
+  filter.innerHTML='<div class="sf-query">'+icon('search')+'<input type="search" placeholder="Find a lesson" aria-label="Find a lesson" aria-controls="nav" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>'+
+    '<div class="sf-switch"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Saved</button><span role="status" aria-live="polite"></span></div>'+
+    '<p hidden></p>';
+  nav.before(filter);
+  const archive=document.createElement('button');
+  archive.type='button';archive.className='study-archive-toggle';
+  archive.setAttribute('aria-controls','nav');
+  filter.append(archive);
+  const entry=document.createElement('div');entry.innerHTML="<section class=\"study-entry\" aria-label=\"Start learning\">\n  <h2>Begin with one lesson</h2>\n  <p>Read a short lesson, try its practice, and save your place in this browser.</p>\n  <div class=\"study-entry-links\"><a class=\"study-entry-primary\" href=\"#beginnerpath\">Begin the eight-step path</a><a href=\"#glossary\">Open the glossary</a></div>\n</section>";
+  const start=entry.firstElementChild;start.hidden=true;header.after(start);
+  const search=filter.querySelector('input'),[all,saved]=filter.querySelectorAll('button'), count=filter.querySelector('span'),empty=filter.querySelector('p');
+  const bar=document.createElement('div');bar.id='studyTools';bar.setAttribute('role','group');bar.setAttribute('aria-label','Reading tools');
+  bar.innerHTML='<button data-tool="list" aria-label="Find a lesson" title="Find a lesson (/)">'+icon('list')+'</button>'+
+    '<button data-tool="back">'+icon('back')+'<span></span></button>'+
+    '<span class="study-title"></span>'+
+    '<button data-tool="save" aria-pressed="false">'+icon('save')+'<span>Save</span></button>'+
+    '<button data-tool="large" aria-pressed="false" aria-label="Larger lesson text" title="Larger lesson text">Aa</button>'+
+    '<button data-tool="read" aria-pressed="false" aria-label="Focus reading" title="Focus reading">'+icon('read')+'<span>Focus</span></button>'+
+    '<button data-tool="top" title="Back to top" aria-label="Back to top">'+icon('top')+'</button><div class="study-meter" aria-hidden="true"></div>';
+  const tool=name=>bar.querySelector('[data-tool="'+name+'"]'), label=bar.querySelector('.study-title');
+  const marker=document.createElement('div');marker.className='study-start';header.before(marker,bar);
+  const skip=document.createElement('button');skip.type='button';skip.className='study-skip';skip.textContent='Skip to the current section';
+  body.prepend(skip);skip.onclick=()=>goToReading(true);
+  body.classList.add('study-ready');
+  const engine=document.querySelector('#engineNavigation,#websiteEngineNavigation');
+  const enginePanel=engine?.closest('.website-engine-navigation,.engine-navigation')||engine?.parentElement;
+  if(enginePanel && main.contains(enginePanel)){
+    const toolbox=document.createElement('details');toolbox.className='study-toolbox';
+    toolbox.innerHTML="<summary>Explore tools and visualizations</summary><div class=\"study-tools-info\">\n  <p>Choose a tool to see its controls and results. Diagrams illustrate an idea. Simulations generate results from a model.</p>\n  <p>Tools that use a local service or model need that service to be running. An unavailable service means the live result is unavailable.</p>\n</div>";
+    start.after(toolbox);toolbox.append(enginePanel);
+  }
+  // Put the two interfaces' optional resources together without recreating a player, canvas or form.
+  const extras=document.createElement('details');extras.id='studyExtras';
+  extras.innerHTML='<summary>Prayer, visual atlas &amp; research</summary>';
+  const stage=document.getElementById('sectionStage');
+  if(stage){
+    stage.before(extras);
+    for(const n of [document.getElementById('prayerOrientation'),stage,main.querySelector(':scope > .research-mesh')])if(n)extras.append(n);
+  }
+  function persist(){
+    try{localStorage.setItem(key,JSON.stringify({...prefs,saved:[...prefs.saved]}));}
+    catch{count.textContent='Session only';}
+  }
+  function filterRows(){
+    const terms=normalize(search.value).split(' ').filter(Boolean);
+    const expanded=archiveOpen||filtered||terms.length>0;
+    archive.setAttribute('aria-expanded',String(expanded));
+    archive.textContent=archiveOpen?'Show navigation essentials':'Browse all lessons';
+    let visible=0;
+    for(const row of rows){
+      const marked=prefs.saved.has(row.id);
+      row.button.hidden=(filtered&&!marked)||!terms.every(t=>row.text.includes(t))||
+        (!expanded&&!['curriculum','beginnerpath','glossary',current].includes(row.id));
+      row.button.classList.toggle('study-marked',marked);
+      if(!row.button.hidden)visible++;
+    }
+    for(const group of nav.querySelectorAll(':scope > label')){
+      let button=group.nextElementSibling;
+      while(button?.tagName==='BUTTON'&&button.hidden)button=button.nextElementSibling;
+      group.hidden=button?.tagName!=='BUTTON';
+    }
+    all.setAttribute('aria-pressed',String(!filtered));saved.setAttribute('aria-pressed',String(filtered));
+    empty.hidden=!!visible;
+    empty.textContent=visible?'':filtered&&!terms.length?'Select Save in a lesson to keep it here.':'No match. Try a shorter title or clear the search.';
+    count.textContent=expanded?visible+(visible===1?' entry':' entries'):'';
+    aside.classList.toggle('study-filtering',filtered||terms.length>0);
+    filter.classList.toggle('study-curriculum-search',current==='curriculum'&&!filtered);
+  }
+  function chooseOnlySaved(value){filtered=value;search.value='';filterRows();nav.scrollTop=0;}
+  archive.onclick=()=>{archiveOpen=!archiveOpen;chooseOnlySaved(false);};
+  all.onclick=()=>chooseOnlySaved(false);saved.onclick=()=>chooseOnlySaved(true);
+  search.oninput=()=>{filterRows();nav.scrollTop=0;};
+  const first=()=>rows.find(r=>!r.button.hidden)?.button;
+  search.onkeydown=e=>{
+    if(e.key==='Escape'){e.preventDefault();chooseOnlySaved(false);}
+    if(e.key==='Enter'){e.preventDefault();first()?.click();}
+    if(e.key==='ArrowDown'){e.preventDefault();first()?.focus();}
+  };
+  nav.addEventListener('keydown',e=>{
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+    const options=rows.filter(r=>!r.button.hidden).map(r=>r.button),i=options.indexOf(e.target);
+    if(i<0)return;
+    e.preventDefault();
+    if(e.key==='ArrowUp'&&!i){search.focus();return;}
+    options[e.key==='Home'?0:e.key==='End'?options.length-1:i+(e.key==='ArrowUp'?-1:1)]?.focus();
+  });
+  function showFind(){
+    const curriculumSearch=current==='curriculum'&&content.querySelector('.gc-search');
+    if(curriculumSearch){curriculumSearch.focus();curriculumSearch.select();return;}
+    if(small.matches)window.scrollTo(0,0);
+    search.focus({preventScroll:true});search.select();
+  }
+  document.addEventListener('keydown',e=>{
+    const target=e.composedPath()[0];
+    if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||target.isContentEditable||target.closest?.('input,select,textarea,[role=textbox],canvas,video'))return;
+    if(e.key==='/'){e.preventDefault();showFind();}
+  });
+  tool('list').onclick=showFind;
+  tool('top').onclick=()=>window.scrollTo(0,0);
+  function goToReading(focus=false){
+    if(focus)header.focus({preventScroll:true});
+    window.scrollTo(0,Math.max(0,marker.getBoundingClientRect().top+window.scrollY-3));
+  }
+  function updateControls(){
+    const lesson=byId.get(current),marked=prefs.saved.has(current);
+    for(const name of ['save','read','large'])tool(name).hidden=!lesson;
+    tool('save').setAttribute('aria-pressed',String(marked));
+    tool('save').querySelector('span').textContent=marked?'Saved':'Save';
+    tool('save').title=marked?'Remove this bookmark':'Save this lesson on this device';
+    tool('save').setAttribute('aria-label',tool('save').title);
+    tool('read').setAttribute('aria-pressed',String(prefs.focus));
+    tool('large').setAttribute('aria-pressed',String(prefs.large));
+    body.classList.toggle('study-focus',!!lesson&&prefs.focus);
+    body.classList.toggle('study-large',!!lesson&&prefs.large);
+    body.classList.toggle('study-lesson',!!lesson);
+    tool('back').hidden=!!lesson||!last;
+    if(last){const name=byId.get(last).name;tool('back').querySelector('span').textContent='Return to '+name;tool('back').title='Return to '+name;}
+  }
+  tool('save').onclick=()=>{
+    if(prefs.saved.has(current))prefs.saved.delete(current);else prefs.saved.add(current);
+    filterRows();updateControls();persist();
+  };
+  tool('large').onclick=()=>{
+    const anchor=document.elementFromPoint(innerWidth*.6,innerHeight*.4);
+    const top=anchor?.getBoundingClientRect().top;
+    prefs.large=!prefs.large;updateControls();persist();
+    if(anchor&&content.contains(anchor))window.scrollBy(0,anchor.getBoundingClientRect().top-top);
+    progress();
+  };
+  tool('read').onclick=()=>{
+    const top=content.getBoundingClientRect().top;
+    prefs.focus=!prefs.focus;updateControls();persist();
+    if(top<bar.clientHeight)window.scrollBy(0,content.getBoundingClientRect().top-top);
+    else goToReading();
+  };
+  tool('back').onclick=()=>{if(last){returning=last;byId.get(last).button.click();}};
+  function progress(){
+    if(raf)return;
+    raf=requestAnimationFrame(()=>{
+      raf=0;
+      const r=content.getBoundingClientRect(),h=r.height-innerHeight+bar.clientHeight;
+      const fraction=r.top>innerHeight?0:h<=0?1:Math.min(1,Math.max(0,(bar.clientHeight-r.top)/h));
+      bar.style.setProperty('--read',String(fraction));
+      if(byId.has(current)&&!returning&&content.getAttribute('aria-busy')!=='true'&&r.top<=bar.clientHeight+36)offset=Math.max(0,bar.clientHeight-r.top);
+    });
+  }
+  window.addEventListener('scroll',progress,{passive:true});
+  new ResizeObserver(progress).observe(content);
+  function change(id,initial=false){
+    const previous=current;
+    if(byId.has(previous))last=previous;
+    if(returning!==id)returning=null;
+    current=id;
+    start.hidden=id!=='curriculum';
+    filter.classList.toggle('study-curriculum-search',id==='curriculum'&&!filtered);
+    const row=byId.get(id);
+    if(row&&row.button.hidden)chooseOnlySaved(false);
+    filterRows();
+    if(row&&previous!==id&&!returning)offset=0;
+    if(small.matches&&row)chooseOnlySaved(false);
+    for(const item of rows){
+      if(item===row)item.button.setAttribute('aria-current','page');
+      else item.button.removeAttribute('aria-current');
+    }
+    if(row&&!small.matches){
+      const b=row.button, pos=b.getBoundingClientRect(), area=nav.getBoundingClientRect();
+      if(pos.top<area.top||pos.bottom>area.bottom)nav.scrollTop+=pos.top-area.top-(area.height-pos.height)/2;
+    }
+    if(engine&&!Array.from(engine.options).some(o=>o.value===id))engine.selectedIndex=0;
+    updateControls();
+    label.textContent=row?.name||engine?.selectedOptions[0]?.textContent||'Workspace';
+    if(!row&&engine&&Array.from(engine.options).some(o=>o.value===id))label.textContent=Array.from(engine.options).find(o=>o.value===id).textContent;
+    if((!initial&&!firstEvent) || prefs.focus)goToReading(document.activeElement===search||nav.contains(document.activeElement)&&small.matches);
+    progress();
+  }
+  document.addEventListener('neural-view-change',e=>{change(e.detail.view);firstEvent=false;});
+  new MutationObserver(()=>{
+    if(content.getAttribute('aria-busy')!=='false')return;
+    if(returning&&returning===current){
+      const savedOffset=offset;returning=null;
+      if(savedOffset)window.scrollBy(0,content.getBoundingClientRect().top+savedOffset-bar.clientHeight);
+      else goToReading();
+    }
+    progress();
+  }).observe(content,{attributes:true,attributeFilter:['aria-busy']});
+  filterRows();change(body.dataset.view||location.hash.slice(1)||'curriculum',true);
+}

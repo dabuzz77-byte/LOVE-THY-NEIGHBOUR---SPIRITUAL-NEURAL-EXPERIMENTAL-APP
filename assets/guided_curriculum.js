@@ -355,7 +355,7 @@ export function mountGuidedCurriculum(host,sections){
    </div>
    <div class="gc-message" role="status"></div>
    <div class="gc-controls">
-    <label>Find a lesson<input class="gc-search" type="search" placeholder="Search titles, topics and practices…"></label>
+    <label>Search the Guided Curriculum<input class="gc-search" type="search" placeholder="Search titles, topics and practices…"></label>
     <label>Show<select class="gc-filter"><option value="all">All lessons</option><option value="remaining">Not yet reviewed</option><option value="reviewed">Reviewed</option></select></label>
     <button class="gc-clear">Clear filters</button>
    </div>
