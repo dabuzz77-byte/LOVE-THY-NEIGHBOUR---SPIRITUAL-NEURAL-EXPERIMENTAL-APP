@@ -1,4 +1,4 @@
-import {renderEngineReceipt} from './desktop-engine-receipt.js?v=2';
+import {renderEngineReceipt} from './desktop-engine-receipt.js?v=paired-charts';
 
 const examples = {
   constraints: {domains: {morning: [1, 2, 3], evening: [1, 2, 3]},

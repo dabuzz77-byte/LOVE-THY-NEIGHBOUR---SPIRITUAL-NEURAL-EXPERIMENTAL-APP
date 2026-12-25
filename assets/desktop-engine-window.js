@@ -1,4 +1,4 @@
-import {renderEngineReceipt} from './desktop-engine-receipt.js?v=2';
+import {renderEngineReceipt} from './desktop-engine-receipt.js?v=paired-charts';
 
 const website = 'https://buzdyganofgod.freehosting.dev';
 const peer = window.opener;
