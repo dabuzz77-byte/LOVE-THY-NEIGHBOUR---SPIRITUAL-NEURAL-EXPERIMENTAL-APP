@@ -1,4 +1,5 @@
 import {solveConstraints} from './constraint-lab.js?v=1';
+import {mountDeliberationPanels} from './deliberation-panels.js?v=1';
 
 // Numerical stages of the desktop QBiTerEngine, using an explicit sample for replay.
 export function ternaryInference(clarity, floor, sample) {
@@ -103,4 +104,5 @@ if (lab) {
       <pre></pre><div class="phases">${report.states.map((state, index) => `<figure><figcaption>Trit ${index + 1} · ${report.ternary[index]}</figcaption>${state.map((component, basis) => `<span class="dial" role="img" aria-label="Basis ${basis}, phase ${(component.phase * 180 / Math.PI % 360).toFixed(0)} degrees"><i style="transform:rotate(${-component.phase}rad)"></i></span>`).join('')}</figure>`).join('')}</div>`;
     result.querySelector('pre').textContent = `Binary  ${report.bits}\nTernary ${report.ternary}`;
   }).update();
+  mountDeliberationPanels(lab);
 }
