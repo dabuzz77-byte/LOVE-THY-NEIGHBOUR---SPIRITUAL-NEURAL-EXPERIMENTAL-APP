@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Neural Lessons</string>
+    <string name="curriculum">Curriculum</string>
+    <string name="retry">Try again</string>
+    <string name="page_unavailable">This page could not open. Check your connection and try again.</string>
+    <string name="browser_unavailable">No browser is available to open this link.</string>
+</resources>

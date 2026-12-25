@@ -1,0 +1,62 @@
+name: Android preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build and lint
+        working-directory: android
+        run: gradle --no-daemon :app:lintDebug :app:assembleDebug
+      - name: Verify APK signature
+        run: |
+          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify android/app/build/outputs/apk/debug/app-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk Neural-Lessons-Android-0.1.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Neural-Lessons-Android
+          path: Neural-Lessons-Android-0.1.0.apk
+          if-no-files-found: error
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Neural-Lessons-Android
+      - name: Publish signed test APK
+        run: |
+          if gh release view android-v0.1.0 >/dev/null 2>&1; then
+            echo 'Android preview release already exists.'
+          else
+            gh release create android-v0.1.0 Neural-Lessons-Android-0.1.0.apk \
+              --target "$GITHUB_SHA" --prerelease \
+              --title 'Neural Lessons for Android 0.1.0' \
+              --notes 'Android 8.0+ preview. Opens the live Guided Curriculum and requires internet access. Debug-signed APK for testing.'
+          fi
