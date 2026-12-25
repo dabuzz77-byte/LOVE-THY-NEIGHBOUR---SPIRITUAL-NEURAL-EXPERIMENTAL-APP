@@ -4,9 +4,14 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs
 from collections import deque
 
+MAX_PAYLOAD_BYTES = 24000
+
+def payload_size(payload):
+ return len(json.dumps(payload,ensure_ascii=False,allow_nan=False).encode())
+
 STAGES=('engine-controls','cognitive-circuit','generation-cognition','thought-expression','recursive-core-2','recursive-core-3','recursive-core','recursive-manifest','expression-field/yin-order-chaos','expression-field/yin-chaos-order','expression-field/inverted','expression-field/plus90','expression-field/minus90','parallel-native-lanes','os-learning','expression-field','native-workbench','native-trainer','bit-command','process-ascii-grid','vector-ascii-grid','grounded-reasoner','native-matrix-rain','potential-sphere','tesseract','tesseract-1','tesseract-2','tesseract-3','tesseract-combined','ambient-combined','llama-selector','flow-incurrence','logic-search','stochastic-sequences','stochastic-discovery','wordsearch','sentence-search','llama','binary','qutrit','random-bit','identity','resonance','ternary','phase','hydrogen','stellar','dyson','earth','organic','life','karma','silicon')
 from .sphere_functions import PROFILES as SPHERE_PROFILES
-STAGES=tuple(dict.fromkeys((*STAGES,'intelligence-engine','reasoning-episode','self-improvement-engine',*SPHERE_PROFILES)))
+STAGES=tuple(dict.fromkeys((*STAGES,'ambient','unified','particles','rain','cloud','cymatics','neural','beacon','prayer','intelligence-engine','reasoning-episode','self-improvement-engine',*SPHERE_PROFILES)))
 class AmbientBus:
  def __init__(self):
   self.lock=threading.RLock();self.events=deque(maxlen=256);self.sequence=0;self.server=None;self.port=None;self.error=None;self.on_event=None;self.control_handler=None
@@ -54,7 +59,7 @@ class AmbientBus:
   if kind=='control':
    if self.control_handler is None:raise ValueError('Control registry is not available')
    control_receipt=self.control_handler(payload);payload={**control_receipt,'processing_receipt':True,'provenance':'typed engine control request; value remains in private control queue'}
-  if len(json.dumps(payload,ensure_ascii=False,allow_nan=False).encode())>24000:raise ValueError('Bus payload exceeds 24 KB from '+str(value.get('origin','local-client'))[:80])
+  if payload_size(payload)>MAX_PAYLOAD_BYTES:raise ValueError('Bus payload exceeds 24 KB from '+str(value.get('origin','local-client'))[:80])
   with self.lock:
    self.sequence+=1
    event={'sequence':self.sequence,'time':time.time(),'target':target,'kind':kind,'origin':str(value.get('origin','local-client'))[:80],'payload':payload}

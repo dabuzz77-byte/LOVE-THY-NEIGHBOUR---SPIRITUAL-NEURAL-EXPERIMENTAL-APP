@@ -20,6 +20,21 @@ class FairScheduling(unittest.TestCase):
         self.assertEqual(seen,['good'])
 
 class SphereSchedule(unittest.TestCase):
+    def test_oversized_action_study_uses_a_receipt_and_retains_local_result(self):
+        from neural_app.ambient_bus import MAX_PAYLOAD_BYTES, payload_size
+
+        spheres = SphereFunctions()
+        traces = [{'result': '界' * 1200, 'sample': index} for index in range(12)]
+        record = spheres.process('action-study', {'sequence': 1, 'thought_trace': traces}, {})
+        event, = spheres.drain()
+        self.assertEqual(record['result']['actual_records'], traces)
+        self.assertLessEqual(payload_size(event['payload']), MAX_PAYLOAD_BYTES)
+        self.assertTrue(event['payload']['result']['detail_omitted'])
+
+        spheres.process('action-study', {'sequence': 2, 'thought_trace': traces[:1]}, {})
+        event, = spheres.drain()
+        self.assertEqual(event['payload']['result']['actual_records'], traces[:1])
+
     def test_single_view_requests_do_not_copy_sibling_frames(self):
         from neural_app.sphere_functions import snapshot
         seen=[];provider=types.SimpleNamespace(view=lambda lane:seen.append(lane) or {'sequence':1})

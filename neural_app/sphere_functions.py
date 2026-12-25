@@ -248,7 +248,13 @@ class SphereFunctions:
     'shared_findings':compact(episode.get('artifacts',{})),'scope':'Role-owned recorded steps plus shared evidence; views of the same episode are not independent experiments.'}
   self.records[lane]=record;self.sequence+=1
   if signature!=prior.get('input_signature'):
-   self.pending.append({'origin':'sphere-function/'+lane,'target':'all','kind':'stage-output','payload':{'processing_receipt':True,'function':role,'revision':record['revision'],'status':record['status'],'model_calls':0,'record_signature':signature,'result':compact(result),'next_step':next_step}})
+   from .ambient_bus import MAX_PAYLOAD_BYTES, payload_size
+   payload={'processing_receipt':True,'function':role,'revision':record['revision'],
+            'status':record['status'],'model_calls':0,'record_signature':signature,
+            'result':compact(result),'next_step':next_step}
+   if payload_size(payload)>MAX_PAYLOAD_BYTES:
+    payload['result']={'detail_omitted':True,'lane':lane,'detail_location':'local sphere record'}
+   self.pending.append({'origin':'sphere-function/'+lane,'target':'all','kind':'stage-output','payload':payload})
   return record
 
  def tick(self,c):
