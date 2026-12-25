@@ -146,7 +146,6 @@ body.study-ready .study-start{height:1px;pointer-events:none}
 .study-primary a{display:inline-flex;align-items:center;min-height:44px;color:#173d49;text-decoration:underline;text-underline-offset:.2em;font-weight:650}
 .study-primary a:focus-visible{outline:3px solid #1c5468;outline-offset:2px}
 .study-primary a:last-child{margin-inline-start:auto}
-.study-reading-lesson > .app-universal-title{display:none}
 .study-ready .va-mobile-menu{display:none!important}
 .study-ready .study-toolbox .website-downloads{display:flex;flex-wrap:wrap;gap:.55rem;margin:10px 0}
 .study-ready details.study-toolbox:has(.study-tool-requirements:not([hidden])) .study-tool-requirements{border-left:3px solid #497580;padding-left:.7rem}
