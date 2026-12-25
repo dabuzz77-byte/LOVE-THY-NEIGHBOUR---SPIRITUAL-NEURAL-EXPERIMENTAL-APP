@@ -2,7 +2,7 @@
 
 The Android app has three destinations.
 
-- **Curriculum** opens the live Neural lessons. This view needs internet access.
+- **Curriculum** opens the live Neural lessons. This view needs internet access and includes updates published to the website. Tap Curriculum again from the curriculum landing page to reload it.
 - **Signal engine** calculates UTF-8 binary and ternary encodings and byte entropy on the phone. The bundled public section directory supplies routing targets for this calculation.
 - **Desktop engines** opens the actual Neural desktop workspace over USB. The computer executes the engines and keeps their existing data and model configuration. Windows-only features still require the desktop environment.
 
@@ -18,7 +18,7 @@ Then tap **Desktop engines** in the Android app. Keep Neural App running and the
 
 ## Download and build
 
-[Download the Android 0.2.0 preview](https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/releases/tag/android-v0.2.0)
+[Download the Android 0.3.0 preview](https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/releases/tag/android-v0.3.0)
 
 Android 8.0 or newer is required. This is a debug-signed GitHub preview. If Android reports a package signature conflict with an older preview, removing the older app will also remove its locally saved app data.
 

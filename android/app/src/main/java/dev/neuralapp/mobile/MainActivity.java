@@ -25,7 +25,7 @@ import java.io.IOException;
 
 public final class MainActivity extends Activity {
     private static final String SITE_HOST = "buzdyganofgod.freehosting.dev";
-    private static final String START_URL = "https://" + SITE_HOST + "/curriculum.html";
+    private static final String START_URL = "https://" + SITE_HOST + "/curriculum.html?client=android-0.3.0";
     private static final String DESKTOP_URL = "http://127.0.0.1:8797/#home";
     private static final String ASSETS_HOST = "appassets.androidplatform.net";
     private static final String SIGNAL_URL = "https://" + ASSETS_HOST + "/engines.html";
@@ -200,8 +200,13 @@ public final class MainActivity extends Activity {
         errorPanel.setVisibility(View.GONE);
         lessons.setVisibility(View.VISIBLE);
         Uri target = Uri.parse(url);
-        lessons.loadUrl(isLessonUrl(target) || isDesktopUrl(target) || isSignalOrigin(target)
-                ? url : START_URL);
+        String destination = isLessonUrl(target) || isDesktopUrl(target) || isSignalOrigin(target)
+                ? url : START_URL;
+        if (destination.equals(lessons.getUrl())) {
+            lessons.reload();
+        } else {
+            lessons.loadUrl(destination);
+        }
     }
 
     private void showFailure(String url) {

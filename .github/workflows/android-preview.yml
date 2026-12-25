@@ -32,11 +32,11 @@ jobs:
       - name: Verify APK signature
         run: |
           "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify android/app/build/outputs/apk/debug/app-debug.apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk Neural-Lessons-Android-0.2.0.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk Neural-Lessons-Android-0.3.0.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Neural-Lessons-Android
-          path: Neural-Lessons-Android-0.2.0.apk
+          path: Neural-Lessons-Android-0.3.0.apk
           if-no-files-found: error
 
   publish:
@@ -54,11 +54,11 @@ jobs:
           name: Neural-Lessons-Android
       - name: Publish signed test APK
         run: |
-          if gh release view android-v0.2.0 >/dev/null 2>&1; then
+          if gh release view android-v0.3.0 >/dev/null 2>&1; then
             echo 'Android preview release already exists.'
           else
-            gh release create android-v0.2.0 Neural-Lessons-Android-0.2.0.apk \
+            gh release create android-v0.3.0 Neural-Lessons-Android-0.3.0.apk \
               --target "$GITHUB_SHA" --prerelease \
-              --title 'Neural Lessons for Android 0.2.0' \
-              --notes 'Android 8.0+ preview. Includes the live Guided Curriculum, offline signal analysis, and the full desktop workspace through an optional USB connection. Debug-signed APK for testing.'
+              --title 'Neural Lessons for Android 0.3.0' \
+              --notes 'Android 8.0+ preview. Opens the current live Guided Curriculum, including the updated Kaaba lesson, Falun Dafa, the Cave, and the Crescent visualization. Includes offline signal analysis and optional USB access to desktop engines. Debug-signed APK for testing.'
           fi
