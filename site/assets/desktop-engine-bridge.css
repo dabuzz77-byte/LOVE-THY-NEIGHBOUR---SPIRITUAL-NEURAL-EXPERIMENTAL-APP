@@ -1,0 +1,21 @@
+.bridge-window { margin: 0; background: #09151b; color: #eff7f1; font: 16px/1.55 system-ui, sans-serif; color-scheme: dark; }
+.bridge-window main { max-width: 820px; margin: auto; padding: clamp(16px, 4vw, 40px); }
+.engine-bridge a { color: #a1efdc; }
+.engine-bridge h1, .engine-bridge h2 { font-family: Georgia, serif; }
+.engine-bridge button { cursor: pointer; background: #b8eadb; color: #092729; border: 1px solid #b8eadb; border-radius: 8px; padding: .55rem .8rem; min-height: 44px; font: inherit; font-weight: 700; }
+.engine-bridge button:disabled { opacity: .48; cursor: default; }
+.engine-bridge :focus-visible { outline: 3px solid #ffe19e; outline-offset: 3px; }
+.bridge-kicker { color: #ffe19e; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; font-size: .78rem; }
+.bridge-flow, .bridge-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 125px),1fr)); gap: .55rem; }
+.bridge-flow { margin: .8rem 0; }
+.bridge-flow > span, .bridge-tile { border: 1px solid #527985; border-radius: 8px; padding: .55rem .7rem; background: #183943; overflow-wrap: anywhere; }
+.bridge-flow[data-connected] > span { border-color: #8bdbb7; }
+.bridge-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+.bridge-receipt { background: linear-gradient(115deg,#173b46,#10242d); border: 1px solid #527985; border-radius: 14px; margin-top: .9rem; padding: 1rem; }
+.bridge-receipt h3 { margin: .2rem 0 .6rem; }
+.bridge-tile strong, .bridge-tile span { display: block; }
+.bridge-tile strong { color: #ffe19e; font-size: 1.15em; }
+.bridge-steps { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.bridge-steps li { padding: .35rem .6rem; border-radius: 6px; background: #254a54; overflow-wrap: anywhere; }
+.bridge-receipt details { margin-top: .7rem; }
+.bridge-receipt pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; overflow: auto; }

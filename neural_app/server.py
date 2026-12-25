@@ -207,6 +207,7 @@ def create_server(runtime,port=8797,bus=None):
             u=urlsplit(self.path);q=parse_qs(u.query)
             try:
                 if u.path=='/':return self.send((ROOT/'ui'/'index.html').read_text(encoding='utf8').replace('__TOKEN__',token),kind='text/html; charset=utf-8')
+                if u.path=='/website-engines':return self.send((ROOT/'ui'/'website-engines.html').read_text(encoding='utf8').replace('__TOKEN__',token),kind='text/html; charset=utf-8')
                 if u.path in ('/visual_atlas.js','/visual_atlas.css','/logic_cube.js','/original_lessons.js','/app.js','/style.css','/academy.js','/components.js','/section_web.js','/active_lesson.js','/devices.js','/flux_grid.js','/watts_review.js','/care.js','/care_library.js','/golden_bridge.js','/inference_beacon.js','/inference_sources.js','/title_flux.js','/process_visuals.js','/activity.js','/faith_practice.js','/theology.js','/sphere_intent.js','/souls_over_digits.js','/neural_activity.js','/zhuan_falun.js','/google_workspace.js','/model_intersect.js','/source_atlas.js','/matter_spirit.js','/wooden_cup.js','/four_voices.js','/living_circuit.js','/discipline.js','/intent_channel.js','/iching.js','/watts_study.js','/automatic_flow.js','/mesh_monitor.js','/x4_economy.js','/matrix_study.js','/parallel_flux.js','/work_observatory.js','/runinplace.js','/focus_study.js','/faith_alchemy.js'):
                     return self.send((ROOT/'ui'/u.path[1:]).read_bytes(),kind='text/javascript' if u.path.endswith('.js') else 'text/css')
                 public_pwa={'/manifest.webmanifest':('manifest.webmanifest','application/manifest+json'),'/sw.js':('sw.js','text/javascript'),'/icon-192.png':('icon-192.png','image/png'),'/icon-512.png':('icon-512.png','image/png')}
@@ -871,6 +872,9 @@ def create_server(runtime,port=8797,bus=None):
                 if path=='/api/flow-backbone/input':return self.send(backbone.process({'origin':'manual-backbone','target':b.get('entry','all'),'payload':b}))
                 if path=='/api/router-monitor/configure':return self.send(router_monitor.configure(b))
                 if path=='/api/atmosphere/configure':return self.send(atmosphere.configure(b))
+                if path=='/api/website-engines':
+                    from .website_engines import run
+                    return self.send(run(b))
                 if path=='/api/public-activity/configure':return self.send(public_activity.configure(b))
                 if path=='/api/run':return self.send(runtime.submit(b.get('section','pipeline'),b.get('input',{})))
                 if path=='/api/settings':return self.send(runtime.configure(b))
