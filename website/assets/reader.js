@@ -12,8 +12,8 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" hei
 function readPreferences(){
   try{
     const value=JSON.parse(localStorage.getItem(key));
-    return {saved:new Set(Array.isArray(value?.saved)?value.saved.filter(x=>typeof x==='string'):[]),focus:value?.focus===true,large:value?.large===true};
-  }catch{return {saved:new Set(),focus:false,large:false};}
+    return {saved:new Set(Array.isArray(value?.saved)?value.saved.filter(x=>typeof x==='string'):[]),focus:value?.focus===true,large:value?.large===true,lastLesson:typeof value?.lastLesson==='string'?value.lastLesson:null};
+  }catch{return {saved:new Set(),focus:false,large:false,lastLesson:null};}
 }
 export function installReader(descriptions){
   const nav=document.getElementById('nav'), main=document.querySelector('body > main');
@@ -42,9 +42,22 @@ export function installReader(descriptions){
   filter.append(archive);
   const entry=document.createElement('div');entry.innerHTML="<section class=\"study-entry\" aria-label=\"Start learning\">\n  <h2>Begin with one lesson</h2>\n  <p>Read a short lesson, try its practice, and save your place in this browser.</p>\n  <div class=\"study-entry-links\"><a class=\"study-entry-primary\" href=\"#beginnerpath\">Begin the eight-step path</a><a href=\"#glossary\">Open the glossary</a></div><details class=\"study-paths\"><summary>Choose a starting topic</summary><ul><li><a href=\"#already-joined\">Faith and loving your neighbour</a> <span>Consider what it means to love someone whose faith uses different words.</span></li><li><a href=\"#little-hungry-people\">Family and learning across traditions</a> <span>Listen to Wally Brown on the responsibility adults have to teach children.</span></li><li><a href=\"#monad-first-light\">The Source and inward practice</a> <span>Read the supplied passage alongside the First Light artwork and inward practice.</span></li></ul></details>\n</section>";
   const start=entry.firstElementChild;start.hidden=true;header.after(start);
+  const resume=document.createElement('a');resume.className='study-resume';resume.hidden=true;
+  start.querySelector('.study-entry-links').append(resume);
+  function updateResume(){
+    const recent=byId.get(prefs.lastLesson);
+    resume.hidden=!recent;
+    if(recent){resume.href='#'+encodeURIComponent(recent.id);resume.textContent='Continue reading · '+recent.name;}
+  }
+  updateResume();
   const lessonContext=document.createElement('aside');lessonContext.className='study-lesson-context';
   lessonContext.hidden=true;start.after(lessonContext);
   const contexts={
+  "crescentcrossatlas":["Author’s allegory","The crescent, cross and Atlas figure illustrate the author’s reflection on mercy and accountability."],
+  "cavepurification":["Guided visualization","The cave and glowing cross accompany a contemplative exercise. The artwork depicts the author’s symbolic setting."],
+  "watervesselpractice":["Artifact study and spiritual practice","The vessel photograph documents the object. The non-local diagram illustrates the author’s contemplative interpretation."],
+  "inner-is-outer-flying":["Guided visualization","Shaun’s clip accompanies a seated exercise in imagining flight and returning attention to a familiar place."],
+
   "samael-the-blind-god":["Author’s allegory and practice","The reading of Gloom Mind and matter–antimatter belongs to the author’s spiritual framework."],
   "teslarodpractice":["Photo study and demonstration","The supplied artifact is the subject of the photo and diagrams. The induction example and the author’s spiritual interpretation are presented separately."],
   "humanfieldguidance":["Notebook study and author’s interpretation","The notebook photo is the source. The redraw and chakra visualizations develop the author’s interpretation."],
@@ -90,8 +103,15 @@ export function installReader(descriptions){
   const skip=document.createElement('button');skip.type='button';skip.className='study-skip';skip.textContent='Skip to the current section';
   body.prepend(skip);skip.onclick=()=>goToReading(true);
   body.classList.add('study-ready');
+  const toolRequirements={
+    fluxgrid:['Browser encoding and pipeline','Encode text into UTF-8 and inspect its bits in the browser. The pipeline action uses the runtime available to this edition. If the runtime reports a failure, the encoding controls remain available.'],
+    localbridge:['Desktop service','This workspace uses the local inference service. A live result needs a running local service and a configured model.'],
+    geminimonitor:['Optional provider bridge','This workspace displays bridge information. A configured and connected provider is required for live provider activity.'],
+    workvisual:['Visualization and activity','The visual surface can display connected runtime activity. An idle or disconnected runtime may leave it without live events.']
+  };
   const engine=document.querySelector('#engineNavigation,#websiteEngineNavigation');
   const enginePanel=engine?.closest('.website-engine-navigation,.engine-navigation')||engine?.parentElement;
+  let toolNote=null;
   if(enginePanel && main.contains(enginePanel)){
     const toolbox=document.createElement('details');toolbox.className='study-toolbox';
     toolbox.innerHTML="<summary>Explore tools and visualizations</summary><div class=\"study-tools-info\">\n  <p>Choose a tool to see its controls and results. Diagrams illustrate an idea. Simulations generate results from a model.</p>\n  <p>Tools that use a local service or model need that service to be running. An unavailable service means the live result is unavailable.</p><p>Curriculum notes are saved in this browser. The optional public signal workspace sends submitted text to the site server and keeps recent submissions in the session. To see what it computes, <a href='https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/blob/main/site/public-engine.php'>read the signal workspace source</a>.</p>\n</div>";
@@ -99,6 +119,8 @@ export function installReader(descriptions){
     const example=document.createElement('div');example.className='study-signal-example';
     const openExample=document.createElement('button');openExample.type='button';openExample.textContent='Open browser calculation';
     example.append(openExample);toolbox.append(example);
+    toolNote=document.createElement('p');toolNote.className='study-tool-requirements';
+    toolNote.hidden=true;toolbox.insertBefore(toolNote,example);
     openExample.onclick=async()=>{
       openExample.disabled=true;
       try{
@@ -227,6 +249,14 @@ export function installReader(descriptions){
     });
   }
   window.addEventListener('scroll',progress,{passive:true});
+  window.addEventListener('storage',event=>{
+    if(event.key===key&&event.storageArea===localStorage){
+      const updated=readPreferences();
+      prefs.lastLesson=updated.lastLesson;
+      prefs.saved=updated.saved;
+      updateResume();filterRows();updateControls();
+    }
+  });
   new ResizeObserver(progress).observe(content);
   function change(id,initial=false){
     const previous=current;
@@ -242,6 +272,14 @@ export function installReader(descriptions){
     }else lessonContext.replaceChildren();
     filter.classList.toggle('study-curriculum-search',id==='curriculum'&&!filtered);
     const row=byId.get(id);
+    if(row&&!['curriculum','beginnerpath','glossary','originals','academy'].includes(id)&&prefs.lastLesson!==id){
+      prefs.lastLesson=id;updateResume();persist();
+    }
+    if(toolNote){
+      const requirement=Object.hasOwn(toolRequirements,id)?toolRequirements[id]:null;
+      toolNote.hidden=!requirement;
+      toolNote.textContent=requirement?requirement.join(' · '):'';
+    }
     if(row&&row.button.hidden)chooseOnlySaved(false);
     filterRows();
     if(row&&previous!==id&&!returning)offset=0;

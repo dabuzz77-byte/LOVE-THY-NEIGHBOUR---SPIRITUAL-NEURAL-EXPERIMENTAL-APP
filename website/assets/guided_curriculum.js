@@ -493,7 +493,9 @@ export function mountGuidedCurriculum(host,sections){
   return mergeProgress(draft,data,stages);
  }
  function describeImport(count){
-  return count.reviews+' reviews and '+count.notes+' reflections'+(count.conflicts?' · '+count.conflicts+' existing or oversized reflections skipped':'');
+  const unit=(n,word)=>n+' '+word+(n===1?'':'s');
+  return unit(count.reviews,'review')+' and '+unit(count.notes,'reflection')+
+    (count.conflicts?' · '+unit(count.conflicts,'existing or oversized reflection')+' skipped':'');
  }
  function clearImport(){
   pendingImport=null;
