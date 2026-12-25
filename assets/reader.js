@@ -161,6 +161,28 @@ export function installReader(descriptions){
   const linksSummary=document.createElement('summary');linksSummary.textContent='External links in this lesson';
   const linksList=document.createElement('ul');linksPanel.append(linksSummary,linksList);
   content.before(linksPanel);
+  const outline=document.createElement('details');
+  outline.className='study-lesson-outline';outline.hidden=true;
+  const outlineLabel=document.createElement('summary');outlineLabel.textContent='On this lesson page';
+  const outlineNav=document.createElement('nav');outlineNav.setAttribute('aria-label','Lesson outline');
+  const outlineList=document.createElement('ol');outlineNav.append(outlineList);outline.append(outlineLabel,outlineNav);
+  linksPanel.before(outline);
+  function updateLessonOutline(){
+    const headings=current!=='curriculum'&&byId.has(current)?
+      [...content.querySelectorAll('h2,h3')].filter(heading=>heading.textContent.trim()&&!heading.closest('[hidden],.lesson-companion')):[];
+    const items=headings.map(heading=>{
+      const item=document.createElement('li'),button=document.createElement('button');
+      button.type='button';button.textContent=heading.textContent.trim();
+      if(heading.tagName==='H3')item.className='study-outline-subsection';
+      button.onclick=()=>{
+        if(!heading.hasAttribute('tabindex'))heading.tabIndex=-1;
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:'start'});
+      };
+      item.append(button);return item;
+    });
+    outlineList.replaceChildren(...items);outline.hidden=items.length<2;
+  }
   function updateLessonLinks(){
     const seen=new Set(), entries=[];
     if(current!=='curriculum'&&byId.has(current)){
@@ -179,8 +201,8 @@ export function installReader(descriptions){
   new MutationObserver(records=>{
     if(!byId.has(current)||current==='curriculum')return;
     if(records.some(record=>[...record.addedNodes,...record.removedNodes].some(node=>
-      node.nodeType===1&&(node.matches('a[href]')||node.querySelector('a[href]'))
-    )))updateLessonLinks();
+      node.nodeType===1&&(node.matches('a[href],h2,h3')||node.querySelector('a[href],h2,h3'))
+    ))){updateLessonLinks();updateLessonOutline();}
   }).observe(content,{childList:true,subtree:true});
   function persist(){
     try{localStorage.setItem(key,JSON.stringify({...prefs,saved:[...prefs.saved]}));}
@@ -304,7 +326,7 @@ export function installReader(descriptions){
     if(byId.has(previous))last=previous;
     if(returning!==id)returning=null;
     current=id;
-    linksPanel.open=false;linksPanel.hidden=true;
+    linksPanel.open=false;linksPanel.hidden=true;outline.open=false;outline.hidden=true;
     start.hidden=id!=='curriculum';
     const context=Object.hasOwn(contexts,id)?contexts[id]:null;
     lessonContext.hidden=!context;
@@ -340,6 +362,7 @@ export function installReader(descriptions){
     if(engine&&!Array.from(engine.options).some(o=>o.value===id))engine.selectedIndex=0;
     updateControls();
     updateLessonLinks();
+    updateLessonOutline();
     label.textContent=row?.name||engine?.selectedOptions[0]?.textContent||'Workspace';
     if(!row&&engine&&Array.from(engine.options).some(o=>o.value===id))label.textContent=Array.from(engine.options).find(o=>o.value===id).textContent;
     if((!initial&&!firstEvent) || prefs.focus)goToReading(document.activeElement===search||nav.contains(document.activeElement)&&small.matches);
