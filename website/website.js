@@ -132,7 +132,7 @@ const enginePanel=document.createElement('section');enginePanel.className='websi
 enginePanel.innerHTML='<div><strong>ENGINES & TRAINERS</strong><small>Separate public workspace · lessons remain on the left</small></div><label for="websiteEngineNavigation">Open an engine section</label><select id="websiteEngineNavigation"><option value="">Choose an engine or trainer…</option>'+engineGroups.map(([title,items])=>'<optgroup label="'+esc(title)+'">'+items.map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join('')+'</optgroup>').join('')+'</select>';
 document.querySelector('main > header').before(enginePanel);
 const engineSelector=enginePanel.querySelector('select');engineSelector.onchange=()=>{if(engineSelector.value){navigate(engineSelector.value);}};
-const downloads=document.createElement('div');downloads.className='website-downloads';downloads.innerHTML='<a href="https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP" target="_blank" rel="noopener">Download the app · GitHub ↗</a><a href="https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/archive/refs/heads/main.zip">Download source ZIP ↓</a>';
+const downloads=document.createElement('div');downloads.className='website-downloads';downloads.innerHTML='<a href="https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP" target="_blank" rel="noopener">Download the app · GitHub ↗</a><a href="https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/releases/download/android-v0.3.0/Neural-Lessons-Android-0.3.0.apk">Download Android APK ↓</a><a href="https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/archive/refs/heads/main.zip">Download source ZIP ↓</a>';
 const models=document.querySelector('main > p > a[href$="model-download-guide.html"]');
 if(models){const paragraph=models.parentElement;downloads.append(models);paragraph.remove();}
 enginePanel.before(downloads);
@@ -146,4 +146,6 @@ async function visitorCounter(){const el=$('#visitorCounter');try{const endpoint
 visitorCounter();
 
 loadWebsiteModule('./assets/faith_discernment_note.js?v=20261210-navigation').then(m=>m.installFaithDiscernmentNote()).catch(console.error);
+
+
 

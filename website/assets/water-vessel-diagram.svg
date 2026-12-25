@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+<title id="title">The Water Vessel · Offering and Receiving</title><desc id="desc">A workshop water vessel on stone sits at the centre. An arrow points from prayer and intent into the vessel; a second arrow leads from the vessel towards quiet attention and an act of care. A broad dashed ring holds rain, rivers, groundwater, oceans and living beings as a spiritual image of shared water.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101a30"/><stop offset="1" stop-color="#153b43"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#81cbd7" stop-opacity=".42"/><stop offset=".45" stop-color="#d4faf4" stop-opacity=".12"/><stop offset="1" stop-color="#9de3eb" stop-opacity=".72"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#5e7181"/><stop offset=".5" stop-color="#e4ede8"/><stop offset="1" stop-color="#67777d"/></linearGradient>
+<radialGradient id="lit"><stop stop-color="#a2f7da" stop-opacity=".4"/><stop offset="1" stop-color="#a2f7da" stop-opacity="0"/></radialGradient>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="m1 1 6 3.5-6 3.5" fill="none" stroke="#f3ce97" stroke-width="1.5"/></marker>
+</defs>
+<rect width="900" height="620" rx="24" fill="url(#bg)"/><rect x="18" y="18" width="864" height="584" rx="16" fill="none" stroke="#688d95"/>
+<g text-anchor="middle" fill="#eafbf6" font-family="Georgia,serif"><text x="450" y="76" font-size="43">The Water Vessel</text><text x="450" y="112" font-size="24" fill="#bbdbd6">Offering and receiving</text></g>
+<ellipse cx="450" cy="337" rx="363" ry="183" fill="none" stroke="#82bcc5" stroke-width="2" stroke-dasharray="3 8"/>
+<circle cx="450" cy="328" r="178" fill="url(#lit)"/>
+<g fill="#bee2de" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle"><text x="450" y="180">Clouds and rain</text><text x="230" y="233">Rivers</text><text x="670" y="233">Groundwater</text><text x="230" y="453">Oceans</text><text x="670" y="453">Living beings</text></g>
+<g stroke="#f3ce97" stroke-width="2.3" fill="none" marker-end="url(#arrow)"><path d="M259 327h103"/><path d="M537 327h103"/></g>
+<path d="M401 430l92-2 37 17-8 27H376l-9-21z" fill="#405164" stroke="#8aabb2"/>
+<path d="M412 254h76l7 105 11 53q-13 25-56 24t-56-24l11-53z" fill="url(#glass)" stroke="#c9edea" stroke-width="2.5"/>
+<path d="M406 321q44 14 88 0l5 45 6 44q-13 22-55 22t-55-22l7-44z" fill="#65bed1" fill-opacity=".42"/><ellipse cx="450" cy="321" rx="44" ry="7" fill="#a1e1ea" fill-opacity=".7"/>
+<path d="M398 231l13-13h78l13 13-5 24h-94z" fill="url(#metal)" stroke="#cae0dc"/><path d="M413 218v-17q37-15 74 0v17" fill="#475c6d" stroke="#bbd0d5"/><path d="M418 203h63m-65 6h67m-67 6h67" stroke="#e0eeea"/>
+<g fill="#fff0d3" font-family="system-ui,sans-serif" text-anchor="middle"><text x="191" y="319" font-size="22">Offer</text><text x="191" y="349" font-size="15">Name a need in prayer</text><text x="709" y="319" font-size="22">Receive</text><text x="709" y="349" font-size="15">Listen, then act with care</text><text x="450" y="504" font-size="16">One vessel within the wider waters</text><text x="450" y="565" fill="#bbdbd6" font-size="13">The dashed ring represents spiritual connection across distance, grounded in the shared water cycle.</text></g>
+</svg>
