@@ -5,7 +5,9 @@ export function mountJesusOurJewishBrother(host) {
   const intro = root.querySelector("main > p");
   intro.replaceWith(document.createElement("slot"));
   panel.append(intro);
-  host.replaceChildren(panel);
+  const titleStyle = document.createElement("style");
+  titleStyle.textContent = "body[data-view=\"jesus-our-jewish-brother\"] #title::before{content:\"\";display:inline-block;width:.52em;height:.68em;margin-inline-end:.27em;background:#fff;clip-path:polygon(43% 0,57% 0,57% 29%,100% 29%,100% 40%,57% 40%,57% 100%,43% 100%,43% 40%,0 40%,0 29%,43% 29%);vertical-align:-.025em}";
+  host.replaceChildren(titleStyle, panel);
   const lesson = root.querySelector('#lesson');
   const button = root.querySelector('#motionToggle');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
