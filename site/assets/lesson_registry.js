@@ -53,7 +53,7 @@ export async function loadRegisteredLesson(id){
    }catch(error){showError(error);}finally{busy=false;}
   }
   function showError(error){if(stopped)return;notice.textContent='Update check unavailable. The current lesson remains open; checking again automatically.';notice.hidden=false;console.warn('Lesson freshness:',error);}
-  const timer=setInterval(check,15000);window.addEventListener('focus',check);window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',check);
+  const timer=setInterval(check,60000);window.addEventListener('focus',check);window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',check);
   return ()=>{stopped=true;clearInterval(timer);window.removeEventListener('focus',check);window.removeEventListener('pageshow',check);document.removeEventListener('visibilitychange',check);content.removeEventListener('input',changed);content.removeEventListener('change',changed);for(const frame of content.querySelectorAll('iframe[data-lesson-video]'))frame.remove();if(typeof dispose==='function')dispose();};
  };
 }

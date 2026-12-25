@@ -127,3 +127,6 @@ body.study-ready .study-start{height:1px;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.study-ready *, .study-ready *::before,.study-ready *::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 .study-lesson-context{padding:.65rem .85rem;margin:.5rem 0 1rem;border-inline-start:3px solid #cbaa68;color:#eaf2ee;background:#1d393c;font-size:.92rem}.study-lesson-context[hidden]{display:none!important}.study-toolbox a{color:#f1dda8}
+
+.study-paths{margin-top:1rem}.study-paths summary{cursor:pointer;width:fit-content}.study-paths ul{margin:.5rem 0 0;padding-inline-start:1.3rem}.study-paths a{color:#fff3d6}
+.study-signal-example{padding:.75rem 0 0;max-width:70ch}.study-signal-example button,.study-signal-example input{min-height:42px;padding:.5rem .7rem;border-radius:7px;border:1px solid #abc5be}.study-signal-example button{background:#d9eee4;color:#17363b;cursor:pointer}.study-signal-example input{max-width:100%;background:#f6f7f1;color:#17363b}.study-signal-example output{display:block;overflow-wrap:anywhere;margin:.55rem 0;color:#fff3d6}.study-signal-example :focus-visible{outline:3px solid #edcc83;outline-offset:3px}

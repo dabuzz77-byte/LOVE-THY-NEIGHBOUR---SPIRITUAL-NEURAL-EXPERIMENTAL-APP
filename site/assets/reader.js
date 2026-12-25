@@ -40,11 +40,16 @@ export function installReader(descriptions){
   archive.type='button';archive.className='study-archive-toggle';
   archive.setAttribute('aria-controls','nav');
   filter.append(archive);
-  const entry=document.createElement('div');entry.innerHTML="<section class=\"study-entry\" aria-label=\"Start learning\">\n  <h2>Begin with one lesson</h2>\n  <p>Read a short lesson, try its practice, and save your place in this browser.</p>\n  <div class=\"study-entry-links\"><a class=\"study-entry-primary\" href=\"#beginnerpath\">Begin the eight-step path</a><a href=\"#glossary\">Open the glossary</a></div>\n</section>";
+  const entry=document.createElement('div');entry.innerHTML="<section class=\"study-entry\" aria-label=\"Start learning\">\n  <h2>Begin with one lesson</h2>\n  <p>Read a short lesson, try its practice, and save your place in this browser.</p>\n  <div class=\"study-entry-links\"><a class=\"study-entry-primary\" href=\"#beginnerpath\">Begin the eight-step path</a><a href=\"#glossary\">Open the glossary</a></div><details class=\"study-paths\"><summary>Choose a starting topic</summary><ul><li><a href=\"#already-joined\">Faith and loving your neighbour</a></li><li><a href=\"#little-hungry-people\">Family and learning across traditions</a></li><li><a href=\"#monad-first-light\">The Source and inward practice</a></li></ul></details>\n</section>";
   const start=entry.firstElementChild;start.hidden=true;header.after(start);
   const lessonContext=document.createElement('aside');lessonContext.className='study-lesson-context';
   lessonContext.hidden=true;start.after(lessonContext);
   const contexts={
+  "gnostic-texts":["Comparative study","Each section links to a modern translation or manuscript guide. The practice prompts are the author’s application."],
+  "what-is-in-a-name":["Documentary and author’s reflection","Ani Rigsang’s account is presented in the featured film. The connection to John and Christian practice is the author’s reading."],
+  "already-joined":["Christian reflection","This lesson draws on 1 John 4:20–21 and applies it to encounters across traditions."],
+  "understanding-jesus-round-here":["Listening study and Christian reflection","The song is linked for listening. The connection to Bartimaeus in Mark 10:46–52 is the author’s reading."],
+  "one-of-us":["Listening study and Christian reflection","The source recording and credits are linked. The relationship to Matthew 25:35–40 is the author’s reading."],
   "paradiselove": [
     "Author’s theological reflection",
     "This lesson gives the author’s reading of accounts of paradise. Historical and doctrinal claims should be read alongside the cited sources."
@@ -86,6 +91,20 @@ export function installReader(descriptions){
     const toolbox=document.createElement('details');toolbox.className='study-toolbox';
     toolbox.innerHTML="<summary>Explore tools and visualizations</summary><div class=\"study-tools-info\">\n  <p>Choose a tool to see its controls and results. Diagrams illustrate an idea. Simulations generate results from a model.</p>\n  <p>Tools that use a local service or model need that service to be running. An unavailable service means the live result is unavailable.</p><p>Curriculum notes are saved in this browser. The optional public signal workspace sends submitted text to the site server and keeps recent submissions in the session. To see what it computes, <a href='https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/blob/main/site/public-engine.php'>read the signal workspace source</a>.</p>\n</div>";
     start.after(toolbox);toolbox.append(enginePanel);
+    const example=document.createElement('div');example.className='study-signal-example';
+    const openExample=document.createElement('button');openExample.type='button';openExample.textContent='Open browser calculation';
+    example.append(openExample);toolbox.append(example);
+    openExample.onclick=async()=>{
+      openExample.disabled=true;
+      try{
+        const module=await import('./signal-example.js');
+        module.mountSignalExample(example);
+        example.querySelector('input').focus();
+      }catch{
+        openExample.disabled=false;
+        openExample.textContent='Calculation unavailable. Retry';
+      }
+    };
   }
   // Put the two interfaces' optional resources together without recreating a player, canvas or form.
   const extras=document.createElement('details');extras.id='studyExtras';

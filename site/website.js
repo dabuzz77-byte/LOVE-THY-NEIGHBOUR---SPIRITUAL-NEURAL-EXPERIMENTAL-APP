@@ -1,6 +1,6 @@
 import {loadModule} from './assets/module_loader.js?v=20261224-reader-2';
 const loadWebsiteModule=specifier=>loadModule(specifier,import.meta.url);
-import {loadRegisteredLesson} from './assets/lesson_registry.js?v=20261226-onboarding';
+import {loadRegisteredLesson} from './assets/lesson_registry.js?v=20261226-study-quality';
 import {requestJSON} from './assets/request_json.js?v=20261212-chno-breath';
 import {installLessonCompanion} from './assets/learning_support.js?v=20261224-guided-progress';
 async function retainWebsiteSection(pending,id,generation){const dispose=await pending;if(generation!==epoch||id!==view){if(typeof dispose==='function')try{dispose();}catch(error){console.warn('Late section cleanup:',error);}return;}if(typeof dispose==='function')sectionDisposers.add(dispose);}
@@ -139,7 +139,7 @@ enginePanel.before(downloads);
 document.addEventListener('click',e=>{const b=e.target.closest?.('#nav button[data-view]');if(!b)return;e.preventDefault();e.stopPropagation();navigate(b.dataset.view);},true);
 window.addEventListener('hashchange',()=>{const next=location.hash.slice(1)||'curriculum';if(next!==view)navigate(next);});
 try{await loadWebsiteModule('./visual_atlas.js?v=20261202-2');}catch(error){console.warn('Visual atlas unavailable:',error);}
-try{(await import('./assets/reader.js?v=20261226-reading-details')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
+try{(await import('./assets/reader.js?v=20261226-study-quality')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
 await navigate(view);
 // Visitor counting: hosted total when configured; honest local fallback otherwise.
 const releaseNote=$('#visitorCounter');if(releaseNote){releaseNote.removeAttribute('role');releaseNote.textContent='Curriculum edition';}
