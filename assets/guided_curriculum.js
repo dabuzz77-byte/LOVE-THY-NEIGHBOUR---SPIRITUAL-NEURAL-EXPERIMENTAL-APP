@@ -322,7 +322,7 @@ export function mountGuidedCurriculum(host,sections){
  const index=new Map(all.map(l=>[l.id,normalise([l.id,l.title,l.subtitle,...(prompts[l.id]||[]),...(topicIndex[l.id]||[])].join(' '))]));
  let state=readProgress();
  const current=()=>stages.find(s=>s.id===selected)||stages[0];
- let selected=state.data.selected,page=0,terms=[],mode='all';
+ let selected=state.data.selected,page=0,terms=[],mode='all',pendingImport=null,importAttempt=0;
  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const reviewed=l=>state.data.done[l.id]===true;
  const matches=l=>(mode==='all'||reviewed(l)===(mode==='reviewed'))&&terms.every(word=>index.get(l.id).includes(word));
@@ -353,7 +353,7 @@ export function mountGuidedCurriculum(host,sections){
     <input class="gc-file" type="file" accept=".json,application/json" hidden>
     <div id="gc-storage" class="gc-status"></div>
    </div>
-   <div class="gc-message" role="status"></div>
+   <div class="gc-message" role="status"></div><div class="gc-import-actions" hidden><button class="gc-confirm-import">Apply import</button> <button class="gc-cancel-import">Cancel import</button></div>
    <div class="gc-controls">
     <label>Search the Guided Curriculum<input class="gc-search" type="search" placeholder="Search titles, topics and practices…"></label>
     <label>Show<select class="gc-filter"><option value="all">All lessons</option><option value="remaining">Not yet reviewed</option><option value="reviewed">Reviewed</option></select></label>
@@ -488,20 +488,50 @@ export function mountGuidedCurriculum(host,sections){
   a.href=url;a.download='neural-curriculum-progress.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
+ function previewImport(data){
+  const draft={done:{...state.data.done},notes:{...state.data.notes}};
+  return mergeProgress(draft,data,stages);
+ }
+ function describeImport(count){
+  return count.reviews+' reviews and '+count.notes+' reflections'+(count.conflicts?' · '+count.conflicts+' existing or oversized reflections skipped':'');
+ }
+ function clearImport(){
+  pendingImport=null;
+  el('.gc-import-actions').hidden=true;
+ }
  async function restore(file){
   if(!file)return;
-  const message=el('.gc-message');
+  const attempt=++importAttempt,message=el('.gc-message');
+  clearImport();
   try{
    if(file.size>2*1024*1024)throw Error();
    const imported=JSON.parse(await file.text());
-   if(!root.isConnected)return;
-   let added;
-   save(data=>{added=mergeProgress(data,imported,stages);});
-   progress();nav();paintDetail();
-   message.textContent=`Imported ${added.reviews} reviews and ${added.notes} reflections.${added.conflicts?' Skipped '+added.conflicts+' conflicting or oversized reflections.':''}`;
+   if(attempt!==importAttempt||!root.isConnected)return;
+   const preview=previewImport(imported);
+   pendingImport={imported,preview};
+   message.textContent='Import preview · '+describeImport(preview)+'. Your progress has not changed.';
+   el('.gc-import-actions').hidden=false;
+   el('.gc-confirm-import').focus();
   }catch{
-   message.textContent='Choose a curriculum progress JSON export up to 2 MB. No changes made.';
+   if(attempt===importAttempt&&root.isConnected)message.textContent='Choose a curriculum progress JSON export up to 2 MB. Your progress has not changed.';
   }
+ }
+ function applyImport(){
+  if(!pendingImport)return;
+  const {imported,preview}=pendingImport;
+  state=readProgress();
+  const latest=previewImport(imported);
+  if(latest.reviews!==preview.reviews||latest.notes!==preview.notes||latest.conflicts!==preview.conflicts){
+   pendingImport.preview=latest;
+   el('.gc-message').textContent='Progress changed. Review the updated preview · '+describeImport(latest)+'.';
+   return;
+  }
+  let added;
+  save(data=>{added=mergeProgress(data,imported,stages);});
+  clearImport();
+  progress();nav();paintDetail();
+  el('.gc-message').textContent='Imported '+describeImport(added)+'.';
+  el('.gc-import').focus();
  }
  function motion(){
   root.classList.toggle('paused',paused||document.hidden);
@@ -522,6 +552,10 @@ export function mountGuidedCurriculum(host,sections){
   }else if(b.matches('.gc-motion')){paused=!paused;motion();}
   else if(b.matches('.gc-export'))download();
   else if(b.matches('.gc-import'))el('.gc-file').click();
+  else if(b.matches('.gc-confirm-import'))applyImport();
+  else if(b.matches('.gc-cancel-import')){
+   ++importAttempt;clearImport();el('.gc-message').textContent='Import canceled. Your progress has not changed.';el('.gc-import').focus();
+  }
  });
  root.addEventListener('change',ev=>{
   const field=ev.target;

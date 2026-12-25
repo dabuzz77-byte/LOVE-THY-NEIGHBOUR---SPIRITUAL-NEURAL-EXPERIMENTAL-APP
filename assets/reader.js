@@ -40,11 +40,16 @@ export function installReader(descriptions){
   archive.type='button';archive.className='study-archive-toggle';
   archive.setAttribute('aria-controls','nav');
   filter.append(archive);
-  const entry=document.createElement('div');entry.innerHTML="<section class=\"study-entry\" aria-label=\"Start learning\">\n  <h2>Begin with one lesson</h2>\n  <p>Read a short lesson, try its practice, and save your place in this browser.</p>\n  <div class=\"study-entry-links\"><a class=\"study-entry-primary\" href=\"#beginnerpath\">Begin the eight-step path</a><a href=\"#glossary\">Open the glossary</a></div><details class=\"study-paths\"><summary>Choose a starting topic</summary><ul><li><a href=\"#already-joined\">Faith and loving your neighbour</a></li><li><a href=\"#little-hungry-people\">Family and learning across traditions</a></li><li><a href=\"#monad-first-light\">The Source and inward practice</a></li></ul></details>\n</section>";
+  const entry=document.createElement('div');entry.innerHTML="<section class=\"study-entry\" aria-label=\"Start learning\">\n  <h2>Begin with one lesson</h2>\n  <p>Read a short lesson, try its practice, and save your place in this browser.</p>\n  <div class=\"study-entry-links\"><a class=\"study-entry-primary\" href=\"#beginnerpath\">Begin the eight-step path</a><a href=\"#glossary\">Open the glossary</a></div><details class=\"study-paths\"><summary>Choose a starting topic</summary><ul><li><a href=\"#already-joined\">Faith and loving your neighbour</a> <span>Consider what it means to love someone whose faith uses different words.</span></li><li><a href=\"#little-hungry-people\">Family and learning across traditions</a> <span>Listen to Wally Brown on the responsibility adults have to teach children.</span></li><li><a href=\"#monad-first-light\">The Source and inward practice</a> <span>Read the supplied passage alongside the First Light artwork and inward practice.</span></li></ul></details>\n</section>";
   const start=entry.firstElementChild;start.hidden=true;header.after(start);
   const lessonContext=document.createElement('aside');lessonContext.className='study-lesson-context';
   lessonContext.hidden=true;start.after(lessonContext);
   const contexts={
+  "samael-the-blind-god":["Author’s allegory and practice","The reading of Gloom Mind and matter–antimatter belongs to the author’s spiritual framework."],
+  "teslarodpractice":["Photo study and demonstration","The supplied artifact is the subject of the photo and diagrams. The induction example and the author’s spiritual interpretation are presented separately."],
+  "humanfieldguidance":["Notebook study and author’s interpretation","The notebook photo is the source. The redraw and chakra visualizations develop the author’s interpretation."],
+  "peak-pastoral-humour":["Comedy viewing and Christian reflection","The Father Ted clip accompanies the author’s exercise on humility and derision."],
+
   "gnostic-texts":["Comparative study","Each section links to a modern translation or manuscript guide. The practice prompts are the author’s application."],
   "what-is-in-a-name":["Documentary and author’s reflection","Ani Rigsang’s account is presented in the featured film. The connection to John and Christian practice is the author’s reading."],
   "already-joined":["Christian reflection","This lesson draws on 1 John 4:20–21 and applies it to encounters across traditions."],

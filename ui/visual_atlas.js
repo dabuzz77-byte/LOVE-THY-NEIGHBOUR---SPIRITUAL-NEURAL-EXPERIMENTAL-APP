@@ -22,7 +22,7 @@
  function change(v){view=v||'home';kind=choose(view);const t=themes[kind];stage.dataset.scene=kind;stage.querySelector('#vaTitle').textContent=t[0];stage.querySelector('#vaDescription').textContent=t[1];stage.querySelector('#vaTags').replaceChildren(...t[2].map(s=>{let n=document.createElement('span');n.textContent=s;return n}));if(!mobileSelect.options.length)document.querySelectorAll('#nav button[data-view]').forEach(b=>{const o=document.createElement('option');o.value=b.dataset.view;o.textContent=b.textContent;mobileSelect.append(o)});mobileSelect.value=view;dirty=true;}
  function label(){motion.textContent=moving?'Pause motion':'Resume motion';motion.setAttribute('aria-pressed',String(!moving));}
  motion.onclick=()=>{moving=!moving;dirty=true;label()};quality.onchange=()=>dirty=true;reduced.addEventListener('change',()=>{moving=!reduced.matches;dirty=true;label()});label();
- new IntersectionObserver(e=>{visible=e[0].isIntersecting;dirty=true},{rootMargin:'60px'}).observe(stage);
+ new IntersectionObserver(e=>{visible=e[0].isIntersecting;dirty=true;scheduleFrame()},{rootMargin:'60px'}).observe(stage);
  canvas.onpointermove=e=>{const r=canvas.getBoundingClientRect();pointer={x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5};dirty=true};canvas.onpointerleave=()=>{pointer={x:0,y:0};dirty=true};
  document.addEventListener('neural-view-change',e=>change(e.detail.view));
  document.addEventListener('neural-runtime-snapshot',e=>{state=e.detail;dirty=true;const o=state.observatory||{},l=state.learning||{};stage.querySelector('#vaReadout').textContent=`${(state.field?.ticks||0).toLocaleString()} field ticks · ${(l.updates||0).toLocaleString()} learned updates · ${(o.completed||0).toLocaleString()} recorded results · ${state.queue||0} queued`;});
@@ -68,13 +68,30 @@
   // Fine architectural registration marks frame the drawing without competing with labels.
   for(const x of [18,w-18])for(const y of [18,h-18]){const dx=x<30?1:-1,dy=y<30?1:-1;line([[x+dx*16,y],[x,y],[x,y+dy*16]],'#92aab9',1,.5)}
  }
- function loop(now){frame=requestAnimationFrame(loop);const ms=quality.value==='rich'?33:quality.value==='low'?100:50;if(document.hidden||!visible||now-last<ms)return;const dt=Math.min(.12,(now-last)/1000);last=now;if(moving)phase+=dt;if(moving||dirty){draw(now);dirty=false}}
- change(location.hash.slice(1));frame=requestAnimationFrame(loop);
+ function scheduleFrame(){
+  if(document.hidden||!visible){
+   if(frame)cancelAnimationFrame(frame);
+   frame=0;return;
+  }
+  if(!frame)frame=requestAnimationFrame(loop);
+ }
+ function loop(now){
+  frame=0;
+  if(document.hidden||!visible)return;
+  const ms=quality.value==='rich'?33:quality.value==='low'?100:50;
+  if(now-last>=ms){
+   const dt=Math.min(.12,(now-last)/1000);last=now;
+   if(moving)phase+=dt;
+   if(moving||dirty){draw(now);dirty=false;}
+  }
+  scheduleFrame();
+ }
+ change(location.hash.slice(1));scheduleFrame();
  // Pause decorative SVG animation outside the viewport; keep original controls untouched.
  const animated=new Set(),observer=new IntersectionObserver(entries=>{entries.forEach(e=>e.target.classList.toggle('va-visible',e.isIntersecting))},{rootMargin:'80px'});
  function observe(){for(const item of animated)if(!item.isConnected){observer.unobserve(item);animated.delete(item)}document.querySelectorAll('#content .ms-art,#content .lesson-art').forEach(e=>{if(!animated.has(e)){animated.add(e);observer.observe(e)}})}
  new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.ms-art,.lesson-art')||n.querySelector?.('.ms-art,.lesson-art')))))observe()}).observe(document.querySelector('#content'),{childList:true,subtree:true});
- document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('va-document-hidden',document.hidden);dirty=true});
+ document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('va-document-hidden',document.hidden);dirty=true;scheduleFrame()});
 })();
 
 /* BEGIN SECTION RESEARCH MESH: explicit public search links, no background requests. */
