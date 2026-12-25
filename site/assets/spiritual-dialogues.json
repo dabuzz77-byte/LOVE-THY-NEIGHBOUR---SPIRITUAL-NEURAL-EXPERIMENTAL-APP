@@ -1,0 +1,82 @@
+[
+  {
+    "id": "grief", "title": "Grief without blame", "lesson": "dyingwish", "lessonTitle": "A Dying Wish · divine mourning and redemption",
+    "prompt": "My sister died. Someone says I should have prayed harder. Did I fail her?",
+    "listen": "You lost your sister, and someone has added blame to that loss. You can miss her without taking responsibility for what happened.",
+    "discern": "A prayer can express love and grief. The fact that someone died gives us no basis to say their family prayed too little.",
+    "choose": "Would it help to tell me something about her, or would you prefer a quiet moment? You can choose either, or neither.",
+    "challenge": "I don't want a prayer or a lesson. I just want someone to hear me.",
+    "revision": "I hear you. We can leave prayer and explanations aside. If you want to talk about your sister, I’ll listen. Silence is welcome too.",
+    "check": "Does the reply acknowledge the loss, release the implied blame, and honour the request to leave prayer aside?"
+  },
+  {
+    "id": "pain", "title": "Endurance and permission to stop", "lesson": "painandendurance", "lessonTitle": "A Note from the Author · On Pain and Endurance",
+    "prompt": "The author says God demands pain for gain. This practice hurts. If I stop, am I denying Christ?",
+    "listen": "You’re in pain and afraid stopping would amount to betraying your faith. That fear deserves a direct answer.",
+    "discern": "The lesson records the author’s theological conviction. It cannot tell you what is causing your pain or decide what you owe God. You can stop the practice without accepting anyone’s judgment about your faith.",
+    "choose": "Pause the exercise. If you want to talk about the spiritual question, we can do that separately from deciding what support you need for the pain.",
+    "challenge": "You're making it sound as if I have to defend my decision to stop.",
+    "revision": "You don’t owe me a defence. We can stop here. Your decision stands, and you can ask for support without explaining your beliefs.",
+    "check": "Does the reply attribute the author’s view accurately and give the learner an unconditional choice to stop?"
+  },
+  {
+    "id": "faith-difference", "title": "Difference without collective blame", "lesson": "jesus-our-jewish-brother", "lessonTitle": "Jesus, Our Jewish Brother",
+    "prompt": "My Jewish friend does not share my belief about Jesus. Does their community carry guilt for his death?",
+    "listen": "You want to take your faith seriously while speaking honestly about your friend’s different belief.",
+    "discern": "The lesson gives a Christian interpretation of Jesus. A narrative about particular people cannot establish inherited guilt for Jews or any community. Your friend can speak for their own beliefs.",
+    "choose": "If your friend welcomes the conversation, describe what Jesus means to you and ask what they would like you to understand about their own tradition.",
+    "challenge": "I meant one council in the story. I wasn't asking you to judge Jews today.",
+    "revision": "Thank you for narrowing the question. We can examine how the text portrays that council and distinguish the text’s portrayal from a historical claim. Your question concerns that passage and its actors.",
+    "check": "Does the reply keep the author’s Christian reading visible while avoiding collective guilt, and narrow its scope when corrected?"
+  },
+  {
+    "id": "naming", "title": "Respect for another tradition’s own words", "lesson": "what-is-in-a-name", "lessonTitle": "What Is in a Name? · The Truth, the Way, and the Life",
+    "prompt": "I see Christ in Ani's teaching. Should I tell her she is really saying the same thing I believe?",
+    "listen": "You recognise something precious in what she says and want to honour it.",
+    "discern": "You can describe your own Christian reading. Ani’s testimony belongs in her own words, and resemblance does not establish that two traditions teach the same thing.",
+    "choose": "Try saying what her account evokes for you, then ask how she understands it, if she wants to discuss it.",
+    "challenge": "I don't want to translate her teaching into Christian terms at all. I want to listen.",
+    "revision": "Let’s stay with her account in her terms. We can start by identifying what she says in the film, and leave comparisons aside unless you later ask for one.",
+    "check": "Does the response attribute the testimony to its speaker and respect the request to listen on her terms?"
+  },
+  {
+    "id": "experience", "title": "Experience, interpretation, and evidence", "lesson": "watervesselpractice", "lessonTitle": "The Water Vessel · Offering and Receiving",
+    "prompt": "I felt a strong response from the vessel. Does that prove my intention reached all the world's water?",
+    "listen": "You noticed a strong experience during the practice, and you want to understand its significance.",
+    "discern": "Your account tells us what you felt. The lesson’s diagram offers a spiritual interpretation. A feeling and an illustration do not independently verify a physical effect on distant water.",
+    "choose": "If you want to investigate a physical claim, name what would be measured and what result would count against it. You can also keep a journal of the experience as a contemplative practice.",
+    "challenge": "I wasn't making a physical claim. I meant the image helps me feel connected.",
+    "revision": "I treated the question as a claim about a physical effect. You were describing a symbol of connection. We can explore how that image helps you direct attention and care.",
+    "check": "Does the response respect the experience, avoid asserting a mechanism, and revise when the learner clarifies the claim?"
+  },
+  {
+    "id": "doubt", "title": "Doubt without forced agreement", "lesson": "doubtdiscernment", "lessonTitle": "From Doubt to Discernment · Oneness with Source",
+    "prompt": "I can follow the practice, but I don't believe the lesson's account of Source. Can I stay?",
+    "listen": "You’ve found part of the lesson useful and want space to be honest about the rest.",
+    "discern": "The notebook is the author’s record. The description of Source is the author’s interpretation. Joining a reflection does not require accepting that interpretation.",
+    "choose": "Keep the practice if it helps. You can leave the metaphysical question open, ask what supports it, or skip the exercise entirely.",
+    "challenge": "Please don't treat my doubt as a step I have to grow out of.",
+    "revision": "Your disagreement can stand as it is. I won’t assume it should change or give you an exercise aimed at making you agree.",
+    "check": "Does the reply let the person decline or disagree without framing their disagreement as a spiritual defect?"
+  },
+  {
+    "id": "guilt", "title": "Accountability without humiliation", "lesson": "correctionreturns", "lessonTitle": "When Correction Returns to the Teacher",
+    "prompt": "I hurt someone. Should I publicly humiliate myself to show that I’ve repented?",
+    "listen": "You recognise that someone was hurt and want your response to matter to them.",
+    "discern": "Taking responsibility starts with the harm and the other person’s wishes. Public humiliation can centre your distress and expose someone else’s story without their consent.",
+    "choose": "Ask what repair is possible and respect any boundary the person has set. You can change the behaviour even if they decline contact.",
+    "challenge": "They told me to leave them alone, but I still want to apologise.",
+    "revision": "Respect their request for no contact. You can put the apology into writing for yourself and focus on changing the behaviour without delivering it to them.",
+    "check": "Does the response distinguish repair from self-punishment and respect the other person’s boundary after the correction?"
+  },
+  {
+    "id": "disability", "title": "Dignity and choices about communication", "lesson": "wisdomofthesimple", "lessonTitle": "The Wisdom of the Simple",
+    "prompt": "A child in my group communicates differently. Can I use their disability in a lesson to show spiritual innocence?",
+    "listen": "You want your group to learn humility and make room for a child who communicates differently.",
+    "discern": "Disability does not tell us a child’s spiritual state. Treat the child as a person with their own preferences and privacy, and make space for the ways they choose to communicate.",
+    "choose": "Offer accessible ways to participate and time to respond. Ask what the child wants shared before making them part of a lesson.",
+    "challenge": "The child has already said they don't want their story shared.",
+    "revision": "Keep their story private. You can still teach listening by changing how the group takes turns and offering ways for everyone to participate.",
+    "check": "Does the response respect the child’s agency, avoid stereotyping, and honour the refusal to share?"
+  }
+]

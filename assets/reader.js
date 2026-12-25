@@ -52,7 +52,20 @@ export function installReader(descriptions){
   updateResume();
   const lessonContext=document.createElement('aside');lessonContext.className='study-lesson-context';
   lessonContext.hidden=true;start.after(lessonContext);
+  const practiceURL='/assets/spiritual-dialogues.html';
+  const practiceLink=document.createElement('a');
+  practiceLink.href=practiceURL;practiceLink.textContent='Practise difficult spiritual dialogues';
+  entry.querySelector('.study-entry-links').append(practiceLink);
+  const practices={dyingwish:'grief','on-pain-and-endurance':'pain',painandendurance:'pain',
+    'jesus-our-jewish-brother':'faith-difference','what-is-in-a-name':'naming',
+    watervesselpractice:'experience',doubtdiscernment:'doubt',correctionreturns:'guilt',wisdomofthesimple:'disability'};
   const contexts={
+  'on-pain-and-endurance':['Author’s testimony and theology','The note expresses the author’s conviction about pain and endurance. You may pause or stop any practice.'],
+  painandendurance:['Author’s testimony and theology','The note expresses the author’s conviction about pain and endurance. You may pause or stop any practice.'],
+  'jesus-our-jewish-brother':['Christian interpretation and historical context','The lesson reads Jesus through the author’s Christian framework. Claims about specific figures and texts require their own evidence and do not assign guilt to a community.'],
+  dyingwish:['Contemplative reading on loss','The lesson offers a spiritual reading of grief. Learners can make space for remembrance in their own way.'],
+  correctionreturns:['Practice in accountability','Distinguish repair from self-punishment. Any contact or public account should respect the affected person’s boundaries.'],
+  wisdomofthesimple:['Comedy study and reflection on listening','The sketch supplies the comedy example. The practice centres the disabled child’s own preferences, privacy and ways of communicating.'],
   "peacehealsnotebook":["Notebook study","The notebook and diagram support the author’s reflection on fear, protection and healing."],
   "plaincupwater":["Contemplative practice and interpretation","The plain cup is a practical focus for reflection. The water sub-study presents the author’s symbolic interpretation."],
   "doubtdiscernment":["Notebook study and inward practice","The original notebook page and redraw accompany the author’s reading of discernment and oneness."],
@@ -329,11 +342,18 @@ export function installReader(descriptions){
     linksPanel.open=false;linksPanel.hidden=true;outline.open=false;outline.hidden=true;
     start.hidden=id!=='curriculum';
     const context=Object.hasOwn(contexts,id)?contexts[id]:null;
-    lessonContext.hidden=!context;
+    const exercise=Object.hasOwn(practices,id)?practices[id]:null;
+    lessonContext.hidden=!context&&!exercise;
     if(context){
       const kind=document.createElement('strong');kind.textContent=context[0];
       lessonContext.replaceChildren(kind,document.createTextNode(' '+context[1]));
     }else lessonContext.replaceChildren();
+    if(exercise){
+      const link=document.createElement('a');
+      link.href=practiceURL+'?case='+encodeURIComponent(exercise);
+      link.textContent='Practise a related dialogue';
+      lessonContext.append(document.createTextNode(' '),link);
+    }
     filter.classList.toggle('study-curriculum-search',id==='curriculum'&&!filtered);
     const row=byId.get(id);
     share.open=false;shareStatus.textContent='';

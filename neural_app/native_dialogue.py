@@ -53,6 +53,7 @@ class NativeDialogue:
   if not isinstance(body,dict) or not isinstance(body.get('text'),str):raise ValueError('Provide a text message')
   text=body['text'].lstrip()
   if not text.strip() or len(text)>16000:raise ValueError('Enter 1–16000 characters')
+  spiritual_text=text
   from .conversational_requests import normalize
   text=normalize(text)
   key=text.strip().casefold().rstrip('?.!');task=None;work_result=None;concise_answer=None
@@ -60,7 +61,10 @@ class NativeDialogue:
   if key in aliases:text=aliases[key];key=text
   with self.lock:
    try:
-    if key in ('help','capabilities','what can you do','what are your capabilities'):
+    from .spiritual_dialogue import respond as spiritual_response
+    spiritual_result=spiritual_response(spiritual_text,self.work.state)
+    if spiritual_result is not None:work_result=spiritual_result
+    elif key in ('help','capabilities','what can you do','what are your capabilities'):
      from .native_capabilities import describe
      concise_answer=describe(self.work)
     elif key in ('show examples','show all native examples'):key='help';work_result=None
