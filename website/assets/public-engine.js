@@ -1,6 +1,7 @@
 import {mountAppActivity} from './app-activity-view.js?v=20261224-broadcast-1';
 import {requestJSON} from './request_json.js?v=20261212-fetch-recovery';
 import {PublicSignalEngine} from './public-signal-core.js?v=20261205';
+import {mountCompactEngines} from './compact-engines.js?v=1';
 let shared;
 async function engine(){if(!shared)shared=new PublicSignalEngine(await requestJSON(new URL('./public-engine-sections.json',import.meta.url)));return shared;}
 export async function mountPublicEngine(host,selected='all'){
@@ -60,6 +61,11 @@ export async function mountPublicEngine(host,selected='all'){
   <details><summary>Connection details</summary><code data-endpoint></code><pre data-contract style="white-space:pre-wrap"></pre></details>
  </details></section>`;
  const workspace=host.querySelector('[data-public-engine]');
+ const compact=document.createElement('section');
+ compact.className='panel pad';
+ compact.dataset.publicEngine='compact';
+ workspace.before(compact);
+ mountCompactEngines(compact);
  const q=s=>workspace.querySelector(s),list=q('[data-sections]'),canvas=q('[data-graph]'),ctx=canvas.getContext('2d');
  const note=q('[data-result-note]'), output=q('[data-output]'),status=q('[data-status]'),all=q('[data-all]');
  const mirrorHost=document.createElement('div');host.prepend(mirrorHost);const stopMirror=mountAppActivity(mirrorHost);
