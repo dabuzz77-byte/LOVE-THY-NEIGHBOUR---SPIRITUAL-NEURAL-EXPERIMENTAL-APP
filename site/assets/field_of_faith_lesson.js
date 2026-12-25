@@ -48,6 +48,34 @@ export function mountFieldOfFaith(host) {
 <figcaption>The work begins with the impulse you can interrupt and ends with the consequence you can check.</figcaption>
 </figure>
 
+<h2>Alternate diagram · From Disruptor to Tool Mode</h2>
+<figure class="field-animation">
+<svg viewBox="0 0 840 660" role="img" aria-label="The whole photographed prop stays visible alongside a changing diagram of local observation and concern across distance. The scene moves from disrupting a reactive impulse to choosing and checking a repair.">
+<defs><linearGradient id="faithBench" x2="1" y2="1"><stop stop-color="#26363d"/><stop offset="1" stop-color="#111b21"/></linearGradient><clipPath id="faithPhotoFrame"><rect x="24" y="24" width="340" height="570" rx="14"/></clipPath></defs>
+<rect width="840" height="660" rx="16" fill="url(#faithBench)"/>
+<rect x="24" y="24" width="340" height="570" rx="14" fill="#252525"/>
+<image href="assets/field-of-faith-photo.webp" x="24" y="24" width="340" height="570" preserveAspectRatio="xMidYMid meet" clip-path="url(#faithPhotoFrame)"/>
+<text x="194" y="625" text-anchor="middle" fill="#cddad8" font-size="18">Whole photographed prop</text>
+<rect x="390" y="24" width="426" height="570" rx="14" fill="#172c33" stroke="#45676c"/>
+<text x="603" y="67" text-anchor="middle" fill="#eff9f5" font-size="23" font-weight="600">Where attention goes</text>
+<circle data-field="outer" cx="603" cy="288" r="151" fill="none" stroke="#efbd8a" stroke-width="2.5" stroke-dasharray="7 9" opacity=".5"/>
+<circle data-field="inner" cx="603" cy="288" r="89" fill="#274b51" stroke="#9eddd5" stroke-width="3" opacity=".8"/>
+<circle cx="603" cy="288" r="7" fill="#f2c294"/>
+<g text-anchor="middle" font-size="18">
+<text x="603" y="126" fill="#efbd8a">NON-LOCAL · Concern across distance</text>
+<text x="603" y="261" fill="#e4f6f2">LOCAL</text>
+<text x="603" y="324" fill="#e4f6f2">Observe here</text>
+<text data-field="mode" x="603" y="493" fill="#f2c294" font-size="23" font-weight="700">DISRUPTOR</text>
+<text data-field="action" x="603" y="528" fill="#eff9f5">Pause before reacting</text>
+<text data-field="check" x="603" y="556" fill="#c6dcd9" font-size="16">Notice the impulse</text>
+</g>
+</svg>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;padding:.8rem 0">
+<button type="button" data-field="play">Play animation</button>
+<span data-field="status" role="status">Ready · Disruptor</span>
+</div>
+<figcaption>The solid ring marks what you can observe locally. The dashed ring represents concern for people and places beyond the room. In the last phase, Tool Mode turns that concern into a freely chosen action you can check.</figcaption>
+</figure>
 <h2>Practise the switch</h2>
 <div class="panel">
 <p>Choose a situation and walk it through Tool Mode.</p>
@@ -78,4 +106,64 @@ export function mountFieldOfFaith(host) {
     host.querySelector('#case').textContent=examples[button.dataset.case];
    });
   }
+
+  const animation=host.querySelector('.field-animation');
+  const select=name=>animation.querySelector('[data-field="'+name+'"]');
+  const play=select('play');
+  const status=select('status');
+  const inner=select('inner');
+  const outer=select('outer');
+  const mode=select('mode');
+  const action=select('action');
+  const check=select('check');
+  const phases=[
+    {mode:'DISRUPTOR',action:'Pause before reacting',check:'Notice the impulse',status:'Disruptor · pause'},
+    {mode:'DISRUPTOR',action:'Observe what is happening here',check:'Name the need you can check',status:'Local field · observe'},
+    {mode:'TOOL MODE',action:'Remember who else may be affected',check:'Leave room for their choice',status:'Non-local concern · consider'},
+    {mode:'TOOL MODE',action:'Choose one concrete repair',check:'Act, then check the result',status:'Tool Mode · act and check'}
+  ];
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const duration=10000;
+  let previousPhase=-1, elapsed=0, last=null, frame=0, playing=false;
+  function draw(time){
+    const index=time<2200 ? 0 : time<4400 ? 1 : time<6500 ? 2 : 3;
+    const phase=phases[index];
+    if(index!==previousPhase){
+      mode.textContent=phase.mode;
+      mode.setAttribute('fill',index<2?'#f2c294':'#9eddd5');
+      action.textContent=phase.action;
+      check.textContent=phase.check;
+      status.textContent=phase.status;
+      previousPhase=index;
+    }
+    const strength=reducedMotion ? 1 : .78+.22*Math.sin(time/220);
+    inner.setAttribute('opacity',String(index===1 ? strength : .62));
+    outer.setAttribute('opacity',String(index===2 ? strength : .5));
+  }
+  function tick(now){
+    if(!animation.isConnected){playing=false;return;}
+    if(last!==null)elapsed+=now-last;
+    last=now;
+    draw(Math.min(elapsed,duration));
+    if(elapsed>=duration){
+      playing=false;
+      play.textContent='Replay animation';
+      status.textContent='Finished · Tool Mode';
+      return;
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  play.addEventListener('click',()=>{
+    if(playing){
+      cancelAnimationFrame(frame);
+      playing=false;
+      play.textContent='Resume animation';
+      return;
+    }
+    if(elapsed>=duration){elapsed=0;previousPhase=-1;}
+    last=null;
+    playing=true;
+    play.textContent='Pause animation';
+    frame=requestAnimationFrame(tick);
+  });
 }
