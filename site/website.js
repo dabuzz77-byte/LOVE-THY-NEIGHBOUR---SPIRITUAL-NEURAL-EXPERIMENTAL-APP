@@ -55,7 +55,7 @@ async function render(targetView=view,generation=epoch){const view=targetView;co
 if(view==='painfeeder'){const m=await loadWebsiteModule('./assets/pain_feeder_lesson.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountPainFeeder(c),view);return;}
 if(view==='faithworkshop'){const m=await loadWebsiteModule('./assets/faith_workshop_lesson.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountFaithWorkshop(c),view);return;}
 if(view==='wolfmanfaith'){const m=await loadWebsiteModule('./assets/wolfman_faith_lesson.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountWolfmanFaith(c),view);return;}
-if(view==='curriculum'){const m=await loadWebsiteModule('./assets/guided_curriculum.js?v=audit-1');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountGuidedCurriculum(c,[...lessonGroups,...engineGroups].flatMap(([group,items])=>items.map(([id,title])=>({id,title,subtitle:descriptions[id]?.[1]||'',engine:engineGroupLabels.has(group)})))),view);return;}
+if(view==='curriculum'){const m=await loadWebsiteModule('./assets/guided_curriculum.js?v=audit-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountGuidedCurriculum(c,[...lessonGroups,...engineGroups].flatMap(([group,items])=>items.map(([id,title])=>({id,title,subtitle:descriptions[id]?.[1]||'',engine:engineGroupLabels.has(group)})))),view);return;}
 if(view==='originals'){c.innerHTML='';const m=await loadWebsiteModule('./original_lessons.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountOriginalLessons(c,api),view);return;}
 if(view==='academy'){c.innerHTML='<div id="academyHost"></div>';const module=await loadWebsiteModule('./academy.js?v=20261202-2');if(generation!==epoch||!c.isConnected)return;await retainSection(module.mountAcademy(c.querySelector('#academyHost'),()=>{}),view);return;}
 if(view==='psychiatryrights'){const m=await loadWebsiteModule('./assets/psychiatry_study.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountPsychiatryStudy(c),view);return;}
@@ -139,7 +139,7 @@ if(models){const paragraph=models.parentElement;downloads.append(models);paragra
 enginePanel.before(downloads);
 document.addEventListener('click',e=>{const b=e.target.closest?.('#nav button[data-view]');if(!b)return;e.preventDefault();e.stopPropagation();navigate(b.dataset.view);},true);
 window.addEventListener('hashchange',()=>{const next=location.hash.slice(1)||'curriculum';if(next!==view)navigate(next);});
-try{(await import('./assets/reader.js?v=audit-1')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
+try{(await import('./assets/reader.js?v=audit-2')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
 await navigate(view);
 // Visitor counting: hosted total when configured; honest local fallback otherwise.
 const releaseNote=$('#visitorCounter');if(releaseNote){releaseNote.removeAttribute('role');releaseNote.textContent='Curriculum & tools';}

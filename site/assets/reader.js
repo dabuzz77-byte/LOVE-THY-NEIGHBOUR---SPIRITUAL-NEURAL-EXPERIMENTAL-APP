@@ -204,6 +204,61 @@ export function installReader(descriptions){
   const linksSummary=document.createElement('summary');linksSummary.textContent='External links in this lesson';
   const linksList=document.createElement('ul');linksPanel.append(linksSummary,linksList);
   content.before(linksPanel);
+
+  const references=document.createElement('details');
+  references.className='study-references';
+  references.hidden=true;
+  content.before(references);
+
+  function updateReferences(){
+    references.hidden=true;
+    if(!byId.has(current)||['curriculum','originals','academy','home'].includes(current))return;
+    const links=new Map();
+    function add(url,label,kind){
+      if(!url||!/^https?:$/.test(url.protocol)||links.has(url.href))return;
+      links.set(url.href,{url,label,kind});
+    }
+    const parse=value=>{try{return value?new URL(value,location.href):null;}catch{return null;}};
+    for(const anchor of content.querySelectorAll('a[href]')){
+      const url=parse(anchor.getAttribute('href'));
+      if(url&&url.origin!==location.origin)add(url,anchor.textContent.trim()||url.hostname,'Links from this lesson');
+    }
+    for(const frame of content.querySelectorAll('iframe')){
+      const url=parse(frame.getAttribute('src')||frame.getAttribute('data-src'));
+      if(!url)continue;
+      if(!frame.title)frame.title='Lesson media';
+      const video=url.pathname.match(/^\/embed\/([\w-]{11})(?:\/|$)/);
+      if(video&&/^(www\.)?youtube(?:-nocookie)?\.com$/.test(url.hostname)){
+        const watch=new URL('https://www.youtube.com/watch');
+        watch.searchParams.set('v',video[1]);
+        const start=url.searchParams.get('start');
+        if(start)watch.searchParams.set('t',start+'s');
+        add(watch,frame.title,'Open a player separately');
+      }else if(url.origin===location.origin){
+        add(url,frame.title,'Open a player separately');
+      }
+    }
+    if(!links.size)return;
+    const summary=document.createElement('summary');
+    summary.textContent='Sources and media links';
+    references.replaceChildren(summary);
+    for(const kind of new Set([...links.values()].map(item=>item.kind))){
+      const heading=document.createElement('strong');
+      heading.textContent=kind;
+      const list=document.createElement('ul');
+      for(const {url,label,kind:group} of links.values()){
+        if(group!==kind)continue;
+        const item=document.createElement('li');
+        const anchor=document.createElement('a');
+        anchor.href=url.href;
+        anchor.textContent=label+' · '+url.hostname;
+        item.append(anchor);
+        list.append(item);
+      }
+      references.append(heading,list);
+    }
+    references.hidden=false;
+  }
   const outline=document.createElement('details');
   outline.className='study-lesson-outline';outline.hidden=true;
   const outlineLabel=document.createElement('summary');outlineLabel.textContent='On this lesson page';
@@ -416,6 +471,8 @@ export function installReader(descriptions){
     updateControls();
     updateLessonLinks();
     updateLessonOutline();
+    references.open=false;
+    updateReferences();
     label.textContent=row?.name||engine?.selectedOptions[0]?.textContent||'Workspace';
     if(!row&&engine&&Array.from(engine.options).some(o=>o.value===id))label.textContent=Array.from(engine.options).find(o=>o.value===id).textContent;
     if((!initial&&!firstEvent) || prefs.focus)goToReading(document.activeElement===search||nav.contains(document.activeElement)&&small.matches);
@@ -424,6 +481,7 @@ export function installReader(descriptions){
   document.addEventListener('neural-view-change',e=>{change(e.detail.view);firstEvent=false;});
   new MutationObserver(()=>{
     if(content.getAttribute('aria-busy')!=='false')return;
+    updateReferences();
     if(returning&&returning===current){
       const savedOffset=offset;returning=null;
       if(savedOffset)window.scrollBy(0,content.getBoundingClientRect().top+savedOffset-bar.clientHeight);

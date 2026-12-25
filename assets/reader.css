@@ -156,3 +156,9 @@ body.study-ready #studyExtras[open]>:is(#sectionStage,.research-mesh){display:bl
 .study-critical-index{margin:.65rem 0 1rem}.study-critical-index>summary,.gc-tool-drawer>summary{cursor:pointer;padding:.6rem 0;font-weight:650}
 .study-critical-index a{color:#c2e8dd}.study-primary a[aria-current=page]{font-weight:800}
 @media(prefers-reduced-motion:reduce){.study-ready *,.study-ready *::before,.study-ready *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+.study-references:not([hidden]) { margin: 0 0 1rem; padding: .5rem 1rem; border: 1px solid currentColor; border-radius: .65rem; }
+.study-references summary { cursor: pointer; min-height: 2.75rem; align-content: center; }
+.study-references li { margin-block: .5rem; overflow-wrap: anywhere; }
+.study-references a { text-decoration: underline; text-underline-offset: .15em; }
+.study-primary a:focus-visible, .study-references :focus-visible, #studyTools button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
