@@ -1,0 +1,4 @@
+export function mountPainAndEndurance(host) {
+  host.innerHTML = "<article class=\"panel pad\"><p><strong>A personal note from the author</strong></p><p>Some of the inner and outer experiences I describe in this app brought me extreme physical pain. In my own spiritual understanding, this was part of what I passed through as the demiurge was defeated. We live in mortal bodies. In time, the bodies we inhabit return to the earth. I want to speak plainly about how severe that passage was for me, and why I still believe it was worth it.</p><p>As you explore these teachings, take them at your own pace. You have my encouragement to endure in the sense of staying faithful to what is good, even when that means pausing, resting, or asking for help. Pain is neither a requirement nor proof of spiritual progress. If you experience severe or unexplained physical pain, pause the practice and seek medical care.</p></article>";
+}
+
