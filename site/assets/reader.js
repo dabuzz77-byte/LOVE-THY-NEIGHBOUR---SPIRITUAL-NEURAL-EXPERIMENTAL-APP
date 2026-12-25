@@ -238,6 +238,12 @@ export function installReader(descriptions){
         add(url,frame.title,'Open a player separately');
       }
     }
+    for(const player of content.querySelectorAll('audio,video')){
+      const source=player.getAttribute('src')||player.querySelector('source[src]')?.getAttribute('src');
+      const url=parse(source);
+      const label=player.getAttribute('aria-label')||player.getAttribute('title')||(player.tagName==='VIDEO'?'Open lesson video':'Open lesson audio');
+      if(url?.origin===location.origin)add(url,label,'Open a player separately');
+    }
     if(!links.size)return;
     const summary=document.createElement('summary');
     summary.textContent='Sources and media links';
