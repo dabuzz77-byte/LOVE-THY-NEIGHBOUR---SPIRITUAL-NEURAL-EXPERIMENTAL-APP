@@ -184,12 +184,11 @@ export function installReader(descriptions){
   }
   // Put the two interfaces' optional resources together without recreating a player, canvas or form.
   const extras=document.createElement('details');extras.id='studyExtras';
-  extras.innerHTML='<summary>Optional prayer, media, atlas and research</summary>';
+  extras.innerHTML='<summary>Optional prayer, atlas and research</summary>';
   const stage=document.getElementById('sectionStage');
   if(stage){
     stage.before(extras);
     for(const n of [document.getElementById('prayerOrientation'),stage,main.querySelector(':scope > .research-mesh')])if(n)extras.append(n);
-    const media=main.querySelector('.title-watts-media');if(media)extras.append(media);
     let atlasLoading=false;
     extras.addEventListener('toggle',async()=>{
       if(!extras.open||stage.querySelector('canvas')||atlasLoading)return;
