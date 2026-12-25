@@ -142,3 +142,17 @@ body.study-ready .study-start{height:1px;pointer-events:none}
 .study-lesson-outline ol{margin:.25rem 0 .65rem;padding-inline-start:1.5rem}.study-lesson-outline button{font:inherit;text-align:start;color:#f6e0a7;text-decoration:underline;text-underline-offset:.16em;background:transparent;border:0;padding:.35rem .2rem;min-height:40px;cursor:pointer}
 .study-lesson-outline .study-outline-subsection{margin-inline-start:.85rem}.study-lesson-outline button:focus-visible,.study-lesson-outline summary:focus-visible,#content :is(h2,h3)[tabindex="-1"]:focus-visible{outline:3px solid #efd49c;outline-offset:3px}
 .study-ready #content :is(h2,h3){scroll-margin-top:5.5rem}
+.study-primary{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin:12px 0;padding:10px 14px;border:1px solid #859e9d;border-radius:10px;background:#edf4eb;color:#183b42}
+.study-primary a{display:inline-flex;align-items:center;min-height:44px;color:#173d49;text-decoration:underline;text-underline-offset:.2em;font-weight:650}
+.study-primary a:focus-visible{outline:3px solid #1c5468;outline-offset:2px}
+.study-primary a:last-child{margin-inline-start:auto}
+.study-reading-lesson > .app-universal-title{display:none}
+.study-ready .va-mobile-menu{display:none!important}
+.study-ready .study-toolbox .website-downloads{display:flex;flex-wrap:wrap;gap:.55rem;margin:10px 0}
+.study-ready details.study-toolbox:has(.study-tool-requirements:not([hidden])) .study-tool-requirements{border-left:3px solid #497580;padding-left:.7rem}
+.study-ready .study-lesson-context a{margin-inline-start:.35rem}
+.study-static{max-width:74ch;margin:1rem auto;padding:1rem;line-height:1.7}
+body.study-ready #studyExtras[open]>:is(#sectionStage,.research-mesh){display:block!important}
+.study-critical-index{margin:.65rem 0 1rem}.study-critical-index>summary,.gc-tool-drawer>summary{cursor:pointer;padding:.6rem 0;font-weight:650}
+.study-critical-index a{color:#c2e8dd}.study-primary a[aria-current=page]{font-weight:800}
+@media(prefers-reduced-motion:reduce){.study-ready *,.study-ready *::before,.study-ready *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}

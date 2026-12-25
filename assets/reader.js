@@ -56,10 +56,21 @@ export function installReader(descriptions){
   const practiceLink=document.createElement('a');
   practiceLink.href=practiceURL;practiceLink.textContent='Practise difficult spiritual dialogues';
   start.querySelector('.study-entry-links').append(practiceLink);
+  const primary=document.createElement('nav');
+  primary.className='study-primary';primary.setAttribute('aria-label','Start reading');
+  const desktop=!!window.NEURAL_TOKEN;
+  for(const [label,href] of [['Start here','#beginnerpath'],['Curriculum','#curriculum'],['Glossary','#glossary'],['Dialogue practice',practiceURL]]){
+    const link=document.createElement('a');link.href=href;link.textContent=label;primary.append(link);
+  }
+  const toolLink=document.createElement('a');toolLink.href='#study-workspaces';toolLink.textContent='Tools';primary.append(toolLink);
+  main.querySelector('.study-static-nav')?.remove();
+  header.before(primary);
   const practices={dyingwish:'grief','on-pain-and-endurance':'pain',painandendurance:'pain',
     'jesus-our-jewish-brother':'faith-difference','what-is-in-a-name':'naming',
     watervesselpractice:'experience',doubtdiscernment:'doubt',correctionreturns:'guilt',wisdomofthesimple:'disability'};
   const contexts={
+  psychiatryrights:['Rights, reported experience, and care','The Flower Monkey diagram is an ethical illustration. The lesson links to clinical guidance, rights-based guidance and survivor testimony. Those sources have different purposes. Personal diagnosis or treatment decisions need individual clinical advice.'],
+  kaabacurtain:['Author’s allegory and critical reflection','The images and narrative depict the author’s interpretation. Separate the symbolic scene, any historical claims, and the beliefs or conduct of individual Muslims.'],
   'on-pain-and-endurance':['Author’s testimony and theology','The note expresses the author’s conviction about pain and endurance. You may pause or stop any practice.'],
   painandendurance:['Author’s testimony and theology','The note expresses the author’s conviction about pain and endurance. You may pause or stop any practice.'],
   'jesus-our-jewish-brother':['Christian interpretation and historical context','The lesson reads Jesus through the author’s Christian framework. Claims about specific figures and texts require their own evidence and do not assign guilt to a community.'],
@@ -135,15 +146,25 @@ export function installReader(descriptions){
     fluxgrid:['Browser encoding and pipeline','Encode text into UTF-8 and inspect its bits in the browser. The pipeline action uses the runtime available to this edition. If the runtime reports a failure, the encoding controls remain available.'],
     localbridge:['Desktop service','This workspace uses the local inference service. A live result needs a running local service and a configured model.'],
     geminimonitor:['Optional provider bridge','This workspace displays bridge information. A configured and connected provider is required for live provider activity.'],
-    workvisual:['Visualization and activity','The visual surface can display connected runtime activity. An idle or disconnected runtime may leave it without live events.']
+    workvisual:['Visualization and activity','The visual surface can display connected runtime activity. An idle or disconnected runtime may leave it without live events.'],
+    native:['Desktop computation','The native runtime uses registered local operations. Read the result and verification report for the capabilities used on this request.'],
+    neuralhub:['Browser computation and optional sharing','The website encodes visitor input. Its session option sends input to the site host, and the separately paired desktop can publish activity counters. The Deep Engine Lab has a separate local calculation bridge.']
   };
   const engine=document.querySelector('#engineNavigation,#websiteEngineNavigation');
-  const enginePanel=engine?.closest('.website-engine-navigation,.engine-navigation')||engine?.parentElement;
+  const enginePanel=engine?.closest('.website-engine-navigation,.engine-navigation,.header-engine-menu')||engine?.parentElement;
   let toolNote=null;
   if(enginePanel && main.contains(enginePanel)){
-    const toolbox=document.createElement('details');toolbox.className='study-toolbox';
-    toolbox.innerHTML="<summary>Explore tools and visualizations</summary><div class=\"study-tools-info\">\n  <p>Choose a tool to see its controls and results. Diagrams illustrate an idea. Simulations generate results from a model.</p>\n  <p>Tools that use a local service or model need that service to be running. An unavailable service means the live result is unavailable.</p><p>Curriculum notes are saved in this browser. The optional public signal workspace sends submitted text to the site server and keeps recent submissions in the session. To see what it computes, <a href='https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/blob/main/site/public-engine.php'>read the signal workspace source</a>.</p>\n</div>";
-    start.after(toolbox);toolbox.append(enginePanel);
+    const toolbox=document.createElement('details');toolbox.className='study-toolbox';toolbox.id='study-workspaces';
+    toolbox.innerHTML='<summary>Tools, diagrams and downloads</summary><div class="study-tools-info"><p><strong>Visual illustrations</strong> depict ideas. Simulations compute values inside a stated model.</p><p><strong>Browser tools</strong> run locally in the <a data-lab>Deep Engine Lab</a>. Its optional desktop bridge runs supported Python and Java requests through the app after approval.</p><p><strong>Desktop workspaces</strong> can use local services or configured models. Their controls and result status indicate what is available. The public catalogue offers a common signal tool and optional activity view for many desktop section names.</p></div>';
+    const lab=toolbox.querySelector('[data-lab]');lab.href=desktop?'https://buzdyganofgod.freehosting.dev/engine-lab.html':'/engine-lab.html';
+    if(desktop){const studio=document.createElement('a');studio.href='#home';studio.textContent='Open the desktop studio dashboard';toolbox.querySelector('.study-tools-info').append(studio);}
+    primary.after(toolbox);toolbox.append(enginePanel);
+    const downloads=main.querySelector('.website-downloads');if(downloads)toolbox.append(downloads);
+    const labShortcut=main.querySelector(':scope > p > a[href*="engine-lab.html"]');if(labShortcut)labShortcut.parentElement.remove();
+    const readingArchive=document.createElement('details');
+    readingArchive.innerHTML='<summary>Comparative and critical inquiry</summary><p>Read the author’s arguments alongside the sources and the perspectives of the people discussed. These pages remain in the curriculum.</p><ul><li><a href="#problemsislam">Conscience, suffering and mercy</a></li><li><a href="#paradiselove">Accounts of paradise</a></li><li><a href="#kaabacurtain">The Curtain at the Kaaba</a></li><li><a href="#jesus-our-jewish-brother">Jesus, Our Jewish Brother</a></li></ul>';
+    toolbox.after(readingArchive);readingArchive.className='study-critical-index';
+    toolLink.addEventListener('click',event=>{event.preventDefault();toolbox.open=true;toolbox.querySelector('summary').focus();toolbox.scrollIntoView({block:'nearest'});});
     const example=document.createElement('div');example.className='study-signal-example';
     const openExample=document.createElement('button');openExample.type='button';openExample.textContent='Open browser calculation';
     example.append(openExample);toolbox.append(example);
@@ -163,11 +184,20 @@ export function installReader(descriptions){
   }
   // Put the two interfaces' optional resources together without recreating a player, canvas or form.
   const extras=document.createElement('details');extras.id='studyExtras';
-  extras.innerHTML='<summary>Prayer, visual atlas &amp; research</summary>';
+  extras.innerHTML='<summary>Optional prayer, media, atlas and research</summary>';
   const stage=document.getElementById('sectionStage');
   if(stage){
     stage.before(extras);
     for(const n of [document.getElementById('prayerOrientation'),stage,main.querySelector(':scope > .research-mesh')])if(n)extras.append(n);
+    const media=main.querySelector('.title-watts-media');if(media)extras.append(media);
+    let atlasLoading=false;
+    extras.addEventListener('toggle',async()=>{
+      if(!extras.open||stage.querySelector('canvas')||atlasLoading)return;
+      atlasLoading=true;
+      try{await import('/visual_atlas.js?v=audit-1');}
+      catch{stage.textContent='The visual atlas could not load. Close and reopen this panel to retry.';}
+      finally{atlasLoading=false;}
+    });
   }
   const linksPanel=document.createElement('details');
   linksPanel.className='study-lesson-links';linksPanel.hidden=true;
@@ -358,15 +388,18 @@ export function installReader(descriptions){
     const row=byId.get(id);
     share.open=false;shareStatus.textContent='';
     share.hidden=!row||id==='curriculum';
-    if(row){const address=new URL(location.href);address.search='';address.hash=encodeURIComponent(id);shareField.value=address.href;}
+    if(row){const address=new URL(desktop?'/':'/index.html',location.href);address.hash=encodeURIComponent(id);shareField.value=address.href;}
     if(row&&!['curriculum','beginnerpath','glossary','originals','academy'].includes(id)&&prefs.lastLesson!==id){
       prefs.lastLesson=id;updateResume();persist();
     }
     if(toolNote){
-      const requirement=Object.hasOwn(toolRequirements,id)?toolRequirements[id]:null;
+      const selectedEngine=engine&&[...engine.options].some(option=>option.value===id);
+      const requirement=Object.hasOwn(toolRequirements,id)?toolRequirements[id]:selectedEngine?[desktop?'Desktop workspace':id.startsWith('engine-')?'Public activity and browser encoding':'Public guide',desktop?'Look for the active runtime and computed result in this section. A live model requires its own configuration.':id.startsWith('engine-')?'This public view runs the shared browser text encoder and signal display. Its section name points to the corresponding desktop workspace.':'This public view contains guidance or controls. The section identifies any connection or runtime it needs.']:null;
       toolNote.hidden=!requirement;
       toolNote.textContent=requirement?requirement.join(' · '):'';
+      if(requirement)toolNote.closest('details').open=true;
     }
+    main.classList.toggle('study-reading-lesson',Boolean(row&&id!=='curriculum'&&id!=='home'));
     if(row&&row.button.hidden)chooseOnlySaved(false);
     filterRows();
     if(row&&previous!==id&&!returning)offset=0;

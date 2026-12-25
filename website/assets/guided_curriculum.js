@@ -310,7 +310,11 @@ const css=`
 export function buildCurriculum(sections){
  const unique=new Map(sections.filter(x=>x.id!=='curriculum').map(x=>[x.id,x]));const seen=new Set();
  const stages=curriculumStages.map(s=>({...s,lessons:s.routes.filter(id=>unique.has(id)&&!seen.has(id)&&seen.add(id)).map(id=>({...unique.get(id),id}))})).filter(s=>s.lessons.length||s.id==='apply');
- const extra=[...unique.values()].filter(x=>!seen.has(x.id));if(extra.length)stages.splice(stages.length-1,0,{id:'further',title:'Optional engine study and further sections',why:'The spiritual path stands on its own. These additional sections include optional computational studies and newly added material; they are not prerequisites for faith or compassion.',goal:'Review newly available material in the context of the preceding stages.',practice:'Choose a new section and relate it to a stage already studied.',question:'Where does this belong in my learning?',lessons:extra});return stages;
+ const extra=[...unique.values()].filter(x=>!seen.has(x.id));
+ const further=extra.filter(x=>!x.engine),engineStudy=extra.filter(x=>x.engine);
+ if(further.length)stages.splice(stages.length-1,0,{id:'further',title:'Further readings and practice',why:'Explore additional lessons that are outside the main reading sequence.',goal:'Relate a further reading to a stage already studied.',practice:'Choose a reading and connect it to one practice.',question:'Where does this belong in my learning?',lessons:further});
+ if(engineStudy.length)stages.splice(stages.length-1,0,{id:'engine-study',title:'Optional engine and tool study',why:'These entries explore the software. Use the displayed runtime label and result to see what an entry does in your edition.',goal:'Distinguish computation, simulation and illustration.',practice:'Compare an input and output in a tool you can run.',question:'What did the software compute or display?',lessons:engineStudy});
+ return stages;
 }
 const PAGE_SIZE=10;
 const normalise=text=>text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -347,7 +351,7 @@ export function mountGuidedCurriculum(host,sections){
     <ol class="gc-map" aria-hidden="true"></ol>
     <div class="gc-edition">${all.length} lessons and studies · Design and engine studies are optional.</div>
    </header>
-   <div class="gc-tools">
+   <details class="gc-tool-drawer"><summary>Reading preferences and progress backups</summary><div class="gc-tools">
     <button class="gc-expand" aria-pressed="false">Expand reading panel</button>
     <button class="gc-motion"></button>
     <button class="gc-export">Export my progress</button>
@@ -355,7 +359,7 @@ export function mountGuidedCurriculum(host,sections){
     <button class="gc-test-backup" aria-describedby="gc-storage">Check a sample backup</button>
     <input class="gc-file" type="file" accept=".json,application/json" hidden>
     <div id="gc-storage" class="gc-status"></div>
-   </div>
+   </div></details>
    <div class="gc-message" role="status"></div><div class="gc-import-actions" hidden><button class="gc-confirm-import">Apply import</button> <button class="gc-cancel-import">Cancel import</button></div>
    <div class="gc-controls">
     <label>Search the Guided Curriculum<input class="gc-search" type="search" placeholder="Search titles, topics and practices…"></label>

@@ -55,7 +55,7 @@ async function render(targetView=view,generation=epoch){const view=targetView;co
 if(view==='painfeeder'){const m=await loadWebsiteModule('./assets/pain_feeder_lesson.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountPainFeeder(c),view);return;}
 if(view==='faithworkshop'){const m=await loadWebsiteModule('./assets/faith_workshop_lesson.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountFaithWorkshop(c),view);return;}
 if(view==='wolfmanfaith'){const m=await loadWebsiteModule('./assets/wolfman_faith_lesson.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountWolfmanFaith(c),view);return;}
-if(view==='curriculum'){const m=await loadWebsiteModule('./assets/guided_curriculum.js?v=20261226-direct-study');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountGuidedCurriculum(c,[...lessonGroups,...engineGroups].flatMap(([,items])=>items.map(([id,title])=>({id,title,subtitle:descriptions[id]?.[1]||''})))),view);return;}
+if(view==='curriculum'){const m=await loadWebsiteModule('./assets/guided_curriculum.js?v=audit-1');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountGuidedCurriculum(c,[...lessonGroups,...engineGroups].flatMap(([group,items])=>items.map(([id,title])=>({id,title,subtitle:descriptions[id]?.[1]||'',engine:engineGroupLabels.has(group)})))),view);return;}
 if(view==='originals'){c.innerHTML='';const m=await loadWebsiteModule('./original_lessons.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountOriginalLessons(c,api),view);return;}
 if(view==='academy'){c.innerHTML='<div id="academyHost"></div>';const module=await loadWebsiteModule('./academy.js?v=20261202-2');if(generation!==epoch||!c.isConnected)return;await retainSection(module.mountAcademy(c.querySelector('#academyHost'),()=>{}),view);return;}
 if(view==='psychiatryrights'){const m=await loadWebsiteModule('./assets/psychiatry_study.js?v=20261202-2');if(generation!==epoch||view!==document.body.dataset.view)return;await retainSection(m.mountPsychiatryStudy(c),view);return;}
@@ -127,9 +127,10 @@ async function navigate(id){if(id==='home')id='curriculum';
 const lessonGroups=navGroups.filter(([title])=>!title.startsWith('PUBLIC ENGINE'));
 const lessonKeys=new Set(lessonGroups.flatMap(([,items])=>items.map(([id])=>id)));
 const engineGroups=navGroups.filter(([title])=>title.startsWith('PUBLIC ENGINE')).map(([title,items])=>[title.replace(/^PUBLIC ENGINE(?: · )?/,'' )||'ENGINE OVERVIEW',items.filter(([id])=>!id.startsWith('engine-')||!lessonKeys.has(id.slice(7)))]).filter(([,items])=>items.length);
+const engineGroupLabels=new Set(engineGroups.map(([group])=>group));
 $('#nav').innerHTML=lessonGroups.map(([title,items])=>'<label>'+esc(title)+'</label>'+items.map(([id,title])=>'<button data-view="'+id+'">'+esc(title)+'</button>').join('')).join('');
 const enginePanel=document.createElement('section');enginePanel.className='website-engine-navigation';enginePanel.setAttribute('aria-label','Engines and trainers');
-enginePanel.innerHTML='<div><strong>ENGINES & TRAINERS</strong><small>Separate public workspace · lessons remain on the left</small></div><label for="websiteEngineNavigation">Open an engine section</label><select id="websiteEngineNavigation"><option value="">Choose an engine or trainer…</option>'+engineGroups.map(([title,items])=>'<optgroup label="'+esc(title)+'">'+items.map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join('')+'</optgroup>').join('')+'</select>';
+enginePanel.innerHTML='<div><strong>ENGINES & TRAINERS</strong><small>Public signal workspace and optional desktop activity</small></div><label for="websiteEngineNavigation">Open an engine section</label><select id="websiteEngineNavigation"><option value="">Choose an engine or trainer…</option>'+engineGroups.map(([title,items])=>'<optgroup label="'+esc(title)+'">'+items.map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join('')+'</optgroup>').join('')+'</select>';
 document.querySelector('main > header').before(enginePanel);
 const engineSelector=enginePanel.querySelector('select');engineSelector.onchange=()=>{if(engineSelector.value){navigate(engineSelector.value);}};
 const downloads=document.createElement('div');downloads.className='website-downloads';downloads.innerHTML='<a href="https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP" target="_blank" rel="noopener">Download the app · GitHub ↗</a><a href="https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/releases/download/android-v0.3.0/Neural-Lessons-Android-0.3.0.apk">Download Android APK ↓</a><a href="https://github.com/dabuzz77-byte/LOVE-THY-NEIGHBOUR---SPIRITUAL-NEURAL-EXPERIMENTAL-APP/archive/refs/heads/main.zip">Download source ZIP ↓</a>';
@@ -138,11 +139,10 @@ if(models){const paragraph=models.parentElement;downloads.append(models);paragra
 enginePanel.before(downloads);
 document.addEventListener('click',e=>{const b=e.target.closest?.('#nav button[data-view]');if(!b)return;e.preventDefault();e.stopPropagation();navigate(b.dataset.view);},true);
 window.addEventListener('hashchange',()=>{const next=location.hash.slice(1)||'curriculum';if(next!==view)navigate(next);});
-try{await loadWebsiteModule('./visual_atlas.js?v=20261226-study-checks');}catch(error){console.warn('Visual atlas unavailable:',error);}
-try{(await import('./assets/reader.js?v=spiritual-dialogues-2')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
+try{(await import('./assets/reader.js?v=audit-1')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
 await navigate(view);
 // Visitor counting: hosted total when configured; honest local fallback otherwise.
-const releaseNote=$('#visitorCounter');if(releaseNote){releaseNote.removeAttribute('role');releaseNote.textContent='Curriculum edition';}
+const releaseNote=$('#visitorCounter');if(releaseNote){releaseNote.removeAttribute('role');releaseNote.textContent='Curriculum & tools';}
 
 loadWebsiteModule('./assets/faith_discernment_note.js?v=20261210-navigation').then(m=>m.installFaithDiscernmentNote()).catch(console.error);
 
