@@ -141,6 +141,32 @@ export function installReader(descriptions){
     stage.before(extras);
     for(const n of [document.getElementById('prayerOrientation'),stage,main.querySelector(':scope > .research-mesh')])if(n)extras.append(n);
   }
+  const linksPanel=document.createElement('details');
+  linksPanel.className='study-lesson-links';linksPanel.hidden=true;
+  const linksSummary=document.createElement('summary');linksSummary.textContent='External links in this lesson';
+  const linksList=document.createElement('ul');linksPanel.append(linksSummary,linksList);
+  content.before(linksPanel);
+  function updateLessonLinks(){
+    const seen=new Set(), entries=[];
+    if(current!=='curriculum'&&byId.has(current)){
+      for(const link of content.querySelectorAll('a[href]')){
+        const href=link.getAttribute('href'),label=link.textContent.trim();
+        if(!href||!/^https?:\/\//i.test(href)||!label||seen.has(href))continue;
+        seen.add(href);
+        const item=document.createElement('li'),copy=document.createElement('a');
+        copy.href=href;copy.textContent=label;copy.target='_blank';copy.rel='noopener noreferrer';
+        item.append(copy);entries.push(item);
+      }
+    }
+    linksList.replaceChildren(...entries);
+    linksPanel.hidden=entries.length===0;
+  }
+  new MutationObserver(records=>{
+    if(!byId.has(current)||current==='curriculum')return;
+    if(records.some(record=>[...record.addedNodes,...record.removedNodes].some(node=>
+      node.nodeType===1&&(node.matches('a[href]')||node.querySelector('a[href]'))
+    )))updateLessonLinks();
+  }).observe(content,{childList:true,subtree:true});
   function persist(){
     try{localStorage.setItem(key,JSON.stringify({...prefs,saved:[...prefs.saved]}));}
     catch{count.textContent='Session only';}
@@ -263,6 +289,7 @@ export function installReader(descriptions){
     if(byId.has(previous))last=previous;
     if(returning!==id)returning=null;
     current=id;
+    linksPanel.open=false;linksPanel.hidden=true;
     start.hidden=id!=='curriculum';
     const context=Object.hasOwn(contexts,id)?contexts[id]:null;
     lessonContext.hidden=!context;
@@ -294,6 +321,7 @@ export function installReader(descriptions){
     }
     if(engine&&!Array.from(engine.options).some(o=>o.value===id))engine.selectedIndex=0;
     updateControls();
+    updateLessonLinks();
     label.textContent=row?.name||engine?.selectedOptions[0]?.textContent||'Workspace';
     if(!row&&engine&&Array.from(engine.options).some(o=>o.value===id))label.textContent=Array.from(engine.options).find(o=>o.value===id).textContent;
     if((!initial&&!firstEvent) || prefs.focus)goToReading(document.activeElement===search||nav.contains(document.activeElement)&&small.matches);

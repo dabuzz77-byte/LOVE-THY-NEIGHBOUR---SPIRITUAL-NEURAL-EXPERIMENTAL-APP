@@ -350,6 +350,7 @@ export function mountGuidedCurriculum(host,sections){
     <button class="gc-motion"></button>
     <button class="gc-export">Export my progress</button>
     <button class="gc-import" aria-describedby="gc-storage">Import progress</button>
+    <button class="gc-test-backup" aria-describedby="gc-storage">Check a sample backup</button>
     <input class="gc-file" type="file" accept=".json,application/json" hidden>
     <div id="gc-storage" class="gc-status"></div>
    </div>
@@ -481,9 +482,26 @@ export function mountGuidedCurriculum(host,sections){
   page=0;
   nav();paintDetail();
  }
+ function createBackup(data){
+  return JSON.stringify({...data,format:KEY,exported:new Date().toISOString()},null,2);
+ }
+ function checkSampleBackup(){
+  const stage=stages.find(item=>item.lessons.length),completed=stage?.lessons[0];
+  if(!completed)return;
+  const source={done:{[completed.id]:true},notes:{[stage.id]:'Sample reflection'}};
+  const restored=blank(),preserved=blank();
+  preserved.notes[stage.id]='Existing reflection';
+  try{
+   const backup=JSON.parse(createBackup(source));
+   const result=mergeProgress(restored,backup,stages);
+   const conflict=mergeProgress(preserved,backup,stages);
+   const passed=result.reviews===1&&result.notes===1&&restored.done[completed.id]===true&&
+    restored.notes[stage.id]==='Sample reflection'&&conflict.conflicts===1&&preserved.notes[stage.id]==='Existing reflection';
+   el('.gc-message').textContent=passed?'Sample backup check passed. One review and one reflection restored, and an existing reflection was preserved. Your progress was not changed.':'Sample backup check found an unexpected result. Your progress was not changed.';
+  }catch{el('.gc-message').textContent='Sample backup check could not finish. Your progress was not changed.';}
+ }
  function download(){
-  const file={...state.data,format:KEY,exported:new Date().toISOString()};
-  const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'});
+  const blob=new Blob([createBackup(state.data)],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='neural-curriculum-progress.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -553,6 +571,7 @@ export function mountGuidedCurriculum(host,sections){
    b.textContent=expanded?'Restore stage list':'Expand reading panel';
   }else if(b.matches('.gc-motion')){paused=!paused;motion();}
   else if(b.matches('.gc-export'))download();
+  else if(b.matches('.gc-test-backup'))checkSampleBackup();
   else if(b.matches('.gc-import'))el('.gc-file').click();
   else if(b.matches('.gc-confirm-import'))applyImport();
   else if(b.matches('.gc-cancel-import')){

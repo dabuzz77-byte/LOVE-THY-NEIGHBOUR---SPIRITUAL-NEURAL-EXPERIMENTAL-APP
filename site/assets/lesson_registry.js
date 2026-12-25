@@ -6,13 +6,24 @@ function prepareLessonVideos(host){
   try{url=new URL(src,document.baseURI);}catch{continue;}
   if(!['www.youtube.com','www.youtube-nocookie.com'].includes(url.hostname)||!url.pathname.startsWith('/embed/'))continue;
   const label=frame.title||'lesson video';
-  const button=document.createElement('button');button.type='button';button.className='study-video-start';
-  button.textContent='Load '+label;
-  frame.replaceWith(button);
+  const controls=document.createElement('div');
+  controls.className='study-video-controls';
+  const button=document.createElement('button'),unload=document.createElement('button');
+  button.type='button';button.className='study-video-start';button.textContent='Load '+label;
+  unload.type='button';unload.textContent='Stop and unload video';
+  unload.setAttribute('aria-label','Stop and unload '+label);unload.hidden=true;
+  frame.replaceWith(controls);controls.append(button,unload);
   button.onclick=()=>{
    url.searchParams.set('autoplay','1');
-   frame.setAttribute('allow',[(frame.getAttribute('allow')||''),'autoplay'].filter(Boolean).join('; '));
-   frame.src=url.href;button.replaceWith(frame);frame.focus();
+   const permissions=(frame.getAttribute('allow')||'').split(';').map(value=>value.trim()).filter(Boolean);
+   if(!permissions.includes('autoplay'))permissions.push('autoplay');
+   frame.setAttribute('allow',permissions.join('; '));
+   frame.src=url.href;button.hidden=true;unload.hidden=false;
+   controls.insertBefore(frame,unload);frame.focus();
+  };
+  unload.onclick=()=>{
+   frame.remove();frame.removeAttribute('src');
+   unload.hidden=true;button.hidden=false;button.focus();
   };
  }
 }
