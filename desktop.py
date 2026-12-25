@@ -10,17 +10,25 @@ import tempfile
 tempfile.tempdir=str(temporary)
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('OMP_NUM_THREADS','1')
 
-def existing_service_url(port, attempts=12):
+def existing_service_url(port, attempts=None):
     """Only attach to a responding Neural App on this computer."""
     from urllib.request import urlopen
     url='http://127.0.0.1:'+str(port)
-    for attempt in range(attempts):
+    # A cold owner may still be restoring state and loading the Java runtime.
+    deadline = time.monotonic() + 20
+    attempt = 0
+    while attempts is None or attempt < attempts:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        attempt += 1
         try:
-            with urlopen(url,timeout=.75) as response:
+            with urlopen(url,timeout=min(.75, remaining)) as response:
                 page=response.read(131072).decode('utf-8')
             if 'NEURAL_TOKEN' in page and 'Neural App' in page:return url
         except (OSError,ValueError):pass
-        if attempt+1<attempts:time.sleep(.25)
+        if attempts is None or attempt < attempts:
+            time.sleep(min(.25, max(0, deadline - time.monotonic())))
     return None
 
 def open_desktop_window(url, connected=False):

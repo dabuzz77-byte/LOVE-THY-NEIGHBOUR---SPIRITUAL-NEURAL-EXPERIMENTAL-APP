@@ -246,8 +246,10 @@ export function installReader(descriptions){
     }
     if(!links.size)return;
     const summary=document.createElement('summary');
-    summary.textContent='Sources and media links';
+    summary.textContent='Sources and media links ('+links.size+')';
+    const opening=references.open;
     references.replaceChildren(summary);
+    references.open=opening;
     for(const kind of new Set([...links.values()].map(item=>item.kind))){
       const heading=document.createElement('strong');
       heading.textContent=kind;
