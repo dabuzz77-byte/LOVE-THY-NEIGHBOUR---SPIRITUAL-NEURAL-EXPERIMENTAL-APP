@@ -6,16 +6,53 @@
 <style>
 body{margin:0;background:#172c36;color:#edf8f6;font:16px system-ui}svg{display:block;width:100%;height:auto}text{font-family:system-ui,sans-serif}.controls{display:flex;align-items:center;gap:1rem;padding:0 5% 1rem}button{font:inherit;padding:.5rem .9rem;border-radius:.5rem;border:1px solid #8ad5d0;background:#244651;color:white;cursor:pointer}button:focus-visible{outline:3px solid #f1c591;outline-offset:2px}
 </style>
-<svg viewBox="0 0 840 290" role="img" aria-label="An axial bar magnet travels through a stationary coil. A meter deflects in one direction as flux increases, returns to zero at the midpoint, and deflects in the opposite direction as flux decreases.">
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#8ad5d0"/></marker></defs>
-<g fill="#f1c591" font-size="23" text-anchor="middle"><text x="151" y="43">SEND</text><text x="331" y="43">COIL</text><text x="690" y="43">RECEIVE</text></g>
-<path d="M58 162h495" stroke="#8ad5d0" stroke-dasharray="5 8" marker-end="url(#arrow)" opacity=".65"/>
-<g fill="none" stroke="#d49763" stroke-width="4"><ellipse cx="303" cy="162" rx="15" ry="51"/><ellipse cx="317" cy="162" rx="15" ry="51"/><ellipse cx="331" cy="162" rx="15" ry="51"/><ellipse cx="345" cy="162" rx="15" ry="51"/><ellipse cx="359" cy="162" rx="15" ry="51"/><path d="M303 213v38h338v-37m-282-1v22h382v-21"/></g>
-<g id="magnet" transform="translate(99 162)"><rect x="-48" y="-18" width="96" height="36" rx="7" fill="#517e9d"/><path d="M0-18h41q7 0 7 7v22q0 7-7 7H0z" fill="#b9554c"/><g text-anchor="middle" fill="white" font-size="17"><text x="-24" y="6">S</text><text x="24" y="6">N</text></g></g>
-<g fill="none" stroke="#efbd8a" stroke-width="3"><path d="M303 162a15 51 0 0 0 15 51M317 162a15 51 0 0 0 15 51M331 162a15 51 0 0 0 15 51M345 162a15 51 0 0 0 15 51M359 162a15 51 0 0 0 15 51"/></g>
-<rect x="605" y="81" width="170" height="137" rx="15" fill="#233d49" stroke="#8ad5d0" stroke-width="2"/>
-<path d="M635 161q55-86 110 0" fill="none" stroke="#e9f7f4" stroke-width="2"/><g fill="#e9f7f4" text-anchor="middle" font-size="17"><text x="635" y="176">−</text><text x="690" y="121">0</text><text x="745" y="176">+</text><text x="690" y="207">Induced voltage</text></g>
-<path id="needle" d="M690 187v-55" stroke="#ffca93" stroke-width="4" stroke-linecap="round"/><circle cx="690" cy="187" r="5" fill="#ffca93"/>
+<svg style="display:block;width:100%;height:auto;border-radius:14px;background:#132129" viewBox="0 0 840 420" role="img" aria-label="The full Tesla Rod and a separate pickup coil are shown together. The magnet passes through the coil while the meter needle deflects in opposite directions.">
+<defs>
+<linearGradient id="rodBench" x2="0" y2="1"><stop stop-color="#233742"/><stop offset="1" stop-color="#10191f"/></linearGradient>
+<linearGradient id="rodWood" x2="0" y2="1"><stop stop-color="#e4ae77"/><stop offset=".3" stop-color="#a95e3d"/><stop offset=".65" stop-color="#673926"/><stop offset="1" stop-color="#ca8a5a"/></linearGradient>
+<linearGradient id="rodMetal" x2="0" y2="1"><stop stop-color="#48535a"/><stop offset=".4" stop-color="#dce4e6"/><stop offset=".55" stop-color="#88969c"/><stop offset="1" stop-color="#202b32"/></linearGradient>
+<linearGradient id="rodTape" x2="0" y2="1"><stop stop-color="#64717a"/><stop offset=".4" stop-color="#29353f"/><stop offset=".75" stop-color="#10171d"/><stop offset="1" stop-color="#3c4850"/></linearGradient>
+<linearGradient id="rodCopper" x2="0" y2="1"><stop stop-color="#ffda9b"/><stop offset=".5" stop-color="#b86b3b"/><stop offset="1" stop-color="#eab784"/></linearGradient>
+<linearGradient id="rodMeterFace" x2="0" y2="1"><stop stop-color="#fcf1d3"/><stop offset="1" stop-color="#c8baa0"/></linearGradient>
+<marker id="rodAxisArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#8ad5d0"/></marker>
+</defs>
+<rect width="840" height="420" rx="16" fill="url(#rodBench)"/>
+<rect x="16" y="16" width="808" height="388" rx="12" fill="none" stroke="#536671"/>
+<g font-size="20" font-weight="600" fill="#e8f1ee" text-anchor="middle"><text x="133" y="49">SEND</text><text x="331" y="49">PICKUP COIL</text><text x="690" y="49">RECEIVE</text></g>
+<g fill="#b7cdd1" font-size="14" text-anchor="middle"><text x="133" y="72">Moving bar magnet</text><text x="331" y="72">Removable assembly</text><text x="690" y="72">Center-zero meter</text></g>
+<path d="M55 162h499" stroke="#8ad5d0" stroke-dasharray="5 8" marker-end="url(#rodAxisArrow)" opacity=".7"/>
+<path d="M293 213h84l13 19H280z" fill="#455763" stroke="#26343d" stroke-width="2"/>
+<g fill="#2f424c" stroke="#71828a" stroke-width="2"><path d="M304 229h17v72h-17z"/><path d="M352 229h17v72h-17z"/></g>
+<g fill="none" stroke="url(#rodCopper)" stroke-width="5"><ellipse cx="303" cy="162" rx="15" ry="48"/><ellipse cx="317" cy="162" rx="15" ry="48"/><ellipse cx="331" cy="162" rx="15" ry="48"/><ellipse cx="345" cy="162" rx="15" ry="48"/><ellipse cx="359" cy="162" rx="15" ry="48"/></g>
+<path d="M303 210v37q0 12 17 12h301q20 0 20-22v-19" fill="none" stroke="#be6660" stroke-width="4"/>
+<path d="M359 210v28q0 9 14 9h349q19 0 19-16v-13" fill="none" stroke="#7896a5" stroke-width="4"/>
+<g id="magnet" transform="translate(119 162)">
+<rect x="-49" y="-18" width="98" height="36" rx="6" fill="#a64942" stroke="#15242d" stroke-width="2"/><path d="M-43-17H0v34h-43q-5 0-5-5v-24q0-5 5-5z" fill="#365d77"/>
+<path d="M-43-13h86" stroke="#f2f0df" stroke-opacity=".45" stroke-width="2"/><path d="M-44 13h88" stroke="#10191f" stroke-opacity=".6" stroke-width="3"/>
+<g text-anchor="middle" fill="#fff8e8" font-size="17" font-weight="600"><text x="-24" y="6">S</text><text x="24" y="6">N</text></g>
+</g>
+<g fill="none" stroke="url(#rodCopper)" stroke-width="5"><path d="M318 162a15 48 0 0 1-15 48m29-48a15 48 0 0 1-15 48m29-48a15 48 0 0 1-15 48m29-48a15 48 0 0 1-15 48m29-48a15 48 0 0 1-15 48"/></g>
+<rect x="599" y="85" width="182" height="141" rx="15" fill="url(#rodTape)" stroke="#75838a" stroke-width="2"/>
+<rect x="610" y="96" width="160" height="101" rx="9" fill="url(#rodMeterFace)" stroke="#0d151a" stroke-width="2"/>
+<path d="M635 161q55-86 110 0m-101-12-6-5m20-9-4-7m20-2-2-8m18 4v-8m16 12 2-8m14 17 4-7m10 21 6-5" fill="none" stroke="#384344" stroke-width="1.6"/>
+<g fill="#253239" text-anchor="middle" font-size="14"><text x="635" y="177">−</text><text x="690" y="112">0</text><text x="745" y="177">+</text></g>
+<path id="needle" d="M690 187v-55" stroke="#9a372c" stroke-width="3" stroke-linecap="round"/><circle cx="690" cy="187" r="5" fill="#3d4645"/>
+<text x="690" y="215" fill="#edf2ec" font-size="13" text-anchor="middle">Induced voltage</text>
+<ellipse cx="414" cy="350" rx="363" ry="15" fill="#070c10" opacity=".45"/>
+<path d="M46 327l13-7h31v15H59z" fill="url(#rodMetal)" stroke="#151e24"/><path d="M70 318h66v19H70z" fill="url(#rodTape)" stroke="#152029"/>
+<path d="M107 315l419-5 263 8v22l-263 5-419-6z" fill="url(#rodWood)" stroke="#322923" stroke-width="2"/>
+<path d="M132 321q118 10 230-2t170 1m-397 12q128 6 253-4t146-2m-340 9q75 3 168-4" fill="none" stroke="#f2b481" stroke-opacity=".42" stroke-width="1.4"/>
+<path d="M155 328q23-15 46 0t46 0 46 0 46 0 46 0 46 0 46 0 46 0" fill="none" stroke="#d49767" stroke-width="2.8"/>
+<path d="M155 328q23 15 46 0t46 0 46 0 46 0 46 0 46 0 46 0 46 0" fill="none" stroke="#25292d" stroke-width="4"/>
+<path d="M146 334q142-3 231 1t151-10" fill="none" stroke="#eead75" stroke-width="2"/>
+<path d="M391 326c-10-10-20 8-7 11 12 3 12-13 3-10-6 3 1 9 4 4" fill="none" stroke="#f1be86" stroke-width="2"/>
+<path d="M106 313h12v28h-12zm31 1h11v25h-11z" fill="url(#rodMetal)" stroke="#233039"/>
+<path d="M146 323l8-10 9 7-6 11z" fill="#8aafb9" stroke="#b5cbcb"/>
+<circle cx="432" cy="327" r="7" fill="url(#rodMetal)" stroke="#27333a"/>
+<path d="M518 307q104 6 240 4l34 5v24l-34 7-240-2z" fill="url(#rodTape)" stroke="#151d23" stroke-width="2"/>
+<path d="M529 310l-6 34m24-33-6 34m25-34-6 34m25-33-6 33m25-33-6 33m25-33-6 33m25-33-6 33m25-33-6 33m25-33-6 33m25-33-6 33m25-33-6 33m25-33-6 33" stroke="#77838a" stroke-opacity=".47" stroke-width="2.5"/>
+<path d="M753 314h36l10 6v16l-12 6h-34z" fill="#24323b" stroke="#0e151a" stroke-width="2"/><rect x="772" y="319" width="13" height="16" rx="2" fill="#64717a"/>
+<text x="420" y="382" fill="#dce8e5" font-size="17" text-anchor="middle">FULL ROD · Metal tip, wound shaft and wrapped grip</text>
 </svg>
 <div class="controls"><button id="play" type="button">Play animation</button><span id="phase" aria-live="off">Ready · magnet stationary</span></div>
 <script>
@@ -28,7 +65,7 @@ const duration=8000;
 function draw(ms){
   const t=ms/1000;
   const u=Math.max(0,Math.min(1,(t-1)/6));
-  const x=99+464*u;
+  const x=119+424*u;
   const distance=(x-331)/52;
   // The illustrative axial flux is symmetric about the coil centre.
   // The induced voltage follows the negative time derivative of that flux.
