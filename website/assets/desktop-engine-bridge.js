@@ -1,4 +1,4 @@
-import {renderEngineReceipt} from './desktop-engine-receipt.js?v=1';
+import {renderEngineReceipt} from './desktop-engine-receipt.js?v=2';
 
 const examples = {
   constraints: {domains: {morning: [1, 2, 3], evening: [1, 2, 3]},
@@ -10,6 +10,10 @@ const examples = {
   deduction: {premises: ['rain', {implies: ['rain', 'wet']}], query: 'wet'},
   counterfactual: {values: {rain: true}, equations: {wet: 'rain'}, outcome: 'wet',
     interventions: [{name: 'Without rain', set: {rain: false}}]},
+  'java-feedback': {bits: '101100'},
+  'java-spectral': {amplitudes: [0, 0.05, 0.15, 0.4]},
+  'java-ternary': {clarity: 0.82, floor: true},
+  'java-qutrit': {bits: '0010 1101'},
 };
 
 export function mountDesktopBridge(lab) {
@@ -21,7 +25,7 @@ export function mountDesktopBridge(lab) {
     <details><summary>Use a different desktop port</summary><label>Local port <input data-port type="number" value="8797" min="1024" max="65535"></label></details>
     <p data-status role="status">Browser engines are available below. Desktop connection is off.</p>
     <div class="columns"><form>
-      <label>Desktop engine <select name="engine"><option value="constraints">Constraint solver</option><option value="deliberation">Task deliberation</option><option value="deduction">Logical deduction</option><option value="counterfactual">Counterfactual reasoning</option></select></label>
+      <label>Desktop engine <select name="engine"><optgroup label="Python"><option value="constraints">Constraint solver</option><option value="deliberation">Task deliberation</option><option value="deduction">Logical deduction</option><option value="counterfactual">Counterfactual reasoning</option></optgroup><optgroup label="Java"><option value="java-feedback">Binary feedback inference</option><option value="java-spectral">Spectral response</option><option value="java-ternary">Ternary inference</option><option value="java-qutrit">Binary to qutrit phases</option></optgroup></select></label>
       <label>Desktop input (JSON)<textarea name="input" rows="9" maxlength="16000" required></textarea></label>
       <div class="bridge-actions"><button type="submit" disabled>Run on desktop</button><button type="button" data-example>Load example</button></div>
     </form><div data-receipt aria-live="polite"></div></div>
@@ -49,6 +53,7 @@ export function mountDesktopBridge(lab) {
     pending = undefined;
     popup = undefined;
     ready = false;
+    for (const option of engine.options) option.disabled = false;
     run.disabled = true;
     connect.disabled = false;
     disconnectButton.disabled = true;
@@ -82,8 +87,11 @@ export function mountDesktopBridge(lab) {
     if (data.type === 'neural-desktop:ready') {
       ready = true;
       flow.dataset.connected = '';
+      const supported = new Set(data.engines ?? []);
+      for (const option of engine.options) option.disabled = !supported.has(option.value);
+      if (!supported.has(engine.value)) { engine.value = engine.querySelector('option:enabled')?.value ?? ''; loadExample(); }
       run.disabled = false;
-      status.textContent = 'Desktop connected. Choose an engine and run a calculation.';
+      status.textContent = `Desktop connected · ${supported.size} engines available. Choose an engine and run a calculation.`;
     }
     if (data.type !== 'neural-desktop:result' || data.id !== pending) return;
     clearTimeout(timeout);

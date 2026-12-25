@@ -1,6 +1,6 @@
 import {solveConstraints} from './constraint-lab.js?v=1';
 import {mountDeliberationPanels} from './deliberation-panels.js?v=1';
-import {mountDesktopBridge} from './desktop-engine-bridge.js?v=1';
+import {mountDesktopBridge} from './desktop-engine-bridge.js?v=2';
 
 // Numerical stages of the desktop QBiTerEngine, using an explicit sample for replay.
 export function ternaryInference(clarity, floor, sample) {

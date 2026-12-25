@@ -6,6 +6,7 @@ from .boolean_counterfactual import solve as counterfactual
 from .constraint_reasoning import solve as constraints
 from .deliberation import Deliberation
 from .general_reasoning import deduction
+from .website_java import JAVA_ENGINES
 
 
 def deliberate(spec):
@@ -23,7 +24,7 @@ def deliberate(spec):
 
 
 ENGINES = {'constraints': constraints, 'deliberation': deliberate,
-           'deduction': deduction, 'counterfactual': counterfactual}
+           'deduction': deduction, 'counterfactual': counterfactual, **JAVA_ENGINES}
 _SLOT = BoundedSemaphore(1)
 
 
@@ -44,6 +45,7 @@ def run(body):
     if not _SLOT.acquire(blocking=False):
         raise ValueError('A desktop bridge calculation is already running.')
     try:
-        return {'engine': engine, 'runtime': 'desktop-python', 'result': ENGINES[engine](data)}
+        runtime = 'desktop-java' if engine in JAVA_ENGINES else 'desktop-python'
+        return {'engine': engine, 'runtime': runtime, 'result': ENGINES[engine](data)}
     finally:
         _SLOT.release()

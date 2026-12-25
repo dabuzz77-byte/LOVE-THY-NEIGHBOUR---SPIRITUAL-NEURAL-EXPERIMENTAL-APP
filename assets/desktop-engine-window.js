@@ -1,4 +1,4 @@
-import {renderEngineReceipt} from './desktop-engine-receipt.js?v=1';
+import {renderEngineReceipt} from './desktop-engine-receipt.js?v=2';
 
 const website = 'https://buzdyganofgod.freehosting.dev';
 const peer = window.opener;
@@ -6,7 +6,8 @@ const status = document.querySelector('#status');
 const approve = document.querySelector('#approve');
 const revoke = document.querySelector('#revoke');
 const latest = document.querySelector('#latest');
-const engines = new Set(['constraints', 'deliberation', 'deduction', 'counterfactual']);
+const engines = new Set(['constraints', 'deliberation', 'deduction', 'counterfactual',
+  'java-feedback', 'java-spectral', 'java-ternary', 'java-qutrit']);
 let channel, connected = false, busy = false, expires = 0;
 let lastRequest = -Infinity;
 let controller;
