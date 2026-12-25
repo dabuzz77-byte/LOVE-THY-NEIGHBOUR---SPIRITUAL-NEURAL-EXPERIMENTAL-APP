@@ -62,7 +62,18 @@ export function mountTeslaRodPractice(host) {
 <figcaption>As the magnet approaches or withdraws, changing magnetic flux induces a voltage at the coil. The meter shows the response. The sign depends on which pole faces the coil and how the leads are connected. <a href="https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law">OpenStax · Faraday’s law</a></figcaption>
 </figure>
 <h3>Alternate diagram · Send and receive in motion</h3>
-<figure><iframe title="Tesla Rod send and receive animation" src="assets/tesla-rod-animation.html" style="display:block;width:100%;aspect-ratio:4 / 2;border:0;border-radius:14px;min-height:215px"></iframe><figcaption>Press Play animation. Watch the first deflection as the magnet approaches the coil, the momentary zero near the midpoint, and the opposite deflection as the magnet moves away. Direction depends on the magnet pole and meter leads.</figcaption></figure>
+<figure><svg style="display:block;width:100%;height:auto;border-radius:14px;background:#172c36" viewBox="0 0 840 290" role="img" aria-label="An axial bar magnet travels through a stationary coil. A meter deflects in one direction as flux increases, returns to zero at the midpoint, and deflects in the opposite direction as flux decreases.">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#8ad5d0"/></marker></defs>
+<g fill="#f1c591" font-size="23" text-anchor="middle"><text x="151" y="43">SEND</text><text x="331" y="43">COIL</text><text x="690" y="43">RECEIVE</text></g>
+<path d="M58 162h495" stroke="#8ad5d0" stroke-dasharray="5 8" marker-end="url(#arrow)" opacity=".65"/>
+<g fill="none" stroke="#d49763" stroke-width="4"><ellipse cx="303" cy="162" rx="15" ry="51"/><ellipse cx="317" cy="162" rx="15" ry="51"/><ellipse cx="331" cy="162" rx="15" ry="51"/><ellipse cx="345" cy="162" rx="15" ry="51"/><ellipse cx="359" cy="162" rx="15" ry="51"/><path d="M303 213v38h338v-37m-282-1v22h382v-21"/></g>
+<g id="magnet" transform="translate(99 162)"><rect x="-48" y="-18" width="96" height="36" rx="7" fill="#517e9d"/><path d="M0-18h41q7 0 7 7v22q0 7-7 7H0z" fill="#b9554c"/><g text-anchor="middle" fill="white" font-size="17"><text x="-24" y="6">S</text><text x="24" y="6">N</text></g></g>
+<g fill="none" stroke="#efbd8a" stroke-width="3"><path d="M303 162a15 51 0 0 0 15 51M317 162a15 51 0 0 0 15 51M331 162a15 51 0 0 0 15 51M345 162a15 51 0 0 0 15 51M359 162a15 51 0 0 0 15 51"/></g>
+<rect x="605" y="81" width="170" height="137" rx="15" fill="#233d49" stroke="#8ad5d0" stroke-width="2"/>
+<path d="M635 161q55-86 110 0" fill="none" stroke="#e9f7f4" stroke-width="2"/><g fill="#e9f7f4" text-anchor="middle" font-size="17"><text x="635" y="176">−</text><text x="690" y="121">0</text><text x="745" y="176">+</text><text x="690" y="207">Induced voltage</text></g>
+<path id="needle" d="M690 187v-55" stroke="#ffca93" stroke-width="4" stroke-linecap="round"/><circle cx="690" cy="187" r="5" fill="#ffca93"/>
+</svg>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:1rem;padding:.7rem 0"><button id="play" type="button">Play animation</button><span id="phase" aria-live="off">Ready · magnet stationary</span></div><figcaption>Press Play animation. Watch the first deflection as the magnet approaches the coil, the momentary zero near the midpoint, and the opposite deflection as the magnet moves away. Direction depends on the magnet pole and meter leads.</figcaption></figure>
 <table><thead><tr><th>Try this</th><th>Watch for</th></tr></thead><tbody><tr><td>Hold the magnet still</td><td>The needle settles near baseline.</td></tr><tr><td>Approach, pause, then withdraw</td><td>Two brief deflections in opposite directions.</td></tr><tr><td>Flip the magnet and repeat</td><td>The pulse directions reverse relative to the previous trial.</td></tr><tr><td>Have a partner send one or two pulses out of view</td><td>Write what the meter showed before comparing notes.</td></tr></tbody></table>
 <p><strong>Where displacement fits.</strong> This experiment demonstrates magnetic induction. In Maxwell’s equations, displacement current describes how a changing electric field contributes to a magnetic field, such as in the gap of a charging capacitor. The two ideas belong to the same field theory and can be studied in separate demonstrations. <a href="https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves">OpenStax · Maxwell’s equations</a></p>
 <h2>4. Spirit and matter · Faith by its fruits</h2>
@@ -97,4 +108,35 @@ export function mountTeslaRodPractice(host) {
 <h3>Carry the practice back into daily life</h3>
 <p>After the final trial, write three sentences. <strong>Observation.</strong> What did I actually notice? <strong>Interpretation.</strong> What might account for it? <strong>Action.</strong> What will I check or do next? Use the same questions when you feel an impression during prayer. If your intention is care, give it a specific fruit you can return to and see.</p>
 </article>`;
+  const play=host.querySelector('#play');
+  const magnet=host.querySelector('#magnet');
+  const needle=host.querySelector('#needle');
+  const phase=host.querySelector('#phase');
+  let frame=0, elapsed=0, last=null, playing=false;
+  const duration=8000;
+  function draw(ms){
+    const t=ms/1000;
+    const u=Math.max(0,Math.min(1,(t-1)/6));
+    const x=99+464*u;
+    const distance=(x-331)/52;
+    // The illustrative axial flux is symmetric about the coil centre.
+    // The induced voltage follows the negative time derivative of that flux.
+    const voltage=u>0&&u<1 ? -3*distance/Math.pow(1+distance*distance,2.5) : 0;
+    magnet.setAttribute('transform','translate('+x.toFixed(2)+' 162)');
+    needle.setAttribute('transform','rotate('+(voltage*53).toFixed(2)+' 690 187)');
+    const label=t<=1?'Ready · magnet stationary':t>=7?'Finished · meter returns to zero':Math.abs(distance)<.2?'At the coil centre · near zero':distance<0?'Approaching · first deflection':'Leaving · opposite deflection';
+    if(phase.textContent!==label) phase.textContent=label;
+  }
+  function tick(now){
+    if(last!==null) elapsed+=now-last;
+    last=now;
+    draw(Math.min(duration,elapsed));
+    if(elapsed>=duration){playing=false;play.textContent='Replay animation';return;}
+    frame=requestAnimationFrame(tick);
+  }
+  play.addEventListener('click',()=>{
+    if(playing){cancelAnimationFrame(frame);playing=false;play.textContent='Resume animation';return;}
+    if(elapsed>=duration)elapsed=0;
+    last=null;playing=true;play.textContent='Pause animation';frame=requestAnimationFrame(tick);
+  });
 }
