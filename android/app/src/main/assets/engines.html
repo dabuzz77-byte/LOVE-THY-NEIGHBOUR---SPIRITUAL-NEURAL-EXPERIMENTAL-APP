@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Signal engine</title>
+<link rel="stylesheet" href="engines.css">
+<script type="module" src="engines.js"></script>
+</head>
+<body>
+<main>
+<h1>Signal engine</h1>
+<p>Run binary, ternary, and entropy calculations on this phone. The desktop engine section names are available as routing targets.</p>
+<form>
+<label for="target">Signal target</label>
+<select id="target" disabled><option value="">All sections</option></select>
+<label for="signal">Text signal</label>
+<textarea id="signal" rows="4" maxlength="8192" required></textarea>
+<button id="run" disabled>Run signal</button>
+</form>
+<p id="status" role="status">Loading section directory…</p>
+<section id="output" hidden>
+<h2>Result</h2>
+<dl id="metrics"></dl>
+<details><summary>Binary and ternary data</summary><pre id="encoding"></pre></details>
+</section>
+</main>
+</body>
+</html>

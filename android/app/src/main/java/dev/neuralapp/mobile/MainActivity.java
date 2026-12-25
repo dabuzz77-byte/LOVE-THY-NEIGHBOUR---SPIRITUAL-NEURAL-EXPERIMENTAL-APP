@@ -21,14 +21,19 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.io.IOException;
 
 public final class MainActivity extends Activity {
     private static final String SITE_HOST = "buzdyganofgod.freehosting.dev";
     private static final String START_URL = "https://" + SITE_HOST + "/curriculum.html";
+    private static final String DESKTOP_URL = "http://127.0.0.1:8797/#home";
+    private static final String ASSETS_HOST = "appassets.androidplatform.net";
+    private static final String SIGNAL_URL = "https://" + ASSETS_HOST + "/engines.html";
     private static final String FAILED_URL = "failedUrl";
     private WebView lessons;
     private ProgressBar loading;
     private LinearLayout errorPanel;
+    private TextView errorMessage;
     private String failedUrl;
 
     @Override
@@ -46,10 +51,11 @@ public final class MainActivity extends Activity {
             return insets;
         });
 
-        Button curriculum = new Button(this);
-        curriculum.setText(R.string.curriculum);
-        curriculum.setOnClickListener(view -> openLesson(START_URL));
-        root.addView(curriculum);
+        LinearLayout navigation = new LinearLayout(this);
+        addDestination(navigation, R.string.curriculum, START_URL);
+        addDestination(navigation, R.string.signal_engine, SIGNAL_URL);
+        addDestination(navigation, R.string.desktop_engines, DESKTOP_URL);
+        root.addView(navigation);
         loading = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         loading.setIndeterminate(true);
         root.addView(loading, new LinearLayout.LayoutParams(-1, dp(4)));
@@ -58,9 +64,8 @@ public final class MainActivity extends Activity {
         errorPanel.setOrientation(LinearLayout.VERTICAL);
         errorPanel.setGravity(Gravity.CENTER);
         errorPanel.setPadding(dp(24), dp(24), dp(24), dp(24));
-        TextView message = new TextView(this);
-        message.setText(R.string.page_unavailable);
-        errorPanel.addView(message);
+        errorMessage = new TextView(this);
+        errorPanel.addView(errorMessage);
         Button retry = new Button(this);
         retry.setText(R.string.retry);
         retry.setOnClickListener(view -> openLesson(failedUrl == null ? START_URL : failedUrl));
@@ -93,13 +98,42 @@ public final class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri target = request.getUrl();
-                if (isLessonUrl(target)) {
+                if (isDesktopUrl(target)) {
+                    return !isDesktopUrl(Uri.parse(view.getUrl() == null ? "" : view.getUrl()));
+                }
+                if (isLessonUrl(target) || isSignalOrigin(target)) {
                     return false;
                 }
                 if (request.isForMainFrame() && "https".equalsIgnoreCase(target.getScheme())) {
                     openInBrowser(target);
                 }
                 return true;
+            }
+
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri target = request.getUrl();
+                if (!isSignalOrigin(target)) {
+                    return null;
+                }
+                String path = target.getPath();
+                if (path == null) {
+                    return new WebResourceResponse("text/plain", "UTF-8", null);
+                }
+                String type;
+                switch (path) {
+                    case "/engines.html": type = "text/html"; break;
+                    case "/engines.css": type = "text/css"; break;
+                    case "/engines.js":
+                    case "/public-signal-core.js": type = "application/javascript"; break;
+                    case "/public-engine-sections.json": type = "application/json"; break;
+                    default: return new WebResourceResponse("text/plain", "UTF-8", null);
+                }
+                try {
+                    return new WebResourceResponse(type, "UTF-8", getAssets().open(path.substring(1)));
+                } catch (IOException error) {
+                    return new WebResourceResponse("text/plain", "UTF-8", null);
+                }
             }
 
             @Override
@@ -129,6 +163,24 @@ public final class MainActivity extends Activity {
         });
     }
 
+    private void addDestination(LinearLayout navigation, int label, String url) {
+        Button button = new Button(this);
+        button.setText(label);
+        button.setTextSize(12);
+        button.setOnClickListener(view -> openLesson(url));
+        navigation.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
+    }
+
+    private static boolean isDesktopUrl(Uri uri) {
+        return "http".equalsIgnoreCase(uri.getScheme())
+                && "127.0.0.1".equals(uri.getHost()) && uri.getPort() == 8797;
+    }
+
+    private static boolean isSignalOrigin(Uri uri) {
+        return "https".equalsIgnoreCase(uri.getScheme())
+                && ASSETS_HOST.equalsIgnoreCase(uri.getHost()) && uri.getPort() == -1;
+    }
+
     private static boolean isLessonUrl(Uri uri) {
         return "https".equalsIgnoreCase(uri.getScheme())
                 && SITE_HOST.equalsIgnoreCase(uri.getHost())
@@ -147,11 +199,15 @@ public final class MainActivity extends Activity {
         failedUrl = null;
         errorPanel.setVisibility(View.GONE);
         lessons.setVisibility(View.VISIBLE);
-        lessons.loadUrl(isLessonUrl(Uri.parse(url)) ? url : START_URL);
+        Uri target = Uri.parse(url);
+        lessons.loadUrl(isLessonUrl(target) || isDesktopUrl(target) || isSignalOrigin(target)
+                ? url : START_URL);
     }
 
     private void showFailure(String url) {
         failedUrl = url;
+        errorMessage.setText(isDesktopUrl(Uri.parse(url))
+                ? R.string.desktop_unavailable : R.string.page_unavailable);
         lessons.setVisibility(View.GONE);
         errorPanel.setVisibility(View.VISIBLE);
         loading.setVisibility(View.INVISIBLE);

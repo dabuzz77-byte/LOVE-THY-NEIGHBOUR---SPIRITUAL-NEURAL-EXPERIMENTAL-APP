@@ -4,4 +4,8 @@
     <string name="retry">Try again</string>
     <string name="page_unavailable">This page could not open. Check your connection and try again.</string>
     <string name="browser_unavailable">No browser is available to open this link.</string>
+    <string name="signal_engine">Signal engine</string>
+    <string name="desktop_engines">Desktop engines</string>
+    <string name="desktop_unavailable">Start Neural App on your computer and connect through USB. Run adb reverse tcp:8797 tcp:8797 on the computer, then try again.</string>
 </resources>
+
