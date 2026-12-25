@@ -1,3 +1,5 @@
+import {responseChoices} from './spiritual-response-choices.js?v=1';
+
 const by = id => document.getElementById(id);
 const select = by('case');
 const turns = by('turns');
@@ -36,6 +38,9 @@ try {
     answer.disabled = false;
     correction.disabled = true;
     revision.disabled = true;
+    by('choice').hidden = true;
+    by('choice-options').replaceChildren();
+    by('choice-feedback').textContent = '';
     const lesson = by('lesson');
     lesson.href = '../#' + encodeURIComponent(row.lesson);
     lesson.textContent = 'Read the related lesson · ' + row.lessonTitle;
@@ -52,11 +57,28 @@ try {
     correction.focus();
   };
   correction.onclick = () => {
-    turn('person', 'The learner corrects the response', [active().challenge]);
+    const row = active();
+    turn('person', 'The learner corrects the response', [row.challenge]);
     correction.disabled = true;
     revision.disabled = false;
     status.textContent = 'What would you keep, withdraw, or change after this correction?';
-    revision.focus();
+    const options = responseChoices[row.id];
+    if (options) {
+      const order = select.selectedIndex % 2 ? ['closer', 'other'] : ['other', 'closer'];
+      for (const key of order) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = options[key];
+        button.onclick = () => {
+          for (const peer of by('choice-options').children) peer.setAttribute('aria-pressed', String(peer === button));
+          by('choice-feedback').textContent = (key === 'closer' ? 'This honours the correction. ' : 'This misses part of the correction. ') + options.why;
+        };
+        button.setAttribute('aria-pressed', 'false');
+        by('choice-options').append(button);
+      }
+      by('choice').hidden = false;
+      by('choice-options').firstElementChild.focus();
+    } else revision.focus();
   };
   revision.onclick = () => {
     turn('guide', 'Revised response', [active().revision]);

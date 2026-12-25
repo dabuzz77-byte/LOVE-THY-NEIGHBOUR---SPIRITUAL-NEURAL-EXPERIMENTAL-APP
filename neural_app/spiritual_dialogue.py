@@ -31,7 +31,21 @@ def respond(text, state):
         return {'answer': active['revision'], 'status': 'spiritual-practice-revised',
                 'scenario': active['id'], 'phase': 'revision'}
 
-    if active and re.match(r"^(?:(?:i (?:meant|don't|do not|didn't|did not|wasn't|was not)|please don't|actually)\b|correction:)", value):
+    if active:
+        request = re.sub(r'(?:^please\s+|,?\s+please$)', '', value)
+        if request in {'stop', 'stop here', 'can we stop here', 'let\'s stop here', 'leave it there',
+                       'can we switch topics', 'let\'s switch topics', 'change the subject'}:
+            state.pop('spiritual_practice_case', None)
+            return {'answer': 'We can stop here. You can leave the conversation or start a different topic.',
+                    'status': 'spiritual-practice-closed', 'phase': 'boundary'}
+        if request in {'no prayer', 'skip the prayer', 'can we skip the prayer', 'i don\'t want to pray'}:
+            return {'answer': 'We’ll leave prayer aside. You can continue in your own words or stop here.',
+                    'status': 'spiritual-practice-boundary', 'phase': 'boundary'}
+        if request in {'keep this private', 'don\'t save this', 'do not save this', 'don\'t share this'}:
+            return {'answer': 'This practice turn stays in the current chat session. I won’t write it to the native history or send it to the shared engine stream. You can stop without sharing anything further.',
+                    'status': 'spiritual-practice-boundary', 'phase': 'boundary'}
+
+    if active and re.match(r"^(?:(?:i (?:meant|only meant|don't|do not|didn't|did not|wasn't|was not)|i'm talking about|that's not what|please don't|actually)\b|correction:)", value):
         # Open corrections are meaningful even when they are outside the reviewed script.
         state.pop('spiritual_practice_case', None)
         return {'answer': 'I’ll set the scripted response aside. Your correction takes priority. If you want to continue, you can say which part you want me to revisit, or we can stop here.',

@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 from neural_app.deliberation import Deliberation
@@ -47,6 +50,40 @@ class SpiritualDialogueTests(unittest.TestCase):
         calculation = service.send({'text': 'what is 23 times 17?'})
         self.assertIn('391', calculation['answer'])
         self.assertNotIn('spiritual_practice_case', service.work.state)
+
+    def test_unfamiliar_boundaries_take_precedence(self):
+        cases = {
+            'Can we stop here?': 'spiritual-practice-closed',
+            'No prayer, please.': 'spiritual-practice-boundary',
+            'Keep this private, please.': 'spiritual-practice-boundary',
+            'Can we switch topics?': 'spiritual-practice-closed',
+            "That's not what I was asking.": 'spiritual-practice-paused',
+            'I only meant the image as a symbol.': 'spiritual-practice-paused',
+        }
+        for prompt, expected in cases.items():
+            with self.subTest(prompt=prompt):
+                service = self.dialogue()
+                service.send({'text': 'spiritual reflection: grief'})
+                reply = service.send({'text': prompt})
+                self.assertEqual(reply['work']['status'], expected)
+                self.assertTrue(reply['session_only'])
+
+    def test_practice_is_excluded_from_checkpoint_and_shared_callback(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with_engine = Deliberation()
+            self.addCleanup(with_engine.close)
+            service = NativeDialogue(with_engine, Path(folder))
+            emitted = []
+            service.on_result = emitted.append
+            service.send({'text': 'spiritual reflection: grief'})
+            service.send({'text': 'Keep this private, please.'})
+            self.assertFalse(service.path.exists())
+            self.assertEqual(emitted, [])
+            service.send({'text': 'what is 23 times 17?'})
+            stored = json.loads(service.path.read_text(encoding='utf-8'))
+            self.assertEqual([row['user'] for row in stored['messages']], ['what is 23 times 17?'])
+            self.assertNotIn('spiritual_practice_case', stored['work'])
+            self.assertEqual(len(emitted), 1)
 
     def test_contractions_and_quoted_instructions(self):
         self.assertEqual(split_clauses("I don't know"), ["I don't know"])

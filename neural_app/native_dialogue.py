@@ -60,6 +60,7 @@ class NativeDialogue:
   aliases={'how did you get that':'why is this verified','what can you help me with':'help','what are you doing':'what are you thinking','show the evidence':'show evidence','why did you ask that':'explain current inquiry','what are the alternatives':'explain current inquiry'}
   if key in aliases:text=aliases[key];key=text
   with self.lock:
+   spiritual_result=None
    try:
     from .spiritual_dialogue import respond as spiritual_response
     spiritual_result=spiritual_response(spiritual_text,self.work.state)
@@ -150,14 +151,19 @@ class NativeDialogue:
       answer=work_result['answer']
    while len(self.memory)>64:self.memory.pop(next(iter(self.memory)))
    record={'time':time.time(),'user':text,'answer':answer,'task_id':task['id'] if task else self.selected,'model_calls':0,'route':'native-only','work':copy.deepcopy(work_result),'answer_sha256':__import__('hashlib').sha256(answer.encode()).hexdigest()}
+   if spiritual_result is not None:record['session_only']=True
    self.messages=(self.messages+[record])[-60:]
    while len(self.messages)>1 and len(json.dumps(self.messages,ensure_ascii=True))>400000:self.messages.pop(0)
-   if self.path:Deliberation.write_json(self.path,{'messages':self.messages,'memory':self.memory,'selected':self.selected,'work':self.work.state})
+   if self.path and spiritual_result is None:self._save()
    return copy.deepcopy(record)
+ def _save(self):
+  messages=[row for row in self.messages if not row.get('session_only')]
+  work={key:value for key,value in self.work.state.items() if key!='spiritual_practice_case'}
+  Deliberation.write_json(self.path,{'messages':messages,'memory':self.memory,'selected':self.selected,'work':work})
  def send(self,body):
   try:
    record=self._send(body)
-   if self.on_result:
+   if self.on_result and not record.get('session_only'):
     try:record['shared_engine_receipt']=self.on_result(record)
     except Exception as exc:record['shared_engine_error']=str(exc)[:200]
    return record
@@ -166,7 +172,7 @@ class NativeDialogue:
     text=str(body.get('text',''))[:16000] if isinstance(body,dict) else ''
     record={'time':time.time(),'user':text,'answer':'The native request needs correction: '+str(exc)[:500]+'. No completed result is claimed.','task_id':self.selected,'model_calls':0,'route':'native-only','work':{'status':'needs-input','error':str(exc)[:500]}}
     self.messages=(self.messages+[record])[-60:]
-    if self.path:Deliberation.write_json(self.path,{'messages':self.messages,'memory':self.memory,'selected':self.selected,'work':self.work.state})
+    if self.path:self._save()
     return copy.deepcopy(record)
  def view(self):
   with self.lock:return {'messages':copy.deepcopy(self.messages),'selected_task':self._task(),'model_calls':0,'route':'native-only','model_fallback':False,'work_state':copy.deepcopy(self.work.state),'evaluation':copy.deepcopy(self.evaluation),'native_thought':self.work.thought_status()}
