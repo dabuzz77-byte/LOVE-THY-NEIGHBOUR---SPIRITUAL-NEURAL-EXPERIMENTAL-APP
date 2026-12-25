@@ -55,7 +55,7 @@ export function installReader(descriptions){
   const practiceURL='/assets/spiritual-dialogues.html';
   const practiceLink=document.createElement('a');
   practiceLink.href=practiceURL;practiceLink.textContent='Practise difficult spiritual dialogues';
-  entry.querySelector('.study-entry-links').append(practiceLink);
+  start.querySelector('.study-entry-links').append(practiceLink);
   const practices={dyingwish:'grief','on-pain-and-endurance':'pain',painandendurance:'pain',
     'jesus-our-jewish-brother':'faith-difference','what-is-in-a-name':'naming',
     watervesselpractice:'experience',doubtdiscernment:'doubt',correctionreturns:'guilt',wisdomofthesimple:'disability'};
