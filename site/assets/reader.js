@@ -53,6 +53,10 @@ export function installReader(descriptions){
   const lessonContext=document.createElement('aside');lessonContext.className='study-lesson-context';
   lessonContext.hidden=true;start.after(lessonContext);
   const contexts={
+  "peacehealsnotebook":["Notebook study","The notebook and diagram support the author’s reflection on fear, protection and healing."],
+  "plaincupwater":["Contemplative practice and interpretation","The plain cup is a practical focus for reflection. The water sub-study presents the author’s symbolic interpretation."],
+  "doubtdiscernment":["Notebook study and inward practice","The original notebook page and redraw accompany the author’s reading of discernment and oneness."],
+
   "crescentcrossatlas":["Author’s allegory","The crescent, cross and Atlas figure illustrate the author’s reflection on mercy and accountability."],
   "cavepurification":["Guided visualization","The cave and glowing cross accompany a contemplative exercise. The artwork depicts the author’s symbolic setting."],
   "watervesselpractice":["Artifact study and spiritual practice","The vessel photograph documents the object. The non-local diagram illustrates the author’s contemplative interpretation."],
@@ -99,6 +103,17 @@ export function installReader(descriptions){
     '<button data-tool="read" aria-pressed="false" aria-label="Focus reading" title="Focus reading">'+icon('read')+'<span>Focus</span></button>'+
     '<button data-tool="top" title="Back to top" aria-label="Back to top">'+icon('top')+'</button><div class="study-meter" aria-hidden="true"></div>';
   const tool=name=>bar.querySelector('[data-tool="'+name+'"]'), label=bar.querySelector('.study-title');
+  const share=document.createElement('details');share.className='study-lesson-address';share.hidden=true;
+  const shareToggle=document.createElement('summary');shareToggle.textContent='Lesson link';
+  const shareLabel=document.createElement('label');shareLabel.append('Address for this edition ');
+  const shareField=document.createElement('input');shareField.readOnly=true;shareField.type='url';
+  const shareButton=document.createElement('button');shareButton.type='button';shareButton.textContent='Copy lesson link';
+  const shareStatus=document.createElement('span');shareStatus.setAttribute('role','status');
+  shareLabel.append(shareField);share.append(shareToggle,shareLabel,shareButton,shareStatus);header.after(share);
+  shareButton.onclick=async()=>{
+    try{await navigator.clipboard.writeText(shareField.value);shareStatus.textContent='Link copied.';}
+    catch{shareField.focus();shareField.select();shareStatus.textContent='Use your browser’s Copy command to copy the selected address.';}
+  };
   const marker=document.createElement('div');marker.className='study-start';header.before(marker,bar);
   const skip=document.createElement('button');skip.type='button';skip.className='study-skip';skip.textContent='Skip to the current section';
   body.prepend(skip);skip.onclick=()=>goToReading(true);
@@ -299,6 +314,9 @@ export function installReader(descriptions){
     }else lessonContext.replaceChildren();
     filter.classList.toggle('study-curriculum-search',id==='curriculum'&&!filtered);
     const row=byId.get(id);
+    share.open=false;shareStatus.textContent='';
+    share.hidden=!row||id==='curriculum';
+    if(row){const address=new URL(location.href);address.search='';address.hash=encodeURIComponent(id);shareField.value=address.href;}
     if(row&&!['curriculum','beginnerpath','glossary','originals','academy'].includes(id)&&prefs.lastLesson!==id){
       prefs.lastLesson=id;updateResume();persist();
     }

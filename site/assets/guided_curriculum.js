@@ -280,6 +280,8 @@ const css=`
 .gc .gc-controls input,.gc .gc-controls select,.gc textarea{display:block;width:100%;padding:10px;border-radius:9px;font:400 16px/1.45 system-ui;background:#fffefb;color:#26454e}
 .gc .gc-controls label{font-weight:600;font-size:14px}
 .gc .gc-results{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:10px 0 0}
+.gc .gc-quick-matches{position:static;margin:.6rem 0 1rem;padding:.65rem 1rem;background:#f8faf7;border:1px solid #a8bab9;border-radius:.75rem}
+.gc .gc-quick-matches ol{margin:0;padding-inline-start:1.4rem}.gc .gc-quick-matches li{padding:.22rem 0}.gc .gc-quick-matches a{color:#155950;font-weight:700;display:inline-block;padding:.25rem 0}.gc .gc-quick-matches small{display:block;color:#3e5658}.gc .gc-quick-matches p{margin:.6rem 0 0}
 .gc-layout{display:grid;grid-template-columns:clamp(215px,23%,290px) minmax(0,1fr);gap:20px;margin-top:16px}
 .gc .gc-rail{align-self:start;position:sticky;top:14px;max-height:80vh;overflow:auto;border-radius:16px;background:#153645;padding:9px;scrollbar-gutter:stable}
 .gc .gc-rail button{display:block;width:100%;text-align:left;padding:11px 13px;margin:4px 0;border:1px solid transparent;background:transparent;color:#e0edf3;font-size:14px;font-weight:400}
@@ -361,6 +363,7 @@ export function mountGuidedCurriculum(host,sections){
     <button class="gc-clear">Clear filters</button>
    </div>
    <div class="gc-results" role="status"></div>
+   <nav class="gc-quick-matches" aria-label="Direct search results" hidden></nav>
    <div class="gc-layout">
     <nav class="gc-rail" aria-label="Curriculum stages"></nav>
     <section class="gc-stage" tabindex="-1" aria-label="Expanded curriculum stage"></section>
@@ -400,7 +403,25 @@ export function mountGuidedCurriculum(host,sections){
    rail.scrollTop=active.offsetTop-rail.clientHeight/2;
   }
   el('.gc-map').innerHTML=stages.map(s=>`<li class="${s===current()?'current':s.lessons.length&&s.lessons.every(reviewed)?'reviewed':''}"></li>`).join('');
+  renderQuickMatches();
   el('.gc-results').textContent=filtered()?`${total} matching ${total===1?'entry':'entries'} across ${groups} ${groups===1?'stage':'stages'}`:'';
+ }
+ function renderQuickMatches(){
+  const quick=el('.gc-quick-matches');
+  const results=terms.length?stages.flatMap(stage=>stage.lessons.filter(matches).map(lesson=>({stage,lesson}))):[];
+  quick.hidden=!results.length;
+  quick.replaceChildren();
+  if(!results.length)return;
+  const list=document.createElement('ol');
+  for(const {stage,lesson} of results.slice(0,8)){
+   const item=document.createElement('li'),link=document.createElement('a'),hint=document.createElement('small');
+   link.href='#'+encodeURIComponent(lesson.id);link.textContent=lesson.title;
+   hint.textContent=stage.title;item.append(link,hint);list.append(item);
+  }
+  quick.append(list);
+  if(results.length>8){
+   const hint=document.createElement('p');hint.textContent='Showing the first 8 matches. Use the stage list or refine your search for more.';quick.append(hint);
+  }
  }
  function lessonCard(l,s){
   const [intro,exercise]=prompts[l.id]||[l.subtitle||'Identify the main teaching and its source.',s.practice];
@@ -600,6 +621,11 @@ export function mountGuidedCurriculum(host,sections){
   if(ev.target.matches('.gc-notes')){
    save(data=>{data.notes[current().id]=ev.target.value;data.selected=current().id;});
   }else if(ev.target.matches('.gc-search'))search();
+ });
+ el('.gc-search').addEventListener('keydown',event=>{
+  if(event.key!=='Enter')return;
+  const first=el('.gc-quick-matches a');
+  if(first){event.preventDefault();first.focus();}
  });
  document.addEventListener('visibilitychange',motion);
  motion();progress();updateStatus();nav();paintDetail();
