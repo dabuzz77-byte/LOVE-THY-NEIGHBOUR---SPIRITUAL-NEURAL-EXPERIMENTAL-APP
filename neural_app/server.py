@@ -7,6 +7,9 @@ from .runtime import ROOT
 
 def create_server(runtime,port=8797,bus=None):
     token=secrets.token_urlsafe(32);scene_lock=threading.Lock();scene_cache={};chat_instance=[];component_instance=[];component_lock=threading.RLock()
+    website_receipt_lock = threading.Lock()
+    website_receipt = None
+    website_receipt_revision = 0
     def components():
         with component_lock:
             if not component_instance:
@@ -220,6 +223,12 @@ def create_server(runtime,port=8797,bus=None):
                     if Path(name).name!=name or not path.is_file():return self.send({'error':'Asset not found'},404)
                     return self.send(path.read_bytes(),kind=mimetypes.guess_type(name)[0] or 'application/octet-stream')
                 if not self.authorized() and not (u.path=='/api/ambient2/audio' and secrets.compare_digest(q.get('key',[''])[0],token)):return self.send({'error':'Reload the app to reconnect'},403)
+                if u.path=='/api/website-engines/latest':
+                    with website_receipt_lock:
+                        if website_receipt is None or time.monotonic() >= website_receipt[0]:
+                            return self.send({'receipt': None})
+                        _, revision, receipt = website_receipt
+                    return self.send({'revision': revision, 'receipt': None if q.get('after') == [str(revision)] else receipt})
                 if u.path=='/api/components':return self.send(components().index())
                 if u.path=='/api/components/open':return self.send(components().open(q['id'][0]))
                 if u.path=='/api/components/background':return self.send(components().original_lane.view())
@@ -874,7 +883,12 @@ def create_server(runtime,port=8797,bus=None):
                 if path=='/api/atmosphere/configure':return self.send(atmosphere.configure(b))
                 if path=='/api/website-engines':
                     from .website_engines import run
-                    return self.send(run(b))
+                    nonlocal website_receipt, website_receipt_revision
+                    receipt = run(b)
+                    with website_receipt_lock:
+                        website_receipt_revision += 1
+                        website_receipt = (time.monotonic() + 30 * 60, website_receipt_revision, receipt)
+                    return self.send(receipt)
                 if path=='/api/public-activity/configure':return self.send(public_activity.configure(b))
                 if path=='/api/run':return self.send(runtime.submit(b.get('section','pipeline'),b.get('input',{})))
                 if path=='/api/settings':return self.send(runtime.configure(b))
