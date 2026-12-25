@@ -38,7 +38,11 @@ def open_desktop_window(url, connected=False):
     files=DesktopFiles()
     window=webview.create_window('Neural App · Integrated Neural Studio',url,width=1520,height=980,min_size=(1060,700),background_color='#080d16',js_api=files)
     files._window=window
-    profile='desktop-client-profile' if connected else 'desktop-profile'
+    from urllib.parse import urlsplit
+    port = urlsplit(url).port
+    profile = 'desktop-profile'
+    if connected:
+        profile = 'desktop-client-profile' if port == 8797 else f'desktop-client-{port}-profile'
     webview.start(gui='edgechromium',private_mode=False,storage_path=str(ROOT/'data'/profile),icon=str(ROOT/'nexus.ico'))
 
 def configure_desktop_identity():
