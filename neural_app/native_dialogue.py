@@ -158,7 +158,7 @@ class NativeDialogue:
    return copy.deepcopy(record)
  def _save(self):
   messages=[row for row in self.messages if not row.get('session_only')]
-  work={key:value for key,value in self.work.state.items() if key!='spiritual_practice_case'}
+  work={key:value for key,value in self.work.state.items() if key not in ('spiritual_practice_case','spiritual_open_active')}
   Deliberation.write_json(self.path,{'messages':messages,'memory':self.memory,'selected':self.selected,'work':work})
  def send(self,body):
   try:

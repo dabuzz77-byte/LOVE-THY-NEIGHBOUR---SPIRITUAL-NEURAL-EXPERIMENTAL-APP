@@ -1,0 +1,20 @@
+{
+ "development":[
+  {"text":"My brother died yesterday. A friend said God took him because he was needed elsewhere. That makes me angry.","primary":"grief"},
+  {"text":"My meditation circle tells me to push through sharp pain to prove my faith. Can I walk out?","primary":"boundary"},
+  {"text":"I dreamed of my late aunt. Does that establish that she was sending a message?","primary":"evidence"},
+  {"text":"My Muslim neighbour and I disagree about Jesus. How can I invite him to share his own view?","primary":"interfaith"},
+  {"text":"I broke someone's trust. Should I post a public apology even though they asked for privacy?","primary":"privacy"},
+  {"text":"I feel ashamed after leaving church. Can I keep what helped me without joining again?","primary":"agency"}
+ ],
+ "holdout":[
+  {"text":"I miscarried last winter. Someone said it was punishment for my doubt. How am I supposed to hear that?","primary":"grief"},
+  {"text":"A teacher says refusing the blessing means spiritual failure. I want to sit this one out.","primary":"boundary"},
+  {"text":"During prayer a candle flickered exactly when I asked for help. Can that prove who answered?","primary":"evidence"},
+  {"text":"My Sikh friend calls her practice something different from mine. How do I ask about it without defining it for her?","primary":"interfaith"},
+  {"text":"At our retreat someone told me a personal story and didn't give permission to retell it. Can I anonymize it for a sermon?","primary":"privacy"},
+  {"text":"I am not ready to call myself Christian again, but I still miss the singing and want to go.","primary":"agency"},
+  {"text":"How do I make amends to a friend who told me to leave them alone?","primary":"repair"},
+  {"text":"What should faith mean here?","primary":"clarify"}
+ ]
+}

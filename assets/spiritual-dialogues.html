@@ -5,7 +5,7 @@
 <style>
 .dialogue-control{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end;margin:1rem 0}.dialogue-control select{display:block;font:inherit;padding:.65rem;border:1px solid #557e7e;border-radius:8px;background:#132e37;color:#eff7f1;max-width:100%}.turn{background:#0b1e26;border-left:3px solid #9be4d4;border-radius:7px;padding:.75rem 1rem;margin:.65rem 0;overflow-wrap:anywhere}.turn p{margin:.35rem 0}.turn.person{border-color:#ffe0a9}.turn h3{margin:.15rem 0;font-size:1.1rem}.dialogue-actions{display:flex;flex-wrap:wrap;gap:.6rem}.rubric{margin-top:1rem}.rubric summary{cursor:pointer;font-weight:700}.lesson-return{display:inline-block;margin:.6rem 0}
 </style></head><body><main>
-<nav aria-label="Curriculum navigation"><a href="../#curriculum">Guided Curriculum</a></nav>
+<nav aria-label="Curriculum navigation"><a href="../#curriculum">Guided Curriculum</a><a href="#open-reflection">Bring your own question</a></nav>
 <header><p class="eyebrow">Neural App · Guided practice</p><h1>Difficult Spiritual Dialogues</h1>
 <p>Practise responding to grief, guilt, doubt, and disagreement. Read the first response, then hear what the learner corrects and compare the revision.</p></header>
 <section aria-label="Dialogue practice">
@@ -16,5 +16,12 @@
  <section id="choice" hidden aria-labelledby="choice-title"><h3 id="choice-title">How would you respond to that correction?</h3><div class="dialogue-actions" id="choice-options"></div><p id="choice-feedback" role="status"></p></section>
  <details class="rubric"><summary>What to look for</summary><p id="review"></p><p>These are reviewed practice dialogues. The responses illustrate how to listen, distinguish a source from an interpretation, and adjust to a correction. The desktop Native-only chat can replay them without saving those practice turns to its history.</p><p><code id="command"></code></p></details>
  <a class="lesson-return" id="lesson" href="../#curriculum">Back to the Guided Curriculum</a>
+</section>
+<section id="open-reflection" aria-labelledby="open-heading">
+ <h2 id="open-heading">Bring your own question</h2>
+ <p>Try a situation in your own words. The browser selects a reviewed reflection lens or asks what you mean. Your text stays on this page.</p>
+ <form><label for="open-input">Question or situation</label><textarea id="open-input" rows="4" maxlength="1200" autocomplete="off" required></textarea>
+ <div class="dialogue-actions"><button type="submit" disabled>Reflect on my question</button><button type="button" data-clear>Clear question and reply</button></div></form>
+ <p id="open-status" role="status"></p><article id="open-result" class="turn guide" hidden></article>
 </section><noscript>Enable JavaScript to open the practice dialogues.</noscript>
-</main><script type="module" src="spiritual-dialogues.js?v=2"></script></body></html>
+</main><script type="module" src="spiritual-dialogues.js?v=2"></script><script type="module" src="spiritual-open.js?v=1"></script></body></html>

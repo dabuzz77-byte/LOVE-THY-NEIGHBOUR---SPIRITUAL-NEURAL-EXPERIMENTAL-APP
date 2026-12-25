@@ -1,0 +1,58 @@
+[
+  {
+    "id":"grief", "name":"Loss and grief", "lesson":"dyingwish",
+    "signals":[["\\b(died|passed away|miscarri\\w*|bereavement|grief|funeral|stillbirth|lost my|loss of)\\b"]],
+    "listen":"A loss can bring grief, anger, and questions together. You do not owe anyone an explanation of what your loss means.",
+    "discern":"Someone may offer a religious interpretation, but a loss gives us no basis to conclude that God punished you, needed the person elsewhere, or that you believed or prayed too little.",
+    "option":"You can set that explanation aside. If you want company, choose someone who can listen without trying to explain the loss.",
+    "question":"Would you rather talk about the loss or about what someone said to you?"
+  },
+  {
+    "id":"privacy", "name":"Consent and privacy", "lesson":"correctionreturns",
+    "signals":[["\\b(privacy|private|confiden\\w*|anonymi\\w*|permission|consent|publish|post|retell|share)\\b"],["\\b(story|apolog\\w*|sermon|disclos\\w*|group|retreat|told|permission|consent|privacy)\\b"]],
+    "listen":"It is worth pausing when something you want to say would also reveal part of someone else’s life.",
+    "discern":"Permission to hear a story is different from permission to retell it. Changing names can still leave the person identifiable, and an apology can disclose more than the person agreed to share.",
+    "option":"Respect the person’s stated boundary. You can make your point with an invented example, or take responsibility through changes they do not have to witness.",
+    "question":"Which part can you do without sharing their story or drawing them back into contact?"
+  },
+  {
+    "id":"boundary", "name":"Pressure and permission to stop", "lesson":"painandendurance",
+    "signals":[["\\b(push through|prove (my|your|our|their) faith|refus\\w*|pressur\\w*|coerc\\w*|making me|have to|must|demand\\w*)\\b"],["\\b(pain|hurt\\w*|practic\\w*|ritual|faith|blessing|prayer|failure|obedien\\w*)\\b"]],
+    "listen":"Pressure to prove your faith can make it harder to notice and name your own limits.",
+    "discern":"A teacher’s spiritual interpretation does not decide whether you must continue a practice. Your choice to stop stands without a spiritual test or an explanation.",
+    "option":"You can pause, leave, or decline the blessing. If someone presses you, a simple “I’m sitting this out” is enough.",
+    "question":"Would you like help finding words to set the boundary, or would you rather stop the conversation here?"
+  },
+  {
+    "id":"evidence", "name":"Experience and evidence", "lesson":"watervesselpractice",
+    "signals":[["\\b(prove|proof|establish|verify|evidence|confirm\\w*|definitely|sign|message)\\b"],["\\b(dream\\w*|vision\\w*|felt|saw|prayer|pray\\w*|candle|water|experience|coincidence|miracle)\\b"]],
+    "listen":"An experience can feel meaningful, and it is reasonable to ask what it supports.",
+    "discern":"Separate what you observed from what you infer. The timing of a sensation, image, dream, or event does not establish who caused it or that a message was sent.",
+    "option":"You can reflect on what it means to you and keep the question of its cause open. If you want to explore a factual claim, say what other observations would help distinguish it from alternatives.",
+    "question":"Are you looking to explore its meaning, or to examine evidence for a cause?"
+  },
+  {
+    "id":"interfaith", "name":"Hearing a different tradition", "lesson":"what-is-in-a-name",
+    "signals":[["\\b(muslim|islam|sikh|jewish|jew|christian|buddhis\\w*|hindu\\w*|tradition\\w*|religion\\w*|interfaith)\\b"],["\\b(friend|neighbou?r|ask|listen\\w*|disagree\\w*|view|define|dialogue|other|share)\\b"]],
+    "listen":"You can take your own convictions seriously while giving the other person room to speak for themselves.",
+    "discern":"A resemblance between practices does not establish that they mean the same thing. One person’s answer speaks for them and need not stand in for their whole tradition.",
+    "option":"Ask whether they would like to talk about it. If they do, try “How do you understand this practice?” before giving your own interpretation.",
+    "question":"What is one question they could answer in their own terms, or choose not to answer?"
+  },
+  {
+    "id":"repair", "name":"Repair and no-contact requests", "lesson":"correctionreturns",
+    "signals":[["\\b(amends|apolog\\w*|repair|broke|hurt|trust|repent\\w*)\\b"],["\\b(leave|alone|contact|friend|harm|wrong|boundary|trust|hurt)\\b"]],
+    "listen":"Wanting to repair harm is understandable. The person who was hurt can still choose how much contact they want.",
+    "discern":"An apology does not take priority over a no-contact request. Sending a message through someone else is still contact.",
+    "option":"Respect the boundary and work on changing the behaviour. You can write what you would have said for your own reflection without delivering it.",
+    "question":"What could you change that would help prevent the harm recurring?"
+  },
+  {
+    "id":"agency", "name":"Belonging without forced belief", "lesson":"doubtdiscernment",
+    "signals":[["\\b(church|christian|faith|belong\\w*|congregation|communit\\w*|religio\\w*)\\b"],["\\b(leav\\w*|left|rejoin\\w*|join\\w*|miss|not ready|doubt|unsure|stay|return\\w*)\\b"]],
+    "listen":"It is possible to miss a part of a community or practice while staying unsure about belonging or belief.",
+    "discern":"Enjoying the singing, relationships, or rituals does not settle what you believe or commit you to joining again.",
+    "option":"You can keep what helps, visit when and if you choose, or find the same kind of connection elsewhere. You can also ask about expectations before going.",
+    "question":"What do you want to keep, and what expectations would you prefer to leave behind?"
+  }
+]
