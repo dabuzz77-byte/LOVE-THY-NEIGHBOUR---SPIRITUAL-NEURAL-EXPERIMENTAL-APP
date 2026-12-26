@@ -1,0 +1,276 @@
+"""Bounded, local teaching and engine coordination."""
+from collections import deque
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+import re
+from threading import Event, Lock, Thread
+import time
+
+from .ambient_bus import STAGES
+from .runtime import SECTIONS
+from .website_engines import ENGINES, JAVA_ENGINES, run
+
+RUNTIME_STUDIES = (
+    'signals', 'translation', 'classifier', 'core', 'suite', 'alignment',
+    'dualrail', 'inference', 'virtue_text', 'reference', 'wooden_cup',
+    'matter_spirit', 'discipline', 'intent_channel', 'living_circuit',
+    'watts_study', 'gnostic_four', 'matrix_study', 'academy',
+)
+
+
+def runtime_input(engine, lesson):
+    text = (lesson['text'] or lesson['id'])[:450]
+    # Route a short observation through each engine's existing public contract.
+    body = {'text': text}
+    if engine == 'signals':
+        body['bits'] = ''.join(f'{byte:08b}' for byte in text.encode()[:32])
+    if engine == 'classifier':
+        body['batches'] = 0
+    if engine == 'academy':
+        body.update(lesson=lesson['id'], scope=lesson['scope'])
+    return body
+
+
+class LessonText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {'style', 'script', 'svg'}:
+            self.depth += 1
+
+    def handle_endtag(self, tag):
+        if tag in {'style', 'script', 'svg'}:
+            self.depth = max(0, self.depth - 1)
+
+    def handle_data(self, data):
+        if not self.depth and data.strip():
+            self.parts.append(data.strip())
+
+
+def teaching_catalogue(assets):
+    curriculum = (assets / 'guided_curriculum.js').read_text(encoding='utf-8')
+    stages = re.findall(r'^\s*stage\((.*)\),?$', curriculum, re.MULTILINE)
+    ids = {}
+    for stage in stages:
+        fields = re.findall(r"""(["'])(.*?)\1(?=\s*,|\s*$)""", stage)
+        if len(fields) >= 7:
+            ids.update({key: fields[1][1] for key in fields[-1][1].split()})
+    routes = json.loads((assets / 'lesson-routes.json').read_text(encoding='utf-8'))['routes']
+    for key in routes:
+        ids.setdefault(key, 'Registered teaching')
+    for key, stage in ids.items():
+        path = routes.get(key, {}).get('module', '')
+        if not re.fullmatch(r'[a-z0-9_-]+\.js', path):
+            yield {'id': key, 'stage': stage, 'text': '', 'scope': 'curriculum reference'}
+            continue
+        try:
+            module = (assets / path).read_text(encoding='utf-8')
+        except OSError:
+            yield {'id': key, 'stage': stage, 'text': '', 'scope': 'source unavailable'}
+            continue
+        parser = LessonText()
+        parser.feed(module.replace(r'\n', '\n').replace(r'\"', '"'))
+        paragraphs = [part for part in parser.parts if not part.startswith(('const ', 'export ', 'return '))]
+        yield {'id': key, 'stage': stage, 'text': ' '.join(paragraphs)[:1600], 'scope': 'registered lesson excerpt'}
+
+
+def paired_input(engine, lesson, public_count):
+    text = lesson['text'] or lesson['id']
+    words = text.split()
+    digest = sha256(text.encode()).digest()
+    if engine == 'constraints':
+        return {'domains': {'read': [1, 2, 3], 'reflect': [1, 2, 3]},
+                'constraints': [{'kind': 'all_different', 'variables': ['read', 'reflect']}],
+                'objective': {'direction': 'maximise', 'terms': {'read': 1 + len(words) % 4, 'reflect': 1}},
+                'node_limit': 128}
+    if engine == 'deliberation':
+        samples = [word for word in words if word.isascii() and word.isalpha()]
+        samples = (samples + ['Read', 'Care', 'Listen', 'Reflect'])[:4]
+        pairs = [{'input': ' ' + word.upper() + ' ', 'output': word.lower()} for word in samples]
+        return {'examples': pairs[:2], 'holdout': pairs[2:], 'operations': ['upper', 'strip', 'lower']}
+    if engine == 'deduction':
+        return {'premises': ['teaching_available', {'implies': ['teaching_available', 'review_available']}],
+                'query': 'review_available'}
+    if engine == 'counterfactual':
+        return {'values': {'reference': public_count > 0}, 'equations': {'compare': 'reference'},
+                'outcome': 'compare', 'interventions': [{'name': 'Without reference', 'set': {'reference': False}}]}
+    if engine == 'java-feedback':
+        return {'bits': f'{digest[0] & 63:06b}'}
+    if engine == 'java-spectral':
+        return {'amplitudes': [value / 255 for value in digest[:4]]}
+    if engine == 'java-ternary':
+        return {'clarity': min(len(words) / 80, 1), 'floor': bool(lesson['text'])}
+    return {'bits': ''.join(f'{value:08b}' for value in digest[:2])}
+
+
+class WholeEngineCoordinator:
+    def __init__(self, runtime, assets, components, knowledge, learning, bus):
+        self.runtime, self.assets, self.components = runtime, assets, components
+        self.knowledge, self.learning, self.bus = knowledge, learning, bus
+        self.lock, self.wake, self.stop = Lock(), Event(), Event()
+        self.enabled = False
+        self.sequence = 0
+        self.attempt = 0
+        self.runtime_cursor = 0
+        self.runtime_pending = None
+        self.history = deque(maxlen=32)
+        self.receipts = {}
+        self.coverage = []
+        self.sources = {}
+        self.error = ''
+        self.worker = Thread(target=self.loop, daemon=True, name='whole-engine-coordinator')
+        self.worker.start()
+
+    def configure(self, enabled):
+        if type(enabled) is not bool:
+            raise ValueError('Choose Start or Pause.')
+        with self.lock:
+            self.enabled = enabled
+        self.wake.set()
+        return self.view()
+
+    def observe(self, key, status):
+        with self.lock:
+            self.receipts[key] = {'status': str(status)[:64], 'time': time.time()}
+
+    def loop(self):
+        while not self.stop.is_set():
+            self.wake.wait(5)
+            self.wake.clear()
+            if self.stop.is_set() or not self.enabled:
+                continue
+            try:
+                self.cycle()
+            except Exception as error:
+                with self.lock:
+                    self.error = str(error)[:240]
+
+    def cycle(self):
+        self.collect_runtime()
+        if self.attempt % len(ENGINES) == 0 or not self.coverage:
+            catalogue = [{'id': key, 'name': title, 'kind': 'Runtime'} for key, title in SECTIONS.items()]
+            catalogue += [{'id': 'section/' + row['id'], 'name': row['name'], 'kind': row['kind'].title()}
+                          for row in self.components()]
+            catalogue += [{'id': 'bus/' + key, 'name': key, 'kind': 'Ambient bus'} for key in STAGES]
+            catalogue += [{'id': 'paired/' + key, 'name': key, 'kind': 'Paired Java' if key in JAVA_ENGINES else 'Paired Python'}
+                          for key in ENGINES]
+            lessons = list(teaching_catalogue(self.assets))
+            with self.lock:
+                self.coverage = list({row['id']: row for row in catalogue}.values())
+            self.lessons = sorted(lessons, key=lambda row: not row['text'])
+        if not self.lessons:
+            raise ValueError('No teaching routes found')
+        lesson = self.lessons[(self.attempt // len(ENGINES)) % len(self.lessons)]
+        engine = tuple(ENGINES)[self.attempt % len(ENGINES)]
+        sources = [row for row in self.knowledge.balanced() if str(row['url']).startswith('https://')]
+        feed = [row for row in self.knowledge.status if row.get('status') in {'received', 'unavailable'}]
+        terms = set(re.findall(r'[a-z]{5,}', (lesson['id'] + ' ' + lesson['text']).lower()))
+        ranked = sorted(sources, key=lambda row: -len(terms.intersection(
+            re.findall(r'[a-z]{5,}', (row['title'] + ' ' + row['excerpt']).lower()))))
+        references = [{key: row[key] for key in ('title', 'url', 'source')} for row in ranked[:3]
+                      if terms.intersection(re.findall(r'[a-z]{5,}', (row['title'] + ' ' + row['excerpt']).lower()))]
+        with self.lock:
+            if not self.enabled or self.stop.is_set():
+                return
+        self.attempt += 1
+        try:
+            output = run({'engine': engine, 'input': paired_input(engine, lesson, len(references))})
+        except Exception as error:
+            self.observe('paired/' + engine, 'calculation unavailable: ' + str(error))
+            raise
+        encoded = json.dumps(output['result'], ensure_ascii=False, allow_nan=False)
+        digest = sha256(encoded.encode()).hexdigest()
+        result = {'engine': engine, 'runtime': output['runtime'], 'lesson': lesson['id'],
+                  'scope': lesson['scope'], 'references': references, 'result': encoded[:2000],
+                  'lesson_sample': lesson['text'][:320], 'result_sha256': digest, 'time': time.time(),
+                  'decision': 'Compare the attributed references' if references else 'Review the teaching on its own'}
+        self.learning.ingest({'source': 'whole-engine/' + engine, 'kind': 'study-receipt',
+                              'provenance': 'observed', 'text': lesson['id'] + ' ' + digest,
+                              'outcome': 'Completed bounded local calculation'})
+        self.bus.publish({'target': 'all', 'kind': 'reference', 'origin': 'whole-engine-coordinator',
+                          'payload': {'lesson': lesson['id'], 'excerpt': lesson['text'][:600],
+                                      'scope': lesson['scope'], 'sources': references,
+                                      'engine': engine, 'result_sha256': digest, 'decision': result['decision'],
+                                      'stochastic': False}})
+        self.observe('paired/' + engine, 'completed study calculation')
+        with self.lock:
+            self.sequence += 1
+            self.history.appendleft(result)
+            self.sources = {'teaching_count': len(self.lessons), 'public_reference_count': len(sources),
+                            'feed_status': feed, 'feed_interval_seconds': self.knowledge.config['interval_seconds'],
+                            'feeds_enabled': self.knowledge.config['enabled']}
+            self.error = ''
+        if self.runtime_pending is None and not self.runtime.queue.qsize():
+            section = RUNTIME_STUDIES[self.runtime_cursor % len(RUNTIME_STUDIES)]
+            try:
+                job = self.runtime.submit(section, runtime_input(section, lesson))
+            except ValueError:
+                return
+            self.runtime_cursor += 1
+            self.runtime_pending = (job['id'], section, lesson['id'])
+            self.observe(section, 'study job queued')
+
+    def collect_runtime(self):
+        if self.runtime_pending is None:
+            return
+        ident, section, lesson = self.runtime_pending
+        try:
+            job = self.runtime.result(ident)
+        except ValueError:
+            self.runtime_pending = None
+            self.observe(section, 'study receipt no longer retained')
+            return
+        if job['status'] in {'queued', 'running'}:
+            return
+        self.runtime_pending = None
+        if job['status'] != 'complete':
+            self.observe(section, 'study error: ' + job.get('error', 'unknown error'))
+            return
+        self.observe(section, 'completed study calculation')
+        output = json.dumps(job.get('result'), ensure_ascii=False, allow_nan=False)
+        digest = sha256(output.encode()).hexdigest()
+        self.bus.publish({'target': 'all', 'kind': 'reference', 'origin': 'whole-engine-coordinator',
+                          'payload': {'engine': section, 'lesson': lesson, 'receipt': job.get('receipt'),
+                                      'result_sha256': digest, 'scope': 'runtime study job', 'stochastic': False}})
+        receipt = {'engine': section, 'runtime': 'shared desktop scheduler', 'lesson': lesson,
+                   'scope': 'runtime study job', 'references': [], 'result': json.dumps(
+                       {'receipt': job.get('receipt'), 'result': job.get('result')}, ensure_ascii=False)[:2000],
+                   'decision': 'Retain the local calculation receipt', 'time': time.time(),
+                   'result_sha256': digest}
+        with self.lock:
+            self.sequence += 1
+            self.history.appendleft(receipt)
+
+    def view(self):
+        activity = self.bus.activity()
+        with self.runtime.lock:
+            recorded = {key: {'status': 'runtime receipt', 'receipt': value['receipt']}
+                        for key, value in self.runtime.latest.items() if 'receipt' in value}
+        with self.lock:
+            return {'enabled': self.enabled, 'sequence': self.sequence, 'error': self.error,
+                    'sources': self.sources, 'recent': list(self.history),
+                    'engines': [{**row, 'activity': self.receipts.get(row['id']) or recorded.get(row['id']) or activity.get(row['id'].removeprefix('bus/')),
+                                 'mode': 'scheduled adapter' if row['id'].startswith('paired/') or row['id'] in RUNTIME_STUDIES else 'runtime observation'}
+                                for row in self.coverage]}
+
+    def close(self):
+        self.stop.set()
+        self.wake.set()
+        self.worker.join(2)
+
+    def summary(self):
+        view = self.view()
+        groups = {}
+        for row in view['engines']:
+            counters = groups.setdefault(row['kind'], {'mapped': 0, 'scheduled': 0, 'completed': 0})
+            counters['mapped'] += 1
+            counters['scheduled'] += row['mode'] == 'scheduled adapter'
+            counters['completed'] += (row['activity'] or {}).get('status') == 'completed study calculation'
+        feed_receipts = self.knowledge.status
+        return {'running': view['enabled'], 'completed': view['sequence'], 'groups': groups,
+                'feeds_received': sum(row.get('status') == 'received' for row in feed_receipts),
+                'feed_items': sum(row.get('items', 0) for row in feed_receipts if row.get('status') == 'received')}

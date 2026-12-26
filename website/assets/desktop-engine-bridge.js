@@ -24,6 +24,9 @@ export function mountDesktopBridge(lab) {
     <div class="bridge-actions"><button type="button" data-connect>Connect desktop app</button><button type="button" data-disconnect disabled>Disconnect</button></div>
     <details><summary>Use a different desktop port</summary><label>Local port <input data-port type="number" value="8797" min="1024" max="65535"></label></details>
     <p data-status role="status">Browser engines are available below. Desktop connection is off.</p>
+    <section><h3>Whole Engine Coordinator</h3>
+    <p data-coordinator-status>Open the coordinator in Neural App and opt in to share its aggregate activity with this tab.</p>
+    <div data-coordinator-map></div></section>
     <div class="columns"><form>
       <label>Desktop engine <select name="engine"><optgroup label="Python"><option value="constraints">Constraint solver</option><option value="deliberation">Task deliberation</option><option value="deduction">Logical deduction</option><option value="counterfactual">Counterfactual reasoning</option></optgroup><optgroup label="Java"><option value="java-feedback">Binary feedback inference</option><option value="java-spectral">Spectral response</option><option value="java-ternary">Ternary inference</option><option value="java-qutrit">Binary to qutrit phases</option></optgroup></select></label>
       <label>Desktop input (JSON)<textarea name="input" rows="9" maxlength="16000" required></textarea></label>
@@ -58,6 +61,8 @@ export function mountDesktopBridge(lab) {
     connect.disabled = false;
     disconnectButton.disabled = true;
     delete flow.dataset.connected;
+    get('[data-coordinator-map]').replaceChildren();
+    get('[data-coordinator-status]').textContent = 'Desktop activity sharing is disconnected.';
     status.textContent = message;
   }
   connect.onclick = () => {
@@ -73,7 +78,7 @@ export function mountDesktopBridge(lab) {
     const opened = Date.now();
     timer = setInterval(() => {
       if (popup.closed) { disconnect('Desktop window closed. Browser engines remain available.', false); return; }
-      if (ready) return;
+      if (ready) { tell('coordinator'); return; }
       if (Date.now() - opened > 90000) { disconnect('Connection timed out. Check that the desktop app is running and retry.'); return; }
       tell('hello');
     }, 400);
@@ -84,6 +89,28 @@ export function mountDesktopBridge(lab) {
     const data = event.data;
     if (data.type === 'neural-desktop:waiting' && !ready) status.textContent = 'Desktop window found. Select Allow engine calculations there.';
     if (data.type === 'neural-desktop:closed') disconnect('Desktop connection ended.', false);
+    if (data.type === 'neural-desktop:coordinator-status' && ready) {
+      const summary = data.summary;
+      const map = get('[data-coordinator-map]');
+      map.replaceChildren();
+      get('[data-coordinator-status]').textContent = summary
+        ? `${summary.running ? 'Running' : 'Paused'} · ${summary.completed} study calculations · ${summary.feeds_received} public feeds received · ${summary.feed_items} feed items`
+        : 'Select Share aggregate coordinator counts in the paired desktop connection window.';
+      if (summary) {
+        const list = document.createElement('ul');
+        for (const [family, counts] of Object.entries(summary.groups)) {
+          const item = document.createElement('li');
+          const meter = document.createElement('meter');
+          meter.max = Math.max(1, counts.mapped);
+          meter.value = counts.completed;
+          meter.setAttribute('aria-label', family + ' completed engines');
+          item.append(`${family} · ${counts.completed} completed / ${counts.scheduled} scheduled / ${counts.mapped} mapped `, meter);
+          list.append(item);
+        }
+        map.append(list);
+      }
+      return;
+    }
     if (data.type === 'neural-desktop:ready') {
       ready = true;
       flow.dataset.connected = '';

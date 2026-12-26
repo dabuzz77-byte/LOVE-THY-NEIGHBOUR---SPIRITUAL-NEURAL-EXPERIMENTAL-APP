@@ -40,6 +40,8 @@ def create_server(runtime,port=8797,bus=None):
     learning_core.on_prediction=lambda result:ambient_bus.publish({'target':'all','kind':'stage-output','origin':'language-learning-core','payload':{'provenance':'model-explanation','prediction':result['continuation'],'host_action':False}})
     from .learning_intake import KnowledgeIntake
     knowledge_intake=KnowledgeIntake(learning_core,runtime.data);runtime.learning_knowledge=knowledge_intake
+    from .whole_engine_coordinator import WholeEngineCoordinator
+    whole_engines=WholeEngineCoordinator(runtime,ROOT/'assets',lambda:components().index(),knowledge_intake,learning_core,ambient_bus)
     def intake_cycle(states):
         public=[{'source':r['name'],'items':r.get('items',0)} for r in states if r.get('status')=='received']
         if public:
@@ -364,6 +366,9 @@ def create_server(runtime,port=8797,bus=None):
                     from .animal_kinship import lesson
                     return self.send(lesson())
                 if u.path=='/api/world-ai':return self.send(cognitive_circuit.world_ai.view())
+                if u.path=='/api/whole-engine-coordinator':return self.send(whole_engines.view())
+                if u.path=='/api/whole-engine-coordinator/summary':
+                    return self.send(whole_engines.summary())
                 if u.path=='/api/teacher-intake':return self.send(cognitive_circuit.teacher_intake.view())
                 if u.path=='/api/engine-performance':return self.send(cognitive_circuit.service_metrics.view())
                 if u.path=='/api/deep-decision':return self.send(cognitive_circuit.deep_decision.view())
@@ -683,6 +688,7 @@ def create_server(runtime,port=8797,bus=None):
                     result=review(b.get('case'),b.get('choice'))
                     cognitive_circuit.bus.publish({'origin':'animal-kinship-practice','target':'all','kind':'stage-output','payload':{'passed':result['passed'],'provenance':'explicit-kinship-lesson-practice','stochastic':False,'predefined_text':True}})
                     return self.send(result)
+                if path=='/api/whole-engine-coordinator':return self.send(whole_engines.configure(b.get('enabled')))
                 if path=='/api/teacher-intake/submit':
                     result=cognitive_circuit.teacher_intake.submit(b)
                     cognitive_circuit.bus.publish({'origin':'teacher-intake','target':'all','kind':'stage-output','payload':{'retained':result['retained'],'checks_passed':result['checks_passed'],'checks_total':result['checks_total'],'provenance':'independent-native-teacher-fixtures','stochastic':False,'predefined_text':True}})
@@ -906,6 +912,7 @@ def create_server(runtime,port=8797,bus=None):
         request_queue_size=128
     try:server=LocalHTTPServer(('127.0.0.1',port),Handler)
     except Exception:
+        whole_engines.close()
         public_activity.close();chat_requests.close();cognitive_circuit.whole_mind_study.deliberation.close();science_library.close();cognitive_circuit.close();generation_cognition.close();thought_expression.close();recursive_manifest.close();recursive_core_3.close();recursive_core_2.close();recursive_core.close();parallel_lanes.close();expression_field.close();native_trainer.close();bit_command.checkpoint();vector_grid.close();process_grid.close();native_matrix.close();potential_sphere.close();reasoner.close();tesseracts.close();omni_cube.close();backbone.close();
         if backbone_runtime_event in runtime.listeners:runtime.listeners.remove(backbone_runtime_event)
         system_fractal.close();router_monitor.close();atmosphere.close();llama_flow.close();knowledge_intake.close();learning_core.close();ambient_bus.stop();raise
@@ -919,6 +926,7 @@ def create_server(runtime,port=8797,bus=None):
     threading.Thread(target=start_component_intake,daemon=True,name='shared-component-intake').start()
     original_close=server.server_close
     def close_with_bus():
+        whole_engines.close()
         public_activity.close()
         chat_requests.close();cognitive_circuit.whole_mind_study.deliberation.close();science_library.close();cognitive_circuit.close();generation_cognition.close();thought_expression.close();recursive_manifest.close();recursive_core_3.close();recursive_core_2.close();recursive_core.close();parallel_lanes.close();expression_field.close();native_trainer.close();bit_command.checkpoint();vector_grid.close();process_grid.close();native_matrix.close();potential_sphere.close();reasoner.close();tesseracts.close();omni_cube.close();backbone.close();
         if backbone_runtime_event in runtime.listeners:runtime.listeners.remove(backbone_runtime_event)

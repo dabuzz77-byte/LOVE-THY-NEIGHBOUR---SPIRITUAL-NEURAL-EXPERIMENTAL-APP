@@ -6,11 +6,14 @@ const status = document.querySelector('#status');
 const approve = document.querySelector('#approve');
 const revoke = document.querySelector('#revoke');
 const latest = document.querySelector('#latest');
+const shareCoordinator = document.querySelector('#share-coordinator');
 const engines = new Set(['constraints', 'deliberation', 'deduction', 'counterfactual',
   'java-feedback', 'java-spectral', 'java-ternary', 'java-qutrit']);
 let channel, connected = false, busy = false, expires = 0;
 let lastRequest = -Infinity;
 let controller;
+let readingCoordinator = false;
+let lastCoordinatorRead = -Infinity;
 
 function tell(kind, extra = {}) {
   peer?.postMessage({type: `neural-desktop:${kind}`, channel, ...extra}, website);
@@ -43,6 +46,28 @@ window.addEventListener('message', async event => {
   }
   if (!channel || data?.channel !== channel) return;
   if (data.type === 'neural-desktop:disconnect') { disconnect('Disconnected from the website.'); return; }
+  if (data.type === 'neural-desktop:coordinator') {
+    if (!connected || Date.now() >= expires || !shareCoordinator.checked) {
+      tell('coordinator-status', {summary: null});
+      return;
+    }
+    if (readingCoordinator || performance.now() - lastCoordinatorRead < 2500) return;
+    readingCoordinator = true;
+    lastCoordinatorRead = performance.now();
+    try {
+      const response = await fetch('/api/whole-engine-coordinator/summary', {
+        headers: {'X-Neural-Token': document.querySelector('meta[name=neural-local-token]').content},
+        signal: AbortSignal.timeout(5000),
+      });
+      const summary = response.ok ? await response.json() : null;
+      if (connected && shareCoordinator.checked && Date.now() < expires) tell('coordinator-status', {summary});
+    } catch {
+      if (connected) tell('coordinator-status', {summary: null});
+    } finally {
+      readingCoordinator = false;
+    }
+    return;
+  }
   if (data.type !== 'neural-desktop:run' || typeof data.id !== 'string' || data.id.length > 64) return;
   const reply = extra => tell('result', {id: data.id, ...extra});
   if (!connected || Date.now() >= expires) { reply({error: 'Approve the desktop connection first.'}); return; }
