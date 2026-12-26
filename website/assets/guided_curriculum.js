@@ -322,6 +322,8 @@ const pad=n=>String(n).padStart(2,'0');
 
 export function mountGuidedCurriculum(host,sections){
  const stages=buildCurriculum(sections);
+ const engineCatalogue=stages.find(stage=>stage.id==='engine-study');
+ const readings=stages.filter(stage=>stage!==engineCatalogue);
  const all=stages.flatMap(stage=>stage.lessons);
  const lessons=all.filter(l=>guided.has(l.id)),studies=all.filter(l=>!guided.has(l.id));
  const numbers=new Map([lessons,studies].flatMap(list=>list.map((l,i)=>[l.id,i+1])));
@@ -338,7 +340,7 @@ export function mountGuidedCurriculum(host,sections){
  host.innerHTML=`<style>${css}</style>
   <article class="gc">
    <header class="gc-hero">
-    <span class="gc-kicker">GUIDED CURRICULUM · ${stages.length} STAGES</span>
+    <span class="gc-kicker">GUIDED CURRICULUM · ${readings.length} READING STAGES</span>
     <h2>From understanding to a useful life.</h2>
     <p>Start with friendship and care. Read at your own pace, try one practice and mark a lesson when you’ve reflected on it. Your checkmarks are a reading record. They carry no grade or judgement of faith.</p>
     <div class="gc-actions">
@@ -349,8 +351,11 @@ export function mountGuidedCurriculum(host,sections){
     <div class="gc-progress" aria-live="polite"></div>
     <progress aria-label="Guided lessons reviewed" max="${lessons.length||1}" value="0"></progress>
     <ol class="gc-map" aria-hidden="true"></ol>
-    <div class="gc-edition">${all.length} lessons and studies · Design and engine studies are optional.</div>
+    <div class="gc-edition">${readings.flatMap(s=>s.lessons).length} readings and practices</div>
    </header>
+   ${engineCatalogue?`<details class="gc-tool-drawer"><summary>Optional software catalogue · ${engineCatalogue.lessons.length} entries</summary>
+    <p>Explore the tools and their runtime labels separately from the teaching path.</p>
+    <button data-stage="engine-study">Browse software catalogue →</button></details>`:''}
    <details class="gc-tool-drawer"><summary>Reading preferences and progress backups</summary><div class="gc-tools">
     <button class="gc-expand" aria-pressed="false">Expand reading panel</button>
     <button class="gc-motion"></button>
@@ -387,15 +392,15 @@ export function mountGuidedCurriculum(host,sections){
  }
  function progress(){
   const n=lessons.filter(reviewed).length;
-  const optional=studies.length?` · ${studies.filter(reviewed).length} / ${studies.length} optional studies`:'';
-  el('.gc-progress').textContent=`${n} / ${lessons.length} guided lessons reviewed${optional}`;
+
+  el('.gc-progress').textContent=`${n} / ${lessons.length} guided lessons reviewed`;
   el('progress').value=n;
   const target=next(lessons);
   el('.gc-resume').textContent=target?`${n?'Continue':'Begin'} · ${target.title.replace(/^✦\s*(?:BEGIN HERE\s*·\s*)?/i,'')} →`:'Open the final project →';
  }
  function nav(){
   let total=0,groups=0;
-  rail.innerHTML=stages.map((s,i)=>{
+  rail.innerHTML=readings.map((s,i)=>{
    const count=s.lessons.filter(reviewed).length,found=s.lessons.filter(matches).length;
    total+=found;
    if(found)groups++;
@@ -403,16 +408,16 @@ export function mountGuidedCurriculum(host,sections){
    return `<button data-stage="${s.id}" aria-current="${current()===s}"><strong>${pad(i+1)} · ${e(s.title)}</strong><small>${caption}</small></button>`;
   }).join('');
   const active=rail.querySelector('[aria-current=true]');
-  if(active.offsetTop<rail.scrollTop||active.offsetTop+active.offsetHeight>rail.scrollTop+rail.clientHeight){
+  if(active&&(active.offsetTop<rail.scrollTop||active.offsetTop+active.offsetHeight>rail.scrollTop+rail.clientHeight)){
    rail.scrollTop=active.offsetTop-rail.clientHeight/2;
   }
-  el('.gc-map').innerHTML=stages.map(s=>`<li class="${s===current()?'current':s.lessons.length&&s.lessons.every(reviewed)?'reviewed':''}"></li>`).join('');
+  el('.gc-map').innerHTML=readings.map(s=>`<li class="${s===current()?'current':s.lessons.length&&s.lessons.every(reviewed)?'reviewed':''}"></li>`).join('');
   renderQuickMatches();
   el('.gc-results').textContent=filtered()?`${total} matching ${total===1?'entry':'entries'} across ${groups} ${groups===1?'stage':'stages'}`:'';
  }
  function renderQuickMatches(){
   const quick=el('.gc-quick-matches');
-  const results=terms.length?stages.flatMap(stage=>stage.lessons.filter(matches).map(lesson=>({stage,lesson}))):[];
+  const results=terms.length?(current()===engineCatalogue?[engineCatalogue]:readings).flatMap(stage=>stage.lessons.filter(matches).map(lesson=>({stage,lesson}))):[];
   quick.hidden=!results.length;
   quick.replaceChildren();
   if(!results.length)return;
@@ -441,7 +446,7 @@ export function mountGuidedCurriculum(host,sections){
   </article>`;
  }
  function paintDetail(){
-  const s=current(),i=stages.indexOf(s),list=s.lessons.filter(matches);
+  const s=current(),i=readings.indexOf(s),list=s.lessons.filter(matches);
   const note=state.data.notes[s.id];
   page=Math.min(Math.max(page,0),Math.max(0,Math.ceil(list.length/PAGE_SIZE)-1));
   const start=page*PAGE_SIZE;
@@ -450,14 +455,16 @@ export function mountGuidedCurriculum(host,sections){
     <span>${start+1}–${Math.min(start+PAGE_SIZE,list.length)} of ${list.length}</span>
     ${start+PAGE_SIZE<list.length?'<button data-page="1">More lessons →</button>':''}
    </div>`:'';
-  const neighbours=filtered()?stages.filter(stage=>stage===s||stage.lessons.some(matches)):stages;
+  const sequence=s===engineCatalogue?[s]:readings;
+  const neighbours=filtered()?sequence.filter(stage=>stage===s||stage.lessons.some(matches)):sequence;
   const n=neighbours.indexOf(s),back=neighbours[n-1],ahead=neighbours[n+1];
   const link=(stage,caption)=>stage?`<button data-stage="${stage.id}">${caption}</button>`:'';
   const pending=next(s.lessons);
-  detail.innerHTML=`<span class="gc-kicker">STAGE ${pad(i+1)} / ${stages.length}</span>
+  detail.innerHTML=`<span class="gc-kicker">${s===engineCatalogue?'OPTIONAL SOFTWARE CATALOGUE':`STAGE ${pad(i+1)} / ${readings.length}`}</span>
    <h3>${e(s.title)}</h3>
    <p class="gc-reason"><strong>Why this comes here</strong><br>${e(s.why)}</p>
    <p><strong>By the end</strong><br>${e(s.goal)}</p>
+   ${s===engineCatalogue?'<button data-stage="ground">Return to the teaching path</button>':'<p><strong>How to use this stage</strong><br>Read in order, try the practice below, and answer the reflection in your own words. Move on when you can explain the stage goal or name a question to revisit.</p>'}
    ${pending&&!filtered()&&pending!==list[start]?`<button data-jump="${e(pending.id)}">Next in this stage · ${e(pending.title)} →</button>`:''}
    ${paging}
    <div class="gc-lessons">
@@ -503,7 +510,7 @@ export function mountGuidedCurriculum(host,sections){
   terms=normalise(el('.gc-search').value).split(' ').filter(Boolean);
   mode=el('.gc-filter').value;
   if(!filtered())selected=state.data.selected;
-  else if(!current().lessons.some(matches))selected=stages.find(s=>s.lessons.some(matches))?.id||current().id;
+  else if(current()!==engineCatalogue&&!current().lessons.some(matches))selected=readings.find(s=>s.lessons.some(matches))?.id||current().id;
   page=0;
   nav();paintDetail();
  }
@@ -611,8 +618,9 @@ export function mountGuidedCurriculum(host,sections){
    save(data=>{data.done[id]=field.checked;data.selected=s.id;});
    progress();
    if(mode!=='all'&&!s.lessons.some(matches)){
-    const i=stages.indexOf(s);
-    const target=[...stages.slice(i+1),...stages.slice(0,i)].find(stage=>stage.lessons.some(matches));
+    const sequence=s===engineCatalogue?[s]:readings;
+    const i=sequence.indexOf(s);
+    const target=[...sequence.slice(i+1),...sequence.slice(0,i)].find(stage=>stage.lessons.some(matches));
     if(target){select(target.id);return;}
    }
    nav();paintDetail();

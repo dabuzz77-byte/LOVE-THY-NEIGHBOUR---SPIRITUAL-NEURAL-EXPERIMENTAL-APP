@@ -68,6 +68,17 @@ export function installReader(descriptions){
   const practices={dyingwish:'grief','on-pain-and-endurance':'pain',painandendurance:'pain',
     'jesus-our-jewish-brother':'faith-difference','what-is-in-a-name':'naming',
     watervesselpractice:'experience',doubtdiscernment:'doubt',correctionreturns:'guilt',wisdomofthesimple:'disability'};
+  const basis={
+    'already-joined':[['Primary text','1 John 4:20–21','https://bible.usccb.org/bible/1john/4','The passage connects love of God with love of one’s brother or sister. The heart-prayer is the author’s application.']],
+    'one-of-us':[['Primary text','Matthew 25:35–40','https://bible.usccb.org/bible/matthew/25','The passage connects acts of care with service to Christ. The song is a separate creative source.']],
+    'understanding-jesus-round-here':[['Primary text','Mark 10:46–52','https://bible.usccb.org/bible/mark/10','Bartimaeus asks for sight. The link to the song is the lesson’s interpretation.']],
+    'what-is-in-a-name':[['Primary text','John 14:1–7','https://bible.usccb.org/bible/john/14','The passage supplies the Christian language of way, truth and life. The comparison across traditions is the author’s reading.']],
+    smallincursion:[['Primary text','Matthew 18:1–5','https://bible.usccb.org/bible/matthew/18','Jesus places a child before the disciples. The stages and imagery of inward change belong to the author’s visualization.']],
+    mustardseed:[['Primary text','Matthew 13:31–32','https://bible.usccb.org/bible/matthew/13','The kingdom is compared to a mustard seed. The lesson applies that image to inward growth.']],
+    'gnostic-texts':[['Primary text in translation','Apocryphon of John, long recension','https://gnosis.org/naghamm/apocjn-long.html','Read the opening account of the Monad alongside the lesson’s interpretation.'],['Manuscript guide','Gospel of Mary, e-Clavis','https://www.nasscal.com/e-clavis-christian-apocrypha/gospel-of-mary/','Use the guide to identify surviving witnesses and gaps in the manuscripts.']],
+    'monad-first-light':[['Primary text in translation','Apocryphon of John, long recension','https://gnosis.org/naghamm/apocjn-long.html','Compare the source’s opening account of the Monad with the hall image and practice, which are the author’s extrapolation.']],
+    'little-hungry-people':[['Practitioner testimony','Wally Brown’s recorded teaching','https://www.youtube.com/watch?v=SweigeCWUD0','This recording supports the account attributed to Brown. The author’s closing reflection uses the curriculum’s own spiritual language.']]
+  };
   const contexts={
   psychiatryrights:['Rights, reported experience, and care','The Flower Monkey diagram is an ethical illustration. The lesson links to clinical guidance, rights-based guidance and survivor testimony. Those sources have different purposes. Personal diagnosis or treatment decisions need individual clinical advice.'],
   kaabacurtain:['Author’s allegory and critical reflection','The images and narrative depict the author’s interpretation. Separate the symbolic scene, any historical claims, and the beliefs or conduct of individual Muslims.'],
@@ -435,11 +446,23 @@ export function installReader(descriptions){
     start.hidden=id!=='curriculum';
     const context=Object.hasOwn(contexts,id)?contexts[id]:null;
     const exercise=Object.hasOwn(practices,id)?practices[id]:null;
-    lessonContext.hidden=!context&&!exercise;
+    const citations=basis[id];
+    lessonContext.hidden=!context&&!exercise&&!citations;
     if(context){
       const kind=document.createElement('strong');kind.textContent=context[0];
       lessonContext.replaceChildren(kind,document.createTextNode(' '+context[1]));
     }else lessonContext.replaceChildren();
+    if(citations){
+      const notes=document.createElement('details');
+      const prompt=document.createElement('summary');prompt.textContent='Sources for specific claims';
+      const list=document.createElement('ul');
+      for(const [type,title,url,scope] of citations){
+        const item=document.createElement('li'),tag=document.createElement('strong'),source=document.createElement('a');
+        tag.textContent=type+' · ';source.href=url;source.textContent=title;
+        item.append(tag,source,document.createTextNode(' — '+scope));list.append(item);
+      }
+      notes.append(prompt,list);lessonContext.append(notes);
+    }
     if(exercise){
       const link=document.createElement('a');
       link.href=practiceURL+'?case='+encodeURIComponent(exercise);
