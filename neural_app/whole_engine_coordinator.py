@@ -8,6 +8,7 @@ from threading import Event, Lock, Thread
 import time
 
 from .ambient_bus import STAGES
+from .original_teaching import ADAPTERS, study
 from .runtime import SECTIONS
 from .website_engines import ENGINES, JAVA_ENGINES, run
 
@@ -155,6 +156,7 @@ class WholeEngineCoordinator:
         self.sequence = 0
         self.attempt = 0
         self.runtime_cursor = 0
+        self.original_cursor = 0
         self.runtime_pending = None
         self.history = deque(maxlen=32)
         self.receipts = {}
@@ -175,6 +177,9 @@ class WholeEngineCoordinator:
 
     def observe(self, key, status):
         with self.lock:
+            if (status == 'native sample recorded with teaching context'
+                    and key.removeprefix('section/') in ADAPTERS and key in self.receipts):
+                return
             self.receipts[key] = {'status': str(status)[:64], 'time': time.time()}
 
     def loop(self):
@@ -246,6 +251,7 @@ class WholeEngineCoordinator:
                             'feed_status': feed, 'feed_interval_seconds': self.knowledge.config['interval_seconds'],
                             'feeds_enabled': self.knowledge.config['enabled']}
             self.error = ''
+        self.run_original_study(lesson)
         if self.runtime_pending is None and not self.runtime.queue.qsize():
             section = RUNTIME_STUDIES[self.runtime_cursor % len(RUNTIME_STUDIES)]
             try:
@@ -258,6 +264,34 @@ class WholeEngineCoordinator:
             self.runtime_cursor += 1
             self.runtime_pending = (job['id'], section, lesson['id'])
             self.observe(section, 'study job queued')
+
+    def run_original_study(self, lesson):
+        section = tuple(ADAPTERS)[self.original_cursor % len(ADAPTERS)]
+        self.original_cursor += 1
+        key = 'section/' + section
+        host = getattr(self.runtime, 'component_host', None)
+        if host is not None and section in host.paused:
+            self.observe(key, 'Original section paused')
+            return
+        try:
+            value = study(section, lesson)
+            encoded = json.dumps(value, ensure_ascii=False, allow_nan=False)
+            digest = sha256(encoded.encode()).hexdigest()
+            receipt = self.runtime.component_result(
+                section, {'source': 'coordinator teaching study', 'lesson': lesson['id'],
+                          'scope': lesson['scope'], 'input_sha256': value['input_sha256']}, value)
+        except Exception as error:
+            self.observe(key, 'Teaching study error: ' + str(error))
+            return
+        self.observe(key, 'completed study calculation')
+        with self.lock:
+            self.sequence += 1
+            self.history.appendleft({
+                'engine': key, 'runtime': 'original component', 'lesson': lesson['id'],
+                'scope': lesson['scope'], 'references': [], 'result': encoded[:2000],
+                'decision': f'Recorded original component result {receipt}', 'time': time.time(),
+                'result_sha256': digest,
+            })
 
     def collect_runtime(self):
         if self.runtime_pending is None:
@@ -309,7 +343,7 @@ class WholeEngineCoordinator:
             return {'enabled': self.enabled, 'sequence': self.sequence, 'error': self.error,
                     'sources': self.sources, 'recent': list(self.history),
                     'engines': [{**row, 'activity': self.receipts.get(row['id']) or recorded.get(row['id']) or activity.get(row['id'].removeprefix('bus/')),
-                                 'mode': ('scheduled adapter' if row['id'].startswith('paired/') or row['id'] in RUNTIME_STUDIES
+                                 'mode': ('scheduled adapter' if row['id'].startswith('paired/') or row['id'] in RUNTIME_STUDIES or row['id'].removeprefix('section/') in ADAPTERS
                                           else 'native sample with teaching context' if row['id'].startswith('section/')
                                           else 'runtime observation')}
                                 for row in self.coverage]}
