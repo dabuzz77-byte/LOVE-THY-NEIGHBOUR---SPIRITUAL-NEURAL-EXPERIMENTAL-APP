@@ -1,3 +1,4 @@
+import { refreshTeachingSupport, offerDesktopVideoFiles, releaseDesktopVideoFiles } from './teaching-support.js?v=1';
 import {lessonScope} from './lesson-scope.js?v=source-verification';
 // Shared by the desktop studio and the public edition. No account or network storage.
 const key = 'neural.reader.v1';
@@ -61,6 +62,20 @@ export function installReader(descriptions){
   quietReturn.hidden=true;
   quietReturn.innerHTML='<h2 id="study-gentle-return-heading">A gentle return</h2><p>Give yourself a moment after this reading. You can pause, sit quietly, or choose one small act of care. If a difficult image stays with you, return your attention to the room around you or spend time with someone you trust.</p><a data-quiet-return>Open quiet prayer</a> · <a data-care-return>Choose one act of care</a> · <a href="#curriculum">Return to the curriculum</a>';
   content.after(quietReturn);
+  const onePractice=document.createElement('section');
+  onePractice.className='study-lesson-context';
+  onePractice.innerHTML='<h2>One practice to take with you</h2><p></p>';
+  onePractice.hidden=true;
+  content.after(onePractice);
+  const sourceLine=document.createElement('p');
+  sourceLine.innerHTML='<strong></strong><span></span>';
+  sourceLine.hidden=true;
+  lessonContext.after(sourceLine);
+  const quietEngines=document.createElement('details');
+  quietEngines.className='study-toolbox';
+  quietEngines.innerHTML='<summary>Optional engine and runtime panels</summary>';
+  quietEngines.hidden=true;
+  quietReturn.after(quietEngines);
   const intenseLessons=new Set(['authormace','painandendurance','painisgain','dyingwish','hearingsuffering',
     'harmreturns','angerforlove','demiurgeroot','whereheavenbegins','creationbearsthewound',
     'darkirony','nigredonight','smallincursion','kaabacurtain','samaelaccount','samael-the-blind-god',
@@ -675,6 +690,26 @@ export function installReader(descriptions){
     }
     filter.classList.toggle('study-curriculum-search',id==='curriculum'&&!filtered);
     const row=byId.get(id);
+    refreshTeachingSupport(id,row?.name || document.getElementById('title')?.textContent || 'this lesson',onePractice,sourceLine);
+    const enginePanels=['deepControlBus','runtimeInstruments','studio-engine-mirror']
+      .map(key=>document.getElementById(key)).filter(Boolean);
+    const reading=Boolean(row && !['home','curriculum'].includes(id));
+    if (reading) {
+      for (const panel of enginePanels) {
+        if (panel.parentElement !== quietEngines) {
+          const marker=document.createComment('Original engine panel location');
+          panel.before(marker);
+          panel.readingLocation=marker;
+          quietEngines.append(panel);
+        }
+      }
+    } else {
+      for(const panel of enginePanels) {
+        if(panel.readingLocation?.isConnected) panel.readingLocation.replaceWith(panel);
+      }
+    }
+    quietEngines.hidden=!reading || !enginePanels.length;
+    quietEngines.open=false;
     share.open=false;shareStatus.textContent='';
     share.hidden=!row||id==='curriculum';
     if(row){const address=new URL(desktop?'/':'/index.html',location.href);address.hash=encodeURIComponent(id);shareField.value=address.href;}
@@ -719,6 +754,12 @@ export function installReader(descriptions){
     progress();
   }
   document.addEventListener('neural-view-change',e=>{change(e.detail.view);firstEvent=false;});
+  if(desktop) new MutationObserver(records=>{
+    for(const record of records) for(const removed of record.removedNodes) {
+      if(removed.nodeType===1) releaseDesktopVideoFiles(removed);
+    }
+    if(content.getAttribute('aria-busy')==='false') offerDesktopVideoFiles(content);
+  }).observe(content,{childList:true,subtree:false,attributes:true,attributeFilter:['aria-busy']});
   new MutationObserver(()=>{
     if(content.getAttribute('aria-busy')!=='false')return;
     updateReferences();
@@ -731,3 +772,4 @@ export function installReader(descriptions){
   }).observe(content,{attributes:true,attributeFilter:['aria-busy']});
   filterRows();change(body.dataset.view||location.hash.slice(1)||'curriculum',true);
 }
+

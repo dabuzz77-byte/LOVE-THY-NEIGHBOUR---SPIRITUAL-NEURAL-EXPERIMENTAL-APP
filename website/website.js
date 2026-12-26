@@ -139,11 +139,12 @@ if(models){const paragraph=models.parentElement;downloads.append(models);paragra
 enginePanel.before(downloads);
 document.addEventListener('click',e=>{const b=e.target.closest?.('#nav button[data-view]');if(!b)return;e.preventDefault();e.stopPropagation();navigate(b.dataset.view);},true);
 window.addEventListener('hashchange',()=>{const next=location.hash.slice(1)||'curriculum';if(next!==view)navigate(next);});
-try{(await import('./assets/reader.js?v=quiet-practice')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
+try{(await import('./assets/reader.js?v=guided-care')).installReader(descriptions);}catch(error){console.warn('Reading tools:',error);}
 await navigate(view);
 // Visitor counting: hosted total when configured; honest local fallback otherwise.
 const releaseNote=$('#visitorCounter');if(releaseNote){releaseNote.removeAttribute('role');releaseNote.textContent='Curriculum & tools';}
 
 loadWebsiteModule('./assets/faith_discernment_note.js?v=20261210-navigation').then(m=>m.installFaithDiscernmentNote()).catch(console.error);
+
 
 
