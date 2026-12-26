@@ -160,6 +160,7 @@ navGroups[0][1].push(["chnofaith", "CHNO \u00b7 starlight, life and the doorway 
 navGroups[0][1].push(["breathcycle", "The living breath \u00b7 atmosphere, leaf and return"]);
 for(const id of ['chnofaith','breathcycle']){let found;for(const [,rows] of navGroups){const i=rows.findIndex(x=>x[0]===id);if(i>=0)found=rows.splice(i,1)[0];}if(found){const rows=navGroups.find(([,r])=>r.some(x=>x[0]==='matterspirit'))?.[1];if(rows){const after=id==='chnofaith'?'matterspirit':'chnofaith';rows.splice(rows.findIndex(x=>x[0]===after)+1,0,found);}}}
 navGroups[0][1].push(["authormace", "Personal note from the author \u00b7 a mace of faith"]);
+navGroups[0][1].push(["authors-journey", "The Author’s Journey So Far"]);
 navGroups[0][1].push(["shamegenie", "Allah the Shame Genie \u00b7 conscience and compassion"]);
 navGroups[0][1].push(["christbuddha", "Christ Was a Buddha \u00b7 the inward path"]);
 navGroups[0][1].push(["temptation-jesus-buddha","The Temptation of Jesus and Buddha"]);
