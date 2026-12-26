@@ -10,7 +10,7 @@ toggle.addEventListener('click', () => {
   } else {
     const frame = document.createElement('iframe');
     frame.title = 'The Dark Crystal (1982) · YouTube player';
-    frame.src = 'https://buzdyganofgod.freehosting.dev/dark-crystal-player.html';
+    frame.src = 'https://www.youtube-nocookie.com/embed/T8Y9Nitf6aQ';
     frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
