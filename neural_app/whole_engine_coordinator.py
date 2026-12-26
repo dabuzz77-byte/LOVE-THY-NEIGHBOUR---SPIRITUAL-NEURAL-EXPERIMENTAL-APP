@@ -18,10 +18,12 @@ RUNTIME_STUDIES = (
     'watts_study', 'gnostic_four', 'matrix_study', 'academy',
     'focus_study', 'runinplace', 'care', 'intent_dispatch', 'causal',
     'karmic_welfare', 'platform_alignment', 'unified', 'sovereign',
+    'infrastructure', 'super_mesh', 'iching', 'source_atlas', 'outreach',
+    'theology', 'beacon', 'flux', 'profiles', 'scenario', 'field', 'x4_economy',
 )
 
 
-def runtime_input(engine, lesson):
+def runtime_input(engine, lesson, runtime=None):
     text = (lesson['text'] or lesson['id'])[:450]
     # Route a short observation through each engine's existing public contract.
     body = {'text': text}
@@ -35,6 +37,24 @@ def runtime_input(engine, lesson):
         body['tasks'] = [{'id': lesson['id'], 'need': .5, 'benefit': .5}]
     if engine == 'academy':
         body.update(lesson=lesson['id'], scope=lesson['scope'])
+    if engine == 'iching':
+        body.update(mode='adapted', question=f'What change supports care? {text}')
+    if engine == 'outreach':
+        body['nodes'] = [{'id': 'local-review', 'consent': True, 'reachable': True,
+                          'need': .5, 'urgency': .5, 'existing_access': 1.0}]
+    if engine == 'theology':
+        body['topic'] = 'care'
+    if engine == 'beacon':
+        body.update(source='local', target='local', execute_local=False)
+    if engine == 'flux':
+        body['options'] = {'input_mask': sha256(text.encode()).digest()[0]}
+    if engine == 'source_atlas' and runtime is not None:
+        records = sorted(runtime.source_atlas().records)
+        if records:
+            index = int.from_bytes(sha256(text.encode()).digest()[:4], 'big')
+            body['id'] = records[index % len(records)]
+    if engine == 'field':
+        body['command'] = 'pulse'
     return body
 
 
@@ -216,7 +236,7 @@ class WholeEngineCoordinator:
         if self.runtime_pending is None and not self.runtime.queue.qsize():
             section = RUNTIME_STUDIES[self.runtime_cursor % len(RUNTIME_STUDIES)]
             try:
-                job = self.runtime.submit(section, runtime_input(section, lesson))
+                job = self.runtime.submit(section, runtime_input(section, lesson, self.runtime))
             except ValueError:
                 return
             self.runtime_cursor += 1
@@ -239,6 +259,16 @@ class WholeEngineCoordinator:
         if job['status'] != 'complete':
             self.observe(section, 'study error: ' + job.get('error', 'unknown error'))
             return
+        value = job.get('result')
+        if isinstance(value, dict):
+            status = str(value.get('status', ''))
+            if status.casefold().startswith('awaiting'):
+                required = value.get('required') or status.replace('_', ' ')
+                self.observe(section, f'Waiting for input: {required}')
+                return
+            if status.casefold() in {'partial', 'error', 'failed'}:
+                self.observe(section, f'Incomplete study result: {status}')
+                return
         self.observe(section, 'completed study calculation')
         output = json.dumps(job.get('result'), ensure_ascii=False, allow_nan=False)
         digest = sha256(output.encode()).hexdigest()
