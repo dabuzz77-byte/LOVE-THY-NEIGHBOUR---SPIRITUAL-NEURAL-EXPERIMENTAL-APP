@@ -54,13 +54,28 @@ export function installReader(descriptions){
   const lessonContext=document.createElement('aside');lessonContext.className='study-lesson-context';
   lessonContext.hidden=true;start.after(lessonContext);
   const practiceURL='/assets/spiritual-dialogues.html';
+  const quietURL='/assets/quiet-prayer.html';
+  const quietReturn=document.createElement('section');
+  quietReturn.className='study-lesson-context';
+  quietReturn.setAttribute('aria-labelledby','study-gentle-return-heading');
+  quietReturn.hidden=true;
+  quietReturn.innerHTML='<h2 id="study-gentle-return-heading">A gentle return</h2><p>Give yourself a moment after this reading. You can pause, sit quietly, or choose one small act of care. If a difficult image stays with you, return your attention to the room around you or spend time with someone you trust.</p><a data-quiet-return>Open quiet prayer</a> · <a href="#curriculum">Return to the curriculum</a>';
+  content.after(quietReturn);
+  const intenseLessons=new Set(['authormace','painandendurance','painisgain','dyingwish','hearingsuffering',
+    'harmreturns','angerforlove','demiurgeroot','whereheavenbegins','creationbearsthewound',
+    'darkirony','nigredonight','smallincursion','kaabacurtain','samaelaccount','samael-the-blind-god',
+    'matterantimatter','king-of-kings','children-at-the-door','khaybarzaynab','psychiatryrights']);
+
   const practiceLink=document.createElement('a');
   practiceLink.href=practiceURL;practiceLink.textContent='Practise difficult spiritual dialogues';
   start.querySelector('.study-entry-links').append(practiceLink);
   const primary=document.createElement('nav');
   primary.className='study-primary';primary.setAttribute('aria-label','Start reading');
   const desktop=!!window.NEURAL_TOKEN;
-  for(const [label,href] of [['Start here','#beginnerpath'],['Curriculum','#curriculum'],['Glossary','#glossary'],['Dialogue practice',practiceURL]]){
+  const daily=document.createElement('a');
+  daily.href=quietURL+'#daily';daily.textContent='Daily practice';
+  start.querySelector('.study-entry-links').append(daily);
+  for(const [label,href] of [['Quiet prayer',quietURL],['Start here','#beginnerpath'],['Curriculum','#curriculum'],['Glossary','#glossary'],['Dialogue practice',practiceURL]]){
     const link=document.createElement('a');link.href=href;link.textContent=label;primary.append(link);
   }
   const toolLink=document.createElement('a');toolLink.href='#study-workspaces';toolLink.textContent='Tools';primary.append(toolLink);
@@ -691,6 +706,8 @@ export function installReader(descriptions){
     updateLessonLinks();
     updateLessonOutline();
     references.open=false;
+    quietReturn.hidden=!intenseLessons.has(id);
+    if(!quietReturn.hidden)quietReturn.querySelector('[data-quiet-return]').href=quietURL+'?lesson='+encodeURIComponent(id);
     updateReferences();
     label.textContent=row?.name||engine?.selectedOptions[0]?.textContent||'Workspace';
     if(!row&&engine&&Array.from(engine.options).some(o=>o.value===id))label.textContent=Array.from(engine.options).find(o=>o.value===id).textContent;

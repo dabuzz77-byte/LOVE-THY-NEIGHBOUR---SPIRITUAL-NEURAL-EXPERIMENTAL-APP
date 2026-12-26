@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet prayer and daily practice · Neural App</title>
+<style>
+  :root { color-scheme: dark; background: #102529; color: #f4f3e9; font: 1.05rem/1.65 system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100% - 2rem, 42rem); margin: 0 auto; padding: clamp(1.5rem, 6vw, 5rem) 0; }
+  h1,h2 { font-family: Georgia, serif; line-height: 1.2; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); margin: 0 0 1rem; }
+  h2 { margin-top: 0; }
+  a { color: #c5eddd; text-underline-offset: .18em; }
+  a:focus-visible { outline: 3px solid #f5d697; outline-offset: 4px; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-bottom: 1.8rem; }
+  nav a { padding-block: .3rem; }
+  section { padding: clamp(1rem, 4vw, 2rem); margin-block: 1.2rem; border: 1px solid #598079; border-radius: .85rem; background: #183336; }
+  ol { padding-inline-start: 1.5rem; }
+  li { margin-bottom: .7rem; }
+  .prayer { font: 1.16rem/1.75 Georgia, serif; }
+  @media print { :root, section { color: black; background: white; } a { color: black; } }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Quiet reading">
+    <a id="return-link" href="../#curriculum">Guided Curriculum</a>
+    <a href="#daily">Daily practice</a>
+  </nav>
+  <h1>Quiet prayer</h1>
+  <p>Take a moment to settle. You can pray, sit quietly, or return another time.</p>
+  <section aria-labelledby="prayer-heading">
+    <h2 id="prayer-heading">A prayer for one act of care</h2>
+    <p class="prayer">Lord Jesus, make room in me for the person before me. Give me patience for what I cannot settle today and courage for the good I can do. Let my words be gentle and my help be freely offered. Keep me humble enough to listen and faithful enough to follow through. Amen.</p>
+    <p>Pause here if you wish. Think of one person or creature you can care for today.</p>
+  </section>
+  <section id="daily" aria-labelledby="daily-heading">
+    <h2 id="daily-heading">Daily practice</h2>
+    <ol>
+      <li><strong>Begin small · The mustard seed.</strong> Remember one teaching and choose one action you can do today.</li>
+      <li><strong>Take one step · Jacob’s ladder.</strong> Keep a promise, listen without interruption, or ask before offering help.</li>
+      <li><strong>Make shelter · The Internal Ark.</strong> Later, notice whether your action gave someone more room, safety, or dignity. If it missed the mark, decide what you can repair.</li>
+    </ol>
+    <p>Try the same rhythm tomorrow. You can return to the prayer whenever you need it.</p>
+  </section>
+</main>
+<script>
+const lesson = new URLSearchParams(location.search).get('lesson');
+if (lesson && /^[a-z0-9-]{1,80}$/.test(lesson)) {
+  const back = document.getElementById('return-link');
+  back.href = '../#' + encodeURIComponent(lesson);
+  back.textContent = 'Return to the lesson';
+}
+</script>
+</body>
+</html>
