@@ -13,5 +13,33 @@ export function mountLordsPrayerShaman(host) {
     player.hidden = false;
     button.textContent = 'Stop Mefjus video';
   });
-  return stop;
+  const local = document.createElement('div');
+  local.innerHTML = '<label>Play your local Mefjus MP4 <input type="file" accept="video/mp4,.mp4"></label><video controls playsinline hidden style="display:block;width:100%;max-width:960px"></video>';
+  const input = local.querySelector('input');
+  const video = local.querySelector('video');
+  video.style.display = 'none';
+  player.after(local);
+  let localURL;
+  function clearLocal() {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video.hidden = true;
+    video.style.display = 'none';
+    if (localURL) URL.revokeObjectURL(localURL);
+    localURL = undefined;
+    input.value = '';
+  }
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) return;
+    stop();
+    clearLocal();
+    localURL = URL.createObjectURL(file);
+    video.src = localURL;
+    video.hidden = false;
+    video.style.display = 'block';
+  });
+  button.addEventListener('click', clearLocal);
+  return () => { stop(); clearLocal(); };
 }
