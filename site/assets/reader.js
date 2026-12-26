@@ -70,6 +70,42 @@ export function installReader(descriptions){
     'jesus-our-jewish-brother':'faith-difference','what-is-in-a-name':'naming',
     watervesselpractice:'experience',doubtdiscernment:'doubt',correctionreturns:'guilt',wisdomofthesimple:'disability'};
   const basis={
+    frithprologue:[['Broadcaster catalogue','TCM · Watership Down, Related Videos','https://www.tcm.com/watchtcm/titles/95163','Choose The Great Frith Made The World. TCM identifies this opening clip as the film’s origin myth. The author’s guidance for young readers is the lesson’s interpretation.']],
+
+  "lucyemergence": [
+    [
+      "Neuroscience reference",
+      "MIT McGovern Institute · Do we only use 10 percent of our brain?",
+      "https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/",
+      "The 10-percent premise is fiction. The film can illustrate the author’s questions about emergence; brain activity does not follow the film’s percentages."
+    ]
+  ],
+  "teslarodpractice": [
+    [
+      "Primary experimental record",
+      "Michael Faraday · Experimental researches in electricity",
+      "https://makingscience.royalsociety.org/items/pt_20_4/paper-experimental-researches-in-electricity-by-m-michael-faraday",
+      "Faraday’s manuscript documents induction experiments. The lesson’s tabletop induction example and the author’s interpretation of the photographed object are distinct."
+    ]
+  ],
+  "plaincupwater": [
+    [
+      "Agency science reference",
+      "USGS · The Water Cycle",
+      "https://www.usgs.gov/special-topics/water-science-school/science/water-cycle",
+      "USGS explains how water moves through reservoirs and the atmosphere. The world-water diagram expresses the author’s contemplative interpretation."
+    ]
+  ],
+  "watervesselpractice": [
+    [
+      "Agency science reference",
+      "USGS · The Water Cycle",
+      "https://www.usgs.gov/special-topics/water-science-school/science/water-cycle",
+      "The water cycle describes physical movement. The vessel exercise describes the author’s practice of offering and receiving."
+    ]
+  ]
+,
+
 
   "matterantimatter": [
     [
@@ -181,7 +217,7 @@ export function installReader(descriptions){
     'what-is-in-a-name':[['Primary text','John 14:1–7','https://bible.usccb.org/bible/john/14','The passage supplies the Christian language of way, truth and life. The comparison across traditions is the author’s reading.']],
     smallincursion:[['Primary text','Matthew 18:1–5','https://bible.usccb.org/bible/matthew/18','Jesus places a child before the disciples. The stages and imagery of inward change belong to the author’s visualization.']],
     mustardseed:[['Primary text','Matthew 13:31–32','https://bible.usccb.org/bible/matthew/13','The kingdom is compared to a mustard seed. The lesson applies that image to inward growth.']],
-    'gnostic-texts':[['Primary text in translation','Apocryphon of John · Zinner translation','https://othergospels.com/john/','Read the opening account of the Monad alongside the lesson’s interpretation.'],['Manuscript guide','Gospel of Mary, e-Clavis','https://www.nasscal.com/e-clavis-christian-apocrypha/gospel-of-mary/','Use the guide to identify surviving witnesses and gaps in the manuscripts.']],
+    'gnostic-texts':[['Primary text in translation','Apocryphon of John · Zinner translation','https://othergospels.com/john/','Read the opening account of the Monad alongside the lesson’s interpretation.'],['Manuscript guide','Gospel of Mary, e-Clavis','https://www.nasscal.com/e-clavis-christian-apocrypha/gospel-of-mary/','Use the guide to identify surviving witnesses and missing pages. The featured recording’s title advertises missing chapters; use the manuscript guide to distinguish surviving text from added or reconstructed material.']],
     'monad-first-light':[['Primary text in translation','Apocryphon of John · Zinner translation','https://othergospels.com/john/','Compare the source’s opening account of the Monad with the hall image and practice, which are the author’s extrapolation.']],
     'little-hungry-people':[['Practitioner testimony','Wally Brown’s recorded teaching','https://www.youtube.com/watch?v=SweigeCWUD0','This recording supports the account attributed to Brown. The author’s closing reflection uses the curriculum’s own spiritual language.']]
   };
@@ -362,9 +398,14 @@ export function installReader(descriptions){
       links.set(url.href,{url,label,kind});
     }
     const parse=value=>{try{return value?new URL(value,location.href):null;}catch{return null;}};
+    const mediaHosts=new Set(['youtube.com','youtube-nocookie.com','youtu.be','soundcloud.com','spotify.com','open.spotify.com','tcm.com']);
+    const mediaGroup='Open media at the source';
     for(const anchor of content.querySelectorAll('a[href]')){
       const url=parse(anchor.getAttribute('href'));
-      if(url&&url.origin!==location.origin)add(url,anchor.textContent.trim()||url.hostname,'Links from this lesson');
+      if(!url||url.origin===location.origin)continue;
+      const host=url.hostname.replace(/^www\./,'');
+      const media=mediaHosts.has(host)||host.endsWith('.bandcamp.com')||/\.(mp4|webm|mp3|m4a)$/i.test(url.pathname);
+      add(url,anchor.textContent.trim()||url.hostname,media?mediaGroup:'Links from this lesson');
     }
     for(const frame of content.querySelectorAll('iframe')){
       const url=parse(frame.getAttribute('src')||frame.getAttribute('data-src'));
@@ -376,16 +417,16 @@ export function installReader(descriptions){
         watch.searchParams.set('v',video[1]);
         const start=url.searchParams.get('start');
         if(start)watch.searchParams.set('t',start+'s');
-        add(watch,frame.title,'Open a player separately');
+        add(watch,frame.title,mediaGroup);
       }else if(url.origin===location.origin){
-        add(url,frame.title,'Open a player separately');
+        add(url,frame.title,mediaGroup);
       }
     }
     for(const player of content.querySelectorAll('audio,video')){
       const source=player.getAttribute('src')||player.querySelector('source[src]')?.getAttribute('src');
       const url=parse(source);
       const label=player.getAttribute('aria-label')||player.getAttribute('title')||(player.tagName==='VIDEO'?'Open lesson video':'Open lesson audio');
-      if(url?.origin===location.origin)add(url,label,'Open a player separately');
+      if(url?.origin===location.origin)add(url,label,mediaGroup);
     }
     if(!links.size)return;
     const summary=document.createElement('summary');
@@ -396,17 +437,27 @@ export function installReader(descriptions){
     for(const kind of new Set([...links.values()].map(item=>item.kind))){
       const heading=document.createElement('strong');
       heading.textContent=kind;
+      if(kind===mediaGroup){
+        const hint=document.createElement('p');
+        hint.textContent='If a player is unavailable here, open the source in a new tab. Any supplied starting time stays in the link.';
+        references.append(heading,hint);
+      }
       const list=document.createElement('ul');
       for(const {url,label,kind:group} of links.values()){
         if(group!==kind)continue;
         const item=document.createElement('li');
         const anchor=document.createElement('a');
         anchor.href=url.href;
+        if(group===mediaGroup){
+          anchor.target='_blank';
+          anchor.rel='noopener noreferrer';
+        }
         anchor.textContent=label+' · '+url.hostname;
         item.append(anchor);
         list.append(item);
       }
-      references.append(heading,list);
+      if(kind!==mediaGroup)references.append(heading);
+      references.append(list);
     }
     references.hidden=false;
   }

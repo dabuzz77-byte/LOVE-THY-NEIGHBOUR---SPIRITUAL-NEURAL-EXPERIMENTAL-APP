@@ -5,7 +5,7 @@ export function mountFrithPrologue(host) {
     <p>In the opening cartoon of <em>Watership Down</em> (1978), the rabbit prince brushes aside Frith’s warning as his people multiply and take more than the land can sustain. Their world changes. They become prey, and Frith also gives them the speed and cunning they will need to live. Watch for the moment when the prince still has a choice.</p>
     <section aria-label="Watership Down opening cartoon">
       <h3>Watch the opening cartoon</h3>
-      <p><a href="https://www.youtube.com/watch?v=v-DUgs7WILc" target="_blank" rel="noopener noreferrer">Play the full opening cartoon on YouTube ↗</a> · 3 min 32 sec</p>
+      <p><a href="https://www.tcm.com/watchtcm/titles/95163" target="_blank" rel="noopener noreferrer">Find “The Great Frith Made The World” in TCM’s Related Videos ↗</a></p>
       <details data-frith-excerpt>
         <summary>Show the 24-second excerpt</summary>
         <p>The preview repeats. Close it to stop playback.</p>

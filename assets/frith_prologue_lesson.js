@@ -5,7 +5,7 @@ export function mountFrithPrologue(host) {
     <p>In the opening cartoon of <em>Watership Down</em> (1978), the rabbit prince brushes aside Frith’s warning as his people multiply and take more than the land can sustain. Their world changes. They become prey, and Frith also gives them the speed and cunning they will need to live. Watch for the moment when the prince still has a choice.</p>
     <section aria-label="Watership Down opening cartoon">
       <h3>Watch the opening cartoon</h3>
-      <p><a href="https://www.youtube.com/watch?v=v-DUgs7WILc" target="_blank" rel="noopener noreferrer">Play the Watership Down opening cartoon on YouTube ↗</a></p>
+      <p><a href="https://www.tcm.com/watchtcm/titles/95163" target="_blank" rel="noopener noreferrer">Find “The Great Frith Made The World” in TCM’s Related Videos ↗</a></p>
     </section>
     <h3>Help a child hear the warning in time</h3>
     <p>The author wants to reach children and young people who are being drawn toward a harmful path, while a different choice is still possible. In this reading, Frith’s voice invites the learner to know God within themselves. A guide can offer shelter, tell the truth about where a road leads, and stay close when turning back costs the child something. The child must be free to hear, question, and choose.</p>
