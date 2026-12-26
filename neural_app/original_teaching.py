@@ -80,11 +80,13 @@ def scenario_hub(_text, raw):
                         'transition': 50, 'automation': 50, 'valve': True, 'gate': True})
 
 
-def java_render(family, panel_class, method, parameter, value):
+def java_render(family, panel_class, method, parameter_name, value):
     """Call an identified local panel's numeric input and render its own output."""
-    from jpype import JClass
     from .java_components import LOCK, on_ui
     from .website_java import java_class
+    import jpype
+
+    parameter = getattr(jpype, parameter_name)
 
     def render(owner):
         constructor = owner.getDeclaredConstructor()
@@ -93,9 +95,9 @@ def java_render(family, panel_class, method, parameter, value):
         update = owner.getDeclaredMethod(method, parameter.class_)
         update.setAccessible(True)
         update.invoke(panel, parameter(value))
-        width, height = 320, 200
+        width, height = 850, 600
         panel.setSize(width, height)
-        image = JClass('java.awt.image.BufferedImage')(width, height, 2)
+        image = jpype.JClass('java.awt.image.BufferedImage')(width, height, 2)
         graphics = image.createGraphics()
         try:
             panel.paint(graphics)
@@ -112,15 +114,13 @@ def java_render(family, panel_class, method, parameter, value):
 
 
 def register_panel(_text, raw):
-    from jpype import JInt
     return java_render('family_import_29', 'GodEngineInteractConsole$RegisterPanel',
-                       'updateLatticeStates', JInt, sum(raw) % 2)
+                       'updateLatticeStates', 'JInt', sum(raw) % 2)
 
 
 def virtue_balancer(_text, raw):
-    from jpype import JLong
     return java_render('family_import_55', 'CenterMatrixViewPanel',
-                       'updateSystemAnimation', JLong, sum(raw) % 1000)
+                       'updateSystemAnimation', 'JLong', sum(raw) % 1000)
 
 
 def java_wave(section, raw):
