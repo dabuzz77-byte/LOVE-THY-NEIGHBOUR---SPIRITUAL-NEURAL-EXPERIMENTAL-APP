@@ -19,6 +19,7 @@ const practices = {
   'the-temptation-of-jesus-and-buddha': 'Name one bargain that would cost a value you want to protect. Say what you would decline and what you would nourish instead.',
 };
 const sourceNotes = {
+  'shame-monkey-demiurge-seal': ['Author’s soul testimony · firsthand source','The author reports what he experienced as faith began to open. The Demiurge Seal is his interpretation of that experience. The diagram follows the distinction between the experience, the verdict shame proposes, and the response we choose.'],
   'lords-prayer-shaman': ['Author’s soul testimony and Christian interpretation','The eclipse and the Lion come from the author’s firsthand account and his reading of it. Matthew supplies the prayer, and the Mefjus video supplies images for study.'],
   'one-god-shark-butterfly': ['Christian reflection and original artwork','The images illustrate power and vulnerability. The claim about one God and the link to the Lion belong to the lesson’s Christian interpretation.'],
   'octopus-and-kraken': ['Animal observation, film and Christian interpretation','The aquarium source describes the octopus. Noisia and the Kraken video supply visual material. The reading of the crucifix and the Lion follows the author’s theology and soul testimony.'],
