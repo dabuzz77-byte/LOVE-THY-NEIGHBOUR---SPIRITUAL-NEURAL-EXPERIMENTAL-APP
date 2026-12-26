@@ -29,13 +29,13 @@ export function installReader(descriptions){
   });
   const byId=new Map(rows.map(row=>[row.id,row]));
   const prefs=readPreferences();
-  let archiveOpen=false, filtered=false, current, last, offset=0, returning=null, raf=0, firstEvent=!body.dataset.view;
+  let archiveOpen=false, mobileArchiveOpen=false, filtered=false, current, last, offset=0, returning=null, raf=0, firstEvent=!body.dataset.view;
   nav.setAttribute('aria-label','Lessons and studies');
   header.tabIndex=-1;
   const filter=document.createElement('div');
   filter.id='studyFilter';
   filter.innerHTML='<div class="sf-query">'+icon('search')+'<input type="search" placeholder="Find a lesson" aria-label="Find a lesson" aria-controls="nav" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>'+
-    '<div class="sf-switch"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Saved</button><span role="status" aria-live="polite"></span></div>'+
+    '<div class="sf-switch"><button type="button" aria-controls="nav" aria-pressed="true">All</button><button type="button" aria-controls="nav" aria-pressed="false">Saved</button><span role="status" aria-live="polite"></span></div>'+
     '<p hidden></p>';
   nav.before(filter);
   const archive=document.createElement('button');
@@ -540,9 +540,10 @@ export function installReader(descriptions){
   }
   function filterRows(){
     const terms=normalize(search.value).split(' ').filter(Boolean);
-    const expanded=archiveOpen||filtered||terms.length>0;
+    const open=small.matches?mobileArchiveOpen:archiveOpen;
+    const expanded=open||filtered||terms.length>0;
     archive.setAttribute('aria-expanded',String(expanded));
-    archive.textContent=archiveOpen?'Show navigation essentials':'Browse all lessons';
+    archive.textContent=open?(small.matches?'Close lesson list':'Show navigation essentials'):'Browse all lessons';
     let visible=0;
     for(const row of rows){
       const marked=prefs.saved.has(row.id);
@@ -560,12 +561,21 @@ export function installReader(descriptions){
     empty.hidden=!!visible;
     empty.textContent=visible?'':filtered&&!terms.length?'Select Save in a lesson to keep it here.':'No match. Try a shorter title or clear the search.';
     count.textContent=expanded?visible+(visible===1?' entry':' entries'):'';
-    aside.classList.toggle('study-filtering',filtered||terms.length>0);
+    aside.classList.toggle('study-filtering',expanded);
     filter.classList.toggle('study-curriculum-search',current==='curriculum'&&!filtered);
   }
   function chooseOnlySaved(value){filtered=value;search.value='';filterRows();nav.scrollTop=0;}
-  archive.onclick=()=>{archiveOpen=!archiveOpen;chooseOnlySaved(false);};
-  all.onclick=()=>chooseOnlySaved(false);saved.onclick=()=>chooseOnlySaved(true);
+  archive.onclick=()=>{
+    if(small.matches)mobileArchiveOpen=!mobileArchiveOpen;
+    else archiveOpen=!archiveOpen;
+    chooseOnlySaved(false);
+  };
+  all.onclick=()=>{
+    if(small.matches)mobileArchiveOpen=true;
+    chooseOnlySaved(false);
+  };
+  saved.onclick=()=>chooseOnlySaved(true);
+  small.addEventListener('change',filterRows);
   search.oninput=()=>{filterRows();nav.scrollTop=0;};
   const first=()=>rows.find(r=>!r.button.hidden)?.button;
   search.onkeydown=e=>{
@@ -772,4 +782,3 @@ export function installReader(descriptions){
   }).observe(content,{attributes:true,attributeFilter:['aria-busy']});
   filterRows();change(body.dataset.view||location.hash.slice(1)||'curriculum',true);
 }
-

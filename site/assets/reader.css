@@ -96,14 +96,21 @@ body.study-ready>aside #nav .active.study-marked::before{color:var(--reader-gold
  body.study-ready>aside .sidebar-faith-symbols{display:none}
  body.study-ready>aside .va-mobile-menu select{font-size:16px;max-width:100%;min-width:0}
  body.study-ready>aside .va-mobile-menu{grid-template-columns:minmax(0,1fr)}
- body.study-ready>aside.study-filtering #nav{display:block!important;max-height:42dvh}
+ body.study-ready>aside.study-filtering #nav{display:block!important;max-height:42dvh;overflow-y:auto}
  #studyFilter{margin-top:10px}#studyFilter input{font-size:16px}#studyFilter kbd{display:none}
+ #studyFilter :is(button,input),body.study-ready>aside #nav button[data-view]{min-height:44px}
+ #studyFilter .sf-switch{flex-wrap:wrap}
  .study-ready .website-engine-navigation{display:grid;gap:8px}
  .study-ready .website-engine-navigation select{width:100%;font-size:16px}
- #studyTools button{min-width:40px;min-height:40px;padding:6px}
+ #studyTools button{min-width:44px;min-height:44px;padding:6px}
  #studyTools [data-tool=save] span,#studyTools [data-tool=read] span{display:none}
  #studyTools [data-tool=list]:after{content:'Find';font-size:12px}
  .study-ready #content{overflow-wrap:anywhere}
+ .study-ready #content :where(video,img,iframe,canvas,svg){max-width:100%}
+ .study-ready #content :where(img,video){height:auto}
+ .study-ready #content :where(pre,table){max-width:100%;overflow-x:auto}
+ .study-ready #content table{display:block}
+ .study-ready .title-media-bar{flex-wrap:wrap}
  .study-ready main>header h1{font-size:30px!important}
 }
 @media(prefers-reduced-motion:reduce){.study-ready #content *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
