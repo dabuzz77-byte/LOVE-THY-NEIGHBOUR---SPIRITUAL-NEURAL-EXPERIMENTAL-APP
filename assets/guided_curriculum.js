@@ -348,6 +348,7 @@ export function mountGuidedCurriculum(host,sections){
      ${has('beginnerpath')?'<a href="#beginnerpath">Eight-step beginner path →</a>':''}
      ${has('glossary')?'<a href="#glossary">Glossary →</a>':''}
     </div>
+    <details><summary>How to read the sources</summary><p>Start by listening to each account on its own terms. The author’s lived soul experience is a firsthand source for this curriculum. Read the account of experiential measurement and the phase of the soul there.</p><p><a href="#matterantimatter">Read the author’s soul testimony →</a></p><p>When you compare accounts, identify the passage, testimony or artifact in front of you. State what it contributes, then explain your interpretation in your own words. In practice, choose an act of care the other person can accept or decline.</p></details>
     <div class="gc-progress" aria-live="polite"></div>
     <progress aria-label="Guided lessons reviewed" max="${lessons.length||1}" value="0"></progress>
     <ol class="gc-map" aria-hidden="true"></ol>

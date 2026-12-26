@@ -69,17 +69,149 @@ export function installReader(descriptions){
     'jesus-our-jewish-brother':'faith-difference','what-is-in-a-name':'naming',
     watervesselpractice:'experience',doubtdiscernment:'doubt',correctionreturns:'guilt',wisdomofthesimple:'disability'};
   const basis={
+
+  "matterantimatter": [
+    [
+      "Author’s firsthand testimony",
+      "The soul as an instrument of experience",
+      null,
+      "The author’s account of what he experienced through the soul is an original source for this lesson. Read it in the sections on experiential measurement and the phase of the soul, alongside his account of endurance and liberation."
+    ],
+    [
+      "Primary research",
+      "ALPHA Collaboration, antihydrogen and gravity",
+      "https://www.nature.com/articles/s41586-023-06527-1",
+      "The experiment measures antihydrogen in Earth’s gravity. The lesson’s language of the soul and spiritual liberation comes from the author’s testimony and interpretation."
+    ]
+  ],
+  "painandendurance": [
+    [
+      "Author’s firsthand testimony",
+      "A Note from the Author · On Pain and Endurance",
+      null,
+      "The author’s own account grounds this note about pain, faith and endurance. His theological conclusions are stated in his own words below."
+    ]
+  ],
+  "friendteacher": [
+    [
+      "Author statement",
+      "The author’s purpose",
+      null,
+      "This statement is the direct source for how the author describes his role as a fellow learner and the purpose he gives this collection."
+    ]
+  ],
+  "faithbyitsfruits": [
+    [
+      "Primary text",
+      "Matthew 7:15–20",
+      "https://bible.usccb.org/bible/matthew/7",
+      "The passage supplies the image of recognising a tree by its fruit. The lesson turns that image into a practice of observing how conduct affects others."
+    ]
+  ],
+  "celestialladder": [
+    [
+      "Primary text",
+      "Genesis 28:10–22",
+      "https://bible.usccb.org/bible/genesis/28",
+      "Jacob’s dream supplies the image of a ladder between earth and heaven. The lesson’s stages are the author’s spiritual application."
+    ]
+  ],
+  "jesus-our-jewish-brother": [
+    [
+      "Primary text",
+      "Matthew 6:5–15",
+      "https://bible.usccb.org/bible/matthew/6",
+      "The passage gives the Lord’s Prayer. The author’s explanation of repeated prayer as a path of divine alignment belongs to this lesson."
+    ]
+  ],
+  "king-of-kings": [
+    [
+      "Primary text",
+      "Luke 23:26–49",
+      "https://bible.usccb.org/bible/luke/23",
+      "This Gospel account describes the crucifixion. The film and the author’s prayer are separate responses to it."
+    ]
+  ],
+  "notebookcentre": [
+    [
+      "Original artifact",
+      "The author’s notebook page",
+      null,
+      "Read the original markings before comparing them with the labelled redraw and the author’s explanation."
+    ]
+  ],
+  "peacehealsnotebook": [
+    [
+      "Original artifact",
+      "The author’s notebook page",
+      null,
+      "The supplied photograph records the page. The protective-fear diagram and application interpret what is there."
+    ]
+  ],
+  "humanfieldguidance": [
+    [
+      "Original artifact",
+      "The author’s Human Field Science notebook",
+      null,
+      "The photograph records the markings and geometry. The redraw and animation develop the author’s reading of them."
+    ]
+  ],
+  "doubtdiscernment": [
+    [
+      "Original artifact",
+      "The author’s handwritten diagram",
+      null,
+      "Compare the photograph with the redraw to distinguish the page itself from the later explanation of discernment."
+    ]
+  ],
+  "watervesselpractice": [
+    [
+      "Original artifact",
+      "Photograph of the author’s vessel",
+      null,
+      "The photograph documents the vessel used in the study. The diagram and practice express the author’s contemplative interpretation."
+    ]
+  ]
+,
+
     'already-joined':[['Primary text','1 John 4:20–21','https://bible.usccb.org/bible/1john/4','The passage connects love of God with love of one’s brother or sister. The heart-prayer is the author’s application.']],
     'one-of-us':[['Primary text','Matthew 25:35–40','https://bible.usccb.org/bible/matthew/25','The passage connects acts of care with service to Christ. The song is a separate creative source.']],
     'understanding-jesus-round-here':[['Primary text','Mark 10:46–52','https://bible.usccb.org/bible/mark/10','Bartimaeus asks for sight. The link to the song is the lesson’s interpretation.']],
     'what-is-in-a-name':[['Primary text','John 14:1–7','https://bible.usccb.org/bible/john/14','The passage supplies the Christian language of way, truth and life. The comparison across traditions is the author’s reading.']],
     smallincursion:[['Primary text','Matthew 18:1–5','https://bible.usccb.org/bible/matthew/18','Jesus places a child before the disciples. The stages and imagery of inward change belong to the author’s visualization.']],
     mustardseed:[['Primary text','Matthew 13:31–32','https://bible.usccb.org/bible/matthew/13','The kingdom is compared to a mustard seed. The lesson applies that image to inward growth.']],
-    'gnostic-texts':[['Primary text in translation','Apocryphon of John, long recension','https://gnosis.org/naghamm/apocjn-long.html','Read the opening account of the Monad alongside the lesson’s interpretation.'],['Manuscript guide','Gospel of Mary, e-Clavis','https://www.nasscal.com/e-clavis-christian-apocrypha/gospel-of-mary/','Use the guide to identify surviving witnesses and gaps in the manuscripts.']],
-    'monad-first-light':[['Primary text in translation','Apocryphon of John, long recension','https://gnosis.org/naghamm/apocjn-long.html','Compare the source’s opening account of the Monad with the hall image and practice, which are the author’s extrapolation.']],
+    'gnostic-texts':[['Primary text in translation','Apocryphon of John · Zinner translation','https://othergospels.com/john/','Read the opening account of the Monad alongside the lesson’s interpretation.'],['Manuscript guide','Gospel of Mary, e-Clavis','https://www.nasscal.com/e-clavis-christian-apocrypha/gospel-of-mary/','Use the guide to identify surviving witnesses and gaps in the manuscripts.']],
+    'monad-first-light':[['Primary text in translation','Apocryphon of John · Zinner translation','https://othergospels.com/john/','Compare the source’s opening account of the Monad with the hall image and practice, which are the author’s extrapolation.']],
     'little-hungry-people':[['Practitioner testimony','Wally Brown’s recorded teaching','https://www.youtube.com/watch?v=SweigeCWUD0','This recording supports the account attributed to Brown. The author’s closing reflection uses the curriculum’s own spiritual language.']]
   };
   const contexts={
+
+  "matterantimatter": [
+    "Author’s soul experience · firsthand testimony",
+    "The author’s lived soul experience is a source in its own right for this teaching. His account describes what he experienced, what he calls experiential measurement, and how he understands it. The physics section draws on experimental evidence."
+  ],
+  "friendteacher": [
+    "Author statement",
+    "The author speaks in his own voice about the purpose of the curriculum and how he asks readers to approach it."
+  ],
+  "celestialladder": [
+    "Scriptural image and inward practice",
+    "The lesson develops the author’s reading of Jacob’s ladder."
+  ],
+  "king-of-kings": [
+    "Gospel account, film and prayer",
+    "The lesson brings a scriptural account, a film portrayal and the author’s prayer into conversation."
+  ],
+  "faithbyitsfruits": [
+    "Scriptural interpretation and practical discernment",
+    "Reflect on the words of the passage and look for their application in how you treat someone."
+  ],
+  "notebookcentre": [
+    "Original notebook and interpretation",
+    "The photograph and redraw make the source and its interpretation available side by side."
+  ]
+,
+
   psychiatryrights:['Rights, reported experience, and care','The Flower Monkey diagram is an ethical illustration. The lesson links to clinical guidance, rights-based guidance and survivor testimony. Those sources have different purposes. Personal diagnosis or treatment decisions need individual clinical advice.'],
   kaabacurtain:['Author’s allegory and critical reflection','The images and narrative depict the author’s interpretation. Separate the symbolic scene, any historical claims, and the beliefs or conduct of individual Muslims.'],
   'on-pain-and-endurance':['Author’s testimony and theology','The note expresses the author’s conviction about pain and endurance. You may pause or stop any practice.'],
@@ -457,8 +589,8 @@ export function installReader(descriptions){
       const prompt=document.createElement('summary');prompt.textContent='Sources for specific claims';
       const list=document.createElement('ul');
       for(const [type,title,url,scope] of citations){
-        const item=document.createElement('li'),tag=document.createElement('strong'),source=document.createElement('a');
-        tag.textContent=type+' · ';source.href=url;source.textContent=title;
+        const item=document.createElement('li'),tag=document.createElement('strong'),source=document.createElement(url?'a':'span');
+        tag.textContent=type+' · ';if(url)source.href=url;source.textContent=title;
         item.append(tag,source,document.createTextNode(' — '+scope));list.append(item);
       }
       notes.append(prompt,list);lessonContext.append(notes);
