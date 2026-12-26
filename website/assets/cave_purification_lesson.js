@@ -1,5 +1,7 @@
 const caveArtwork = new URL('./cave-of-purification.jpg', import.meta.url).href;
 
+const falunEmblem = new URL('./falun-emblem.svg', import.meta.url).href;
+
 export function mountCavePurification(host) {
   const player = document.createElement('div');
   const root = player.attachShadow({ mode: 'open' });
@@ -16,9 +18,11 @@ button{font:inherit;color:inherit;background:#222f39;border:1px solid #8296a4;bo
 button:focus-visible{outline:2px solid white;outline-offset:4px}
 article{max-width:70ch;color:#d1dce3}
 strong{color:#fff}
+.stage{container-type:inline-size}.cave-side-symbols{position:absolute;z-index:1;left:81.5%;right:3%;top:33%;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;justify-items:center;gap:.65em .2em;color:#f4fbff;font:2.8cqw/1.15 "Segoe UI Symbol","Nirmala UI","Noto Sans Symbols 2","DejaVu Sans",sans-serif;text-shadow:0 0 .25em #fff,0 0 .65em #b6e6ff;pointer-events:none}.cave-side-symbols img{position:static;width:1.08em;height:1.08em;object-fit:contain;filter:grayscale(1) brightness(1.6) drop-shadow(0 0 .23em #e4faff)}
 </style><main><div class="stage" id="stage">
-<img src="${caveArtwork}" alt="A grey-blue cave with a waterfall outside its entrance. Refracted daylight reaches a second, fine shower falling through cracks onto a shallow pool at the back. A pale crescent with a white cross glows on the cave wall behind the rear shower.">
+<img src="${caveArtwork}" alt="A grey-blue cave with a waterfall outside its entrance. Refracted daylight reaches a second, fine shower falling through cracks onto a shallow pool at the back. A Star of David, crescent and white cross glow on the cave wall behind the rear shower.">
 <canvas id="motion" aria-hidden="true"></canvas>
+<div class="cave-side-symbols" role="group" aria-label="Glowing religious symbols"><span role="img" aria-label="Hindu Om">ॐ</span><span role="img" aria-label="Buddhist Dharma wheel">☸︎</span><span role="img" aria-label="Sikh Khanda">☬</span><span role="img" aria-label="Taoist yin and yang">☯︎</span><span role="img" aria-label="Shinto torii">⛩︎</span><img src="${falunEmblem}" alt="Falun Dafa emblem"></div>
 </div>
 <div class="controls"><button id="toggle" type="button">Pause animation</button><button id="expand" type="button">Full screen</button></div>
 <article>
@@ -86,7 +90,24 @@ strong{color:#fff}
     ctx.fillStyle = crossGlow;
     ctx.fillRect(.672,.345,.15,.15);
 
-    // Paint the wall emblem before the falling water and light.
+    // Layer the star behind the crescent and cross, then paint the falling water.
+    ctx.lineJoin = 'round';
+    for (const [strokeWidth, opacity] of [[.008,.12],[.004,.3],[.0018,.93]]) {
+      ctx.lineWidth = strokeWidth;
+      ctx.strokeStyle = 'rgba(240,249,255,' + opacity + ')';
+      ctx.beginPath();
+      for (const start of [-Math.PI / 2, Math.PI / 2]) {
+        for (let point = 0; point < 3; point++) {
+          const angle = start + point * Math.PI * 2 / 3;
+          const x = .744 + .049 * Math.cos(angle);
+          const y = .422 + .087 * Math.sin(angle);
+          if (point === 0) ctx.moveTo(x,y);
+          else ctx.lineTo(x,y);
+        }
+        ctx.closePath();
+      }
+      ctx.stroke();
+    }
     ctx.beginPath();
     ctx.moveTo(.773,.367);
     ctx.bezierCurveTo(.702,.338,.686,.497,.773,.476);
