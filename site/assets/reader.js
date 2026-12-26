@@ -1,4 +1,4 @@
-import {lessonScope} from './lesson-scope.js?v=scope-review';
+import {lessonScope} from './lesson-scope.js?v=source-verification';
 // Shared by the desktop studio and the public edition. No account or network storage.
 const key = 'neural.reader.v1';
 const normalize = value => String(value ?? '').normalize('NFKD').toLowerCase()
@@ -582,7 +582,7 @@ export function installReader(descriptions){
     const entry=Object.hasOwn(lessonScope,id)?lessonScope[id]:null;
     const citations=[...(basis[id]||[])];
     if(entry&&!citations.some(source=>source[0]===entry.type && source[2]===entry.url)){
-      citations.push([entry.type,entry.scope,entry.url,entry.text]);
+      citations.push([entry.type,entry.title||entry.scope,entry.url,entry.text]);
     }
     lessonContext.hidden=!context&&!exercise&&!citations.length;
     if(context){

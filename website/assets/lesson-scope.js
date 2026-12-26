@@ -4,19 +4,22 @@ export const lessonScope = {
     "scope": "Engineering background and speculative analogy",
     "type": "Engineering reference",
     "text": "The linked DOE explanation describes tokamak confinement; the Ark and overunity imagery is the author’s proposed comparison.",
-    "url": "https://www.energy.gov/science/doe-explainstokamaks"
+    "url": "https://www.energy.gov/science/doe-explainstokamaks",
+    "title": "U.S. Department of Energy · Tokamaks"
   },
   "serpentlesson": {
     "scope": "Christian symbolism and author interpretation",
     "type": "Primary text",
     "text": "Genesis 3 supplies the serpent narrative; the returning cycle and lamb image are interpreted in this lesson.",
-    "url": "https://bible.usccb.org/bible/genesis/3"
+    "url": "https://bible.usccb.org/bible/genesis/3",
+    "title": "Genesis 3"
   },
   "paradiselove": {
     "scope": "Comparative theology and author interpretation",
     "type": "Primary text in translation",
     "text": "Qur’an 4:3 supplies the marriage passage discussed here; the lesson’s moral argument about paradise is the author’s.",
-    "url": "https://quran.com/4/3"
+    "url": "https://quran.com/4/3",
+    "title": "Qur’an 4:3"
   },
   "djinnlesson": {
     "scope": "Spiritual counsel and symbolic practice",
@@ -34,7 +37,8 @@ export const lessonScope = {
     "scope": "Scriptural image and inward practice",
     "type": "Primary text",
     "text": "Jacob’s dream supplies the ladder image.",
-    "url": "https://bible.usccb.org/bible/genesis/28"
+    "url": "https://bible.usccb.org/bible/genesis/28",
+    "title": "Genesis 28:10–22"
   },
   "swanlove": {
     "scope": "Devotional imagery and practice",
@@ -52,13 +56,15 @@ export const lessonScope = {
     "scope": "Grief reflection and music study",
     "type": "Original recording page",
     "text": "The featured composition comes from Anathema’s release. The spiritual reading of loss is the author’s.",
-    "url": "https://peaceville.bandcamp.com/track/a-dying-wish"
+    "url": "https://peaceville.bandcamp.com/track/a-dying-wish",
+    "title": "Anathema · A Dying Wish (Peaceville)"
   },
   "randiseed": {
     "scope": "Historical case and spiritual reflection",
     "type": "Original programme document",
     "text": "The challenge application records the stated terms of the Randi challenge; the mustard-seed comparison is the author’s.",
-    "url": "https://www.physics.smu.edu/scalise/P3333fa09/Challenge_Application.pdf"
+    "url": "https://www.physics.smu.edu/scalise/P3333fa09/Challenge_Application.pdf",
+    "title": "James Randi Educational Foundation · Challenge application"
   },
   "freudjung": {
     "scope": "History of ideas and reflective discussion",
@@ -70,13 +76,15 @@ export const lessonScope = {
     "scope": "Science background and theological reflection",
     "type": "Teaching reference",
     "text": "The biology reference supports the account of carbon’s bonding. The doorway of faith is the author’s metaphor.",
-    "url": "https://openstax.org/books/biology-2e/pages/2-3-carbon"
+    "url": "https://openstax.org/books/biology-2e/pages/2-3-carbon",
+    "title": "OpenStax Biology 2e · Carbon"
   },
   "breathcycle": {
     "scope": "Earth systems and spiritual reflection",
     "type": "Agency reference",
     "text": "NASA describes carbon transfer between reservoirs. The lesson’s theology of breath is an interpretive reading.",
-    "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/"
+    "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/",
+    "title": "NASA Earth Observatory · The Carbon Cycle"
   },
   "authormace": {
     "scope": "Firsthand testimony and spiritual metaphor",
@@ -88,31 +96,36 @@ export const lessonScope = {
     "scope": "Comparative theology and allegory",
     "type": "Primary text in translation",
     "text": "Qur’an 2:256 supplies the passage on compulsion. The shame-genie image is the author’s allegory.",
-    "url": "https://quran.com/al-baqarah/256"
+    "url": "https://quran.com/al-baqarah/256",
+    "title": "Qur’an 2:256"
   },
   "christbuddha": {
     "scope": "Comparative spiritual interpretation",
     "type": "Primary doctrinal source",
     "text": "The Catechism states its account of grace. The lesson’s comparison with Buddhist practice is the author’s interpretation.",
-    "url": "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_three/article_2/ii_grace.index.html"
+    "url": "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_three/article_2/ii_grace.index.html",
+    "title": "Catechism of the Catholic Church · Grace"
   },
   "khaybarzaynab": {
     "scope": "Historical tradition and ethical reconstruction",
     "type": "Traditional narrative in translation",
     "text": "Bukhari 4249 transmits a report of the poisoned sheep. The ethical reconstruction of Zaynab’s perspective is the lesson’s.",
-    "url": "https://sunnah.com/bukhari:4249"
+    "url": "https://sunnah.com/bukhari:4249",
+    "title": "Sahih al-Bukhari 4249 · The poisoned sheep"
   },
   "brahmacharya": {
     "scope": "Tradition-specific practice and comparison",
     "type": "Practitioner teaching",
     "text": "Sivananda’s text presents his teaching on brahmacharya. The lesson makes its own comparison across traditions.",
-    "url": "https://www.dlshq.org/download/practice-of-brahmacharya/"
+    "url": "https://www.dlshq.org/download/practice-of-brahmacharya/",
+    "title": "Swami Sivananda · Practice of Brahmacharya"
   },
   "gravityofsin": {
     "scope": "Theological reflection and natural-history example",
-    "type": "Institutional report",
-    "text": "The museum reports a diagnosed dinosaur cancer specimen. Its spiritual significance is the author’s interpretation.",
-    "url": "https://www.rom.on.ca/news-releases/rare-malignant-cancer-diagnosed-dinosaur"
+    "type": "Primary research",
+    "text": "The authors report their diagnosis of osteosarcoma in a dinosaur specimen. The source supports that case; the spiritual interpretation of suffering belongs to the lesson.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32758461/",
+    "title": "Ekhtiari and colleagues · First case of osteosarcoma in a dinosaur"
   },
   "lovewithconscience": {
     "scope": "Conscience practice",
@@ -154,13 +167,15 @@ export const lessonScope = {
     "scope": "Animal care and devotional imagery",
     "type": "Practitioner organisation",
     "text": "The Sheldrick Wildlife Trust describes its nursery programme. The lesson’s spiritual language of elephant friendship is the author’s.",
-    "url": "https://www.sheldrickwildlifetrust.org/nursery-visit"
+    "url": "https://www.sheldrickwildlifetrust.org/nursery-visit",
+    "title": "Sheldrick Wildlife Trust · Nairobi Nursery"
   },
   "thekey": {
     "scope": "Scriptural reflection and media study",
     "type": "Primary text",
     "text": "Luke 17:20–21 contains Jesus’ answer about the kingdom of God. The key image is the author’s application.",
-    "url": "https://bible.usccb.org/bible/luke/17"
+    "url": "https://bible.usccb.org/bible/luke/17",
+    "title": "Luke 17:20–21"
   },
   "faithemanation": {
     "scope": "Author’s teaching and inward practice",
@@ -202,19 +217,22 @@ export const lessonScope = {
     "scope": "Animal care and prayer",
     "type": "Agency reference",
     "text": "The wildlife agency describes the gray wolf; the prayer extends the author’s ethical concern to pets and wild kin.",
-    "url": "https://wdfw.wa.gov/species-habitats/species/canis-lupus"
+    "url": "https://wdfw.wa.gov/species-habitats/species/canis-lupus",
+    "title": "Washington Department of Fish and Wildlife · Gray wolf"
   },
   "dogswolfwatch": {
     "scope": "Practitioner media and animal study",
     "type": "Featured practitioner video",
     "text": "The Animal Watch video is the featured account of wolves and dogs. The lesson develops the author’s practice of care.",
-    "url": "https://www.youtube.com/watch?v=BhbBpcppKxA"
+    "url": "https://www.youtube.com/watch?v=BhbBpcppKxA",
+    "title": "Animal Watch · Featured video"
   },
   "cathistory": {
     "scope": "Animal history and featured media",
     "type": "Primary research",
     "text": "The ancient DNA study is evidence for the particular cat dispersal history it investigates; the lesson’s kinship reflection is separate.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/41308130/"
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41308130/",
+    "title": "Study of domestic cat dispersal from North Africa to Europe"
   },
   "empowerher": {
     "scope": "Media-inspired spiritual reflection",
@@ -250,7 +268,8 @@ export const lessonScope = {
     "scope": "Recorded practice and reflection",
     "type": "Original practice recording",
     "text": "The video documents the featured bokken practice and provides the scene the lesson interprets.",
-    "url": "https://www.youtube.com/watch?v=MJxrcKA7VlQ"
+    "url": "https://www.youtube.com/watch?v=MJxrcKA7VlQ",
+    "title": "The Ritual Bokken · Inner and Outer Study"
   },
   "whereheavenbegins": {
     "scope": "Theological allegory",
@@ -274,13 +293,15 @@ export const lessonScope = {
     "scope": "Classical myth and spiritual reading",
     "type": "Primary text in translation",
     "text": "Ovid’s Metamorphoses VIII supplies the flight of Daedalus and Icarus. The Path of Light is the author’s interpretation.",
-    "url": "https://ovid.lib.virginia.edu/sources/OviEMet.part8.html"
+    "url": "https://ovid.lib.virginia.edu/sources/OviEMet.part8.html",
+    "title": "Ovid · Metamorphoses, Book VIII"
   },
   "faithbyitsfruits": {
     "scope": "Scripture and practical discernment",
     "type": "Primary text",
     "text": "The tree and fruit image comes from Matthew 7; the lesson’s exercises apply it to conduct.",
-    "url": "https://bible.usccb.org/bible/matthew/7"
+    "url": "https://bible.usccb.org/bible/matthew/7",
+    "title": "Matthew 7:15–20"
   },
   "creationbearsthewound": {
     "scope": "Christian reflection and ethical practice",
@@ -310,7 +331,8 @@ export const lessonScope = {
     "scope": "Christian reflection and practice",
     "type": "Primary text",
     "text": "Matthew 6 places daily bread within the Lord’s Prayer; the lesson takes bread as the starting point for action.",
-    "url": "https://bible.usccb.org/bible/matthew/6"
+    "url": "https://bible.usccb.org/bible/matthew/6",
+    "title": "Matthew 6:9–13"
   },
   "roomtothrive": {
     "scope": "Ethical practice and visual metaphor",
@@ -400,7 +422,8 @@ export const lessonScope = {
     "scope": "Classical myth and moral allegory",
     "type": "Primary myth text in translation",
     "text": "The Library attributed to Apollodorus records the Minotaur and labyrinth tradition. The lesson’s moral use of the maze is its own.",
-    "url": "https://www.theoi.com/Text/ApollodorusE.html"
+    "url": "https://www.theoi.com/Text/ApollodorusE.html",
+    "title": "Apollodorus · Epitome 1 (Theseus)"
   },
   "fishingstone": {
     "scope": "Story study and ethical practice",
@@ -478,7 +501,8 @@ export const lessonScope = {
     "scope": "Contemplative imagery and Christian reflection",
     "type": "Primary text",
     "text": "Matthew 5:14–16 supplies the lamp and light imagery. The lighthouse and its reach are the author’s visualization.",
-    "url": "https://bible.usccb.org/bible/matthew/5"
+    "url": "https://bible.usccb.org/bible/matthew/5",
+    "title": "Matthew 5:14–16"
   },
   "wisdomofthesimple": {
     "scope": "Comedy study and listening practice",
@@ -502,7 +526,8 @@ export const lessonScope = {
     "scope": "Christian visualization and reflection",
     "type": "Primary text",
     "text": "Matthew 18 supplies the passage about becoming like children. The image of an incursion opening into purity is authored here.",
-    "url": "https://bible.usccb.org/bible/matthew/18"
+    "url": "https://bible.usccb.org/bible/matthew/18",
+    "title": "Matthew 18:1–5"
   },
   "crescentcrossatlas": {
     "scope": "Comparative spiritual allegory",
@@ -520,7 +545,8 @@ export const lessonScope = {
     "scope": "Practitioner material and comparative reflection",
     "type": "Practitioner organisation",
     "text": "The movement’s own site presents Falun Dafa’s teaching materials in its own voice. The additional cross imagery is the author’s.",
-    "url": "https://www.falundafa.org/eng/"
+    "url": "https://www.falundafa.org/eng/",
+    "title": "Falun Dafa · Official teaching materials"
   },
   "painandendurance": {
     "scope": "Firsthand testimony and author’s theology",
@@ -538,19 +564,22 @@ export const lessonScope = {
     "scope": "Scriptural comparison and media reflection",
     "type": "Primary text",
     "text": "Exodus 12 supplies the Passover narrative. The lesson’s doorway analogy and prayers are separate interpretations.",
-    "url": "https://bible.usccb.org/bible/exodus/12"
+    "url": "https://bible.usccb.org/bible/exodus/12",
+    "title": "Exodus 12"
   },
   "jesus-our-jewish-brother": {
     "scope": "Christian interpretation and comparative theology",
     "type": "Primary text in translation",
     "text": "Deuteronomy 14:1 addresses Israel using the language of children of God. The lesson’s Christian reading is the author’s.",
-    "url": "https://www.sefaria.org/Deuteronomy.14.1?lang=bi"
+    "url": "https://www.sefaria.org/Deuteronomy.14.1?lang=bi",
+    "title": "Deuteronomy 14:1"
   },
   "king-of-kings": {
     "scope": "Gospel account, film and prayer",
     "type": "Primary text",
     "text": "Luke 23 records a Gospel account of the crucifixion. The film represents it artistically and the prayer is the author’s response.",
-    "url": "https://bible.usccb.org/bible/luke/23"
+    "url": "https://bible.usccb.org/bible/luke/23",
+    "title": "Luke 23:26–49"
   },
   "inner-is-outer-flying": {
     "scope": "Guided visualization",
@@ -568,31 +597,36 @@ export const lessonScope = {
     "scope": "Listening study and Christian reflection",
     "type": "Primary text",
     "text": "Matthew 25:35–40 supplies the Christian passage on acts of care; the recording is a separate creative source.",
-    "url": "https://bible.usccb.org/bible/matthew/25"
+    "url": "https://bible.usccb.org/bible/matthew/25",
+    "title": "Matthew 25:35–40"
   },
   "understanding-jesus-round-here": {
     "scope": "Listening study and Christian reflection",
     "type": "Primary text",
     "text": "Mark 10:46–52 supplies the Bartimaeus reading paired with the song.",
-    "url": "https://bible.usccb.org/bible/mark/10"
+    "url": "https://bible.usccb.org/bible/mark/10",
+    "title": "Mark 10:46–52"
   },
   "samael-the-blind-god": {
     "scope": "Gnostic figure and author’s allegory",
     "type": "Primary text in translation",
     "text": "The Secret Book of John introduces the ruler named Samael. Gloom Mind and the ladder are elements of the author’s reading.",
-    "url": "https://othergospels.com/john/"
+    "url": "https://othergospels.com/john/",
+    "title": "The Secret Book of John · Samuel Zinner translation"
   },
   "monad-first-light": {
     "scope": "Primary text and author’s contemplation",
     "type": "Primary text in translation",
     "text": "The Secret Book of John supplies the account of the invisible Spirit. The hall and its figure are the author’s visualization.",
-    "url": "https://othergospels.com/john/"
+    "url": "https://othergospels.com/john/",
+    "title": "The Secret Book of John · Samuel Zinner translation"
   },
   "gnostic-texts": {
     "scope": "Comparative textual study",
     "type": "Manuscript guide",
     "text": "The NASSCAL guide identifies the witnesses and missing pages of Mary. The lesson’s comparative exercise is an application.",
-    "url": "https://www.nasscal.com/e-clavis-christian-apocrypha/gospel-of-mary/"
+    "url": "https://www.nasscal.com/e-clavis-christian-apocrypha/gospel-of-mary/",
+    "title": "NASSCAL · Gospel of Mary manuscript guide"
   },
   "what-is-in-a-name": {
     "scope": "Documentary testimony and Christian comparison",
@@ -604,18 +638,21 @@ export const lessonScope = {
     "scope": "Christian text and heart-prayer",
     "type": "Primary text",
     "text": "1 John 4:20–21 connects love of God and love of one’s brother or sister. The heart-prayer is the author’s application.",
-    "url": "https://bible.usccb.org/bible/1john/4"
+    "url": "https://bible.usccb.org/bible/1john/4",
+    "title": "1 John 4:20–21"
   },
   "little-hungry-people": {
     "scope": "Practitioner testimony and contextual reading",
     "type": "Tribal institutional source",
     "text": "The Navajo Nation court resource presents Diné context in the institution’s own voice. Wally Brown’s recording is the source for his individual teaching.",
-    "url": "https://courts.navajo-nsn.gov/dine.htm"
+    "url": "https://courts.navajo-nsn.gov/dine.htm",
+    "title": "Navajo Nation courts · Fundamental Laws of the Diné"
   },
   "truth-in-other-names": {
     "scope": "Comparative study of living traditions",
     "type": "Practitioner organisation",
     "text": "Young Jains of America presents its own account of Jain principles. The lessons’ cross-tradition connection is the author’s reflection.",
-    "url": "https://yja.org/index.php/jainism101"
+    "url": "https://yja.org/index.php/jainism101",
+    "title": "Young Jains of America · Jainism 101"
   }
 };
