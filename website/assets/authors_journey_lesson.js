@@ -6,8 +6,11 @@ export function mountAuthorsJourney(host) {
         bread, patience, shelter, or the courage to begin again.</p>
       <section aria-labelledby="authors-journey-watch">
         <h2 id="authors-journey-watch">The author’s reel</h2>
-        <p><a href="https://www.facebook.com/reel/1985055748566376?locale=en_GB"
-          target="_blank" rel="noopener noreferrer">Watch the author’s journey on Facebook</a></p>
+        <video controls playsinline preload="metadata" aria-label="The Author’s Journey So Far"
+          style="width:100%; max-width:720px">
+          Your browser does not support inline video.
+        </video>
+        <p role="status" hidden>The video could not load. Please refresh the lesson to try again.</p>
       </section>
       <section aria-labelledby="authors-journey-practice">
         <h2 id="authors-journey-practice">Carry the blessing forward</h2>
@@ -23,4 +26,8 @@ export function mountAuthorsJourney(host) {
           May the love you receive become shelter for someone else. Amen.</p>
       </section>
     </article>`;
+
+  const player = host.querySelector('video');
+  player.addEventListener('error', () => { player.nextElementSibling.hidden = false; });
+  player.src = new URL('./authors-journey.mp4', import.meta.url).href;
 }
