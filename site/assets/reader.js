@@ -59,7 +59,7 @@ export function installReader(descriptions){
   quietReturn.className='study-lesson-context';
   quietReturn.setAttribute('aria-labelledby','study-gentle-return-heading');
   quietReturn.hidden=true;
-  quietReturn.innerHTML='<h2 id="study-gentle-return-heading">A gentle return</h2><p>Give yourself a moment after this reading. You can pause, sit quietly, or choose one small act of care. If a difficult image stays with you, return your attention to the room around you or spend time with someone you trust.</p><a data-quiet-return>Open quiet prayer</a> · <a href="#curriculum">Return to the curriculum</a>';
+  quietReturn.innerHTML='<h2 id="study-gentle-return-heading">A gentle return</h2><p>Give yourself a moment after this reading. You can pause, sit quietly, or choose one small act of care. If a difficult image stays with you, return your attention to the room around you or spend time with someone you trust.</p><a data-quiet-return>Open quiet prayer</a> · <a data-care-return>Choose one act of care</a> · <a href="#curriculum">Return to the curriculum</a>';
   content.after(quietReturn);
   const intenseLessons=new Set(['authormace','painandendurance','painisgain','dyingwish','hearingsuffering',
     'harmreturns','angerforlove','demiurgeroot','whereheavenbegins','creationbearsthewound',
@@ -707,7 +707,11 @@ export function installReader(descriptions){
     updateLessonOutline();
     references.open=false;
     quietReturn.hidden=!intenseLessons.has(id);
-    if(!quietReturn.hidden)quietReturn.querySelector('[data-quiet-return]').href=quietURL+'?lesson='+encodeURIComponent(id);
+    if(!quietReturn.hidden){
+      const returnFrom=quietURL+'?lesson='+encodeURIComponent(id);
+      quietReturn.querySelector('[data-quiet-return]').href=returnFrom;
+      quietReturn.querySelector('[data-care-return]').href=returnFrom+'#daily';
+    }
     updateReferences();
     label.textContent=row?.name||engine?.selectedOptions[0]?.textContent||'Workspace';
     if(!row&&engine&&Array.from(engine.options).some(o=>o.value===id))label.textContent=Array.from(engine.options).find(o=>o.value===id).textContent;

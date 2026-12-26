@@ -16,6 +16,8 @@
   a:focus-visible { outline: 3px solid #f5d697; outline-offset: 4px; }
   nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-bottom: 1.8rem; }
   nav a { padding-block: .3rem; }
+  summary { cursor: pointer; padding-block: .35rem; }
+  summary:focus-visible { outline: 3px solid #f5d697; outline-offset: 4px; }
   section { padding: clamp(1rem, 4vw, 2rem); margin-block: 1.2rem; border: 1px solid #598079; border-radius: .85rem; background: #183336; }
   ol { padding-inline-start: 1.5rem; }
   li { margin-bottom: .7rem; }
@@ -30,7 +32,7 @@
     <a href="#daily">Daily practice</a>
   </nav>
   <h1>Quiet prayer</h1>
-  <p>Take a moment to settle. You can pray, sit quietly, or return another time.</p>
+  <p>Take a moment to settle. You can pray, sit quietly, or return another time. There is no practice to finish before you leave.</p>
   <section aria-labelledby="prayer-heading">
     <h2 id="prayer-heading">A prayer for one act of care</h2>
     <p class="prayer">Lord Jesus, make room in me for the person before me. Give me patience for what I cannot settle today and courage for the good I can do. Let my words be gentle and my help be freely offered. Keep me humble enough to listen and faithful enough to follow through. Amen.</p>
@@ -40,10 +42,14 @@
     <h2 id="daily-heading">Daily practice</h2>
     <ol>
       <li><strong>Begin small · The mustard seed.</strong> Remember one teaching and choose one action you can do today.</li>
-      <li><strong>Take one step · Jacob’s ladder.</strong> Keep a promise, listen without interruption, or ask before offering help.</li>
+      <li><strong>Take one step · Jacob’s ladder.</strong> Keep a promise, listen without interruption, or offer help and give the other person room to decline.</li>
       <li><strong>Make shelter · The Internal Ark.</strong> Later, notice whether your action gave someone more room, safety, or dignity. If it missed the mark, decide what you can repair.</li>
     </ol>
-    <p>Try the same rhythm tomorrow. You can return to the prayer whenever you need it.</p>
+    <details>
+      <summary>A brief evening reflection</summary>
+      <p>What did the other person or creature actually need? What did my action make easier? If I could do one thing differently tomorrow, what would it be?</p>
+    </details>
+    <p>If you miss a day, begin again with one small act. You can return to the prayer whenever you need it.</p>
   </section>
 </main>
 <script>
