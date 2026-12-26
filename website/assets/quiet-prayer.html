@@ -22,11 +22,21 @@
   ol { padding-inline-start: 1.5rem; }
   li { margin-bottom: .7rem; }
   .prayer { font: 1.16rem/1.75 Georgia, serif; }
+  #stillness { display: none; }
+  #stillness:target { display: block; margin-block-start: 0; border: 0; background: none; padding-inline: 0; }
+  #stillness:target + .reading { display: none; }
+  #stillness:focus { outline: none; }
   @media print { :root, section { color: black; background: white; } a { color: black; } }
 </style>
 </head>
 <body>
 <main>
+  <section id="stillness" aria-labelledby="stillness-heading" tabindex="-1">
+    <h1 id="stillness-heading">A moment of stillness</h1>
+    <p class="prayer">Lord Jesus, let me be here in peace.</p>
+    <p><a href="#prayer-heading">Return to quiet prayer</a></p>
+  </section>
+  <div class="reading">
   <nav aria-label="Quiet reading">
     <a id="return-link" href="../#curriculum">Guided Curriculum</a>
     <a href="#daily">Daily practice</a>
@@ -34,9 +44,10 @@
   <h1>Quiet prayer</h1>
   <p>Take a moment to settle. You can pray, sit quietly, or return another time. There is no practice to finish before you leave.</p>
   <section aria-labelledby="prayer-heading">
-    <h2 id="prayer-heading">A prayer for one act of care</h2>
+    <h2 id="prayer-heading" tabindex="-1">A prayer for one act of care</h2>
     <p class="prayer">Lord Jesus, make room in me for the person before me. Give me patience for what I cannot settle today and courage for the good I can do. Let my words be gentle and my help be freely offered. Keep me humble enough to listen and faithful enough to follow through. Amen.</p>
     <p>Pause here if you wish. Think of one person or creature you can care for today.</p>
+    <p><a href="#stillness">Sit in stillness</a></p>
   </section>
   <section id="daily" aria-labelledby="daily-heading">
     <h2 id="daily-heading">Daily practice</h2>
@@ -46,11 +57,17 @@
       <li><strong>Make shelter · The Internal Ark.</strong> Later, notice whether your action gave someone more room, safety, or dignity. If it missed the mark, decide what you can repair.</li>
     </ol>
     <details>
+      <summary>When your help misses the mark</summary>
+      <p>Ask what you missed and listen to the answer. Acknowledge the harm plainly. Offer a repair they can freely accept or decline, and give them room to decide in their own time.</p>
+      <p>If no help is wanted, respect that boundary. You can still change what you do next time.</p>
+    </details>
+    <details>
       <summary>A brief evening reflection</summary>
-      <p>What did the other person or creature actually need? What did my action make easier? If I could do one thing differently tomorrow, what would it be?</p>
+      <p>What did the other person or creature actually need? What did my action make easier? What might I have misunderstood? If I could do one thing differently tomorrow, what would it be?</p>
     </details>
     <p>If you miss a day, begin again with one small act. You can return to the prayer whenever you need it.</p>
   </section>
+  </div>
 </main>
 <script>
 const lesson = new URLSearchParams(location.search).get('lesson');
