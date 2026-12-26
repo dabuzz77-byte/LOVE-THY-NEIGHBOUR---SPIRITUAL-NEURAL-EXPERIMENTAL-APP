@@ -1,3 +1,5 @@
+import { mountAuthorsBokken } from "./authors_bokken.js?v=1";
+
 export function mountRitualBokken(host) {
   host.innerHTML = `<article class="panel pad" style="max-width:900px;margin:auto;line-height:1.7">
     <p aria-label="Faith symbols">✝ · ✡ · ☪ · ॐ · ☸ · ☬ · ☯ · ⛩</p>
@@ -7,6 +9,7 @@ export function mountRitualBokken(host) {
       <img src="/assets/bokken-layout.svg" style="width:100%;height:auto" alt="Side view of a wooden bokken showing a copper line, three battery positions, a small board, and quartz at the hilt and tip.">
       <figcaption>A placement drawing for an unpowered display model.</figcaption>
     </figure>
+    <div data-authors-bokken></div>
     <section aria-label="Ritual Bokken video" style="margin:1.5rem 0">
       <h3>The Ritual Bokken in 10 seconds</h3>
       <video controls playsinline preload="metadata" width="960" height="540" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#101e2b" aria-label="The Ritual Bokken · Inner and Outer Study">
@@ -27,4 +30,6 @@ export function mountRitualBokken(host) {
     <p><strong>Prayer.</strong> Our Father, let thy will be done in what I see, what I intend, and what I do. Give me patience to study what is before me and courage to make my care useful beyond myself. Amen.</p>
     <p><a href="#discipline">Return to Bushido · Bagua · inner practice</a></p>
   </article>`;
+  mountAuthorsBokken(host.querySelector("[data-authors-bokken]"));
 }
+

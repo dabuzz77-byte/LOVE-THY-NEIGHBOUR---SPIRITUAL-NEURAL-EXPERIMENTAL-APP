@@ -1,3 +1,5 @@
+import { mountAuthorsBokken } from "./authors_bokken.js?v=1";
+
 export function mountKingdomCircle(host) {
   host.innerHTML = `<article class="panel pad kingdom-circle-lesson" style="max-width:940px;margin:auto;line-height:1.75">
     <p aria-label="Faith symbols">✝ · ✡ · ☪ · ॐ · ☸ · ☬ · ☯ · ⛩</p>
@@ -68,7 +70,8 @@ export function mountKingdomCircle(host) {
 <figcaption>Start with where you actually stand. Use the eight stations as different ways of noticing one concern. Bring a particular place or life to mind, near or distant, and ask what can be entrusted to Christ and what act of care you can carry out. The place labels are examples for prayer. They are not geographic assignments for the trigrams.</figcaption>
 </figure>
   <p><strong>Where the cycle of pain can turn.</strong> Notice the pain borne, hear the grievance, face the truth, and begin repair.</p>
-</section>    <h3>Walkthrough</h3>
+</section>    <div data-authors-bokken></div>
+    <h3>Walkthrough</h3>
     <ol>
       <li><strong>Name one concern.</strong> The <a href="#hydrafear">Hydra of Fear</a> is a map of what rises around it. Name one head, such as urgency, anger or dread. Ask whose life it alerts you to and what you still need to understand.</li>
       <li><strong>Walk the circle.</strong> Follow the <a href="#discipline">Bushido and Bagua practice</a> around a clear circle at an easy pace. The physical <a href="#ritualbokken">ritual bokken</a> serves as a ceremonial object, unpowered and at rest, clear of people and bodies. Let your concern stay in view as you observe it from different sides.</li>
@@ -90,6 +93,7 @@ export function mountKingdomCircle(host) {
     <p>Christ, meet me at the centre. Let me face fear with courage and bring strength to the places that need tenderness. Let thy will come down into the need before me. Receive what I cannot carry, and show me the act of love I can do today. Amen.</p>
   </article>`;
 
+  mountAuthorsBokken(host.querySelector("[data-authors-bokken]"));
   const map = host.querySelector('.kc-map');
   const path = map.querySelector('[data-kc-orbit]');
   const axis = map.querySelector('[data-kc-axis]');
