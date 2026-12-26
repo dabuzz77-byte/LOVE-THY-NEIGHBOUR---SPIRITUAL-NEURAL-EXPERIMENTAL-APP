@@ -1,3 +1,4 @@
+import {lessonScope} from './lesson-scope.js?v=scope-review';
 // Shared by the desktop studio and the public edition. No account or network storage.
 const key = 'neural.reader.v1';
 const normalize = value => String(value ?? '').normalize('NFKD').toLowerCase()
@@ -578,13 +579,18 @@ export function installReader(descriptions){
     start.hidden=id!=='curriculum';
     const context=Object.hasOwn(contexts,id)?contexts[id]:null;
     const exercise=Object.hasOwn(practices,id)?practices[id]:null;
-    const citations=basis[id];
-    lessonContext.hidden=!context&&!exercise&&!citations;
+    const entry=Object.hasOwn(lessonScope,id)?lessonScope[id]:null;
+    const citations=[...(basis[id]||[])];
+    if(entry&&!citations.some(source=>source[0]===entry.type && source[2]===entry.url)){
+      citations.push([entry.type,entry.scope,entry.url,entry.text]);
+    }
+    lessonContext.hidden=!context&&!exercise&&!citations.length;
     if(context){
       const kind=document.createElement('strong');kind.textContent=context[0];
       lessonContext.replaceChildren(kind,document.createTextNode(' '+context[1]));
-    }else lessonContext.replaceChildren();
-    if(citations){
+    }else if(entry){const label=document.createElement('strong');label.textContent=entry.scope;lessonContext.replaceChildren(label);}
+    else lessonContext.replaceChildren();
+    if(citations.length){
       const notes=document.createElement('details');
       const prompt=document.createElement('summary');prompt.textContent='Sources for specific claims';
       const list=document.createElement('ul');
