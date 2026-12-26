@@ -60,6 +60,16 @@ class AlignmentInvariant:
         from .predictive_rules import CONTRACT, digest
         vector = BitVector(body.get('input', ''), body.get('mode', 'text'))
         bits = vector.bits
+        if body.get('preserve_teaching_excerpt') is True:
+            packed, padding = BitVector.pack(bits)
+            recovered = ''.join(f'{byte:08b}' for byte in packed)[:len(bits)]
+            verified = recovered == bits
+            return {'status': 'COMPLETE' if verified else 'ERROR',
+                    'assessment': 'Whole teaching excerpt transport integrity',
+                    'scope': 'Exact byte preservation for a local study. No semantic model or castback.',
+                    'input_sha256': digest(bits), 'bit_count': len(bits),
+                    'output_bits': recovered, 'padding_bits': padding,
+                    'round_trip_verified': verified, 'castback_allowed': False}
         context = body.get('predictive_context', {})
         match = next((r for r in reversed(context.get('receipts', [])) if r.get('input_sha256') == digest(bits)), None)
         output = match['output_bits'] if match and match.get('castback_ready') else bits

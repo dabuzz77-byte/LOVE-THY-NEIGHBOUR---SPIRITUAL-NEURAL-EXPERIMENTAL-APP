@@ -34,7 +34,20 @@ def runtime_input(engine, lesson, runtime=None):
     if engine == 'runinplace':
         body['text'] = text.encode()[:360].decode(errors='ignore')
     if engine == 'intent_dispatch':
-        body['tasks'] = [{'id': lesson['id'], 'need': .5, 'benefit': .5}]
+        body['tasks'] = [{
+            'id': 'local-lesson-review', 'need': .5, 'benefit': .5, 'confidence': 1,
+            'life_protecting': True, 'authorized': True, 'reachable': True, 'capable': True,
+            'checks': dict.fromkeys(('truthful', 'non_harm', 'consent', 'privacy',
+                                     'fairness', 'repairable', 'reviewed'), True),
+        }]
+    if engine == 'karmic_welfare':
+        body['options'] = {'karmic_welfare': {
+            'network_entities': [
+                {'id': 'sample-lesson-register', 'alignment': 'good',
+                 'metric_value': len(text.encode('utf-8'))},
+                {'id': 'sample-discard-register', 'alignment': 'evil', 'metric_value': 1},
+            ],
+        }}
     if engine == 'academy':
         body.update(lesson=lesson['id'], scope=lesson['scope'])
     if engine == 'iching':
@@ -236,7 +249,10 @@ class WholeEngineCoordinator:
         if self.runtime_pending is None and not self.runtime.queue.qsize():
             section = RUNTIME_STUDIES[self.runtime_cursor % len(RUNTIME_STUDIES)]
             try:
-                job = self.runtime.submit(section, runtime_input(section, lesson, self.runtime))
+                study = runtime_input(section, lesson, self.runtime)
+                if section == 'alignment':
+                    study['options'] = {'preserve_teaching_excerpt': True}
+                job = self.runtime.submit(section, study)
             except ValueError:
                 return
             self.runtime_cursor += 1
