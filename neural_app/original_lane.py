@@ -32,6 +32,8 @@ class OriginalLane:
   if ident in self.host.paused:row['status']='paused';return
   if now<self.retry_at.get(ident,0):return
   started=time.monotonic()
+  coordinator=getattr(rt,'whole_engine_coordinator',None)
+  teaching=coordinator.teaching_context() if coordinator else None
   try:
    host=self.host
    if ident in ('observatory','inference','neural-lab','carrier'):
@@ -66,7 +68,10 @@ class OriginalLane:
    failure=value.get('failure') or value.get('error') if isinstance(value,dict) else None
    if failure:raise ValueError(str(failure)[:300])
    visit(value.get('engine_fields',value) if isinstance(value,dict) else value)
-   receipt=rt.component_result(ident,{'source':'original cooperative lane'}, {'measurements':numbers,'sample':row['cycles']+1,'status':'COMPLETE'})
+   context={'source':'original cooperative lane'}
+   if teaching:context['teaching_context']=teaching
+   receipt=rt.component_result(ident,context, {'measurements':numbers,'sample':row['cycles']+1,'status':'COMPLETE'})
+   if teaching:coordinator.observe('section/'+ident,'native sample recorded with teaching context')
    self.retry_at.pop(ident,None)
    row.update(consecutive_errors=0,status='active',cycles=row['cycles']+1,receipt=receipt,milliseconds=round((time.monotonic()-started)*1000,2),last_error=None)
   except Exception as e:

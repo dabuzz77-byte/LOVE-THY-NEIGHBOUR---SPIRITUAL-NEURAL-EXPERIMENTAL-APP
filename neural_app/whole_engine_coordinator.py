@@ -16,6 +16,8 @@ RUNTIME_STUDIES = (
     'dualrail', 'inference', 'virtue_text', 'reference', 'wooden_cup',
     'matter_spirit', 'discipline', 'intent_channel', 'living_circuit',
     'watts_study', 'gnostic_four', 'matrix_study', 'academy',
+    'focus_study', 'runinplace', 'care', 'intent_dispatch', 'causal',
+    'karmic_welfare', 'platform_alignment', 'unified', 'sovereign',
 )
 
 
@@ -27,6 +29,10 @@ def runtime_input(engine, lesson):
         body['bits'] = ''.join(f'{byte:08b}' for byte in text.encode()[:32])
     if engine == 'classifier':
         body['batches'] = 0
+    if engine == 'runinplace':
+        body['text'] = text.encode()[:360].decode(errors='ignore')
+    if engine == 'intent_dispatch':
+        body['tasks'] = [{'id': lesson['id'], 'need': .5, 'benefit': .5}]
     if engine == 'academy':
         body.update(lesson=lesson['id'], scope=lesson['scope'])
     return body
@@ -121,6 +127,7 @@ class WholeEngineCoordinator:
         self.receipts = {}
         self.coverage = []
         self.sources = {}
+        self.current_teaching = None
         self.error = ''
         self.worker = Thread(target=self.loop, daemon=True, name='whole-engine-coordinator')
         self.worker.start()
@@ -176,6 +183,8 @@ class WholeEngineCoordinator:
         with self.lock:
             if not self.enabled or self.stop.is_set():
                 return
+            self.current_teaching = {'id': lesson['id'], 'scope': lesson['scope'],
+                                     'sha256': sha256((lesson['text'] or lesson['id']).encode()).hexdigest()}
         self.attempt += 1
         try:
             output = run({'engine': engine, 'input': paired_input(engine, lesson, len(references))})
@@ -254,13 +263,19 @@ class WholeEngineCoordinator:
             return {'enabled': self.enabled, 'sequence': self.sequence, 'error': self.error,
                     'sources': self.sources, 'recent': list(self.history),
                     'engines': [{**row, 'activity': self.receipts.get(row['id']) or recorded.get(row['id']) or activity.get(row['id'].removeprefix('bus/')),
-                                 'mode': 'scheduled adapter' if row['id'].startswith('paired/') or row['id'] in RUNTIME_STUDIES else 'runtime observation'}
+                                 'mode': ('scheduled adapter' if row['id'].startswith('paired/') or row['id'] in RUNTIME_STUDIES
+                                          else 'native sample with teaching context' if row['id'].startswith('section/')
+                                          else 'runtime observation')}
                                 for row in self.coverage]}
 
     def close(self):
         self.stop.set()
         self.wake.set()
         self.worker.join(2)
+
+    def teaching_context(self):
+        with self.lock:
+            return dict(self.current_teaching) if self.enabled and self.current_teaching else None
 
     def summary(self):
         view = self.view()

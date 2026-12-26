@@ -42,6 +42,7 @@ def create_server(runtime,port=8797,bus=None):
     knowledge_intake=KnowledgeIntake(learning_core,runtime.data);runtime.learning_knowledge=knowledge_intake
     from .whole_engine_coordinator import WholeEngineCoordinator
     whole_engines=WholeEngineCoordinator(runtime,ROOT/'assets',lambda:components().index(),knowledge_intake,learning_core,ambient_bus)
+    runtime.whole_engine_coordinator=whole_engines
     def intake_cycle(states):
         public=[{'source':r['name'],'items':r.get('items',0)} for r in states if r.get('status')=='received']
         if public:
