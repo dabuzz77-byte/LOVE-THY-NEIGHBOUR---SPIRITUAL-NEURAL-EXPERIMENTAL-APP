@@ -17,7 +17,7 @@ button:focus-visible{outline:2px solid white;outline-offset:4px}
 article{max-width:70ch;color:#d1dce3}
 strong{color:#fff}
 </style><main><div class="stage" id="stage">
-<img src="${caveArtwork}" alt="A grey-blue cave with a waterfall outside its entrance. Refracted daylight reaches a second, fine shower falling through cracks onto a shallow pool at the back. A white cross glows softly on the cave wall.">
+<img src="${caveArtwork}" alt="A grey-blue cave with a waterfall outside its entrance. Refracted daylight reaches a second, fine shower falling through cracks onto a shallow pool at the back. A pale crescent with a white cross glows on the cave wall behind the rear shower.">
 <canvas id="motion" aria-hidden="true"></canvas>
 </div>
 <div class="controls"><button id="toggle" type="button">Pause animation</button><button id="expand" type="button">Full screen</button></div>
@@ -80,20 +80,30 @@ strong{color:#fff}
     ctx.clearRect(0, 0, 1, 1);
     ctx.globalCompositeOperation = 'screen';
   
-    const crossGlow = ctx.createRadialGradient(.59,.42,0,.59,.42,.075);
+    const crossGlow = ctx.createRadialGradient(.747,.42,0,.747,.42,.075);
     crossGlow.addColorStop(0,'rgba(237,248,255,' + (.23 + .035 * Math.sin(angle)) + ')');
     crossGlow.addColorStop(1,'rgba(237,248,255,0)');
     ctx.fillStyle = crossGlow;
-    ctx.fillRect(.515,.345,.15,.15);
+    ctx.fillRect(.672,.345,.15,.15);
+
+    // Paint the wall emblem before the falling water and light.
+    ctx.beginPath();
+    ctx.moveTo(.773,.367);
+    ctx.bezierCurveTo(.702,.338,.686,.497,.773,.476);
+    ctx.bezierCurveTo(.717,.482,.716,.374,.773,.367);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(204,233,235,.7)';
+    ctx.fill();
+
     ctx.lineCap = 'round';
     for (const [width, opacity] of [[.014,.05],[.009,.12],[.005,.28],[.0028,.88]]) {
       ctx.strokeStyle = 'rgba(247,252,255,' + opacity + ')';
       ctx.lineWidth = width;
       ctx.beginPath();
-      ctx.moveTo(.59,.364);
-      ctx.lineTo(.59,.479);
-      ctx.moveTo(.567,.405);
-      ctx.lineTo(.613,.405);
+      ctx.moveTo(.744,.364);
+      ctx.lineTo(.744,.479);
+      ctx.moveTo(.721,.405);
+      ctx.lineTo(.767,.405);
       ctx.stroke();
     }
     const beam = ctx.createLinearGradient(.2, .25, .75, .64);
