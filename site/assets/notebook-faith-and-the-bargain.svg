@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="760" viewBox="0 0 820 760" role="img" aria-labelledby="title desc">
+<title id="title">Faith and the Bargain</title><desc id="desc">The handwritten page’s nested triangle, bars, cross, keyhole and paired circles are redrawn. Two paths distinguish faith given form through care from the temptation to use control as proof of faith.</desc>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#111d2b"/><stop offset="1" stop-color="#25443c"/></linearGradient><radialGradient id="light"><stop stop-color="#f4d597" stop-opacity=".6"/><stop offset="1" stop-color="#f4d597" stop-opacity="0"/></radialGradient><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#dcb779"/></marker></defs>
+<rect width="820" height="760" rx="24" fill="url(#bg)"/><rect x="19" y="19" width="782" height="722" rx="18" fill="none" stroke="#75938a"/>
+<g text-anchor="middle" fill="#ffe8b5" font-family="Georgia,serif"><text x="410" y="74" font-size="43">Faith and the Bargain</text><text x="410" y="114" font-size="25">Monad · Samael · World</text></g>
+<g fill="none" stroke="#e1ba7a" stroke-width="3"><path d="M133 157h124l-62 96z M151 169h88l-44 69z M170 181h50l-25 39z"/>
+<path d="M410 151v89m-28-60h56 M571 169v58m17-58v58m17-72v72m17-72v72m17-58v58m17-58v58 M680 175h38m-19-19v38m-19 21h38"/>
+<rect x="371" y="296" width="78" height="71" rx="10"/><path d="M405 328a10 10 0 1 1 10 0l5 20h-20z"/><path d="M263 331h80m134 0h80" marker-end="url(#a)"/>
+</g>
+<g fill="#e4eee3" text-anchor="middle" font-family="system-ui,sans-serif">
+<text x="195" y="278" font-size="16">Nested triangle</text><text x="410" y="270" font-size="19">“All are Christ”</text><text x="647" y="255" font-size="16">Bars and polarity marks</text>
+<text x="212" y="337" font-size="20">“Have faith”</text><text x="628" y="337" font-size="20">The world</text><text x="410" y="395" font-size="16">The keyhole at the threshold</text>
+<rect x="58" y="434" width="337" height="126" rx="15" fill="#253934" stroke="#91b9a5"/><rect x="425" y="434" width="337" height="126" rx="15" fill="#342b35" stroke="#ac8289"/>
+<text x="226" y="473" font-size="22" fill="#e9da9c">Faith given form</text><text x="226" y="510" font-size="18">Trust → cooperation → care</text><text x="226" y="539" font-size="15">What does this bring into the world?</text>
+<text x="593" y="473" font-size="22" fill="#f0c8c6">The bargain</text><text x="593" y="510" font-size="18">Pressure → a promise of control</text><text x="593" y="539" font-size="15">What would this ask you to surrender?</text>
+<circle cx="182" cy="632" r="75" fill="url(#light)"/><circle cx="182" cy="632" r="27" fill="none" stroke="#e9c989" stroke-width="2"/><circle cx="638" cy="632" r="27" fill="none" stroke="#e9c989" stroke-width="2"/>
+<path d="M225 632h364" stroke="#dcb779" stroke-dasharray="5 7" marker-end="url(#a)"/><text x="410" y="619" font-size="18">Make faith visible in one action</text>
+<text x="410" y="712" font-size="14" fill="#bad0c5">Solid forms echo the notebook · the two paths are a teaching interpretation</text></g></svg>
