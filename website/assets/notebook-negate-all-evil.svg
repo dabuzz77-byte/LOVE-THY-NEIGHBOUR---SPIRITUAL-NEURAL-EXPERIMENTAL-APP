@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 880" role="img" aria-labelledby="title desc">
+<title id="title">Negate All Evil · Zhen, Shan, Ren</title><desc id="desc">A directional circle and notebook symbols lead to three responses: truthfulness in place of falsehood, compassion in place of malevolence, and forbearance in place of intolerance. The teaching ends with endurance through the dark night of the soul.</desc>
+<defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#101d30"/><stop offset="1" stop-color="#193d3a"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0l10 5-10 5 2-5z" fill="#efca89"/></marker></defs>
+<rect width="820" height="880" rx="26" fill="url(#ink)"/><rect x="18" y="18" width="784" height="844" rx="18" fill="none" stroke="#70938d"/>
+<g text-anchor="middle" font-family="Georgia,serif" fill="#ffe6b1"><text x="410" y="77" font-size="44">Negate All Evil</text><text x="410" y="117" font-size="26">Zhen · Shan · Ren</text></g>
+<g fill="none" stroke="#85b7af" stroke-width="2"><circle cx="325" cy="268" r="116"/><circle cx="325" cy="268" r="105" stroke-dasharray="2 7"/><path d="M151 184h-37v46m37 123h-37v-46m383-123h37v46m-37 123h37v-46"/><circle cx="643" cy="174" r="34"/><circle cx="643" cy="265" r="34"/><circle cx="643" cy="356" r="34"/></g>
+<g fill="none" stroke="#efca89" stroke-width="3" marker-end="url(#arrow)"><path marker-start="url(#arrow)" d="M235 268h66"/><path marker-start="url(#arrow)" d="M325 294v62"/><path d="M345 248l46-48"/></g><circle cx="325" cy="268" r="5" fill="#efca89"/>
+<g stroke="#efca89" stroke-width="2" fill="none"><path d="M620 167l23-13 23 13-23 13z m0 0v22l23 13 23-13v-22m-23 13v22"/><ellipse cx="643" cy="265" rx="27" ry="10" transform="rotate(-20 643 265)"/><circle cx="643" cy="265" r="17"/><path d="M619 365l24-33 24 33-24 10z m24-33v43m-24-10h48"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e6f5ef"><text x="325" y="414" font-size="18">Pause at the centre · notice the pull</text><text x="643" y="413" font-size="16">Notebook forms</text>
+<rect x="44" y="445" width="732" height="163" rx="16" fill="#102731" stroke="#70938d"/>
+<path d="M288 460v131m244-131v131" fill="none" stroke="#537a79"/>
+<g font-size="19" fill="#edca89"><text x="166" y="480">NEGATE</text><text x="410" y="480">NEGATE</text><text x="654" y="480">NEGATE</text></g>
+<g font-size="16"><text x="166" y="517">Falsehood</text><text x="410" y="517">Malevolence</text><text x="654" y="517">Intolerance</text></g>
+<g font-size="25" fill="#9bcfc3"><text x="166" y="548">↓</text><text x="410" y="548">↓</text><text x="654" y="548">↓</text></g>
+<g font-size="18"><text x="166" y="581">Truthfulness</text><text x="410" y="581">Compassion</text><text x="654" y="581">Forbearance</text></g>
+<text x="410" y="649" font-size="18">Pride · lust · greed · gluttony · sloth · wrath · envy</text>
+<text x="410" y="683" font-size="17" fill="#a9cfc6">Discern what desire, passion or fear is asking of you.</text>
+<path d="M410 704v29" fill="none" stroke="#efca89" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<rect x="105" y="749" width="610" height="65" rx="14" fill="#12242f" stroke="#d5ad6b"/>
+<text x="410" y="777" font-size="21" fill="#ffe6b1">Endure the dark night of the soul</text><text x="410" y="799" font-size="15">Hold to the principles in the next action you choose.</text>
+</g>
+<g stroke="#f2ce92" fill="none" stroke-width="2"><path d="M61 760l20 30-34-11 34-11-20 30-4-35 27 22-35 0 27-22-4 35z"/><path d="M66 772v14m-5-9h10"/></g>
+<circle cx="753" cy="782" r="21" fill="#dfe8df"/><path d="M753 761a21 21 0 0 1 0 42 10.5 10.5 0 0 0 0-21 10.5 10.5 0 0 1 0-21" fill="#142632"/><circle cx="753" cy="771.5" r="3" fill="#dfe8df"/><circle cx="753" cy="792.5" r="3" fill="#142632"/>
+<text x="410" y="842" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle" fill="#adc8c0">Redrawn from the author’s notebook · virtue pairings are a teaching interpretation</text>
+</svg>
