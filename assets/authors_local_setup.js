@@ -18,6 +18,10 @@ export function mountAuthorsLocalSetup(host) {
 <p>I use <em>passover</em> for two parts of the same practice. I let the urge to retaliate pass, and I carry what I recognize as good into the world. Restraint can leave room for a firm response. If someone is being harmed, protection can mean helping them find safety, bringing in someone who can help, or making sure a boundary holds. The prayer bears fruit in what changes for the person who was suffering.</p>
 <h3>Prayer beyond the room</h3>
 <p>I use <em>fashen</em>, or <em>law bodies</em>, as a spiritual image of prayer reaching beyond the place where I stand. I can pray for people nearby or far away. By <em>karmic equalisation</em>, I mean my hope that harm is faced honestly, the people affected receive care, and the person responsible has a chance to make amends. I ask what help is actually within my reach, and I leave the final judgment of the soul to God.</p>
+<h3>Listening through pain</h3>
+<p>I listen to this music while I sit with the pain described in these lessons. It helps me stay with what I feel as I pray and try to carry what I perceive as God’s will into the world. I ask what the prayer calls me to do for someone else, especially when pain might otherwise turn into anger.</p>
+<p>I wonder what would change if more people caught up in war, including Muslims, made time for prayer and reflection before acting. Would they find more room to spare a life, refuse retaliation, or seek repair?</p>
+<p><a href="https://www.youtube.com/watch?v=AXIRMxLL-CA&amp;t=843s" target="_blank" rel="noopener">Listen on YouTube from 14:03</a></p>
 <h3>A practice of discernment</h3>
 <p>Pray the Lord’s Prayer with one situation in mind. Name the harm you can see. Choose one step that would protect someone or help repair what happened. Later, ask what changed for the people affected.</p>
 <p>Continue with <a href="#belief-activates-truth">Belief Activates Truth · The Lord’s Prayer</a>.</p>
