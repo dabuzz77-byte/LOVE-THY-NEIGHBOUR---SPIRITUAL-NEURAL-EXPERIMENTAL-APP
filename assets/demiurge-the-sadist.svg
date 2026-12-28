@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="740" viewBox="0 0 760 740" role="img" aria-labelledby="t d">
+<title id="t">The Demiurge · The Sadist</title>
+<desc id="d">Pain may accompany growth. One path learns through difficulty while respecting consent. The other treats suffering as the goal, leading to cruelty, coercion, or self-punishment. Remembering the care owed to a person or animal helps interrupt that turn.</desc>
+<defs>
+<radialGradient id="night"><stop stop-color="#283e50"/><stop offset="1" stop-color="#0c1424"/></radialGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0h24" fill="none" stroke="#adc1c9" opacity=".1"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0l10 5-10 5z" fill="#e8c987"/></marker>
+</defs>
+<rect width="760" height="740" rx="20" fill="url(#night)"/>
+<rect x="18" y="18" width="724" height="704" rx="14" fill="url(#grid)" stroke="#ae915c"/>
+<g fill="none" stroke="#e8c987" stroke-width="2">
+<path d="M48 111H712M48 653H712"/>
+<path d="M380 210V230C380 264 210 245 210 286M380 210V230C380 264 550 245 550 286M550 476V510" marker-end="url(#arr)"/>
+<rect x="138" y="136" width="484" height="74" rx="8" fill="#1c2d3c"/>
+<rect x="48" y="292" width="324" height="184" rx="8" fill="#172e36" stroke="#a5d3c6"/>
+<rect x="388" y="292" width="324" height="184" rx="8" fill="#392935" stroke="#e4a28e"/>
+<rect x="48" y="516" width="664" height="112" rx="8" fill="#1c2d3c"/>
+</g>
+<g text-anchor="middle" font-family="Georgia,serif" fill="#f5d998">
+<text x="380" y="79" font-size="43">The Demiurge · The Sadist</text>
+<text x="380" y="167" font-size="26">Pain can accompany growth</text>
+<text x="210" y="331" font-size="27" fill="#bde6d9">Learning through difficulty</text>
+<text x="550" y="331" font-size="27" fill="#ffc4ae">Suffering becomes the goal</text>
+<text x="380" y="551" font-size="27">Return to someone you love</text>
+</g>
+<g text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#ebf0f2">
+<text x="380" y="194">The author’s starting insight</text>
+<text x="210" y="372">Effort can deepen patience,</text><text x="210" y="400">skill, and understanding.</text>
+<text x="210" y="439">Care and consent guide the work.</text>
+<text x="550" y="372">Cruelty delights in another’s pain.</text><text x="550" y="400">Coercion asks them to welcome it.</text>
+<text x="550" y="439">Turned inward, it punishes the self.</text>
+<text x="380" y="582">Picture your dog, your cat, a squirrel, or a person you love.</text>
+<text x="380" y="609">What would you do to protect them? Offer yourself that care, too.</text>
+<text x="380" y="685">Choose by what your action does for the one who suffers.</text>
+</g>
+</svg>
