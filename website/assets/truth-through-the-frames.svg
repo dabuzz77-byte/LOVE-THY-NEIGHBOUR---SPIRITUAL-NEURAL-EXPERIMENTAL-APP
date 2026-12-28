@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="850" viewBox="0 0 820 850" role="img" aria-labelledby="t d">
+<title id="t">Truth Through the Frames</title><desc id="d">Radiant marks, measuring rails, nested squares and repeated columns above a cube, cross and skull motif, redrawn from the author’s notebook.</desc>
+<defs><linearGradient id="ink" x2="100%" y2="100%"><stop stop-color="#101d30"/><stop offset="1" stop-color="#26453d"/></linearGradient></defs>
+<rect width="820" height="850" rx="24" fill="url(#ink)"/><rect x="18" y="18" width="784" height="814" rx="17" fill="none" stroke="#75968c"/>
+<g fill="#ffe8b2" text-anchor="middle" font-family="Georgia,serif"><text x="410" y="79" font-size="45">Truth Through the Frames</text><text x="410" y="113" font-size="20">Observe · Compare · Check the consequence</text></g>
+<g fill="none" stroke="#deb982" stroke-width="2.5">
+<path d="M65 232h689m-664-58h635M125 173v16m72-16v16m72-16v16m72-16v16m72-16v16m72-16v16m72-16v16m72-16v16m72-16v16M129 223q83-50 168 0m72 0q83-50 168 0m65 0q45-34 91 0"/>
+<circle cx="169" cy="326" r="33"/><circle cx="169" cy="326" r="10" fill="#e9c78e"/><path d="M169 278v-15m0 112v15m-48-64h-17m113 0h17m-100-35-12-12m83 83 12 12m-12-83 12-12m-83 83-12 12"/>
+<path d="M350 309l35-26 69 6 15 49-50 24-63-8z m35-26 7 53 27 26m-63-8 36-18 77 2m-119-29 42 27 62-47"/>
+<path d="M634 292v70m-34-39h68"/>
+<path d="M65 422h690M65 632h690M96 456v141m24-141v141m25-141v141m25-141v141m25-141v141m25-141v141m25-141v141m25-141v141" stroke="#81aea2"/>
+<path d="M106 460v132m25-132v132m25-132v132m25-132v132m25-132v132m25-132v132m25-132v132" stroke-dasharray="2 8"/>
+<rect x="354" y="469" width="119" height="115"/><rect x="367" y="482" width="93" height="89"/><rect x="380" y="495" width="67" height="63"/>
+<rect x="503" y="458" width="187" height="122"/><rect x="516" y="471" width="161" height="96"/><rect x="530" y="485" width="133" height="68"/>
+<path d="M133 694l47-27 47 27-47 26z m0 0v54l47 28 47-28v-54m-47 26v56M374 719h57m-29-29v70"/>
+<path d="M573 718q0-32 32-32t32 32l-10 9v15h-44v-15z m16 44 34-15m-34 0 34 15"/><circle cx="591" cy="713" r="5"/><circle cx="619" cy="713" r="5"/>
+</g>
+<g fill="#e3f1ea" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16"><text x="169" y="407">Radiant point</text><text x="410" y="407">Faceted form</text><text x="634" y="407">Cross</text><text x="184" y="619">Columns of marks</text><text x="520" y="619">“Truth” · nested frames</text><text x="410" y="804" fill="#ffe8b2">Look again before deciding what the pattern means.</text></g>
+</svg>
