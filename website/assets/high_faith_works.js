@@ -1,0 +1,18 @@
+export function mountHighFaithWorks(host) {
+  const image = new URL("./high-faith-works.png", import.meta.url).href;
+  host.innerHTML = `<article class="panel pad">
+<h2>High Faith Works · Energy, Longing, and Vampirism</h2>
+<figure><img src="${image}" width="1536" height="1024" alt="A person prays in a workshop beside a woodland river. Two distant figures are joined by a faint thread." style="display:block;width:100%;height:auto"></figure>
+<h3>The strength I gain and the weight I meet</h3>
+<p>In my inner workshop, or when I carry that work outward in prayer, I sometimes gain a strength I did not have when I began. It is while I am active in faith that I notice the weight most clearly. The weight bears on the work itself. I can be trying to hold an intention for the good of other beings when the strength I gathered seems to be drawn away through the place where my heart is bound to someone.</p>
+<h3>Vampirism and its darkness</h3>
+<p>By <em>vampirism</em> I mean the experience of strength being drawn out of a living person through a bond. What makes its dark form so serious in my account is that it takes hold where there is love and where I have something to give. It can feel as though the strength gained in prayer is taken at the very point I am trying to give it freely. The work falters, the heart suffers, and then the ache itself becomes a way of drawing more strength away. I call that true darkness because it turns the capacity to love and give into the place where the taking happens.</p>
+<h3>What I choose to offer</h3>
+<p>I also use the term <em>chosen vampirism</em> for a different inward act. In prayer I picture the prey who wants to live and the predator who must eat. I bring both before God and freely give from the strength I have gained. I ask for release from what I call food-chain karma in samsara. I regard the offering as holy because I choose to make it out of mercy for both lives.</p>
+<h3>The distant bond and Samael’s torment</h3>
+<p>I believe sexual intimacy can deepen a bond, and I understand its deepest possibility through true love with a soul partner. When the people are apart, I can feel the weight around that bond before jealousy has a name. In my spiritual account, I call the pressure that seizes on this vulnerability <em>Samael’s torment</em>. As I grow freer of the demands of the flesh, it presses on the same place again. It draws the heart into comparison, guessing, and the wish to possess. The intensity of the experience leaves open what the other person knows, feels, or intends.</p>
+<figure><figcaption>From the inner workshop through offering or felt depletion</figcaption><ol class="panel pad"><li><strong>Work of faith.</strong> Pray, hold the intention, and notice the strength you gain.</li><li><strong>Discern the movement.</strong><ul><li>In a chosen offering, freely give in prayer for predator and prey.</li><li>When the bond feels draining, notice the weight on the work and how jealousy tries to keep your attention there.</li></ul></li><li><strong>Endure and release.</strong> Let the urge to watch, compare, or possess pass. Return to the work you chose.</li><li><strong>Leave room for mutual love.</strong> Let care and loyalty take shape in choices both people make freely.</li></ol></figure>
+<h3>What I mean by care not</h3>
+<p>I can endure the ache and still stop giving the chase my attention. That is what I mean by <em>care not</em>. I can care for the person and return my strength to prayer or a practical work of faith. Over time this can make me steadier and less willing to let jealousy decide what I do. My worth reaches further than sex. I can hope for a partner who loves me and chooses loyalty freely.</p>
+</article>`;
+}
