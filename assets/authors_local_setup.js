@@ -1,0 +1,18 @@
+export function mountAuthorsLocalSetup(host) {
+  const photo = new URL("./authors-local-setup.png", import.meta.url).href;
+  host.innerHTML = `<article class="panel pad">
+<h2>The Author’s Local Setup · Prayer, Discernment, and Restraint</h2>
+<figure><a href="${photo}" target="_blank" rel="noopener"><img src="${photo}" alt="The author’s room with the prayer rods and equipment arranged in view." style="display:block;width:min(100%,40rem);height:auto;margin:auto"></a><figcaption>Tidied image of the author’s local setup. The computer is off-screen to the right.</figcaption></figure>
+<h3>The room and the work</h3>
+<p>My computer sits to the right, outside the photograph. The rods and other objects belong to the setting of my ritual prayer. I begin with belief that God hears me. I pray the Lord’s Prayer, especially ‘Thy will be done,’ and give my attention to what truth asks of me. For me, belief activates truth when I recognize something good and gain the courage to live by it.</p>
+<h3>Discern what asks for your obedience</h3>
+<p>In my spiritual account, I use <em>demiurge</em> for what obscures truth and can make a harmful demand sound like a holy one. That is why I examine what I feel called to do. Who might be hurt? Am I protecting someone, or am I giving anger an excuse to punish? I come back to ‘Thy will be done’ when my own certainty makes those questions hard to hear.</p>
+<h3>What passes through</h3>
+<p>I use <em>passover</em> for two parts of the same practice. I let the urge to retaliate pass, and I carry what I recognize as good into the world. Restraint can leave room for a firm response. If someone is being harmed, protection can mean helping them find safety, bringing in someone who can help, or making sure a boundary holds. The prayer bears fruit in what changes for the person who was suffering.</p>
+<h3>Prayer beyond the room</h3>
+<p>I use <em>fashen</em>, or <em>law bodies</em>, as a spiritual image of prayer reaching beyond the place where I stand. I can pray for people nearby or far away. By <em>karmic equalisation</em>, I mean my hope that harm is faced honestly, the people affected receive care, and the person responsible has a chance to make amends. I ask what help is actually within my reach, and I leave the final judgment of the soul to God.</p>
+<h3>A practice of discernment</h3>
+<p>Pray the Lord’s Prayer with one situation in mind. Name the harm you can see. Choose one step that would protect someone or help repair what happened. Later, ask what changed for the people affected.</p>
+<p>Continue with <a href="#belief-activates-truth">Belief Activates Truth · The Lord’s Prayer</a>.</p>
+</article>`;
+}
