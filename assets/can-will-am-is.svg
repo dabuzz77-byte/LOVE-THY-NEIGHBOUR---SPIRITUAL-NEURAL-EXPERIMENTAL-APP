@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="880" viewBox="0 0 820 880" role="img" aria-labelledby="t d">
+<title id="t">Can · Will · Am · Is</title><desc id="d">Four notebook stations marked Can, Will, Am and Is lead to a layered circular form, nested squares and concentric ripples. The lower row preserves a cross, cube and D-Root annotation.</desc>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#101d30"/><stop offset="1" stop-color="#25443a"/></linearGradient></defs>
+<rect width="820" height="880" rx="24" fill="url(#bg)"/><rect x="18" y="18" width="784" height="844" rx="18" fill="none" stroke="#75968c"/>
+<g font-family="Georgia,serif" text-anchor="middle" fill="#ffe7ad"><text x="410" y="75" font-size="47">Can · Will · Am · Is</text><text x="410" y="108" font-size="20">From possibility to what takes form</text></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e5f0ea"><g transform="translate(118 0)"><path d="M-21 135h42L0 166Z M-58 174h116v55H-58z" fill="none" stroke="#ddbd83"/><text y="207" fill="#ffe7ad" font-size="21">CAN</text><text y="257" font-size="15">What is possible?</text></g><g transform="translate(312 0)"><path d="M-21 135h42L0 166Z M-58 174h116v55H-58z" fill="none" stroke="#ddbd83"/><text y="207" fill="#ffe7ad" font-size="21">WILL</text><text y="257" font-size="15">What will I choose?</text></g><g transform="translate(506 0)"><path d="M-21 135h42L0 166Z M-58 174h116v55H-58z" fill="none" stroke="#ddbd83"/><text y="207" fill="#ffe7ad" font-size="21">AM</text><text y="257" font-size="15">What am I practising?</text></g><g transform="translate(700 0)"><path d="M-21 135h42L0 166Z M-58 174h116v55H-58z" fill="none" stroke="#ddbd83"/><text y="207" fill="#ffe7ad" font-size="21">IS</text><text y="257" font-size="15">What actually changed?</text></g>
+<path d="M57 124h706M57 278h706M57 565h706" stroke="#719c91"/>
+<g fill="none" stroke="#ddbd83" stroke-width="2">
+<circle cx="206" cy="351" r="24"/><path d="M110 449q9-73 96-74t96 74h-37m-155 0h37m-26 4q23 29 44 35l16 23h50l16-23q22-6 44-35"/><ellipse cx="206" cy="449" rx="58" ry="33"/><path d="M182 440q-8 10 0 20m12-17q-5 6 0 13m24-13q5 6 0 13m12-16q8 10 0 20"/>
+<rect x="349" y="351" width="112" height="112"/><rect x="360" y="362" width="90" height="90"/><rect x="373" y="375" width="64" height="64"/><rect x="386" y="388" width="38" height="38"/>
+<circle cx="623" cy="424" r="24"/><circle cx="623" cy="424" r="39"/><circle cx="623" cy="424" r="56"/><circle cx="623" cy="424" r="78" stroke-dasharray="31 14"/><circle cx="623" cy="424" r="94" stroke-dasharray="53 24"/>
+</g><circle cx="623" cy="424" r="5" fill="#ffe7ad"/><circle cx="206" cy="450" r="4" fill="#ffe7ad"/>
+<text x="206" y="546" font-size="19" fill="#ffe7ad">Zhen · Shan · Ren</text><text x="405" y="546" font-size="16">Nested frames</text><text x="623" y="546" font-size="16">Ripples</text>
+<text x="410" y="600" font-size="21">“Manifestation dynamic”</text>
+<g fill="none" stroke="#ddbd83" stroke-width="2.5"><path d="M155 628v88m-30-57h60m172-1 53-32 53 32-53 31z m0 0v55l53 30 53-30v-55m-53 31v54m-53-30 53-32 53 32"/><rect x="586" y="648" width="32" height="32"/><rect x="629" y="648" width="32" height="32"/><rect x="672" y="648" width="32" height="32"/></g>
+<text x="645" y="710" font-size="17">“D-Root”</text>
+<rect x="68" y="775" width="684" height="43" rx="14" fill="#102a31" stroke="#779e92"/><text x="410" y="802" font-size="17">Let truth guide the choice, care shape the act, and its fruits answer.</text>
+<text x="410" y="847" font-size="13" fill="#b6d0c5">Notebook forms redrawn · questions are a teaching interpretation</text>
+</g></svg>
