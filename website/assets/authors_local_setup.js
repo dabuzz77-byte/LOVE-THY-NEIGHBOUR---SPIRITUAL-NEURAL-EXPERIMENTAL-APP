@@ -3,6 +3,10 @@ export function mountAuthorsLocalSetup(host) {
   host.innerHTML = `<article class="panel pad">
 <h2>The Author’s Local Setup · Prayer, Discernment, and Restraint</h2>
 <figure><a href="${photo}" target="_blank" rel="noopener"><img src="${photo}" alt="The author’s room with the prayer rods and equipment arranged in view." style="display:block;width:min(100%,40rem);height:auto;margin:auto"></a><figcaption>Tidied image of the author’s local setup. The computer is off-screen to the right.</figcaption></figure>
+<h3>What do you believe when you look?</h3>
+<p>Look at the setup and notice what you believe can happen here. What do you expect prayer and belief to change in the person doing the work? What do you expect to see in the world afterward?</p>
+<p>Think of a piece of your own work. If you believe something good can come of it and act on that belief, what do you do differently? If you expect nothing to change and leave the work untouched, what happens? What does your doubt help you check, and where might it keep you from beginning?</p>
+<p>Choose one small action that puts your belief to work. Afterward, ask what changed for you or for someone the work was meant to help.</p>
 <h3>The room and the work</h3>
 <p>My computer sits to the right, outside the photograph. The rods and other objects belong to the setting of my ritual prayer. I begin with belief that God hears me. I pray the Lord’s Prayer, especially ‘Thy will be done,’ and give my attention to what truth asks of me. For me, belief activates truth when I recognize something good and gain the courage to live by it.</p>
 <h3>Discern what asks for your obedience</h3>
