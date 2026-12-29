@@ -1,9 +1,9 @@
 export function mountDecagramDescentAndAscent(host) {
-  const diagram = new URL("./decagram-descent-and-ascent.svg", import.meta.url).href;
+  const diagram = new URL("./decagram-descent-and-ascent.svg?v=heaven-matter", import.meta.url).href;
   host.innerHTML = `<article class="panel pad">
 <h2>The Decagram · Descent and Ascent</h2>
-<p>The ten points belong to one figure. The white half points upward toward heaven. The black half points downward toward hell. I also use matter and antimatter as symbolic parallels for these polarities. At the centre is a white crucifix, where the same commitment holds in both directions.</p>
-<figure><img src="${diagram}" width="1040" height="1010" alt="A ten-point star with a white upward half, a black downward half, and a white crucifix at the centre. Arrows trace descent into trial and ascent through mercy and service." style="display:block;width:min(100%,52rem);height:auto;margin:auto"><figcaption>Choose good in both polarities. Let the Lord’s Prayer guide the work.</figcaption></figure>
+<p>The ten points belong to one figure. The white half points upward toward heaven, symbolically paired with matter. The black half points downward toward hell, symbolically paired with antimatter. At the centre is a white crucifix, where the same commitment holds in both directions.</p>
+<figure><img src="${diagram}" width="1040" height="1010" alt="A ten-point star with a white upward half for heaven and matter, a black downward half for hell and antimatter, and a white crucifix at the centre. Arrows trace descent into trial and ascent through mercy and service." style="display:block;width:min(100%,52rem);height:auto;margin:auto"><figcaption>Choose good in both polarities. Let the Lord’s Prayer guide the work.</figcaption></figure>
 <h3>Christ carries light into darkness</h3>
 <p>The Christian story of Jesus descending to the dead gives me the image for this journey. I see him bringing light to those under condemnation. The downward movement asks whether I can carry mercy into a place of pain and still remain faithful. The upward movement asks whether, as strength and clarity return, I will use them to serve.</p>
 <h3>The trial in both directions</h3>
