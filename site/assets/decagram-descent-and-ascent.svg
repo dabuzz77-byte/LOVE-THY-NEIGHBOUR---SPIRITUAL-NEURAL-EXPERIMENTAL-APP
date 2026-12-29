@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1010" role="img" aria-labelledby="title desc">
+<title id="title">The Decagram · Descent and Ascent</title><desc id="desc">A ten-point star split horizontally into a white upward half and black downward half. A white crucifix unites them. The Christian contemplative diagram calls for choosing good in both polarities through the Lord’s Prayer.</desc>
+<defs><linearGradient id="split" x2="0" y2="1"><stop offset="50%" stop-color="#f4f3ec"/><stop offset="50%" stop-color="#030507"/></linearGradient><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#aacac6"/></marker></defs>
+<style>text{font:19px system-ui,sans-serif;fill:#edf0e9}.title{font:48px Georgia,serif}.sub{fill:#b8cccc;font-size:17px}.label{fill:#aed3cc;font-size:16px;letter-spacing:2px}.copy{font-size:18px}.small{font-size:15px;fill:#b8cccc}</style>
+<rect width="1040" height="1010" fill="#111c27"/><rect x="24" y="24" width="992" height="962" rx="8" fill="none" stroke="#526e78"/>
+<text x="520" y="91" text-anchor="middle" class="title">The Decagram · Descent and Ascent</text>
+<text x="520" y="129" text-anchor="middle" class="sub">The soul’s journey through both polarities</text>
+<circle cx="520" cy="411" r="238" fill="none" stroke="#506a74" stroke-dasharray="2 8"/>
+<path d="M259 411H781" stroke="#65818a" stroke-dasharray="7 7"/>
+<polygon points="520.00,193.00 558.63,292.12 648.14,234.63 621.13,337.53 727.33,343.63 645.00,411.00 727.33,478.37 621.13,484.47 648.14,587.37 558.63,529.88 520.00,629.00 481.37,529.88 391.86,587.37 418.87,484.47 312.67,478.37 395.00,411.00 312.67,343.63 418.87,337.53 391.86,234.63 481.37,292.12" fill="url(#split)" stroke="#a9c4ca" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M520 329V488M471 369H569" fill="none" stroke="#101820" stroke-width="22" stroke-linecap="square"/>
+<path d="M520 329V488M471 369H569" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="square"/>
+<g fill="#b0c4c8" stroke="#52646b" stroke-width="1.5"><circle cx="520" cy="363" r="6"/><path d="M519 371Q500 373 478 368L478 371Q503 379 516 378L514 399L518 421L518 450L525 450L527 421L524 402L525 378Q543 376 562 370L561 367Q538 372 521 371Z"/></g><g fill="none" stroke="#accfcb" stroke-width="2" stroke-dasharray="3 7"><path d="M257 303Q182 407 257 513" marker-end="url(#arrow)"/><path d="M783 513Q858 407 783 303" marker-end="url(#arrow)"/></g>
+<text x="70" y="255" class="label">DESCENT</text><text x="70" y="282" class="small">Carry light into</text><text x="70" y="304" class="small">suffering and trial.</text>
+<text x="970" y="549" class="label" text-anchor="end">ASCENT</text><text x="970" y="576" class="small" text-anchor="end">Return through</text><text x="970" y="598" class="small" text-anchor="end">mercy and service.</text>
+<text x="780" y="203" class="label">HEAVEN</text><text x="780" y="231" class="small">Antimatter imagery</text>
+<text x="260" y="587" text-anchor="end" class="label">HELL</text><text x="260" y="615" text-anchor="end" class="small">Matter imagery</text>
+<text x="520" y="670" text-anchor="middle" class="label">CHRIST AT THE CENTRE</text><text x="520" y="703" text-anchor="middle" class="copy">Thy will be done · Forgive us · Deliver us from evil</text>
+<path d="M71 729H969" stroke="#526e78"/>
+<g><text x="72" y="771" class="label">CHOOSE GOOD IN BOTH</text><text x="72" y="805" class="copy">Walk through trial with discernment.</text><text x="72" y="833" class="copy">Refuse temptation and the desire</text><text x="72" y="861" class="copy">to dominate or delight in suffering.</text></g>
+<g><text x="563" y="771" class="label">LET THE WORK SERVE LIFE</text><text x="563" y="805" class="copy">Respect both realms. Through trial,</text><text x="563" y="833" class="copy">let God’s will take form in mercy,</text><text x="563" y="861" class="copy">protection, and useful work.</text></g>
+<text x="520" y="918" text-anchor="middle" class="sub">Christ’s descent to the dead is the image of carrying light to those in darkness.</text>
+<text x="520" y="950" text-anchor="middle" class="small">Heaven and hell are theological images. Matter and antimatter are used here as symbols.</text>
+</svg>
