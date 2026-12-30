@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Daily Provision connection</title>
+<main><h1>Daily Provision connection</h1><p>Keep this window open while using shared food-aid handoffs in the desktop app.</p></main>
+<script>
+const owner = window.opener;
+const requests = new Map();
+window.addEventListener('message', async event => {
+  if (!owner || event.source !== owner || !/^http:\/\/(127\.0\.0\.1|localhost):\d{1,5}$/.test(event.origin)) return;
+  const message = event.data;
+  if (message?.kind !== 'food-handoff-request' || typeof message.id !== 'string') return;
+  if (!requests.has(message.id)) {
+    if (requests.size >= 128) requests.delete(requests.keys().next().value);
+    requests.set(message.id, send(message.packet));
+  }
+  const result = await requests.get(message.id);
+  owner.postMessage({kind:'food-handoff-response',id:message.id,result},event.origin);
+});
+async function send(packet) {
+  try {
+    const response = await fetch('./food-handoff-sync.php', {
+      method:'POST', credentials:'same-origin', cache:'no-store',
+      body:new URLSearchParams({packet:JSON.stringify(packet)}),
+      signal:AbortSignal.timeout(10000)
+    });
+    const result = await response.json();
+    if (!response.ok) throw Error(result.error || 'Shared handoff service unavailable.');
+    return result;
+  } catch (error) { return {error:error.message}; }
+}
+</script></html>
