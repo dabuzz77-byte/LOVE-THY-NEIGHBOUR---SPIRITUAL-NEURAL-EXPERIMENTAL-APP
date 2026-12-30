@@ -17,7 +17,7 @@ export function mountDailyProvision(host, api, navigate) {
       <p data-reference hidden></p>
     </div>
     <p>Planning and sphere updates happen locally. The guide checks paths and next steps. Confirm service details with the provider.</p>
-  </section>`;
+  </section><section class="panel pad" data-food-pilot></section>`;
   const get=name=>host.querySelector('[data-'+name+']');
   const state=current??={need:'',area:'auto',urgency:'soon',outcome:'pending',ref:null};
   const fields=['need','area','urgency','outcome'];
@@ -68,5 +68,131 @@ export function mountDailyProvision(host, api, navigate) {
     navigate('assistantflux');
   };
   schedule();
-  return ()=>{stopped=true;clearTimeout(timer);};
+  const disposePilot = mountFoodPilot(get('food-pilot'));
+  return ()=>{stopped=true;clearTimeout(timer);disposePilot();};
+}
+
+const FOOD_PILOT_KEY = 'neural-food-handoff-v1';
+const FOOD_STAGES = ['proposed', 'accepted', 'received'];
+
+export function advanceFoodHandoff(record, next, evidence, now = new Date().toISOString()) {
+  if (typeof evidence !== 'string' || !evidence.trim() || evidence.trim().length > 120) {
+    throw Error('Enter a short confirmation reference, without any personal details.');
+  }
+  if (next === 'issue') {
+    if (!record || record.stage === 'cancelled') throw Error('This handoff cannot receive an issue.');
+  } else if (next === 'cancelled') {
+    if (!record || !['proposed', 'accepted'].includes(record.stage)) throw Error('Only open handoffs can be cancelled.');
+  } else if (!record || !FOOD_STAGES.includes(record.stage) || FOOD_STAGES[FOOD_STAGES.indexOf(record.stage) + 1] !== next || record.review?.decision !== 'ready' || record.events.some(event => event.stage === 'issue')) {
+    throw Error('This handoff cannot advance. Check its current stage and review.');
+  }
+  return {...record, stage: next === 'issue' ? record.stage : next,
+    events: [...record.events, {stage: next, reference: evidence.trim(), at: now}]};
+}
+
+function mountFoodPilot(host) {
+  host.innerHTML = `<h2>Food Aid Handoff Pilot</h2>
+    <p>Use this with a participating pantry or mutual-aid coordinator. Agree arrangements directly with them. This device keeps the handoff log. Confirmations are recorded by the coordinator.</p>
+    <p>Use a case code and non-personal references. Keep names, addresses, contact details and other private information out of this log.</p>
+    <form data-create-food>
+      <label class="field">Case code<input name="code" required maxlength="24" placeholder="F-001"></label>
+      <label class="field">Food offer and collection plan<input name="offer" required maxlength="160" placeholder="One pantry parcel, collection agreed with coordinator"></label>
+      <fieldset><legend>Four-Way Review</legend>
+        <label class="field">True good · What need would this meet?<input name="good" required maxlength="160"></label>
+        <label class="field">False good · What could make the offer fail?<input name="falseGood" required maxlength="160"></label>
+        <label class="field">False evil · What workable option or person might be overlooked?<input name="falseEvil" required maxlength="160"></label>
+        <label class="field">True evil · What harm or coercion would stop this handoff?<input name="evil" required maxlength="160"></label>
+        <label class="field">Review decision<select name="decision" required><option value="">Select</option><option value="ready">Consent and safe arrangements confirmed</option><option value="hold">Hold for review</option></select></label>
+      </fieldset>
+      <button type="submit">Record proposed handoff</button>
+    </form>
+    <p role="status" data-food-status></p>
+    <h3>Handoff log</h3><div data-food-rows></div>`;
+  const form = host.querySelector('[data-create-food]');
+  const status = host.querySelector('[data-food-status]');
+  const rows = host.querySelector('[data-food-rows]');
+  const read = () => JSON.parse(localStorage.getItem(FOOD_PILOT_KEY) || '[]');
+  async function update(change) {
+    const save = () => {
+      const records = read();
+      change(records);
+      localStorage.setItem(FOOD_PILOT_KEY, JSON.stringify(records));
+    };
+    if (navigator.locks) await navigator.locks.request(FOOD_PILOT_KEY, save);
+    else save();
+    render();
+  }
+  function text(tag, value, parent) {
+    const element = document.createElement(tag);
+    element.textContent = value;
+    parent.append(element);
+    return element;
+  }
+  function render() {
+    rows.replaceChildren();
+    const records = read();
+    if (!records.length) text('p', 'No handoffs recorded yet.', rows);
+    for (const record of records.reverse()) {
+      const section = text('section', '', rows);
+      section.className = 'panel pad';
+      text('h4', record.code + ' · ' + record.stage, section);
+      text('p', record.offer, section);
+      const review = text('details', '', section);
+      text('summary', 'Four-Way Review and event history', review);
+      text('p', 'Review decision: ' + (record.review.decision === 'ready' ? 'Ready' : 'Hold'), review);
+      for (const [key, label] of Object.entries({good:'True good', falseGood:'False good', falseEvil:'False evil', evil:'True evil'})) {
+        text('p', label + ' · ' + record.review[key], review);
+      }
+      const history = text('ol', '', review);
+      for (const event of record.events) {
+        text('li', event.stage + ' · ' + new Date(event.at).toLocaleString() + ' · ' + event.reference, history);
+      }
+      const issue = record.events.some(event => event.stage === 'issue');
+      if (issue) text('p', 'Issue reported. Review the confirmation before counting the result.', section);
+      if (record.stage === 'cancelled') continue;
+      const field = text('label', 'Confirmation or issue reference ', section);
+      field.className = 'field';
+      const input = text('input', '', field);
+      input.maxLength = 120;
+      const canAdvance = !issue && record.review.decision === 'ready';
+      const actions = [];
+      if (record.stage === 'proposed' && canAdvance) actions.push(['accepted', 'Record acceptance']);
+      if (record.stage === 'accepted' && canAdvance) actions.push(['received', 'Record receipt']);
+      if (record.stage !== 'received') actions.push(['cancelled', 'Cancel handoff']);
+      actions.push(['issue', 'Flag a correction']);
+      text('p', 'For acceptance, enter the participant or advocate’s confirmation code. For receipt, enter the recipient or advocate’s handoff confirmation code.', section);
+      for (const [next, label] of actions) {
+        const button = text('button', label, section);
+        button.onclick = async () => {
+          try {
+            await update(records => {
+              const index = records.findIndex(item => item.code === record.code);
+              if (index < 0 || records[index].events.length !== record.events.length) throw Error('The record changed. Check the latest entry.');
+              records[index] = advanceFoodHandoff(records[index], next, input.value);
+            });
+            status.textContent = 'Recorded ' + label.toLowerCase().replace(/^record /, '') + ' for ' + record.code + '.';
+          } catch (error) { status.textContent = error.message; }
+        };
+      }
+    }
+  }
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const data = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+    try {
+      if (!/^[A-Za-z0-9_-]{1,24}$/.test(data.code)) throw Error('Use 1–24 letters, numbers, hyphens or underscores for the case code.');
+      if (Object.values(data).some(value => !value)) throw Error('Complete the offer and each review field.');
+      await update(records => {
+        if (records.some(record => record.code.toLowerCase() === data.code.toLowerCase())) throw Error('Choose an unused case code.');
+        const {code, offer, ...review} = data;
+        records.push({code, offer, review, stage:'proposed', events:[{stage:'proposed', reference:'Coordinator recorded the proposal', at:new Date().toISOString()}]});
+      });
+      form.reset();
+      status.textContent = 'Proposed handoff recorded.';
+    } catch (error) { status.textContent = error.message; }
+  };
+  const refresh = event => { if (event.key === FOOD_PILOT_KEY) render(); };
+  window.addEventListener('storage', refresh);
+  try { render(); } catch { status.textContent = 'The food handoff log could not be read on this device.'; }
+  return () => window.removeEventListener('storage', refresh);
 }
