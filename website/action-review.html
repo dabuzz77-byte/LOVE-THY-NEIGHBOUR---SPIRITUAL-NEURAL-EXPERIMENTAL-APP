@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Action Review · Neural App</title>
+<style>body{font:1rem/1.5 system-ui;background:#142131;color:#f4f6fa;margin:0}main{max-width:75rem;margin:auto;padding:1.5rem}a{color:#abdfff}.field{display:grid;margin:.65rem 0}input,select,button{font:inherit;padding:.35rem;max-width:100%}fieldset{min-width:0;border:1px solid #7591ac;border-radius:8px}button{margin:.4rem .4rem .4rem 0}.panel .panel{border:1px solid #7591ac;border-radius:8px;padding:1rem;margin:1rem 0}pre{overflow-wrap:anywhere}</style>
+<main><a href="./#dailyprovision">Daily Provision</a><div id="review"></div></main>
+<script type="module">
+import {mountActionReview} from './assets/action_review.js';
+import {reviewAction} from './assets/action_review_public.js';
+const host=document.querySelector('#review');
+mountActionReview(host,async(path,body)=>reviewAction(body),()=>{location.href='./engine-lab.html';});
+host.querySelector('[data-chat]').textContent='Desktop engine connection';
+</script></html>

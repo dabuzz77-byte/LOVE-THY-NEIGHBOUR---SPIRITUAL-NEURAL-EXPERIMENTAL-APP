@@ -47,16 +47,53 @@ def respond(text,work):
   if row['input_sha256']!=digest(row['input']):raise ValueError('Retained action-review source changed; submit it again')
   report=review(copy.deepcopy(row['input']))
   return {'status':'complete','answer':format_report(report),'action_review':report,'action_repeated':False,'model_calls':0}
+ revision=re.match(r'^(correct|test) action evidence:\s*',text.strip(),re.I)
+ if revision:
+  return revise_evidence(work,json.loads(text.split(':',1)[1]),commit=revision[1].casefold()=='correct')
  if not re.match(r'^assess proposed action:',text.strip(),re.I):return None
  body=json.loads(text.split(':',1)[1]);report=review(body)
  from .native_work import digest
  work.state['action_review']={'input':copy.deepcopy(body),'input_sha256':digest(body)};work.state['focus_kind']='action-review'
  return {'status':'complete','answer':format_report(report),'action_review':report,'model_calls':0}
 
+def revise_evidence(work, change, *, commit):
+ from .native_work import digest
+ retained=work.state.get('action_review')
+ if not retained:
+  return {'status':'needs-input','answer':'Run an action review before changing its evidence.','model_calls':0}
+ original=retained['input']
+ if retained['input_sha256']!=digest(original):
+  raise ValueError('Retained action-review source changed; submit it again')
+ if not isinstance(change,dict) or set(change)!={'id','text','source','status'}:
+  raise ValueError('Supply an existing evidence ID, its updated text, source and status')
+ candidate=copy.deepcopy(original)
+ for index,claim in enumerate(candidate['claims']):
+  if claim['id']==change['id']:
+   candidate['claims'][index]=copy.deepcopy(change)
+   break
+ else:
+  raise ValueError('Choose an evidence ID from the current review')
+ report=review(candidate)
+ previous=review(original)
+ affected=[]
+ for before,after in zip(previous['options'],report['options']):
+  if any(claim['id']==change['id'] for claim in after['evidence_dependencies']):
+   affected.append({'option':after['name'],'before':before['status'],'after':after['status']})
+ if commit:
+  work.state['action_review']={'input':candidate,'input_sha256':digest(candidate)}
+  work.state['focus_kind']='action-review'
+ changes='\n'.join('- '+item['option']+' · '+item['before']+' → '+item['after'] for item in affected)
+ heading='Evidence correction saved.' if commit else 'Hypothetical evidence checked. The retained review is unchanged.'
+ return {'status':'complete','answer':heading+'\n'+(changes or 'No options depend on that evidence ID.')+'\n\n'+format_report(report),
+         'action_review':report,'affected_options':affected,'correction_saved':commit,'model_calls':0}
+
+
 def format_report(report):
  lines=['Goal: '+report['goal'],'Urgency: '+report['urgency']+'. Acting and inaction are both assessed.']
  for row in report['options']:
   lines+=['\n'+row['name']+' ('+row['kind']+'): '+row['status'], 'Intended benefits: '+'; '.join(row['four_way']['true_good_test']['intended_benefits']), 'Possible harms: '+'; '.join(row['four_way']['false_good_test']['possible_harms'])]
+  lines.extend('- '+claim['id']+' · '+claim['status']+' · '+claim['source']+' · '+claim['text']
+               for claim in row['evidence_dependencies'])
   lines.extend('- '+gap for gap in row['review_gaps'])
  lines+=['\nThis is a review, not an authorization or completed intervention.']
  return '\n'.join(lines)

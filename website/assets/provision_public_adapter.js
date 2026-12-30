@@ -52,7 +52,7 @@ export async function mountProvisionWorkspace(host,id) {
   host.replaceChildren(shell);
   const navigate=id=>{location.hash=id;};
   if(id==='dailyprovision'){
-    const {mountDailyProvision}=await import('./daily_provision.js?v=trajectory-sweep-1');
+    const {mountDailyProvision}=await import('./daily_provision.js?v=action-review-1');
     return mountDailyProvision(shell,publicAPI,navigate);
   }
   const {mountAssistantFlux}=await import('./assistant_flux.js?v=provision-release-1');

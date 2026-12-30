@@ -18,7 +18,7 @@ export function mountDailyProvision(host, api, navigate) {
       <button data-flux>Review this plan in Assistant Flux</button>
       <p data-reference hidden></p>
     </div>
-    <button data-review-core>Open Provision Processing Core</button><p>Planning and sphere updates happen locally. The guide checks paths and next steps. Confirm service details with the provider.</p>
+    <button data-review-core>Open Provision Processing Core</button> <button data-action-review>Compare action, repair and delay</button><p>Planning and sphere updates happen locally. The guide checks paths and next steps. Confirm service details with the provider.</p>
   </section><section class="panel pad" data-food-pilot></section>`;
   const get=name=>host.querySelector('[data-'+name+']');
   const state=current??={need:'',area:'auto',urgency:'soon',outcome:'pending',ref:null};
@@ -69,6 +69,7 @@ export function mountDailyProvision(host, api, navigate) {
     };
     navigate('assistantflux');
   };
+  get('action-review').onclick = () => { location.href = './action-review.html'; };
   get('review-core').onclick = () => location.href = './general-processing.html';
   schedule();
   const disposePilot = mountFoodPilot(get('food-pilot'));

@@ -620,6 +620,9 @@ def create_server(runtime,port=8797,bus=None):
                 if path=='/api/sphere-workspace/activity':
                     result=cognitive_circuit.activity_policy.configure(b);cognitive_circuit.wake.set()
                     return self.send(result)
+                if path=='/api/action-review':
+                    from .action_review import review
+                    return self.send(review(b))
                 if path=='/api/daily-provision':
                     from .daily_provision import review
                     result=review(b,lookup_receipt=runtime.receipts)
