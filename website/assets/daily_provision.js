@@ -92,8 +92,16 @@ export function advanceFoodHandoff(record, next, evidence, now = new Date().toIS
 
 function mountFoodPilot(host) {
   host.innerHTML = `<h2>Food Aid Handoff Pilot</h2>
-    <p>Use this with a participating pantry or mutual-aid coordinator. Agree arrangements directly with them. This device keeps the handoff log. Confirmations are recorded by the coordinator.</p>
+    <p>Use this with a participating pantry or mutual-aid coordinator. Agree arrangements directly with them. Confirmations are recorded by the coordinator. Connect the same private workspace on each device to see the shared log.</p>
     <p>Use a case code and non-personal references. Keep names, addresses, contact details and other private information out of this log.</p>
+        <form data-food-connect>
+      <label class="field">Private workspace key<input type="password" name="key" autocomplete="off" spellcheck="false"></label>
+      <button type="submit">Connect</button>
+      <button type="button" data-food-new>Create private workspace</button>
+      <button type="button" data-food-copy hidden>Copy workspace key</button>
+      <button type="button" data-food-disconnect hidden>Disconnect</button>
+      <p role="status" data-food-sync></p>
+    </form>
     <form data-create-food>
       <label class="field">Case code<input name="code" required maxlength="24" placeholder="F-001"></label>
       <label class="field">Food offer and collection plan<input name="offer" required maxlength="160" placeholder="One pantry parcel, collection agreed with coordinator"></label>
@@ -111,16 +119,117 @@ function mountFoodPilot(host) {
   const form = host.querySelector('[data-create-food]');
   const status = host.querySelector('[data-food-status]');
   const rows = host.querySelector('[data-food-rows]');
-  const read = () => JSON.parse(localStorage.getItem(FOOD_PILOT_KEY) || '[]');
-  async function update(change) {
-    const save = () => {
-      const records = read();
-      change(records);
-      localStorage.setItem(FOOD_PILOT_KEY, JSON.stringify(records));
-    };
-    if (navigator.locks) await navigator.locks.request(FOOD_PILOT_KEY, save);
-    else save();
+  const connection = host.querySelector('[data-food-connect]');
+  const sync = host.querySelector('[data-food-sync]');
+  const keyField = connection.elements.key;
+  const copy = connection.querySelector('[data-food-copy]');
+  const disconnect = connection.querySelector('[data-food-disconnect]');
+  const keyStorage = FOOD_PILOT_KEY + ':workspace';
+  const endpoint = 'https://buzdyganofgod.freehosting.dev/food-handoff-sync.php';
+  let key = sessionStorage.getItem(keyStorage) || '';
+  let shared = null;
+  let closed = false;
+  let operation = Promise.resolve();
+  function serialize(action) {
+    const result = operation.then(action);
+    operation = result.catch(() => {});
+    return result;
+  }
+  async function request(action, workspace, data = {}) {
+    const response = await fetch(endpoint, {
+      method: 'POST', credentials: 'include', cache: 'no-store',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams({packet: JSON.stringify({action, key: workspace, ...data})}),
+      signal: AbortSignal.timeout(10000)
+    });
+    let payload; try { payload = await response.json(); } catch { throw Error('Hosting response HTTP ' + response.status + ' was not JSON.'); }
+    if (!response.ok) throw Error(payload.error || 'Shared handoff service unavailable.');
+    if (!Array.isArray(payload.records) || !Number.isInteger(payload.revision)) throw Error('Invalid shared workspace response.');
+    return payload;
+  }
+  function describeConnection(message) {
+    sync.textContent = message;
+    copy.hidden = disconnect.hidden = !key;
+  }
+  function refreshShared() {
+    return serialize(async () => {
+      if (!key || closed) return;
+      try {
+        const result = await request('read', key);
+        if (closed) return;
+        const changed = !shared || shared.revision !== result.revision;
+        shared = result;
+        describeConnection('Shared workspace connected.');
+        if (changed) render();
+      } catch {
+        describeConnection('Could not refresh the shared log. Try again or reconnect.');
+      }
+    });
+  }
+  function connect(workspace) {
+    if (!/^[a-f0-9]{64}$/.test(workspace)) {
+      describeConnection('Enter the private workspace key from the other device.');
+      return;
+    }
+    serialize(async () => {
+      try {
+        const result = await request('read', workspace);
+        if (closed) return;
+        sessionStorage.setItem(keyStorage, workspace);
+        key = workspace;
+        shared = result;
+        keyField.value = '';
+        describeConnection('Shared workspace connected. Copy the key to connect another device.');
+        render();
+      } catch (error) {
+        describeConnection(error.message);
+      }
+    });
+  }
+  connection.onsubmit = event => { event.preventDefault(); connect(keyField.value.trim().toLowerCase()); };
+  connection.querySelector('[data-food-new]').onclick = () => {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    connect(Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join(''));
+  };
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(key);
+      describeConnection('Key copied. Share it privately with the coordinator.');
+    } catch {
+      keyField.value = key;
+      keyField.focus();
+      keyField.select();
+      describeConnection('Copy the selected key with your keyboard.');
+    }
+  };
+  disconnect.onclick = () => serialize(() => {
+    key = '';
+    shared = null;
+    sessionStorage.removeItem(keyStorage);
+    keyField.value = '';
+    describeConnection('Local log. Connect a workspace to sync across devices.');
     render();
+  });
+  const read = () => key ? (shared?.records || []) : JSON.parse(localStorage.getItem(FOOD_PILOT_KEY) || '[]');
+  async function update(change) {
+    await serialize(async () => {
+      if (closed) return;
+      if (key) {
+        const fresh = await request('read', key);
+        const records = fresh.records;
+        change(records);
+        shared = await request('write', key, {revision: fresh.revision, records});
+      } else {
+        const save = () => {
+          const records = read();
+          change(records);
+          localStorage.setItem(FOOD_PILOT_KEY, JSON.stringify(records));
+        };
+        if (navigator.locks) await navigator.locks.request(FOOD_PILOT_KEY, save);
+        else save();
+      }
+      if (!closed) render();
+    });
   }
   function text(tag, value, parent) {
     const element = document.createElement(tag);
@@ -191,8 +300,15 @@ function mountFoodPilot(host) {
       status.textContent = 'Proposed handoff recorded.';
     } catch (error) { status.textContent = error.message; }
   };
-  const refresh = event => { if (event.key === FOOD_PILOT_KEY) render(); };
+  const refresh = event => { if (!key && event.key === FOOD_PILOT_KEY) render(); };
   window.addEventListener('storage', refresh);
   try { render(); } catch { status.textContent = 'The food handoff log could not be read on this device.'; }
-  return () => window.removeEventListener('storage', refresh);
+  if (key) refreshShared();
+  else describeConnection('Local log. Connect a workspace to sync across devices.');
+  const poll = setInterval(refreshShared, 5000);
+  return () => {
+    closed = true;
+    clearInterval(poll);
+    window.removeEventListener('storage', refresh);
+  };
 }
