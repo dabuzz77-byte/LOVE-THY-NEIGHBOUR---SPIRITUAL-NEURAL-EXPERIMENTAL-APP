@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>General Processing · Trajectory Review</title>
+<style>
+body{font:1rem/1.55 system-ui;background:#142131;color:#f4f6fa;margin:0}main{max-width:70rem;margin:auto;padding:1.5rem}
+a{color:#abdfff}fieldset{border:1px solid #7591ac;border-radius:8px;padding:1rem;min-width:0;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.field{display:grid;margin:.6rem 0}select,input,button{font:inherit;padding:.4rem;max-width:100%}button{margin-top:1rem}
+</style>
+<main><a href="./#dailyprovision">Daily Provision</a> · <a href="./engine-lab.html">Desktop engine connection</a>
+<h1>General Processing · Trajectory Review</h1>
+<p>Cast the candidate back into the full help plan, forecast what changes, and reassess Truth, Care, Consent and Delivery before preparing the candidate for processing.</p>
+<form><div class="grid" id="plans"></div><button type="submit">Run trajectory sweep</button></form>
+<div id="result" aria-live="polite"></div>
+</main>
+<script type="module">
+import {assessmentFields,bitFields,readAssessment,readBits,renderSweep,sweepPlan} from './assets/trajectory_review.js';
+const form=document.querySelector('form'), output=document.querySelector('#result');
+document.querySelector('#plans').innerHTML =
+  '<fieldset><legend>Current plan</legend>'+bitFields('current')+assessmentFields('before')+'</fieldset>'+
+  '<fieldset><legend>Candidate plan</legend>'+bitFields('candidate')+assessmentFields('after')+'</fieldset>';
+form.addEventListener('input',()=>output.replaceChildren());
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const result=sweepPlan({current:readBits(form,'current'),changes:readBits(form,'candidate'),
+    before:readAssessment(form,'before'),after:readAssessment(form,'after')});
+  renderSweep(output,result);
+  if(result.verdict==='pass'){
+    const label=document.createElement('label');label.className='field';label.textContent='Passing candidate for desktop processing';
+    const text=document.createElement('input');text.readOnly=true;
+    text.value='Reviewed help plan. '+result.forecast.map(row=>row.key+' '+row.from+'→'+row.to).join(', ')+'.';
+    label.append(text);output.append(label);
+  }
+});
+</script></html>

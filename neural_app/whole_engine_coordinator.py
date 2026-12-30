@@ -8,7 +8,8 @@ from threading import Event, Lock, Thread
 import time
 
 from .ambient_bus import STAGES
-from .original_teaching import ADAPTERS, study
+from .original_teaching import ADAPTERS
+from .general_processing_core import GeneralProcessingCore
 from .runtime import SECTIONS
 from .website_engines import ENGINES, JAVA_ENGINES, run
 
@@ -157,6 +158,7 @@ class WholeEngineCoordinator:
         self.attempt = 0
         self.runtime_cursor = 0
         self.original_cursor = 0
+        self.processing = GeneralProcessingCore(runtime, paired_input)
         self.runtime_pending = None
         self.history = deque(maxlen=32)
         self.receipts = {}
@@ -164,6 +166,7 @@ class WholeEngineCoordinator:
         self.sources = {}
         self.current_teaching = None
         self.error = ''
+        self.core = {'phase': 'idle', 'attempt': 0, 'trace': []}
         self.worker = Thread(target=self.loop, daemon=True, name='whole-engine-coordinator')
         self.worker.start()
 
@@ -193,6 +196,12 @@ class WholeEngineCoordinator:
             except Exception as error:
                 with self.lock:
                     self.error = str(error)[:240]
+                    self.core['phase'] = 'failed'
+
+    def mark_phase(self, phase):
+        with self.lock:
+            self.core['phase'] = phase
+            self.core['trace'].append({'phase': phase, 'time': time.time()})
 
     def cycle(self):
         self.collect_runtime()
@@ -223,18 +232,23 @@ class WholeEngineCoordinator:
                 return
             self.current_teaching = {'id': lesson['id'], 'scope': lesson['scope'],
                                      'sha256': sha256((lesson['text'] or lesson['id']).encode()).hexdigest()}
+            self.core = {'phase': 'idle', 'attempt': self.attempt + 1, 'trace': [],
+                         'lesson': lesson['id'], 'engine': engine, 'scope': lesson['scope']}
         self.attempt += 1
+        self.mark_phase('dispatch')
         try:
             output = run({'engine': engine, 'input': paired_input(engine, lesson, len(references))})
         except Exception as error:
             self.observe('paired/' + engine, 'calculation unavailable: ' + str(error))
             raise
+        self.mark_phase('receive_result')
         encoded = json.dumps(output['result'], ensure_ascii=False, allow_nan=False)
         digest = sha256(encoded.encode()).hexdigest()
         result = {'engine': engine, 'runtime': output['runtime'], 'lesson': lesson['id'],
                   'scope': lesson['scope'], 'references': references, 'result': encoded[:2000],
                   'lesson_sample': lesson['text'][:320], 'result_sha256': digest, 'time': time.time(),
                   'decision': 'Compare the attributed references' if references else 'Review the teaching on its own'}
+        self.mark_phase('review')
         self.learning.ingest({'source': 'whole-engine/' + engine, 'kind': 'study-receipt',
                               'provenance': 'observed', 'text': lesson['id'] + ' ' + digest,
                               'outcome': 'Completed bounded local calculation'})
@@ -243,6 +257,7 @@ class WholeEngineCoordinator:
                                       'scope': lesson['scope'], 'sources': references,
                                       'engine': engine, 'result_sha256': digest, 'decision': result['decision'],
                                       'stochastic': False}})
+        self.mark_phase('publish')
         self.observe('paired/' + engine, 'completed study calculation')
         with self.lock:
             self.sequence += 1
@@ -265,33 +280,61 @@ class WholeEngineCoordinator:
             self.runtime_pending = (job['id'], section, lesson['id'])
             self.observe(section, 'study job queued')
 
+    def process(self, body):
+        if not isinstance(body, dict) or 'text' not in body or set(body) - {'text', 'inputs'}:
+            raise ValueError('Supply a text input for general processing.')
+        report = self.processing.process(body['text'], inputs=body.get('inputs'))
+        for row in report['results']:
+            self.observe(row['route'], 'completed general calculation' if row['status'] == 'complete'
+                         else 'general calculation ' + row['status'])
+        adapted = dict(self.processing.routes(False))
+        lane = getattr(getattr(self.runtime, 'component_host', None), 'original_lane', None)
+        observations = lane.view()['rows'] if lane is not None else {}
+        report['catalogue'] = [
+            {**row, 'routing': 'adapter' if 'section/' + row['id'] in adapted
+             else 'section-specific contract',
+             'observation': {key: observations.get(row['id'], {}).get(key)
+                             for key in ('status', 'cycles', 'receipt')}}
+            for row in self.components() if row['kind'] in ('python', 'java')
+        ]
+        return report
+
     def run_original_study(self, lesson):
-        section = tuple(ADAPTERS)[self.original_cursor % len(ADAPTERS)]
-        self.original_cursor += 1
-        key = 'section/' + section
-        host = getattr(self.runtime, 'component_host', None)
-        if host is not None and section in host.paused:
-            self.observe(key, 'Original section paused')
-            return
+        routes = self.processing.routes(False)
+        index = self.original_cursor % len(routes)
+        batch = [routes[(index + offset) % len(routes)] for offset in range(min(3, len(routes)))]
         try:
-            value = study(section, lesson)
+            report = self.processing.process((lesson['text'] or lesson['id'])[:240],
+                                             routes=batch, label=lesson['id'], scope=lesson['scope'])
+        except ValueError:
+            return
+        self.original_cursor += len(batch)
+        for row in report['results']:
+            key = row['route']
+            section = key.removeprefix('section/')
+            if row['status'] != 'complete' or row['output'] is None:
+                self.observe(key, 'Original section ' + row['status'])
+                continue
+            value = row['output']
             encoded = json.dumps(value, ensure_ascii=False, allow_nan=False)
             digest = sha256(encoded.encode()).hexdigest()
-            receipt = self.runtime.component_result(
-                section, {'source': 'coordinator teaching study', 'lesson': lesson['id'],
-                          'scope': lesson['scope'], 'input_sha256': value['input_sha256']}, value)
-        except Exception as error:
-            self.observe(key, 'Teaching study error: ' + str(error))
-            return
-        self.observe(key, 'completed study calculation')
-        with self.lock:
-            self.sequence += 1
-            self.history.appendleft({
-                'engine': key, 'runtime': 'original component', 'lesson': lesson['id'],
-                'scope': lesson['scope'], 'references': [], 'result': encoded[:2000],
-                'decision': f'Recorded original component result {receipt}', 'time': time.time(),
-                'result_sha256': digest,
-            })
+            try:
+                receipt = self.runtime.component_result(
+                    section, {'source': 'coordinator teaching study', 'lesson': lesson['id'],
+                              'scope': lesson['scope'], 'input_sha256': value['input_sha256']}, value)
+            except Exception as error:
+                self.observe(key, 'Teaching receipt error: ' + str(error))
+                continue
+            self.observe(key, 'completed study calculation')
+            with self.lock:
+                self.sequence += 1
+                self.history.appendleft({
+                    'engine': key, 'runtime': 'original component', 'lesson': lesson['id'],
+                    'scope': lesson['scope'], 'references': [], 'result': encoded[:2000],
+                    'decision': f'Recorded original component result {receipt}', 'time': time.time(),
+                    'result_sha256': digest,
+                })
+
 
     def collect_runtime(self):
         if self.runtime_pending is None:
@@ -342,6 +385,7 @@ class WholeEngineCoordinator:
         with self.lock:
             return {'enabled': self.enabled, 'sequence': self.sequence, 'error': self.error,
                     'sources': self.sources, 'recent': list(self.history),
+                    'core': {**self.core, 'trace': list(self.core['trace'])},
                     'engines': [{**row, 'activity': self.receipts.get(row['id']) or recorded.get(row['id']) or activity.get(row['id'].removeprefix('bus/')),
                                  'mode': ('scheduled adapter' if row['id'].startswith('paired/') or row['id'] in RUNTIME_STUDIES or row['id'].removeprefix('section/') in ADAPTERS
                                           else 'native sample with teaching context' if row['id'].startswith('section/')
@@ -352,6 +396,7 @@ class WholeEngineCoordinator:
         self.stop.set()
         self.wake.set()
         self.worker.join(2)
+        self.processing.close()
 
     def teaching_context(self):
         with self.lock:

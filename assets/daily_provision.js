@@ -1,3 +1,5 @@
+import {assessProvision, checks} from './provision_review.js';
+import {assessmentFields, bitFields, readAssessment, readBits, renderSweep, standardPlan, sweepPlan} from './trajectory_review.js';
 let current;
 export function mountDailyProvision(host, api, navigate) {
   host.innerHTML = `<section class="panel pad">
@@ -16,7 +18,7 @@ export function mountDailyProvision(host, api, navigate) {
       <button data-flux>Review this plan in Assistant Flux</button>
       <p data-reference hidden></p>
     </div>
-    <p>Planning and sphere updates happen locally. The guide checks paths and next steps. Confirm service details with the provider.</p>
+    <button data-review-core>Open Provision Processing Core</button><p>Planning and sphere updates happen locally. The guide checks paths and next steps. Confirm service details with the provider.</p>
   </section><section class="panel pad" data-food-pilot></section>`;
   const get=name=>host.querySelector('[data-'+name+']');
   const state=current??={need:'',area:'auto',urgency:'soon',outcome:'pending',ref:null};
@@ -67,6 +69,7 @@ export function mountDailyProvision(host, api, navigate) {
     };
     navigate('assistantflux');
   };
+  get('review-core').onclick = () => navigate('provisioncore');
   schedule();
   const disposePilot = mountFoodPilot(get('food-pilot'));
   return ()=>{stopped=true;clearTimeout(timer);disposePilot();};
@@ -74,6 +77,13 @@ export function mountDailyProvision(host, api, navigate) {
 
 const FOOD_PILOT_KEY = 'neural-food-handoff-v1';
 const FOOD_STAGES = ['proposed', 'accepted', 'received'];
+
+function reviewReady(review) {
+  return review?.decision === 'ready' &&
+    (!review.assessment || assessProvision(review.assessment).decision === 'hold-good') &&
+    (!review.plan || sweepPlan({current: review.plan, changes: {}, before: review.assessment,
+      after: review.assessment}).verdict === 'pass');
+}
 
 export function advanceFoodHandoff(record, next, evidence, now = new Date().toISOString()) {
   if (typeof evidence !== 'string' || !evidence.trim() || evidence.trim().length > 120) {
@@ -83,7 +93,7 @@ export function advanceFoodHandoff(record, next, evidence, now = new Date().toIS
     if (!record || record.stage === 'cancelled') throw Error('This handoff cannot receive an issue.');
   } else if (next === 'cancelled') {
     if (!record || !['proposed', 'accepted'].includes(record.stage)) throw Error('Only open handoffs can be cancelled.');
-  } else if (!record || !FOOD_STAGES.includes(record.stage) || FOOD_STAGES[FOOD_STAGES.indexOf(record.stage) + 1] !== next || record.review?.decision !== 'ready' || record.events.some(event => event.stage === 'issue')) {
+  } else if (!record || !FOOD_STAGES.includes(record.stage) || FOOD_STAGES[FOOD_STAGES.indexOf(record.stage) + 1] !== next || !reviewReady(record.review) || record.events.some(event => event.stage === 'issue')) {
     throw Error('This handoff cannot advance. Check its current stage and review.');
   }
   return {...record, stage: next === 'issue' ? record.stage : next,
@@ -110,9 +120,9 @@ function mountFoodPilot(host) {
         <label class="field">False good · What could make the offer fail?<input name="falseGood" required maxlength="160"></label>
         <label class="field">False evil · What workable option or person might be overlooked?<input name="falseEvil" required maxlength="160"></label>
         <label class="field">True evil · What harm or coercion would stop this handoff?<input name="evil" required maxlength="160"></label>
-        <label class="field">Review decision<select name="decision" required><option value="">Select</option><option value="ready">Consent and safe arrangements confirmed</option><option value="hold">Hold for review</option></select></label>
+        ${assessmentFields()}<fieldset><legend>Current plan</legend>${bitFields("plan")}</fieldset>
       </fieldset>
-      <button type="submit">Record proposed handoff</button>
+      <button type="button" data-preview-review>Preview assessment</button><div data-preview-findings aria-live="polite"></div><button type="submit">Record proposed handoff</button>
     </form>
     <p role="status" data-food-status></p>
     <h3>Handoff log</h3><div data-food-rows></div>`;
@@ -281,9 +291,20 @@ function mountFoodPilot(host) {
       text('p', record.offer, section);
       const review = text('details', '', section);
       text('summary', 'Four-Way Review and event history', review);
-      text('p', 'Review decision: ' + (record.review.decision === 'ready' ? 'Ready' : 'Hold'), review);
+      text('p', 'Review decision: ' + (reviewReady(record.review) ? 'Ready' : 'Hold'), review);
       for (const [key, label] of Object.entries({good:'True good', falseGood:'False good', falseEvil:'False evil', evil:'True evil'})) {
         text('p', label + ' · ' + record.review[key], review);
+      }
+      if (record.review.assessment) {
+        const assessment = assessProvision(record.review.assessment);
+        for (const finding of assessment.findings) {
+          text('p', finding.label + ' · ' + finding.status + ' · ' +
+            (finding.evidence || 'Evidence needed.') + ' ' + finding.consequence, review);
+        }
+      }
+      if (record.review.trajectory) {
+        const trace = text('div', '', review);
+        renderSweep(trace, record.review.trajectory);
       }
       const history = text('ol', '', review);
       for (const event of record.events) {
@@ -291,12 +312,55 @@ function mountFoodPilot(host) {
       }
       const issue = record.events.some(event => event.stage === 'issue');
       if (issue) text('p', 'Issue reported. Review the confirmation before counting the result.', section);
+      if (record.stage === 'proposed' && !issue) {
+        const revise = text('form', '', review);
+        const current = record.review.plan || standardPlan;
+        revise.innerHTML = '<fieldset><legend>Candidate plan</legend>' + bitFields('candidate', current) +
+          '</fieldset>' + assessmentFields() +
+          '<button type="button" data-preview>Preview trajectory</button> ' +
+          '<button type="submit">Apply passing repair</button><div data-forecast aria-live="polite"></div>';
+        const output = revise.querySelector('[data-forecast]');
+        const candidate = () => sweepPlan({current, changes: readBits(revise, 'candidate'),
+          before: record.review.assessment, after: readAssessment(revise)});
+        revise.querySelector('[data-preview]').onclick = () => renderSweep(output, candidate());
+        revise.addEventListener('input', () => output.replaceChildren());
+        for (const key of Object.keys(checks)) {
+          const fact = record.review.assessment?.[key];
+          revise.elements[key + 'State'].value = fact?.state || 'unknown';
+          revise.elements[key + 'Evidence'].value = fact?.evidence || '';
+        }
+        revise.onsubmit = async event => {
+          event.preventDefault();
+          const assessment = readAssessment(revise);
+          const trajectory = candidate();
+          renderSweep(output, trajectory);
+          if (trajectory.verdict !== 'pass') {
+            status.textContent = 'Candidate held. Resolve the findings before applying changes.';
+            return;
+          }
+          try {
+            await update(records => {
+              const index = records.findIndex(item => item.code === record.code);
+              const latest = records[index];
+              if (!latest || latest.stage !== 'proposed' || latest.events.length !== record.events.length) {
+                throw Error('The record changed. Check the latest entry.');
+              }
+              records[index] = {...latest, review: {...latest.review, assessment,
+                plan: trajectory.castBack, trajectory, decision: 'ready'},
+                events: [...latest.events, {stage: 'proposed', reference: 'Coordinator reassessed the proposal',
+                  at: new Date().toISOString()}]};
+            });
+            assessProvision(assessment, {record: true});
+            status.textContent = 'Passing repair recorded. Proposal is ready for acceptance.';
+          } catch (error) { status.textContent = error.message; }
+        };
+      }
       if (record.stage === 'cancelled') continue;
       const field = text('label', 'Confirmation or issue reference ', section);
       field.className = 'field';
       const input = text('input', '', field);
       input.maxLength = 120;
-      const canAdvance = !issue && record.review.decision === 'ready';
+      const canAdvance = !issue && reviewReady(record.review);
       const actions = [];
       if (record.stage === 'proposed' && canAdvance) actions.push(['accepted', 'Record acceptance']);
       if (record.stage === 'accepted' && canAdvance) actions.push(['received', 'Record receipt']);
@@ -318,19 +382,35 @@ function mountFoodPilot(host) {
       }
     }
   }
+  const preview = form.querySelector('[data-preview-findings]');
+  form.querySelector('[data-preview-review]').onclick = () => {
+    const facts = readAssessment(form);
+    renderSweep(preview, sweepPlan({current: readBits(form, 'plan'), changes: {},
+      before: facts, after: facts}));
+  };
+  form.addEventListener('input', () => preview.replaceChildren());
   form.onsubmit = async event => {
     event.preventDefault();
     const data = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
     try {
       if (!/^[A-Za-z0-9_-]{1,24}$/.test(data.code)) throw Error('Use 1–24 letters, numbers, hyphens or underscores for the case code.');
-      if (Object.values(data).some(value => !value)) throw Error('Complete the offer and each review field.');
+      if (['code', 'offer', 'good', 'falseGood', 'falseEvil', 'evil'].some(key => !data[key])) {
+        throw Error('Complete the offer and each reflection field.');
+      }
+      const assessment = readAssessment(form);
+      const plan = readBits(form, 'plan');
+      const trajectory = sweepPlan({current: plan, changes: {}, before: assessment, after: assessment});
       await update(records => {
         if (records.some(record => record.code.toLowerCase() === data.code.toLowerCase())) throw Error('Choose an unused case code.');
-        const {code, offer, ...review} = data;
+        const {code, offer, good, falseGood, falseEvil, evil} = data;
+        const review = {good, falseGood, falseEvil, evil, assessment, plan, trajectory,
+          decision: trajectory.verdict === 'pass' ? 'ready' : 'hold'};
         records.push({code, offer, review, stage:'proposed', events:[{stage:'proposed', reference:'Coordinator recorded the proposal', at:new Date().toISOString()}]});
       });
       form.reset();
-      status.textContent = 'Proposed handoff recorded.';
+      preview.replaceChildren();
+      assessProvision(assessment, {record: true});
+      status.textContent = trajectory.verdict === 'pass' ? 'Proposed handoff recorded.' : 'Proposal recorded on hold. See the review for what to confirm or repair.';
     } catch (error) { status.textContent = error.message; }
   };
   const refresh = event => { if (!key && event.key === FOOD_PILOT_KEY) render(); };

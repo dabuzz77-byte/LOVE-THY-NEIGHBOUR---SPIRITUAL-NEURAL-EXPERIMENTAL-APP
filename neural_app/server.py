@@ -689,6 +689,7 @@ def create_server(runtime,port=8797,bus=None):
                     result=review(b.get('case'),b.get('choice'))
                     cognitive_circuit.bus.publish({'origin':'animal-kinship-practice','target':'all','kind':'stage-output','payload':{'passed':result['passed'],'provenance':'explicit-kinship-lesson-practice','stochastic':False,'predefined_text':True}})
                     return self.send(result)
+                if path=='/api/general-processing-core':return self.send(whole_engines.process(b))
                 if path=='/api/whole-engine-coordinator':return self.send(whole_engines.configure(b.get('enabled')))
                 if path=='/api/teacher-intake/submit':
                     result=cognitive_circuit.teacher_intake.submit(b)
@@ -909,6 +910,7 @@ def create_server(runtime,port=8797,bus=None):
     def public_activity_provider():
         return {'backbone':{'recursive_sequence':sum(core.sequence for core in recursive_cores.values()),'recursive_manifest_sequence':recursive_manifest.sequence,'expression_sequence':expression_field.sequence,'workbench_events':len(reasoner.workbench.s['events']),'training_sequence':native_trainer.s['sequence'],'bit_command_operations':bit_command.sequence,'process_grid_sequence':process_grid.sequence,'vector_grid_sequence':vector_grid.sequence,'native_matrix_sequence':native_matrix.sequence,'potential_sphere_sequence':potential_sphere.sequence,'reasoning_events':reasoner.s['observed_events'],'tesseract_sequence':tesseracts.sequence,'omni_cube_sequence':omni_cube.sequence,'sequence':backbone.sequence},'learning':{'characters_seen':learning_core.view().get('characters_seen',0)},'environment':{'weather_sequence':atmosphere.sequence,'router_sequence':router_monitor.sequence,'rail_sequence':ambience_rails.sequence},'bus':{'sequence':ambient_bus.sequence}}
     public_activity=PublicActivityPublisher(runtime.data,public_activity_provider)
+    runtime.website_activity_publisher = public_activity
     class LocalHTTPServer(ThreadingHTTPServer):
         request_queue_size=128
     try:server=LocalHTTPServer(('127.0.0.1',port),Handler)
@@ -933,4 +935,6 @@ def create_server(runtime,port=8797,bus=None):
         if backbone_runtime_event in runtime.listeners:runtime.listeners.remove(backbone_runtime_event)
         system_fractal.close();router_monitor.close();atmosphere.close();llama_flow.close();knowledge_intake.close();learning_core.close();ambient_bus.stop();original_close()
     server.server_close=close_with_bus
+    # Start once per shared runtime, independently of which view opens first.
+    whole_engines.configure(True)
     return server

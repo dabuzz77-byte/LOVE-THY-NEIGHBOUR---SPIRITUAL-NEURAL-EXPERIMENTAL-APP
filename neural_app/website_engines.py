@@ -28,7 +28,7 @@ ENGINES = {'constraints': constraints, 'deliberation': deliberate,
 _SLOT = BoundedSemaphore(1)
 
 
-def run(body):
+def run(body, *, wait=False):
     if not isinstance(body, dict) or not isinstance(body.get('engine'), str) or not isinstance(body.get('input'), dict):
         raise ValueError('Choose an engine and supply a JSON object.')
     engine = body['engine']
@@ -42,7 +42,8 @@ def run(body):
         if type(limit) is not int or not 1 <= limit <= 12000:
             raise ValueError('Use a node limit of 1 to 12,000.')
         data = {**data, 'node_limit': limit}
-    if not _SLOT.acquire(blocking=False):
+    acquired = _SLOT.acquire(timeout=10) if wait else _SLOT.acquire(blocking=False)
+    if not acquired:
         raise ValueError('A desktop bridge calculation is already running.')
     try:
         runtime = 'desktop-java' if engine in JAVA_ENGINES else 'desktop-python'
