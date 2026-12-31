@@ -94,12 +94,13 @@ class LearningCore:
     self.s['seen']+=len(text);self.s['sources'][source]=self.s['sources'].get(source,0)+len(text);self.s['last_text']=text;self.s['snapshots'].append({'time':time.time(),'seen':self.s['seen'],'scored':self.s['scored'],'hits':self.s['hits'],'baseline':self.s['baseline_hits']});self.s['snapshots']=self.s['snapshots'][-120:]
    db.execute('insert into events(time,source,kind,provenance,digest,chars,details) values(?,?,?,?,?,?,?)',(time.time(),source,kind,provenance,digest,len(text),json.dumps(details)));db.execute('delete from events where id not in (select id from events order by id desc limit 5000)');self.save(db)
   return {'trained':train,'characters':len(text),'digest':digest,'details':details}
- def observe_bus(self,event):
+ def observe_bus(self,event,*,record_stage_output=True):
   payload=event.get('payload')
   if isinstance(payload,dict) and payload.get('stochastic') is True and payload.get('predefined_text') is False and payload.get('contains_model_text') is False and isinstance(payload.get('text'),str):
    try:self.queue.put_nowait({'_capture':{'source':'generated-bus:'+str(event.get('origin','local'))[:100],'kind':'generated-capture','provenance':'influenced-stochastic','text':payload['text'][:4096]}})
    except queue.Full:self.dropped+=1
    return
+  if not record_stage_output and event.get('kind')=='stage-output':return
   try:self.queue.put_nowait(dict(event))
   except queue.Full:self.dropped+=1
  def view(self,query=''):

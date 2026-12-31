@@ -40,6 +40,11 @@ def explain(report):
    lines+=[row['name']+': intervening gives '+row['counterfactual_probability_given_evidence']+'; merely observing the same setting gives '+comparison+'.']
  elif mode=='counterfactual':
   lines=['The baseline modeled outcome is '+str(report['baseline_outcome'])+'.']
+  if 'minimal_joint_changes' in report:
+   changes=report['minimal_joint_changes']
+   lines+=['Minimal changes in the supplied model: '+('; '.join(
+    ', '.join(name+' = '+str(value).lower() for name,value in row['set'].items()) for row in changes
+   ) if changes else 'none among the observed inputs')+'.']
   if 'answer_to_question' in report:lines+=['The answer under these assumptions is '+('yes' if report['answer_to_question'] else 'no')+'.']
   lines += [row['name']+' gives '+str(row['outcome'])+'.' for row in report.get('interventions',[])]
  elif mode=='decision':lines=['Complete undominated options: '+(', '.join(report.get('pareto_frontier',[])) or 'none established')+'.','Robustly preferred under the declared criteria: '+(', '.join(report.get('robust_best_under_declared_criteria',[])) or 'no single preference established')+'.']

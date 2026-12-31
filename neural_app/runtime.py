@@ -60,8 +60,9 @@ def clean(value):
     return str(value)
 
 class Runtime:
-    def __init__(self,data=None,start=True):
+    def __init__(self,data=None,start=True,*,seed_main_sections=True):
         self.data=Path(data or ROOT/'data');self.data.mkdir(parents=True,exist_ok=True)
+        self.seed_main_sections = seed_main_sections
         self.lock=threading.RLock();self.halt=threading.Event();self.queue=queue.Queue(maxsize=16)
         self.jobs=collections.OrderedDict();self.latest={};self.history=collections.deque(maxlen=160)
         self.rng=random.Random(19);self.started=time.time();self.listeners=[];self.errors=collections.deque(maxlen=20)
@@ -76,6 +77,8 @@ class Runtime:
         self.process_observatory=ProcessObservatory()
         self.db_path=self.data/'neural.sqlite3'
         with self.db() as db:
+            if db.execute('PRAGMA page_count').fetchone()[0] == 0:
+                db.execute('PRAGMA auto_vacuum=INCREMENTAL')
             db.executescript('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS receipts(id INTEGER PRIMARY KEY,stamp REAL,section TEXT,input TEXT,result TEXT,transport TEXT,latency REAL); CREATE TABLE IF NOT EXISTS causal_receipts(receipt INTEGER PRIMARY KEY,trace TEXT NOT NULL); CREATE TABLE IF NOT EXISTS examples(receipt INTEGER PRIMARY KEY,target REAL,note TEXT,stamp REAL); CREATE TABLE IF NOT EXISTS training_drafts(id INTEGER PRIMARY KEY,prompt TEXT,answer TEXT,approved INTEGER DEFAULT 0,stamp REAL);')
         from .active_lesson import ActiveLesson
         from .device_hub import DeviceHub
@@ -398,6 +401,8 @@ class Runtime:
             # Keep bounded active receipts; preserved original histories are separate.
             db.execute('DELETE FROM receipts WHERE id < (SELECT MAX(id)-2000 FROM receipts) AND id NOT IN (SELECT receipt FROM examples)')
             db.execute('DELETE FROM causal_receipts WHERE receipt NOT IN (SELECT id FROM receipts)')
+            if ident % 32 == 0 and db.execute('PRAGMA freelist_count').fetchone()[0] >= 2048:
+                db.execute('PRAGMA incremental_vacuum(2048)').fetchall()
         if section=='theology':self.theology_public={**result['compact_public'],'receipt':ident}
         if section=='pipeline' and isinstance(body.get('research'),dict):
             research=body['research'];topic=research.get('topic')
@@ -588,7 +593,7 @@ class Runtime:
             self.checkpoint();return self.settings.copy()
 
     def loop(self):
-        next_tick=next_save=time.monotonic()
+        next_tick=next_save=next_background=time.monotonic()
         while not self.halt.is_set():
             try:item=self.queue.get(timeout=.25)
             except queue.Empty:item=None
@@ -608,16 +613,18 @@ class Runtime:
                     self.process_observatory.fail(section)
                     with self.lock:self.jobs[ident].update(status='error',error=str(e));self.errors.append(section+': '+str(e))
                 finally:self.queue.task_done()
-            for attribute in ('_logic_cube','_focus_study','_runinplace','_four_texts','_living_circuit','_changes','_watts_study','_automatic_flow','_inference_workers','_economy','_matrix_study'):
-                service=getattr(self,attribute,None)
-                if service:
-                    try:
-                        with self.lock:service.step() if attribute in ('_living_circuit','_economy') else service.tick()
-                    except Exception as error:self.errors.append(attribute+': '+str(error))
-            if hasattr(self,'component_host'):
-                try:self.component_host.background.pulse()
-                except Exception as error:self.errors.append('Section scheduling: '+str(error))
             now=time.monotonic()
+            if now>=next_background and not self.queue.qsize():
+                next_background=now+{'low':2.,'medium':.75,'high':.25}[self.settings['pace']]
+                for attribute in ('_logic_cube','_focus_study','_runinplace','_four_texts','_living_circuit','_changes','_watts_study','_automatic_flow','_inference_workers','_economy','_matrix_study'):
+                    service=getattr(self,attribute,None)
+                    if service:
+                        try:
+                            with self.lock:service.step() if attribute in ('_living_circuit','_economy') else service.tick()
+                        except Exception as error:self.errors.append(attribute+': '+str(error))
+                if hasattr(self,'component_host'):
+                    try:self.component_host.background.pulse()
+                    except Exception as error:self.errors.append('Section scheduling: '+str(error))
             if now>=next_tick:
                 try:
                     with self.lock:

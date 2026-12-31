@@ -11,14 +11,14 @@ from urllib.request import build_opener, ProxyHandler
 
 _lock = threading.Lock()
 
-def ensure_local_service(endpoint, timeout=15):
+def ensure_local_service(endpoint, timeout=15, *, private_port=None):
     endpoint = str(endpoint).rstrip('/')
     try:
         parsed = urlsplit(endpoint)
         port = parsed.port or 80
     except ValueError:
         raise ValueError('Invalid Llama port. Use http://127.0.0.1:11434 in model connection settings.') from None
-    if parsed.scheme != 'http' or parsed.hostname not in ('localhost', '127.0.0.1', '::1') or parsed.path or parsed.query or parsed.username:
+    if parsed.scheme != 'http' or parsed.hostname not in ('localhost', '127.0.0.1', '::1') or parsed.path or parsed.query or parsed.username or parsed.fragment:
         raise ValueError('Llama needs a local Ollama address, such as http://127.0.0.1:11434.')
     opener = build_opener(ProxyHandler({}))
     def ready():
@@ -38,7 +38,7 @@ def ensure_local_service(endpoint, timeout=15):
         if ready():
             return endpoint
         # Never start a second service on a user-defined port or on the input bus.
-        if port != 11434:
+        if port != 11434 and port != private_port:
             raise ValueError('No Ollama service at '+endpoint+'. Llama normally uses port 11434; the ambient input bus normally uses 8798. Check model connection settings.')
         executable = shutil.which('ollama')
         if not executable and os.name == 'nt':
@@ -48,7 +48,9 @@ def ensure_local_service(endpoint, timeout=15):
         if not executable:
             raise ValueError('Ollama is not running at '+endpoint+'. Open Ollama, then retry Ask Llama.')
         env = os.environ.copy()
-        env['OLLAMA_HOST'] = '127.0.0.1:11434'
+        env['OLLAMA_HOST'] = f'127.0.0.1:{port}'
+        if port == private_port:
+            env['OLLAMA_NO_CLOUD'] = '1'
         flags = (subprocess.CREATE_NO_WINDOW | subprocess.DETACHED_PROCESS) if os.name == 'nt' else 0
         subprocess.Popen([executable, 'serve'], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, env=env, creationflags=flags,

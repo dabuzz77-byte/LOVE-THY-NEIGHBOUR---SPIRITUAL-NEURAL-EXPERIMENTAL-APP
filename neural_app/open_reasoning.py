@@ -92,6 +92,28 @@ def cost_data(frame):
    rows.append({'option':label.strip(),'amount':number,'unit':unit,'source':source})
  return rows
 
+def outcome_comparison(frame):
+ """Compare explicitly paired observations while leaving attribution open."""
+ if not re.search(r'\b(?:caus\w+|effects?|led to|responsible for)\b', frame['question'], re.I):
+  return None
+ observations={}
+ for source in frame['facts']+frame['evidence']:
+  match=re.fullmatch(r'(with|without) (.{1,70}?),\s*(.{1,70}?) (?:was|were|measured) '
+                     r'([+-]?\d{1,9}(?:\.\d{1,6})?)\s*([a-z% ]{0,24})[.]?',source.strip(),re.I)
+  if not match:continue
+  arm, intervention, measure, value, unit=match.groups()
+  key=tuple(value.strip().casefold() for value in (intervention,measure,unit))
+  observations.setdefault(key,{}).setdefault(arm.casefold(),set()).add(Decimal(value))
+ complete=[(key,arms) for key,arms in observations.items() if set(arms)=={'with','without'}]
+ if len(complete)!=1:return None
+ (intervention,measure,unit),arms=complete[0]
+ if any(len(values)!=1 for values in arms.values()):
+  return {'status':'conflicting-observations','intervention':intervention,'measure':measure}
+ treated=next(iter(arms['with']));comparison=next(iter(arms['without']))
+ return {'status':'observed-difference','intervention':intervention,'measure':measure,'unit':unit,
+         'with':str(treated),'without':str(comparison),'difference':str(treated-comparison)}
+
+
 def analyse(frame,state):
  frame['kind']=kind(frame['question']);rows=cost_data(frame);conflicts=[];seen={}
  from .decision_reasoning import compile_frame,compare
@@ -115,8 +137,20 @@ def analyse(frame,state):
   if key in seen and (Decimal(seen[key]['amount'])!=Decimal(row['amount']) or seen[key]['unit']!=row['unit']):conflicts.append(row['option'])
   seen[key]=row
  frame['cost_observations']=rows;frame['conflicts']=sorted(set(conflicts));frame['findings']=[]
+ comparison=outcome_comparison(frame)
  if frame['unbounded_request']:
   frame['waiting_for']='question';question='Which concrete problem should we start with?'
+ elif comparison:
+  from .authorization_review import review
+  comparison['four_way_review']=review({'domain':'learning','goal':'Compare supplied outcome observations',
+   'operation':'Calculate an observed difference','target':comparison['measure'],
+   'evidence':[{'bit':'outcome_verified','value':None,'source':'User-supplied paired observations',
+                'status':'reported'}]})
+  frame['findings'].append({'kind':'paired-outcomes','report':comparison})
+  frame['waiting_for']='evidence'
+  question=('Which of the conflicting observations should be used for this comparison?'
+            if comparison['status']=='conflicting-observations' else
+            'How were the two groups or periods selected, and what else changed between them?')
  elif diagnostic and 'clarification' in diagnostic:
   frame['waiting_for']='predictions';question=diagnostic['clarification']
  elif diagnostic:
@@ -160,7 +194,9 @@ def analyse(frame,state):
  else:frame['waiting_for']='evidence';question='What context or source should I use to answer this, and which part is still uncertain?'
  frame['next_question']=question;frame['status']='partial-analysis' if frame['findings'] else 'conflicting-input' if conflicts else 'needs-clarification'
  from .artifact_memory import search
- frame['related_artifacts']=[{k:row.get(k) for k in ('kind','name','status','source','scope')} for row in search(state,frame['question'])[:3]]
+ matches=search(state,frame['question']) if not frame.get('independent_topic') else []
+ frame['related_artifacts']=[{k:row.get(k) for k in ('kind','name','status','source','scope')}
+                             for row in matches if context_for_request(frame,row.get('name') or '')][:3]
  frame['evidence_extracts']=[]
  if frame['evidence']:
   from .conversation_work import summarise
@@ -181,6 +217,14 @@ def render(frame):
  if frame['evidence']:lines+=['','Evidence you supplied:']+['- '+v for v in frame['evidence']]
  if frame.get('related_artifacts'):lines+=['','Related saved reasoning or procedures (not executed):']+['- '+r['name']+' · '+r['status'] for r in frame['related_artifacts']]
  for finding in frame['findings']:
+  if finding['kind']=='paired-outcomes':
+   report=finding['report']
+   if report['status']=='conflicting-observations':
+    lines+=['','The paired observations report conflicting values. The difference is unresolved.']
+   else:
+    unit=(' '+report['unit']) if report['unit'] and report['unit']!='%' else ' percentage points' if report['unit']=='%' else ''
+    lines+=['',f"Observed difference in {report['measure']} with {report['intervention']}: {report['difference']}{unit} (with minus without).",
+            'The observations show a difference. Causal attribution remains uncertain.']
   if finding['kind']=='diagnostic-comparison':
    report=finding['report'];lines+=['','Prediction comparison: '+report['status']+'.','Still compatible or unresolved: '+(', '.join(report['remaining']) or 'none')+'.']
    for row in report['hypotheses']:
@@ -216,14 +260,106 @@ def respond(text,state,fallback=False):
    from .general_reasoning import reason,retain
    result=reason(logical);retain(state,logical,result);state['focus_kind']='general-reasoning'
    return {'answer':json.dumps(result,ensure_ascii=False,indent=2),'status':result['status'],'general_reasoning':result,'interpretation':logical,'model_calls':0}
+ history=list(state.get('open_reasoning_history',[]))
+ if lower in ('what topics have we discussed','show reasoning topics','what were we talking about'):
+  topics=history+([current] if current else [])
+  answer='\n'.join(f'- {topic["question"]}' for topic in topics)
+  return {'answer':answer or 'There are no open reasoning topics yet.','status':'complete','model_calls':0}
+ previous=lower in ('resume previous reasoning topic','back to the previous topic','let’s go back to the previous topic',"let's go back to the previous topic")
+ named=re.fullmatch(r"(?:back to|(?:let.s )?go back to|return to|resume) (?:the )?(.+?)(?: topic| discussion)?",lower)
+ pending=state.get('reasoning_topic_choice')
+ selection=None
+ if pending and not (named or previous or explicit):
+  ordinal=re.fullmatch(r'(?:the |option )?(first|second|third|fourth|fifth|sixth|seventh|eighth|[1-8])(?: one)?',lower)
+  if ordinal:
+   ordinals=('first','second','third','fourth','fifth','sixth','seventh','eighth')
+   value=ordinal[1]
+   offset=int(value)-1 if value.isdigit() else ordinals.index(value)
+   if offset<len(pending['ids']):selection=pending['ids'][offset]
+   else:return {'answer':f"Choose a topic from 1 to {len(pending['ids'])}.",
+                'status':'needs-clarification','model_calls':0}
+  deferred=re.fullmatch(r'(?:one constraint is|the constraint is|constraints\s*:)\s*(.{1,500})',text,re.I|re.S)
+  if deferred:
+   constraints=pending.setdefault('constraints',[])
+   if deferred[1] not in constraints:
+    if len(constraints)>=8:return {'answer':'Choose a topic before adding more constraints.',
+                                   'status':'needs-clarification','model_calls':0}
+    constraints.append(deferred[1])
+   return {'answer':'I saved that constraint for this selection. Which numbered topic should receive it?',
+           'status':'needs-clarification','model_calls':0}
+ if previous or named and (history or current) or selection:
+  topics=history+([current] if current else [])
+  if previous and not history:
+   return {'answer':'There is no earlier reasoning topic to resume.','status':'no-previous-topic','model_calls':0}
+  if selection:
+   matches=[i for i,topic in enumerate(topics) if topic['id']==selection]
+   if not matches:
+    state.pop('reasoning_topic_choice',None)
+    return {'answer':'That topic is no longer in the recent history. Name another topic.',
+            'status':'needs-clarification','model_calls':0}
+   index=matches[0]
+  elif previous:
+   index=len(history)-1
+  else:
+   requested=set(re.findall(r'\w+',named[1]))-{'a','an','the','about','our','earlier','on','of'}
+   matches=[i for i,topic in enumerate(topics) if requested and requested <= set(re.findall(r'\w+',topic['question'].casefold()))]
+   if len(matches)!=1:
+    choices=[topics[i] for i in matches] if matches else topics
+    state['reasoning_topic_choice']={'ids':[topic['id'] for topic in choices]}
+    return {'answer':'Which topic did you mean?\n'+'\n'.join(f'{i}. {topic["question"]}' for i,topic in enumerate(choices,1)),
+            'status':'needs-clarification','model_calls':0}
+   index=matches[0]
+  frame=copy.deepcopy(topics[index])
+  if selection and pending.get('constraints'):
+   for constraint in pending['constraints']:put(frame,'constraints',constraint)
+   analyse(frame,state)
+  if index<len(history):
+   history.pop(index)
+   if current:history.append(copy.deepcopy(current))
+  state.pop('reasoning_topic_choice',None)
+  state['open_reasoning_history']=history
+  state['open_reasoning']=copy.deepcopy(frame)
+  state['focus_kind']='open-reasoning'
+  return {'answer':render(frame),'status':frame['status'],'open_reasoning':frame,'model_calls':0}
  if lower=='cancel open reasoning':
+  state.pop('reasoning_topic_choice',None)
   if current:state['open_reasoning']=None
   return {'answer':'Open reasoning workspace closed. Earlier checked work is retained.','status':'cancelled','model_calls':0}
+ if current and lower in ('what do you need from me','what else do you need','what information is missing',
+                          'what should i tell you next','what do we need to know next'):
+  frame=copy.deepcopy(current)
+  question=frame.get('next_question')
+  answer=question if question else 'There is no missing-information prompt recorded for this topic.'
+  return {'answer':answer,'status':frame['status'],'open_reasoning':frame,'model_calls':0}
  if lower in ('open reasoning status','why this question','what can we conclude','what does that imply','why that result','explain that finding','what should we test next','which explanations remain') and current:
   frame=copy.deepcopy(current)
   answer='The next question targets the missing '+str(frame['waiting_for'])+' needed for this '+frame['kind']+'. '+frame['next_question'] if lower=='why this question' else render(frame)+'\n\n'+frame['scope']
   return {'answer':answer,'status':frame['status'],'open_reasoning':frame,'model_calls':0}
+ if current and re.fullmatch(r'(?:(?:can|could) you )?(?:recap(?: where we are| this| what we know)?|summari[sz]e (?:this|where we are)|where are we now)',lower):
+  frame=copy.deepcopy(current)
+  groups=[('Facts',frame['facts']),('Evidence',frame['evidence']),('Assumptions',frame['assumptions']),
+          ('Options',frame['options']),('Constraints',frame['constraints'])]
+  lines=[frame['question']]
+  lines.extend(label+': '+'; '.join(items) for label,items in groups if items)
+  if frame.get('priority'):lines.append('Priority: '+frame['priority'])
+  if frame.get('goal'):lines.append('Goal: '+frame['goal'])
+  if frame.get('next_question'):lines.append(frame['next_question'])
+  return {'answer':'\n\n'.join(lines),'status':frame['status'],'open_reasoning':frame,'model_calls':0}
+ if current and lower in ('what are we assuming','what are our assumptions','what is still uncertain','what is still unknown'):
+  frame=copy.deepcopy(current)
+  lines=['Assumptions for this topic: '+'; '.join(frame['assumptions'])] if frame['assumptions'] else ['We have not recorded any assumptions for this topic.']
+  if frame.get('next_question'):lines.append(frame['next_question'])
+  return {'answer':'\n\n'.join(lines),'status':frame['status'],'open_reasoning':frame,'model_calls':0}
  update=re.fullmatch(r'(facts|known|evidence|assume|assumptions|options|constraints|criteria|priority|goal|question|predictions|observations):\s*(.+)',text,re.I|re.S)
+ if not update and current and not explicit:
+  natural=re.fullmatch(r'(the options are|our options are|one constraint is|the constraint is|we need to keep|one assumption is|we are assuming|i am assuming|another piece of evidence is|we observed|we found that|our priority is)\s+(.+)',text,re.I|re.S)
+  if natural:
+   phrasing,value=natural.groups()
+   fields={'the options are':'options','our options are':'options','one constraint is':'constraints',
+           'the constraint is':'constraints','we need to keep':'constraints','one assumption is':'assumptions',
+           'we are assuming':'assumptions','i am assuming':'assumptions','we observed':'evidence','we found that':'evidence',
+           'another piece of evidence is':'evidence','our priority is':'priority'}
+   update=(text,fields[phrasing.casefold()],value)
  setter=re.fullmatch(r'(?:set|replace) (facts|known|evidence|assume|assumptions|options|constraints|criteria|priority|goal|question|predictions|observations):\s*(.+)',text,re.I|re.S)
  clear=re.fullmatch(r'clear (facts|evidence|assumptions|options|constraints|criteria|predictions|observations)',lower)
  correction=re.fullmatch(r'correct (fact|constraint|criterion|option|assumption|evidence) (\d+):\s*(.+)',text,re.I|re.S)
@@ -250,7 +386,19 @@ def respond(text,state,fallback=False):
   field=FIELDS[setter[1].casefold()];before=copy.deepcopy(frame.get(field,[]));frame[field]=[] if isinstance(before,list) else '';put(frame,field,setter[2]);frame['updates'].append({'kind':'explicit-replacement','field':field,'before':before,'after':copy.deepcopy(frame[field])})
  elif update:put(frame,FIELDS[update[1].casefold()],update[2])
  elif fallback and current:
-  if re.match(r'^(?:why|how|what|who|when|where|should|can|could|would|is|are)\b',lower):frame=new_frame(text);started_new=True
+  transition=re.match(r'^(?:switching gears|different question|unrelated question|on another note|changing topics|switch topics)[:,]?\s+(.+)',text,re.I|re.S)
+  if transition:
+   frame=new_frame(transition[1]);frame['independent_topic']=True;started_new=True
+  elif re.match(r'^help me (?:to )?(?:plan|compare|troubleshoot|design|organize|decide)\s+\S',lower):
+   goal=re.sub(r'^help me (?:to )?', '', text, flags=re.I).rstrip('.?')
+   if re.search(r'^(?:plan|compare|troubleshoot|design|organize|decide)\s+(?:this|that|it|these|those)\b',goal,re.I):
+    constraint=re.search(r'\b(?:this|that|it|these|those)\s+(within\s+.+|without\s+.+)$',goal,re.I)
+    if constraint:put(frame,'constraints',constraint[1])
+   else:
+    frame=new_frame(text);frame['independent_topic']=True;started_new=True;frame['goal']=goal
+  elif (re.match(r'^(?:why|how|what|who|when|where|should|can|could|would|is|are)\b',lower)
+        or re.match(r'^(?:write|draft|compose)\s+(?:(?:an?|the)\s+)?(?:short\s+)?(?:poem|story|email|letter|essay)\b',lower)):
+   frame=new_frame(text);started_new=True
   elif frame.get('waiting_for') in ('facts','evidence','options','priority','constraints','goal','assumptions','question'):put(frame,frame['waiting_for'],text)
   else:return {'answer':frame['next_question'],'status':frame['status'],'open_reasoning':frame,'model_calls':0}
  # Cost-bearing sentences in an initial question are quoted as supplied data.
@@ -259,8 +407,9 @@ def respond(text,state,fallback=False):
    if re.fullmatch(r'[\w][\w -]{0,60}?\s+(?:costs?|is priced at)\s*[£$€]?\s*\d{1,12}(?:\.\d{1,6})?\s*(?:GBP|USD|EUR)?[.]?',part.strip(),re.I):put(frame,'facts',part.strip())
  frame['updates']=frame['updates'][-12:];analyse(frame,state)
  if len(json.dumps(frame))>65536:raise ValueError('Reasoning workspace exceeds 64 KB; start a smaller topic')
+ if started_new:state.pop('reasoning_topic_choice',None)
  if started_new and current:
-  history=(state.get('open_reasoning_history',[])+[copy.deepcopy(current)])[-3:]
+  history=(state.get('open_reasoning_history',[])+[copy.deepcopy(current)])[-7:]
   while len(history)>1 and len(json.dumps(history))>131072:history.pop(0)
   state['open_reasoning_history']=history
  if started_new and state.get('pending'):state['suspended_pending_input']=copy.deepcopy(state.pop('pending'))

@@ -4,7 +4,7 @@ from .runtime import ROOT
 
 class OriginalLane:
  def __init__(self,host):
-  self.host=host;self.cursor=0;self.next_at=0;self.path=host.runtime.data/'original-lane.json'
+  self.host=host;self.cursor=0;self.next_at=time.monotonic()+60;self.path=host.runtime.data/'original-lane.json'
   self.enabled=json.loads(self.path.read_text()).get('enabled',True) if self.path.exists() else True
   self.initialized=set()
   self.panels=json.loads((ROOT/'original-panels.json').read_text(encoding='utf-8'))
@@ -27,7 +27,7 @@ class OriginalLane:
  def step(self,force=False):
   now=time.monotonic();rt=self.host.runtime
   if not self.enabled or (not force and now<self.next_at):return
-  self.next_at=now+{'low':2,'medium':1,'high':.5}[rt.settings['pace']]
+  self.next_at=now+{'low':60,'medium':6,'high':2}[rt.settings['pace']]
   ident=self.panels[self.cursor%len(self.panels)]['id'];self.cursor+=1;row=self.rows[ident]
   if ident in self.host.paused:row['status']='paused';return
   if now<self.retry_at.get(ident,0):return

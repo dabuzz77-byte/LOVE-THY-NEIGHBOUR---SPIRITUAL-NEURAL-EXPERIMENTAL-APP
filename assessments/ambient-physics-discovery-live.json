@@ -1,0 +1,14 @@
+{
+  "live_equation_discovery": true,
+  "retained_exponents": {
+    "hydrogen": -2.0,
+    "stellar": -2.0,
+    "earth": 0.25
+  },
+  "verified_model_studies": 6,
+  "fresh_unseen_transfers": 3,
+  "latest_heldout_checks": 8,
+  "working_memory_connected": true,
+  "model_calls": 0,
+  "scope": "Rediscovery of idealised reference-model equations from simulated numeric observations; not physical sensor data or zero-point sensing."
+}

@@ -20,5 +20,17 @@
     "legacy_key_literals_removed": true
   },
   "license_scope": "CC0 for releasing author-owned contributions; existing third-party terms retained",
-  "credential_cleanup_date": "2026-11-26"
+  "credential_cleanup_date": "2026-11-26",
+  "portable_windows": {
+    "tag": "windows-portable-2026-12-31",
+    "asset_name": "Neural.App.Portable.Windows.x64.rar",
+    "sha256": "e161debd7fd6c19046eb0e7b8c9524b9e519e20774c444a481beb3214cad7e1c",
+    "size": 881921419,
+    "dependency_installer": "Install Dependencies.cmd",
+    "bundled": [
+      "Python 3.12",
+      "Java 26",
+      "Microsoft WebView2 x64 offline installer"
+    ]
+  }
 }

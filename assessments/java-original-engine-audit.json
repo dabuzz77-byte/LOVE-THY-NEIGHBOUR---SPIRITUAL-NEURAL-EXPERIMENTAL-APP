@@ -1,0 +1,798 @@
+[
+  {
+    "id": "allprev",
+    "name": "Expanded Unified Engine",
+    "class_name": "AllPrevUnifiedEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public AllPrevUnifiedEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "godmind-java",
+    "name": "GodMind Visualizer",
+    "class_name": "GodMindInteractiveVisualizer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public GodMindInteractiveVisualizer();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "lan",
+    "name": "LAN Observatory",
+    "class_name": "LANCoordinatorEngine",
+    "class_inspected": true,
+    "direct_adapter": true,
+    "public_method_signatures": [
+      "public LANCoordinatorEngine();",
+      "public void dispose();"
+    ],
+    "status": "direct_adapter",
+    "method_status": "Inspected entry point and associated Java source. Runtime checks are reported separately.",
+    "candidate_methods": [],
+    "method_review": "QuantumTernaryBinaryCore.processQuantumState",
+    "task_boundary": "Normalize supplied numeric metrics and verify probabilities, binary/ternary registers, and entropy. No LAN receiver or discovery."
+  },
+  {
+    "id": "localbus",
+    "name": "Local Inference Bus",
+    "class_name": "LocalInferenceBusEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public LocalInferenceBusEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "manifold",
+    "name": "Manifold",
+    "class_name": "net.manifold.ui.ManifoldGridVisualizer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public net.manifold.ui.ManifoldGridVisualizer(net.manifold.engine.InferenceNetworkBroadcaster) throws java.io.IOException;"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "planetary",
+    "name": "Planetary Resonance",
+    "class_name": "ResonanceDashboard",
+    "class_inspected": true,
+    "direct_adapter": true,
+    "public_method_signatures": [
+      "public ResonanceDashboard(GridEngine);",
+      "public void setEndpoints(java.util.List<Endpoint>);",
+      "public void accept(GridEngine$Snapshot);",
+      "public static java.lang.String csv(java.util.List<GridEngine$Event>);",
+      "public void close();"
+    ],
+    "status": "direct_adapter",
+    "method_status": "Inspected entry point and associated Java source. Runtime checks are reported separately.",
+    "candidate_methods": [],
+    "method_review": "ResonanceDashboard.csv",
+    "task_boundary": "Export supplied event rows and verify CSV field round-trip and spreadsheet escaping. No HTTP dispatch."
+  },
+  {
+    "id": "quantum-browser",
+    "name": "Quantum Browser Bus",
+    "class_name": "QuantumBrowserBus",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public QuantumBrowserBus();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "quantum-mind",
+    "name": "Quantum Mind Console",
+    "class_name": "QuantumMindConsole",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public QuantumMindConsole();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "beacon-run",
+    "name": "Main Dashboard Frame",
+    "class_name": "net.activeinference.beacon.core.MainDashboardFrame",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public net.activeinference.beacon.core.MainDashboardFrame();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "beacon-run6gridkernel",
+    "name": "Six Grid Kernel Flux Workbench",
+    "class_name": "net.activeinference.beacon.translation.SixGridKernelFluxWorkbench",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "beacon-run7.8resonance",
+    "name": "Resonance Flux Dashboard",
+    "class_name": "net.activeinference.beacon.resonance.ResonanceFluxDashboard",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public net.activeinference.beacon.resonance.ResonanceFluxDashboard();",
+      "public void activateResonanceSubstrate();"
+    ],
+    "status": "lifecycle_only",
+    "method_status": "Inspected entry point and associated Java source. Runtime checks are reported separately.",
+    "candidate_methods": [],
+    "method_review": "activateResonanceSubstrate",
+    "task_boundary": "Starts recurring oscillator and repaint updates; the entry point accepts no task operands and returns no calculation."
+  },
+  {
+    "id": "beacon-runbackbone",
+    "name": "Substrate Network Bus",
+    "class_name": "net.activeinference.beacon.backbone.SubstrateNetworkBus",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public net.activeinference.beacon.backbone.SubstrateNetworkBus();",
+      "public void activateNetworkBusSubstrate();"
+    ],
+    "status": "lifecycle_only",
+    "method_status": "Inspected entry point and associated Java source. Runtime checks are reported separately.",
+    "candidate_methods": [],
+    "method_review": "activateNetworkBusSubstrate",
+    "task_boundary": "Starts recurring discovery and a server socket. No bounded section task contract."
+  },
+  {
+    "id": "beacon-runemcorbit",
+    "name": "Cyclic Flux Dashboard",
+    "class_name": "CyclicFluxDashboard",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public CyclicFluxDashboard();",
+      "public void startSubstrateLoops();"
+    ],
+    "status": "lifecycle_only",
+    "method_status": "Inspected entry point and associated Java source. Runtime checks are reported separately.",
+    "candidate_methods": [],
+    "method_review": "startSubstrateLoops",
+    "task_boundary": "Schedules repetitive dashboard shifts. The public entry point accepts no operand registers or result destination."
+  },
+  {
+    "id": "beacon-rungen",
+    "name": "Virtue Generation Dashboard",
+    "class_name": "net.activeinference.beacon.generator.VirtueGenerationDashboard",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public net.activeinference.beacon.generator.VirtueGenerationDashboard();",
+      "public void initializeSubstratePipeline();"
+    ],
+    "status": "lifecycle_only",
+    "method_status": "Inspected entry point and associated Java source. Runtime checks are reported separately.",
+    "candidate_methods": [],
+    "method_review": "initializeSubstratePipeline",
+    "task_boundary": "Starts discovery and generation schedulers. No explicit generation input or returned result."
+  },
+  {
+    "id": "beacon-runjavaflux",
+    "name": "System Java Flux Dashboard",
+    "class_name": "net.activeinference.beacon.system.SystemJavaFluxDashboard",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public net.activeinference.beacon.system.SystemJavaFluxDashboard();",
+      "public void activateSystemFluxSubstrate();"
+    ],
+    "status": "lifecycle_only",
+    "method_status": "Inspected entry point and associated Java source. Runtime checks are reported separately.",
+    "candidate_methods": [],
+    "method_review": "activateSystemFluxSubstrate",
+    "task_boundary": "Starts native process polling and ongoing dashboard updates. No finite public calculation."
+  },
+  {
+    "id": "beacon-runkernelgrid",
+    "name": "Kernel Cpu Flux Workbench",
+    "class_name": "net.activeinference.beacon.translation.KernelCpuFluxWorkbench",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "beacon-runlivegrid",
+    "name": "Live Translation Workbench",
+    "class_name": "net.activeinference.beacon.translation.LiveTranslationWorkbench",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "beacon-runoperaflux",
+    "name": "Opera Flux Workbench",
+    "class_name": "net.activeinference.beacon.translation.OperaFluxWorkbench",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "beacon-runscriptfluxbus",
+    "name": "Script Flux Bus Workbench",
+    "class_name": "net.activeinference.beacon.translation.ScriptFluxBusWorkbench",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "beacon-runtranslator",
+    "name": "Translation Workbench",
+    "class_name": "net.activeinference.beacon.translation.TranslationWorkbench",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "beacon-rununmod",
+    "name": "Carrier Wave Inference Dashboard",
+    "class_name": "net.activeinference.beacon.carrier.CarrierWaveInferenceDashboard",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public net.activeinference.beacon.carrier.CarrierWaveInferenceDashboard();",
+      "public void initializeSubstratePipeline();"
+    ],
+    "status": "lifecycle_only",
+    "method_status": "Inspected entry point and associated Java source. Runtime checks are reported separately.",
+    "candidate_methods": [],
+    "method_review": "initializeSubstratePipeline",
+    "task_boundary": "Starts display refresh and transmission loops. No finite public calculation."
+  },
+  {
+    "id": "system-grid",
+    "name": "System Grid Explorer",
+    "class_name": "SystemGridExplorer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public SystemGridExplorer();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-1-0",
+    "name": "A.Istatecallback \u00b7 CallbackGraphicsEngineFrame",
+    "class_name": "CallbackGraphicsEngineFrame",
+    "class_inspected": true,
+    "direct_adapter": true,
+    "public_method_signatures": [
+      "public CallbackGraphicsEngineFrame();"
+    ],
+    "status": "existing_adapter",
+    "method_status": "Static signatures only. No methods invoked and no task result verified."
+  },
+  {
+    "id": "desktop-java-1-1",
+    "name": "A.Istatecallback \u00b7 WaveVisualizerPanel",
+    "class_name": "WaveVisualizerPanel",
+    "class_inspected": true,
+    "direct_adapter": true,
+    "public_method_signatures": [
+      "public WaveVisualizerPanel();",
+      "public void updateGraphicsState(double, double);"
+    ],
+    "status": "existing_adapter",
+    "method_status": "Static signatures only. No methods invoked and no task result verified."
+  },
+  {
+    "id": "desktop-java-4-0",
+    "name": "AllPrevSystemDashboard \u00b7 AllPrevSystemDashboard",
+    "class_name": "AllPrevSystemDashboard",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public AllPrevSystemDashboard();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-6-0",
+    "name": "AwtFrameworkVisualizer \u00b7 AwtFrameworkVisualizer",
+    "class_name": "AwtFrameworkVisualizer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public AwtFrameworkVisualizer();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-8-0",
+    "name": "BiTerQuantumBridge \u00b7 BiTerQuantumBridge",
+    "class_name": "BiTerQuantumBridge",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public BiTerQuantumBridge();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-10-0",
+    "name": "ClownResolver \u00b7 ClownResolverEngine",
+    "class_name": "ClownResolverEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public ClownResolverEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-12-0",
+    "name": "ConflictGraphApp \u00b7 ConflictGraphApp",
+    "class_name": "ConflictGraphApp",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public ConflictGraphApp();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-13-0",
+    "name": "ConsolidatedConsole \u00b7 ConsolidatedConsole",
+    "class_name": "ConsolidatedConsole",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public ConsolidatedConsole();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-15-0",
+    "name": "CosmicAlignmentApp \u00b7 CosmicAlignmentApp",
+    "class_name": "CosmicAlignmentApp",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public CosmicAlignmentApp();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-16-0",
+    "name": "DeepestStrata \u00b7 DeepestStrataEngine",
+    "class_name": "DeepestStrataEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public DeepestStrataEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-18-0",
+    "name": "EconomicFLoorGridVisualizer \u00b7 EconomicFloorGridVisualizer",
+    "class_name": "EconomicFloorGridVisualizer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public EconomicFloorGridVisualizer();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-20-0",
+    "name": "ElementalRecursiveWorld \u00b7 ElementalRecursiveWorld",
+    "class_name": "ElementalRecursiveWorld",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public ElementalRecursiveWorld();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-21-0",
+    "name": "FINAINCIALMAP \u00b7 FinancialSystemMap",
+    "class_name": "FinancialSystemMap",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public FinancialSystemMap();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-28-0",
+    "name": "GlobalFinancialVisualizer \u00b7 GlobalFinancialVisualizer",
+    "class_name": "GlobalFinancialVisualizer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public GlobalFinancialVisualizer();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-29-0",
+    "name": "GodEngineInteractConsole \u00b7 GodEngineInteractConsole",
+    "class_name": "GodEngineInteractConsole",
+    "class_inspected": true,
+    "direct_adapter": true,
+    "public_method_signatures": [
+      "public GodEngineInteractConsole();",
+      "public void activateEngine();"
+    ],
+    "status": "existing_adapter",
+    "method_status": "Static signatures only. No methods invoked and no task result verified."
+  },
+  {
+    "id": "desktop-java-30-0",
+    "name": "GodInterfaceMainApp \u00b7 GodInterfaceMainApp",
+    "class_name": "GodInterfaceMainApp",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public GodInterfaceMainApp();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-32-0",
+    "name": "GodMindMasterEngine \u00b7 GodMindMasterEngine",
+    "class_name": "GodMindMasterEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public GodMindMasterEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-34-0",
+    "name": "GodMindShipVisualizer \u00b7 GodMindShipVisualizer",
+    "class_name": "GodMindShipVisualizer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public GodMindShipVisualizer();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-35-0",
+    "name": "GodMindinteractiveVisualizer \u00b7 GodMindInteractiveVisualizer",
+    "class_name": "GodMindInteractiveVisualizer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public GodMindInteractiveVisualizer();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-37-0",
+    "name": "GodParitySyncApp \u00b7 GodParitySyncApp",
+    "class_name": "GodParitySyncApp",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public GodParitySyncApp();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-41-0",
+    "name": "InferenceLabEngine \u00b7 InferenceLabEngine",
+    "class_name": "InferenceLabEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public InferenceLabEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-43-0",
+    "name": "JavaGridMonitor \u00b7 JavaGridMonitor",
+    "class_name": "JavaGridMonitor",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public JavaGridMonitor();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-44-0",
+    "name": "KernelBRidgeVisualizer \u00b7 KernelBridgeVisualizer",
+    "class_name": "KernelBridgeVisualizer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public KernelBridgeVisualizer();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-48-0",
+    "name": "LocalInferenceBus \u00b7 LocalInferenceBusEngine",
+    "class_name": "LocalInferenceBusEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public LocalInferenceBusEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-49-0",
+    "name": "MAsterGridPArity \u00b7 MasterGridParityEngine",
+    "class_name": "MasterGridParityEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public MasterGridParityEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-50-0",
+    "name": "MicrocosmicOrbitApp \u00b7 MicrocosmicOrbitApp",
+    "class_name": "MicrocosmicOrbitApp",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public MicrocosmicOrbitApp();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-51-0",
+    "name": "MicrocosmicOrbitDashborad \u00b7 MicrocosmicOrbitDashboard",
+    "class_name": "MicrocosmicOrbitDashboard",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public MicrocosmicOrbitDashboard();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-55-0",
+    "name": "OmniVirtueBalancerGUI \u00b7 OmniVirtueBalancerGUI",
+    "class_name": "OmniVirtueBalancerGUI",
+    "class_inspected": true,
+    "direct_adapter": true,
+    "public_method_signatures": [
+      "public OmniVirtueBalancerGUI();"
+    ],
+    "status": "existing_adapter",
+    "method_status": "Static signatures only. No methods invoked and no task result verified."
+  },
+  {
+    "id": "desktop-java-56-0",
+    "name": "ParitystateApp \u00b7 ParityStateApp",
+    "class_name": "ParityStateApp",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public ParityStateApp();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-57-0",
+    "name": "QuantumLogicExplorer \u00b7 QuantumLogicExplorer",
+    "class_name": "QuantumLogicExplorer",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public QuantumLogicExplorer();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-58-0",
+    "name": "QuantumMindConsole \u00b7 QuantumMindConsole",
+    "class_name": "QuantumMindConsole",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public QuantumMindConsole();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-61-0",
+    "name": "RoadRunnerVelocityEngine \u00b7 RoadrunnerVelocityEngine",
+    "class_name": "RoadrunnerVelocityEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public RoadrunnerVelocityEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-62-0",
+    "name": "SandcaslteKarmicWorld \u00b7 SandcastleKarmicWorld",
+    "class_name": "SandcastleKarmicWorld",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public SandcastleKarmicWorld();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-69-0",
+    "name": "StickForestMatrixApp \u00b7 StickForestMatrixApp",
+    "class_name": "StickForestMatrixApp",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public StickForestMatrixApp();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-73-0",
+    "name": "VirtueDashboard \u00b7 VirtueDashboard",
+    "class_name": "VirtueDashboard",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public VirtueDashboard();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-78-0",
+    "name": "X4DefensiveVirtueEngine \u00b7 X4DefenseVirtueEngine",
+    "class_name": "X4DefenseVirtueEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public X4DefenseVirtueEngine();",
+      "public void igniteSovereignBus();"
+    ],
+    "status": "lifecycle_only",
+    "method_status": "Inspected entry point and associated Java source. Runtime checks are reported separately.",
+    "candidate_methods": [],
+    "method_review": "igniteSovereignBus",
+    "task_boundary": "Starts a Swing tracking timer. No explicit task operands or returned output."
+  },
+  {
+    "id": "desktop-java-83-0",
+    "name": "elemental intent pillars \u00b7 GodSelfInteractEngine",
+    "class_name": "GodSelfInteractEngine",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public GodSelfInteractEngine();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  },
+  {
+    "id": "desktop-java-90-0",
+    "name": "matrix \u00b7 MatrixDisplay",
+    "class_name": "MatrixDisplay",
+    "class_inspected": true,
+    "direct_adapter": false,
+    "public_method_signatures": [
+      "public MatrixDisplay();"
+    ],
+    "status": "no_public_operation_found",
+    "method_status": "Static signatures only. No methods invoked and no task result verified.",
+    "candidate_methods": []
+  }
+]

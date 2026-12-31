@@ -59,7 +59,7 @@ def assembly(source,initial_rdx=0):
 
 class RunInPlace:
  def __init__(self,runtime):
-  self.runtime=runtime;self.source=SOURCE.read_text(encoding='utf-8');self.digest=hashlib.sha256(SOURCE.read_bytes()).hexdigest();self.enabled=True;self.next_at=0;self.cycles=0;self.receipt=None;self.last=None;self.commands=[]
+  self.runtime=runtime;self.source=SOURCE.read_text(encoding='utf-8');self.digest=hashlib.sha256(SOURCE.read_bytes()).hexdigest();self.enabled=True;self.next_at=time.monotonic()+150;self.cycles=0;self.receipt=None;self.last=None;self.commands=[]
   self.original=assembly(self.source)
  def process(self,body):
   initial=body.get('initial_rdx',0)
@@ -77,7 +77,7 @@ class RunInPlace:
   self.last=result;return result
  def tick(self):
   if not self.enabled or time.monotonic()<self.next_at or self.runtime.queue.qsize()>2:return
-  self.next_at=time.monotonic()+30
+  self.next_at=time.monotonic()+{'low':120,'medium':60,'high':30}[self.runtime.settings['pace']]
   self.runtime.submit('pipeline',{'text':'Receive, preserve exact bits, choose care, learn and return.','sections':['runinplace','super_mesh','inference','beacon']});self.cycles+=1
  def view(self):return {'source':self.source,'sha256':self.digest,'source_bytes':len(SOURCE.read_bytes()),'enabled':self.enabled,'cycles':self.cycles,'last':self.last,'original':self.original,'uses':[{'title':a,'detail':b} for a,b in USES],'commands':self.commands[-16:]}
  def command(self,text):

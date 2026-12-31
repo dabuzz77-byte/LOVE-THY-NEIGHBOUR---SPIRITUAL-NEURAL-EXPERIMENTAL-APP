@@ -6,6 +6,8 @@ from .deliberation import task_spec,Deliberation
 class NativeDialogue:
  def __init__(self,deliberation,data=None):
   from .native_work import NativeWork
+  self.engine_coordinator=None
+  self.ambient_mind=None
   self.shared_reasoning_worker=False;self.goal_worker=None;self.on_result=None;self.evaluation={};self.work=NativeWork();self.engine=deliberation;self.lock=threading.RLock();self.messages=[];self.memory={};self.selected=None;self.path=Path(data)/'native-only-dialogue.json' if data else None
   if self.path and self.path.exists():
    try:
@@ -32,7 +34,7 @@ class NativeDialogue:
       if not goal or goal['status']!='running':return
       try:
        self.work.think_step()
-       if self.path:Deliberation.write_json(self.path,{'messages':self.messages,'memory':self.memory,'selected':self.selected,'work':self.work.state})
+       if self.path:self._save()
       except (ValueError,TypeError,KeyError,IndexError,ZeroDivisionError,OverflowError,OSError) as exc:
        goal['status']='failed';goal['error']='Native goal worker: '+str(exc)[:300];return
    self.goal_worker=threading.Thread(target=run,name='native-goal-worker',daemon=True);self.goal_worker.start()
@@ -63,8 +65,24 @@ class NativeDialogue:
    spiritual_result=None
    try:
     from .spiritual_dialogue import respond as spiritual_response
-    spiritual_result=spiritual_response(spiritual_text,self.work.state)
-    if spiritual_result is not None:work_result=spiritual_result
+    from .request_to_result import draft_apology
+    from .native_ambient_chat import answer as ambient_answer
+    from .native_engine_routing import run_request
+    routed=run_request(text,self.engine_coordinator,deep_only=True)
+    if routed is not None:
+     answer,receipt=routed
+     work_result={'answer':answer,'status':receipt['status'],'engine_task':receipt,
+                  'four_way_review':receipt.get('four_way_review'),'model_calls':0}
+    else:
+     work_result=ambient_answer(text,self.ambient_mind)
+     if work_result is None and not self.work.state.get('spiritual_context'):
+      work_result=draft_apology(text,self.work.state)
+    if work_result is None:spiritual_result=spiritual_response(spiritual_text,self.work.state)
+    if work_result is not None:
+     pass
+    elif spiritual_result is not None:
+     self.work.state.pop("ordinary_request",None)
+     work_result=spiritual_result
     elif key in ('help','capabilities','what can you do','what are your capabilities'):
      from .native_capabilities import describe
      concise_answer=describe(self.work)
@@ -72,7 +90,11 @@ class NativeDialogue:
     elif key in ('explain result plainly','explain the result plainly') and self.messages:
      from .result_explanation import explain_attempt
      work_result=explain_attempt(self.messages[-1].get('work')) or self.work.handle(text)
-    else:work_result=self.work.handle(text)
+    else:
+     from .request_to_result import respond as ordinary_response
+     work_result=ordinary_response(text,self.work.state)
+     if work_result is None:work_result=self.work.handle(text)
+     if work_result is None or 'request_frame' not in work_result:self.work.state.pop('ordinary_request',None)
    except (ValueError,TypeError,KeyError,IndexError,ZeroDivisionError,OverflowError,SyntaxError) as exc:work_result={'answer':'The native operation did not complete: '+str(exc)[:500]+'. Previous results are retained.','status':'needs-input','error':str(exc)[:500]}
    if concise_answer is not None:answer=concise_answer
    elif work_result is not None:answer=work_result['answer']
@@ -158,7 +180,7 @@ class NativeDialogue:
    return copy.deepcopy(record)
  def _save(self):
   messages=[row for row in self.messages if not row.get('session_only')]
-  work={key:value for key,value in self.work.state.items() if key not in ('spiritual_practice_case','spiritual_open_active')}
+  work={key:value for key,value in self.work.state.items() if key not in ('spiritual_practice_case','spiritual_open_active','spiritual_context')}
   Deliberation.write_json(self.path,{'messages':messages,'memory':self.memory,'selected':self.selected,'work':work})
  def send(self,body):
   try:

@@ -224,24 +224,25 @@ class ReasoningEngine:
       if field in practical_work.state:self.state[field]=copy.deepcopy(practical_work.state[field])
     self.save()
   if practical is not None:return practical
-  from .reference_language import clarify
   if text.strip().casefold().rstrip('?.!') in ('story reasoning report','narrative reasoning assessment'):
    from .narrative_assessment import view
    return view()
-  clarified=clarify(text,self.state.get('broad_reasoning_result')) if self.state.get('focus_kind')=='broad-reasoning' else None
-  if clarified is not None:
-   with self.lock:self.state['broad_reasoning_result']=copy.deepcopy(clarified);self.save()
-   return clarified
-  from .broad_reasoning import respond as broad_respond
-  broad=broad_respond(text,self.state.get('broad_reasoning_result') if self.state.get('focus_kind')=='broad-reasoning' else None)
-  if broad is not None:
-   with self.lock:self.state['broad_reasoning_result']=copy.deepcopy(broad);self.state['focus_kind']='broad-reasoning';self.save()
-   return broad
+  from .case_correction import response
+  with self.lock:
+   broad=response(text,self.state)
+   if broad is not None:
+    if not broad.get('hypothetical'):
+     if text.strip().casefold().rstrip('?.!')!='forget this reasoning correction':
+      self.state['broad_reasoning_result']=copy.deepcopy(broad)
+      self.state['focus_kind']='broad-reasoning'
+     self.save()
+    return broad
   if self.state.get('focus_kind')=='general-reasoning':
    from .general_reasoning import followup
    recalled=followup(text,self.state.get('general_reasoning_result'))
    if recalled is not None:return recalled
-  if text.casefold().strip().startswith(('run this function on:','write python expression:','run tasks:','preview tasks:','revise preview task ','test this code:')) or text.casefold().strip().rstrip('?.!') in ('run previewed tasks','cancel previewed tasks','show current code','show generated code') or text.casefold().strip().rstrip('?.!') in ('explain result plainly','explain the result plainly') and self.state.get('focus_kind')=='native-tasks' or re.fullmatch(r'(?:write|create|generate) (?:a )?python(?: function)? (?:to|for)\s+.+',text,re.I|re.S):
+  if text.casefold().strip().startswith(('run this function on:','write python expression:','run tasks:','preview tasks:','revise preview task ','test this code:',
+                                         'review python project:','repair python project:')) or text.casefold().strip().rstrip('?.!') in ('run previewed tasks','cancel previewed tasks','show current code','show generated code') or text.casefold().strip().rstrip('?.!') in ('explain result plainly','explain the result plainly') and self.state.get('focus_kind')=='native-tasks' or re.fullmatch(r'(?:write|create|generate) (?:a )?python(?: function)? (?:to|for)\s+.+',text,re.I|re.S):
    from .native_work import NativeWork
    with self.lock:
     work=NativeWork(self.state.get('native_tasks'));result=work.handle(text)

@@ -1,5 +1,6 @@
 """Counterfactual consequences of caller-supplied Boolean structural equations."""
 import copy,re
+from itertools import combinations
 from .general_reasoning import formula,truth
 
 def prepare(values,equations,outcome):
@@ -36,6 +37,18 @@ def solve(body):
  checks=[]
  for name in sorted(values):
   after=evaluate({name:not values[name]});checks.append({'input':name,'actual':values[name],'counterfactual':not values[name],'outcome':after[outcome],'outcome_changed':after[outcome]!=baseline[outcome]})
+ joint=[]
+ if body.get('find_joint_changes') is True:
+  if len(values)>8:raise ValueError('Joint counterfactual search accepts up to eight observed inputs')
+  minimal=[]
+  for width in range(1,len(values)+1):
+   for group in combinations(sorted(values),width):
+    if any(prior.issubset(group) for prior in minimal):continue
+    settings={name:not values[name] for name in group}
+    after=evaluate(settings)
+    if after[outcome]!=baseline[outcome]:
+     minimal.append(frozenset(group))
+     joint.append({'set':settings,'outcome':after[outcome]})
  answer={}
  if type(body.get('question_expected_value'))is bool and len(rows)==1:answer={'question':body.get('question'),'answer_to_question':rows[0]['outcome']==body['question_expected_value']}
- return {**answer,'status':'model-evaluated','complete':True,'baseline':baseline,'outcome_variable':outcome,'baseline_outcome':baseline[outcome],'interventions':rows,'single_input_checks':checks,'evaluation_order':order,'source_clauses':body.get('source_clauses',[]),'next_step':'Check whether the equations, background conditions and intervention assumptions describe the actual situation; distinguish modeled dependence from human judgments of blame or intent.','scope':'Deterministic counterfactual calculation in an explicitly supplied acyclic Boolean structural model. No causal graph, medical conclusion, moral blame or typical-human judgment is inferred from narrative alone.'}
+ return {**answer,'status':'model-evaluated','complete':True,'baseline':baseline,'outcome_variable':outcome,'baseline_outcome':baseline[outcome],'interventions':rows,'single_input_checks':checks,**({'minimal_joint_changes':joint} if body.get('find_joint_changes') is True else {}),'evaluation_order':order,'source_clauses':body.get('source_clauses',[]),'next_step':'Check whether the equations, background conditions and intervention assumptions describe the actual situation; distinguish modeled dependence from human judgments of blame or intent.','scope':'Deterministic counterfactual calculation in an explicitly supplied acyclic Boolean structural model. No causal graph, medical conclusion, moral blame or typical-human judgment is inferred from narrative alone.'}

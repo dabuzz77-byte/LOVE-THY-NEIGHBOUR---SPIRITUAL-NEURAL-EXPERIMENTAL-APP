@@ -1,6 +1,6 @@
 export function mountFromLustToPurity(host) {
-  const image = new URL('./from-lust-to-purity.png', import.meta.url).href;
-  const diagram = new URL('./from-lust-to-purity-diagram.svg', import.meta.url).href;
+  const image = new URL('./from-lust-to-purity-workshop.png', import.meta.url).href;
+  const diagram = new URL('./from-lust-to-purity-practice.svg', import.meta.url).href;
   host.innerHTML = `<article class="panel pad">
 <h2>The Small Incursion · From Lust to Purity</h2>
 <figure><a href="${image}"><img src="${image}" width="1536" height="1024" alt="A tiny opening widens into clear lakes, trees, and a sunlit workshop where wooden toys are made." style="display:block;width:100%;height:auto"></a></figure>

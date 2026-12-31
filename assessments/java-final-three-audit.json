@@ -1,0 +1,47 @@
+[
+  {
+    "id": "desktop-java-4-0",
+    "family": "family_import_4",
+    "class_name": "AllPrevSystemDashboard",
+    "helpers": [
+      "AllPrevSystemDashboard$1",
+      "AllPrevSystemDashboard$2",
+      "AllPrevSystemDashboard$3"
+    ],
+    "source_files": [
+      "src/AllPrevSystemDashboard.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Uses fixed card values and number formatting. The token comparison only selects scripted status and log text; the reset handler edits display state."
+  },
+  {
+    "id": "desktop-java-13-0",
+    "family": "family_import_13",
+    "class_name": "ConsolidatedConsole",
+    "helpers": [],
+    "source_files": [
+      "src/ConsolidatedConsole.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "The action handler negates a single UI flag and updates label text and color. The other actions select static text."
+  },
+  {
+    "id": "desktop-java-73-0",
+    "family": "family_import_73",
+    "class_name": "VirtueDashboard",
+    "helpers": [
+      "VirtueDashboard$1",
+      "VirtueDashboard$2",
+      "VirtueDashboard$3",
+      "VirtueDashboard$4"
+    ],
+    "source_files": [
+      "src/VirtueDashboard.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "The loop handler increments a click counter, the shield handler toggles a label, and flush resets the UI counter. Logs are scripted."
+  }
+]

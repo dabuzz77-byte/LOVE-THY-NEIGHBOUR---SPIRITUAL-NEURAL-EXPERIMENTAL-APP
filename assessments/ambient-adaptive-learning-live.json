@@ -1,0 +1,9 @@
+{
+  "live_adaptive_learning": true,
+  "captures": 5,
+  "ordered_gain": 1.003130414982374,
+  "random_gain": 0.0,
+  "selected_order": 2,
+  "model_calls": 0,
+  "scope": "Synthetic software controls; not a measurement of a physical zero-point field."
+}

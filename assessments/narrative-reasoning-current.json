@@ -1,0 +1,204 @@
+{
+  "protocol": "native-narrative-v1",
+  "source": "https://github.com/facebookarchive/bAbI-tasks",
+  "dataset_archive": "https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz",
+  "archive_sha256": "84f5296ab9a1ad0dc9464e08c491d65cd08830fca3acae9ab86f75e0fb81573c",
+  "baseline": {
+    "passed": 0,
+    "total": 600,
+    "domains": {
+      "counting": {
+        "passed": 0,
+        "total": 100
+      },
+      "handover": {
+        "passed": 0,
+        "total": 100
+      },
+      "listing": {
+        "passed": 0,
+        "total": 100
+      },
+      "single-fact": {
+        "passed": 0,
+        "total": 100
+      },
+      "three-facts": {
+        "passed": 0,
+        "total": 100
+      },
+      "two-facts": {
+        "passed": 0,
+        "total": 100
+      }
+    },
+    "seconds": 0.473,
+    "split": "evaluation",
+    "model_calls": 0,
+    "code_sha256": "3597380a7e883fc559297c524cf9cb516e04b8fdd67a40261fae7e89cdc466f7",
+    "frozen_input_sha256": "3b81e047088678bd9415729acfbf049960fd30234b53c01ca34dccceb444f856"
+  },
+  "first_pass": {
+    "passed": 518,
+    "total": 600,
+    "domains": {
+      "counting": {
+        "passed": 57,
+        "total": 100
+      },
+      "handover": {
+        "passed": 61,
+        "total": 100
+      },
+      "listing": {
+        "passed": 100,
+        "total": 100
+      },
+      "single-fact": {
+        "passed": 100,
+        "total": 100
+      },
+      "three-facts": {
+        "passed": 100,
+        "total": 100
+      },
+      "two-facts": {
+        "passed": 100,
+        "total": 100
+      }
+    },
+    "seconds": 0.424,
+    "split": "evaluation",
+    "model_calls": 0,
+    "code_sha256": "c45333a5dc19ea24aeb7c82317567938e8754c4b7c113930847d9dcebcf7215a",
+    "frozen_input_sha256": "3b81e047088678bd9415729acfbf049960fd30234b53c01ca34dccceb444f856"
+  },
+  "first_audit": {
+    "passed": 519,
+    "total": 600,
+    "domains": {
+      "counting": {
+        "passed": 51,
+        "total": 100
+      },
+      "handover": {
+        "passed": 68,
+        "total": 100
+      },
+      "listing": {
+        "passed": 100,
+        "total": 100
+      },
+      "single-fact": {
+        "passed": 100,
+        "total": 100
+      },
+      "three-facts": {
+        "passed": 100,
+        "total": 100
+      },
+      "two-facts": {
+        "passed": 100,
+        "total": 100
+      }
+    },
+    "seconds": 0.443,
+    "split": "audit",
+    "model_calls": 0,
+    "code_sha256": "c45333a5dc19ea24aeb7c82317567938e8754c4b7c113930847d9dcebcf7215a",
+    "frozen_input_sha256": "6faa495d371d7ffa623c77dcf288484fbc2564effc6ca4961439b89a4f41548b"
+  },
+  "evaluation": {
+    "passed": 600,
+    "total": 600,
+    "domains": {
+      "counting": {
+        "passed": 100,
+        "total": 100
+      },
+      "handover": {
+        "passed": 100,
+        "total": 100
+      },
+      "listing": {
+        "passed": 100,
+        "total": 100
+      },
+      "single-fact": {
+        "passed": 100,
+        "total": 100
+      },
+      "three-facts": {
+        "passed": 100,
+        "total": 100
+      },
+      "two-facts": {
+        "passed": 100,
+        "total": 100
+      }
+    },
+    "seconds": 0.431,
+    "split": "evaluation2",
+    "model_calls": 0,
+    "code_sha256": "b841237447f15a431770b74f844e4a2dd531e0ae6c54a114c8bfa74febb41795",
+    "frozen_input_sha256": "fb9dd32b209ce4036cc0085a3a683b2db61bbc884d8236d5662f7674d2fbb440"
+  },
+  "audit": {
+    "passed": 600,
+    "total": 600,
+    "domains": {
+      "counting": {
+        "passed": 100,
+        "total": 100
+      },
+      "handover": {
+        "passed": 100,
+        "total": 100
+      },
+      "listing": {
+        "passed": 100,
+        "total": 100
+      },
+      "single-fact": {
+        "passed": 100,
+        "total": 100
+      },
+      "three-facts": {
+        "passed": 100,
+        "total": 100
+      },
+      "two-facts": {
+        "passed": 100,
+        "total": 100
+      }
+    },
+    "seconds": 0.409,
+    "split": "audit2",
+    "model_calls": 0,
+    "code_sha256": "b841237447f15a431770b74f844e4a2dd531e0ae6c54a114c8bfa74febb41795",
+    "frozen_input_sha256": "37a6a1404f0f6d6ded99fdd4d7cc6f4f46ca3eea36fe9347abeb5fb43e869b06"
+  },
+  "code_sha256": "b841237447f15a431770b74f844e4a2dd531e0ae6c54a114c8bfa74febb41795",
+  "general_reasoning_established": false,
+  "model_calls": 0,
+  "independently_authored": true,
+  "independently_administered": false,
+  "targets_supplied_to_engine": false,
+  "final_questions_unique_and_disjoint": true,
+  "limitations": [
+    "Six selected synthetic story families, not the entire bAbI suite or broad general intelligence",
+    "Three training questions per family used for development",
+    "First-pass failures informed second-pass wording fixes; final evaluation and audit use unused questions",
+    "Public templates and local administration; no independent certification",
+    "Final compatibility rerun is not an additional independent sample",
+    "Real-world causality, unrestricted language and factual knowledge remain separate gaps"
+  ],
+  "validation": {
+    "focused_test_methods": 10,
+    "generated_story_sequences": 250,
+    "regression_test_methods": 74,
+    "main_native_routes": 2,
+    "model_calls": 0,
+    "desktop_restarted": false
+  }
+}

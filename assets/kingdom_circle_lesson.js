@@ -150,4 +150,3 @@ export function mountKingdomCircle(host) {
   syncMotion();
   return () => { pause(); motion.removeEventListener('change', syncMotion); };
 }
-

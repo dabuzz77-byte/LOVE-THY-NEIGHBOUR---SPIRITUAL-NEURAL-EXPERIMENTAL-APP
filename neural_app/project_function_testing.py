@@ -1,20 +1,35 @@
 """Link explicitly selected local pure helpers for bounded multi-file tests."""
 import ast,copy,hashlib
+from pathlib import PurePosixPath
 from .function_testing import test_function
 
 class Linker:
- def __init__(self,tools,folder):
-  self.tools=tools;self.root=tools.path(folder);self.modules={};self.functions={};self.linked=[];self.bytes=0
-  if not self.root.is_dir():raise ValueError('Choose an existing workspace project folder')
+ def __init__(self,tools,folder,sources=None):
+  self.tools=tools;self.sources=sources;self.modules={};self.functions={};self.linked=[];self.bytes=0
+  if sources is None:
+   self.root=tools.path(folder)
+   if not self.root.is_dir():raise ValueError('Choose an existing workspace project folder')
  def module(self,name):
   if name in self.modules:return self.modules[name]
   if len(self.modules)>=16:raise ValueError('Local module budget reached')
-  relative=name.replace('.','/');paths=[self.root/(relative+'.py'),self.root/relative/'__init__.py']
-  path=next((p for p in paths if p.is_file()),None)
-  if path is None:raise ValueError('Missing local helper module: '+name)
-  path=self.tools.path(str(path.relative_to(self.tools.root)))
-  if not path.is_relative_to(self.root):raise ValueError('Helper must remain inside the selected project')
-  row=self.tools.read({'path':str(path.relative_to(self.tools.root))});self.bytes+=len(row['text'].encode())
+  if not name or any(not part.isidentifier() for part in name.split('.')):
+   raise ValueError('Use a dotted local module name')
+  relative=name.replace('.','/')
+  if self.sources is not None:
+   paths=[relative+'.py',relative+'/__init__.py']
+   key=next((key for key in paths if key in self.sources),None)
+   if key is None:raise ValueError('Missing supplied helper module: '+name)
+   path=PurePosixPath(key)
+   source=self.sources[key]
+   row={'path':key,'text':source,'sha256':hashlib.sha256(source.encode()).hexdigest()}
+  else:
+   paths=[self.root/(relative+'.py'),self.root/relative/'__init__.py']
+   path=next((p for p in paths if p.is_file()),None)
+   if path is None:raise ValueError('Missing local helper module: '+name)
+   path=self.tools.path(str(path.relative_to(self.tools.root)))
+   if not path.is_relative_to(self.root):raise ValueError('Helper must remain inside the selected project')
+   row=self.tools.read({'path':str(path.relative_to(self.tools.root))})
+  self.bytes+=len(row['text'].encode())
   if self.bytes>262144:raise ValueError('Project source byte budget reached')
   tree=ast.parse(row['text']);package=name if path.name=='__init__.py' else name.rpartition('.')[0];imports={};modules={};constants={};bound_names=set()
   for node in tree.body:
@@ -58,7 +73,11 @@ class Linker:
      if called in data['functions']:n.func=ast.copy_location(ast.Name(id=linker.function(module,called),ctx=ast.Load()),n.func)
      elif called in data['imports']:n.func=ast.copy_location(ast.Name(id=linker.function(*data['imports'][called]),ctx=ast.Load()),n.func)
     elif isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id in data['modules'] and n.func.value.id not in locals_:
-     n.func=ast.copy_location(ast.Name(id=linker.function(data['modules'][n.func.value.id],n.func.attr),ctx=ast.Load()),n.func)
+     target=data['modules'][n.func.value.id]
+     if linker.sources is not None and target=='copy' and n.func.attr=='deepcopy':
+      n.func=ast.copy_location(ast.Name(id='_bounded_project_copy',ctx=ast.Load()),n.func)
+     elif linker.sources is None or any(path in linker.sources for path in (target.replace('.','/')+'.py',target.replace('.','/')+'/__init__.py')):
+      n.func=ast.copy_location(ast.Name(id=linker.function(target,n.func.attr),ctx=ast.Load()),n.func)
     return self.generic_visit(n)
   node.name=new_name;node=Rewrite().visit(node);self.linked.append(ast.fix_missing_locations(node));return new_name
 

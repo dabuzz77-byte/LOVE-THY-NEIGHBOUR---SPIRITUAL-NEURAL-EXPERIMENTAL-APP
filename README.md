@@ -15,6 +15,16 @@ A local research and learning workspace combining animated lessons, prayer, stoc
 
 This is the **full application source edition**, rather than the lessons-only website export. Local data, account keys, chat databases, cookies, browser profiles, learned personal state, model weights and installed dependency runtimes are not included. A new installation starts with its own data.
 
+## Portable Windows x64 release
+
+[Download the dependency-enabled RAR](../../releases/download/windows-portable-2026-12-31/Neural.App.Portable.Windows.x64.rar).
+Extract the full archive into a writable folder, run **Install Dependencies.cmd**,
+then run **Start Neural App.cmd** from the extracted folder. The RAR includes a
+local Python runtime, the bundled Java runtime, and Microsoft's offline WebView2 installer.
+
+The portable app creates a clean local profile. Optional model files and NVIDIA
+GPU add-ons are separate.
+
 ## Quick start — Windows
 
 1. Install Python **3.12** and a JDK **21 or newer**, with `java` and `javac` available on PATH. Microsoft Edge WebView2 is needed for the desktop window.

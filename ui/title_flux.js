@@ -1,6 +1,10 @@
 (()=>{
+ const lifetime=new AbortController();
+ const options={signal:lifetime.signal};
+ window.addEventListener('pagehide',event=>{if(!event.persisted)lifetime.abort();},options);
  let bits='',weighted=0,trajectory=0,previous=null,history=[],phase=0,snapshotBytes=0;
  document.addEventListener('neural-runtime-snapshot',event=>{
+  if(document.hidden||!document.querySelector('#titleFluxCanvas')?.getClientRects().length)return;
   const s=event.detail,r=s.research||{},values=s.field.values||[];
   const energy=values.reduce((a,v)=>a+Math.min(1,Math.abs(v)),0)/Math.max(1,values.length);
   const queue=Math.min(1,s.queue/16),coverage=Math.min(1,(r.completed_topics||0)/Math.max(1,Object.keys(r.queries||{}).length));
@@ -13,7 +17,8 @@
   bits=[...raw].map(b=>b.toString(2).padStart(8,'0')).join('');
   const label=document.querySelector('#titleFluxStatus');
   if(label)label.textContent=snapshotBytes+' snapshot bytes · '+bits.length+' encoded bits · processing index '+weighted.toFixed(3)+' · smoothed activity trajectory '+trajectory.toFixed(3);
- });
+  draw();
+ },options);
  function draw(){if(document.hidden||!document.querySelector("#titleFluxCanvas")?.getClientRects().length)return;
   const canvas=document.querySelector('#titleFluxCanvas');if(!canvas||document.hidden)return;
   const width=canvas.clientWidth,height=canvas.clientHeight,dpr=window.devicePixelRatio||1;
@@ -30,5 +35,5 @@
   }
   c.beginPath();history.forEach((v,i)=>{const x=i/89*width,y=height-8-v*32;if(i)c.lineTo(x,y);else c.moveTo(x,y)});c.strokeStyle='#f4d58a';c.lineWidth=2;c.stroke();
  }
- setInterval(draw,250);window.addEventListener('resize',draw);
+ window.addEventListener('resize',draw,options);
 })();

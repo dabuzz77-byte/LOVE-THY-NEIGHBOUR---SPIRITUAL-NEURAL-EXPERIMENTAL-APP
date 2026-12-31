@@ -1,0 +1,11 @@
+{
+  "live_skill_composition": true,
+  "verified_composed_tasks": 1,
+  "observed_plan_depth": 2,
+  "intermediate_steps_checked": 2,
+  "full_domain_checks_passed": 256,
+  "working_memory_connected": true,
+  "retained_procedures": 64,
+  "model_calls": 0,
+  "scope": "Short plans of registered byte operations in source-seeded synthetic experiments, not a physical zero-point measurement or general reasoning benchmark."
+}

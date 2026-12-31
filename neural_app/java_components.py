@@ -8,7 +8,7 @@ from pathlib import Path
 from .runtime import ROOT
 
 sys.path.insert(0,str(ROOT/'vendor-java'))
-LOCK=threading.RLock();_bridge=None
+LOCK=threading.RLock();_bridge=None;_bridge_closed=False
 def on_ui(fn,*args):
  import jpype
  result=[];errors=[]
@@ -28,6 +28,8 @@ def bridge():
    common=ROOT/'neural_app'/'java_library'/'common'
    if not jpype.isJVMStarted():
     candidates=sorted(Path('C:/Program Files/Java').glob('jdk-*/bin/server/jvm.dll'),reverse=True)
+    bundled=ROOT/'dependencies/java/bin/server/jvm.dll'
+    if bundled.is_file():candidates.insert(0,bundled)
     jpype.startJVM(str(candidates[0]) if candidates else jpype.getDefaultJVMPath(),'-Djava.awt.headless=true','-Xms16m','-Xmx256m','-XX:ActiveProcessorCount=2','--enable-native-access=ALL-UNNAMED',classpath=[str(common),str(ROOT/'neural_app/java_library/dependencies/org.jfree.svg-5.0.7.jar')],convertStrings=True)
    _bridge=jpype.JClass('neural.studio.Bridge')
    model_dir=ROOT/'data'/'sections'/'localbus';model_dir.mkdir(parents=True,exist_ok=True);original=ROOT/'neural_app'/'java_library'/'family_3'/'classes'/'data'/'activity-model.bin'
@@ -37,6 +39,14 @@ def bridge():
    for folder in (ROOT/'neural_app'/'java_library').glob('family_*'):
     _bridge.register(folder.name,str(folder/'classes'))
   return _bridge
+
+def close_bridge():
+ global _bridge_closed
+ with LOCK:
+  if _bridge is None or _bridge_closed:return
+  on_ui(_bridge.close)
+  _bridge.broker=None
+  _bridge_closed=True
 
 class JavaSections:
  def __init__(self,runtime):
@@ -83,8 +93,8 @@ class JavaSections:
   with LOCK:
    self.open(ident);return str(on_ui(bridge().graphicSvg,ident,control)).encode('utf-8')
  def close(self):
-  if _bridge is not None:
-   with LOCK:_bridge.close();_bridge.broker=None;self.broker=None
+  close_bridge()
+  self.broker=None
  def pause(self,ident,value):on_ui(bridge().setPaused,ident,bool(value))
  def tick_all(self):
   with LOCK:on_ui(bridge().tickAll)

@@ -1,0 +1,15 @@
+{
+  "live_case_coordination": true,
+  "operations": [
+    "representation-check",
+    "numerical-study",
+    "procedure-study"
+  ],
+  "selected": "procedure-study",
+  "actual_result": {
+    "supported": true,
+    "status": "verified-procedure-retained",
+    "skill_id": "9e6ac994f000428817f2b5041bfd96e3b9f4c1f164fff9c5d5f52e3bc97eccd9"
+  },
+  "shared_sphere_case": true
+}

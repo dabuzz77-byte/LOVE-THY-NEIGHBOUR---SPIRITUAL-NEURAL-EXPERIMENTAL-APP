@@ -1,0 +1,15 @@
+{
+  "upgrade": "compositional native calculation language",
+  "model_calls": 0,
+  "focused_tests": 6,
+  "generated_nested_calculations": 200,
+  "regression_test_methods": 54,
+  "additional_regression_scripts": [
+    "conversation context",
+    "conversation work"
+  ],
+  "result": "passed",
+  "assessment_kind": "developer-authored functional and generated tests; not a fresh external general-intelligence assessment",
+  "code_sha256": "13d487c8a08673bb0e485e030953099581ad9cf670f38d88770a18eb7666c3f2",
+  "live_restart_performed": false
+}

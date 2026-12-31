@@ -1,0 +1,11 @@
+{
+  "roles_receiving_generated_work": 34,
+  "registered_roles": 34,
+  "generated_cases": 2,
+  "completed_role_steps": 41,
+  "sampled_views_with_reasoning_nodes": 4,
+  "distinct_choice_action_consequence_work": true,
+  "source_provenance_retained": true,
+  "model_calls": 0,
+  "scope": "Native generated-source comparisons, model selection, in-memory representation tests and forecast evidence; no general consciousness claim."
+}

@@ -36,7 +36,12 @@ class RestrictedTest:
    left=self.expression(n.left)
    for op,node in zip(n.ops,n.comparators):
     right=self.expression(node);f={ast.Eq:operator.eq,ast.NotEq:operator.ne,ast.Lt:operator.lt,ast.LtE:operator.le,ast.Gt:operator.gt,ast.GtE:operator.ge,ast.In:lambda a,b:a in b,ast.NotIn:lambda a,b:a not in b}.get(type(op))
-    if not f or not f(left,right):return False
+    if isinstance(op,(ast.Is,ast.IsNot)):
+     if not any(left is value or right is value for value in (None,True,False)):
+      raise ValueError('Identity checks require None or a Boolean singleton')
+     if (left is right)!=isinstance(op,ast.Is):return False
+    elif f is None:raise ValueError('Unsupported comparison operator')
+    elif not f(left,right):return False
     left=right
    return True
   if isinstance(n,ast.BoolOp):

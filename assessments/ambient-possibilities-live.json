@@ -1,0 +1,12 @@
+{
+  "live_possibilities": true,
+  "tick": 26,
+  "selected": "stellar",
+  "observed_status": "validated-model",
+  "stages": [
+    "earth",
+    "stellar",
+    "hydrogen"
+  ],
+  "scope": "Actual registered numerical study decisions and feedback"
+}

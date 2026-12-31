@@ -1,0 +1,17 @@
+{
+  "startup_frames_received": true,
+  "active_modulators": [
+    "solfeggio",
+    "noise",
+    "material-reference",
+    "cmb",
+    "chant",
+    "dolphin",
+    "whale",
+    "cat",
+    "bird",
+    "ice",
+    "rain"
+  ],
+  "count": 11
+}

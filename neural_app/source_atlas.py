@@ -1,5 +1,5 @@
 """Deduplicated Desktop/java source and procedural-graphics catalogue."""
-import hashlib,json,re,threading,time
+import hashlib,json,re,threading,time,os,tempfile
 from pathlib import Path
 
 class SourceAtlas:
@@ -28,8 +28,21 @@ class SourceAtlas:
         if type(enabled) is not bool:raise ValueError('Enabled must be boolean')
         self.continuous['enabled']=enabled
         path=self.runtime.data/'source-atlas-settings.json'
-        settings=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-        settings['continuous']=enabled;path.write_text(json.dumps(settings,indent=2),encoding='utf-8')
+        try:
+            settings=json.loads(path.read_text(encoding='utf-8-sig')) if path.exists() else {}
+            if not isinstance(settings,dict):raise ValueError('Settings must be an object')
+        except (ValueError,UnicodeError):
+            backup=path.with_name(path.name+'.invalid-'+str(time.time_ns()))
+            backup.write_bytes(path.read_bytes())
+            settings={}
+        settings['continuous']=enabled
+        descriptor,temporary=tempfile.mkstemp(prefix=path.name+'.',suffix='.tmp',dir=path.parent)
+        try:
+            with os.fdopen(descriptor,'w',encoding='utf-8') as stream:
+                json.dump(settings,stream,indent=2);stream.flush();os.fsync(stream.fileno())
+            os.replace(temporary,path)
+        finally:
+            if os.path.exists(temporary):os.unlink(temporary)
         if enabled and not hasattr(self.runtime,'component_host'):
             from .component_host import ComponentHost
             ComponentHost(self.runtime)

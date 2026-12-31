@@ -7,9 +7,10 @@ by the learned mapping, and unvalidated/ambiguous matches never execute.
 import copy,hashlib,json,re,time
 from fractions import Fraction
 
-SLOT=re.compile(r'\{([a-z][a-z0-9_]{0,23}):(number|entity|json)\}')
+SLOT=re.compile(r'\{([a-z][a-z0-9_]{0,23}):(number|entity|json|date)\}')
 PATTERNS={'number':r'[+-]?\d{1,12}(?:\.\d{1,8}|/\d{1,8})?',
-          'entity':r'[\w][\w -]{0,79}?','json':r'[\s\S]{1,2048}'}
+          'entity':r'[\w][\w -]{0,79}?','json':r'[\s\S]{1,2048}',
+          'date':r'\d{4}-\d{2}-\d{2}'}
 
 def starters():
     rows=[('starter_total','Gather the total from {items:json}','sum: {items}',
@@ -22,13 +23,27 @@ def starters():
         render=lambda pair:{'input':source.replace('{items:json}',json.dumps(pair[0])),'expected':pair[1]}
         yield {'name':name,'source':source,'target':target,'training':[render(p) for p in training],'validation':[render(p) for p in validation]}
 
+    yield {'name':'starter_next_monday','source':'Find the Monday after {day:date}',
+           'target':'calendar from {day}: next Monday',
+           'training':[{'input':'Find the Monday after 2024-01-01','expected':'2024-01-08'},
+                       {'input':'Find the Monday after 2024-02-29','expected':'2024-03-04'}],
+           'validation':[{'input':'Find the Monday after 2023-12-31','expected':'2024-01-01'},
+                         {'input':'Find the Monday after 2025-01-01','expected':'2025-01-06'}]}
+
+    yield {'name':'starter_days_between','source':'Count elapsed days from {start:date} to {end:date}',
+           'target':'How many days between {start} and {end}?',
+           'training':[{'input':'Count elapsed days from 2024-02-28 to 2024-03-01','expected':'2'},
+                       {'input':'Count elapsed days from 2023-02-28 to 2023-03-01','expected':'1'}],
+           'validation':[{'input':'Count elapsed days from 2024-12-31 to 2025-01-03','expected':'3'},
+                         {'input':'Count elapsed days from 2020-01-01 to 2020-01-01','expected':'0'}]}
+
 def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=True,allow_nan=False).encode()).hexdigest()
 
 def compile_template(source,target):
     if not all(isinstance(s,str) and 1<=len(s)<=600 for s in (source,target)):
         raise ValueError('Use source and target templates of 1–600 characters')
     slots=list(SLOT.finditer(source));names=[s[1] for s in slots]
-    if not 1<=len(slots)<=3 or len(set(names))!=len(names):raise ValueError('Use 1–3 distinct typed slots: {name:number}, {name:entity} or {name:json}')
+    if not 1<=len(slots)<=3 or len(set(names))!=len(names):raise ValueError('Use 1–3 distinct typed slots: {name:number}, {name:entity}, {name:date} or {name:json}')
     if any(s[2]=='json' for s in slots) and len(slots)!=1:raise ValueError('A JSON slot must be the only slot in its source template')
     literals=[];previous=0;parts=[]
     for slot in slots:
@@ -56,6 +71,9 @@ def translate(row,text):
             exact=Fraction(raw)
             if abs(exact)>10**12:raise ValueError('Number slot exceeds its supported magnitude')
             value=str(exact)
+        elif kind=='date':
+            from datetime import date
+            value=date.fromisoformat(raw).isoformat()
         elif kind=='json':
             data=json.loads(raw)
             if len(json.dumps(data,allow_nan=False))>4096:raise ValueError('JSON slot exceeds 4 KB')
@@ -115,9 +133,39 @@ def teach(body,work):
     work.state['learned_native_phrases']=library
     return {'status':'complete','answer':'Learned the native interpretation “'+name+'” after '+str(len(training))+' training and '+str(len(validation))+' separate validation checks. It can now interpret matching new inputs without an LLM call. This validates the supplied cases, not every possible meaning.','language_learning':copy.deepcopy(row),'model_calls':0}
 
+def recheck(name,work):
+    library=copy.deepcopy(work.state.get('learned_native_phrases',{}))
+    row=library.get(name)
+    if row is None:raise ValueError('Choose a retained native phrasing')
+    if row.get('receipt_sha256')!=digest({k:v for k,v in row.items() if k!='receipt_sha256'}):
+        raise ValueError('The retained mapping differs from its validation receipt')
+    from .shared_controller import outcome,succeeded
+    failures=[]
+    for index,check in enumerate(row['checks'],1):
+        trial=type(work)(work.state)
+        trial.state.pop('learned_native_phrases',None)
+        if row.get('scope')=='concept-discussion':
+            trial.state['focus_kind']='concept-conversation'
+        try:
+            result=trial._handle_builtin(check['target_request'])
+            passed=result is not None and succeeded(result) and digest(outcome(result))==check['actual_sha256']
+        except (ValueError,TypeError,KeyError,ArithmeticError,SyntaxError):
+            passed=False
+        if not passed:failures.append(index)
+    row['active']=not failures
+    row['recheck']={'count':len(row['checks']),'failed':failures}
+    row['receipt_sha256']=digest({k:v for k,v in row.items() if k!='receipt_sha256'})
+    work.state['learned_native_phrases']=library
+    answer=('All retained checks passed for '+name+'.' if not failures else
+            name+' is inactive because retained checks failed: '+', '.join(map(str,failures))+'.')
+    return {'status':'complete','answer':answer,'language_learning':copy.deepcopy(row),'model_calls':0}
+
+
 def command(text,work):
     if text.casefold().startswith('teach native phrasing:'):return teach(json.loads(text.split(':',1)[1]),work)
     key=text.strip().casefold().rstrip('?.!')
+    revalidation=re.fullmatch(r'recheck native phrasing ([a-z][a-z0-9_-]{0,39})',key)
+    if revalidation:return recheck(revalidation[1],work)
     if key=='show learned native phrasings':
         library=work.state.get('learned_native_phrases',{})
         return {'status':'complete','answer':'\n\n'.join(r['name']+': '+r['source']+' → '+r['target'] for r in library.values()) or 'No reviewed native phrase mappings have been learned yet.','model_calls':0}
@@ -135,6 +183,7 @@ def apply(text,work):
     matches=[]
     for name,row in work.state.get('learned_native_phrases',{}).items():
         if row.get('receipt_sha256')!=digest({k:v for k,v in row.items() if k!='receipt_sha256'}):raise ValueError('A learned phrase differs from its validation receipt; forget and retrain it')
+        if not row.get('active',True):continue
         try:mapped=translate(row,text)
         except (ValueError,ZeroDivisionError) as exc:
             return {'status':'needs-input','answer':'The learned phrase '+name+' matches, but its input needs correction: '+str(exc)[:250]+'. Nothing ran.','model_calls':0}

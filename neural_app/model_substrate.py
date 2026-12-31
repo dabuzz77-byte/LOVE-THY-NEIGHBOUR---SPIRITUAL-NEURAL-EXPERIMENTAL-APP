@@ -116,7 +116,7 @@ class ModelSubstrate:
    temporary=self.cache_path.with_suffix('.tmp');temporary.write_text(json.dumps([m for m in loaded if m['tensors']],allow_nan=False),encoding='utf-8');os.replace(temporary,self.cache_path)
  def tick(self,circuit):
   if self.closed or time.monotonic()<self.next_at or self.worker and self.worker.is_alive():return
-  self.next_at=time.monotonic()+5
+  self.next_at=time.monotonic()+(30 if circuit.activity_policy.for_circuit(circuit)['multiplier']<=.25 else 5)
   self.worker=threading.Thread(target=self.cycle,args=(circuit,),daemon=True,name='local-model-weight-data');self.worker.start()
  def cycle(self,circuit=None):
   node=getattr(circuit,'thin_inference',None)
@@ -149,4 +149,4 @@ class ModelSubstrate:
    with self.lock:self.error=str(exc)[:240]
  def close(self):self.closed=True
  def view(self):
-  with self.lock:return {'sequence':self.sequence,'busy':bool(self.worker and self.worker.is_alive()),'latest':dict(self.latest),'error':self.error,'models':[{k:v for k,v in m.items() if k not in ('tensors','path')}|{'tensor_count':len(m['tensors'])} for m in self.models],'policy':'Read-only local structure plus up to 512 tensor-storage bytes per five-second cycle; Llama-first, sparse Qwen. No duplicated weight files, weight mutation, model inference or automatic acquisition of model capabilities.'}
+  with self.lock:return {'sequence':self.sequence,'busy':bool(self.worker and self.worker.is_alive()),'latest':dict(self.latest),'error':self.error,'models':[{k:v for k,v in m.items() if k not in ('tensors','path')}|{'tensor_count':len(m['tensors'])} for m in self.models],'policy':'Read-only local structure plus up to 512 tensor-storage bytes per paced cycle; Llama-first, sparse Qwen. No duplicated weight files, weight mutation, model inference or automatic acquisition of model capabilities.'}

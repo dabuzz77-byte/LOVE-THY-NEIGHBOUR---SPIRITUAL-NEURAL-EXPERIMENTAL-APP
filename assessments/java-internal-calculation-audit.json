@@ -1,0 +1,1047 @@
+[
+  {
+    "id": "allprev",
+    "family": "family_0",
+    "class_name": "AllPrevUnifiedEngine",
+    "inspected": true,
+    "methods": [
+      "public AllPrevUnifiedEngine();",
+      "private javax.swing.JPanel buildHeader();",
+      "private javax.swing.JPanel buildVisualization();",
+      "private javax.swing.JPanel buildControls();",
+      "private void styleProgress(javax.swing.JProgressBar, java.awt.Color);",
+      "private void sampleCpu();",
+      "private void toggleAnimation();",
+      "private static double clamp(double, double, double);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "godmind-java",
+    "family": "family_1",
+    "class_name": "GodMindInteractiveVisualizer",
+    "inspected": true,
+    "methods": [
+      "public GodMindInteractiveVisualizer();",
+      "static void theme();",
+      "static java.net.URI validateEndpoint(java.lang.String);",
+      "static javax.swing.JLabel label(java.lang.String, int, java.awt.Color);",
+      "static javax.swing.JLabel metricValue();",
+      "static javax.swing.JPanel card(java.awt.LayoutManager);",
+      "static javax.swing.JPanel metric(java.lang.String, javax.swing.JLabel, java.awt.Color);",
+      "static javax.swing.JButton button(java.lang.String, java.awt.Color);",
+      "static void section(javax.swing.JPanel, java.lang.String);",
+      "static void addRow(javax.swing.JPanel, javax.swing.JComponent, int);",
+      "static void gap(javax.swing.JPanel, int);",
+      "static void quality(java.awt.Graphics2D);",
+      "static java.lang.String shortError(java.lang.Throwable);",
+      "static void layoutTree(java.awt.Container);",
+      "static void snapshot(java.nio.file.Path) throws java.lang.Exception;",
+      "public static void main(java.lang.String[]) throws java.lang.Exception;"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "localbus",
+    "family": "family_3",
+    "class_name": "LocalInferenceBusEngine",
+    "inspected": true,
+    "methods": [
+      "public LocalInferenceBusEngine();",
+      "static java.awt.Font font(int, int);",
+      "static java.awt.Color alpha(java.awt.Color, int);",
+      "static double clamp(double);",
+      "static java.lang.String pct(double);",
+      "static java.lang.String rate(double);",
+      "static double networkInput(double);",
+      "static java.util.concurrent.ThreadFactory daemonFactory(java.lang.String);",
+      "static void quality(java.awt.Graphics2D);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "direct_adapter",
+    "implementation": "LocalInferenceBusEngine.networkInput and NeuralModel.label",
+    "boundary": "Log normalization and activity rule on supplied metrics. No model training or telemetry collection."
+  },
+  {
+    "id": "manifold",
+    "family": "family_4",
+    "class_name": "net.manifold.ui.ManifoldGridVisualizer",
+    "inspected": true,
+    "methods": [
+      "public net.manifold.ui.ManifoldGridVisualizer(net.manifold.engine.InferenceNetworkBroadcaster) throws java.io.IOException;",
+      "public static void main(java.lang.String[]);",
+      "private static void diagnose();"
+    ],
+    "internal_candidates": [],
+    "status": "direct_adapter",
+    "implementation": "NetworkMonitor.calculateRates",
+    "boundary": "Counter deltas from explicit snapshots. No network collection."
+  },
+  {
+    "id": "quantum-browser",
+    "family": "family_6",
+    "class_name": "QuantumBrowserBus",
+    "inspected": true,
+    "methods": [
+      "public QuantumBrowserBus();",
+      "private static javax.swing.JPanel panel(java.awt.LayoutManager);",
+      "private static javax.swing.JLabel label(java.lang.String, java.awt.Color, int);",
+      "private static javax.swing.JButton button(java.lang.String, boolean);",
+      "private static javax.swing.JPanel metric(java.lang.String, javax.swing.JLabel);",
+      "private static void addControl(javax.swing.JPanel, java.awt.GridBagConstraints, java.lang.String, javax.swing.JComponent);",
+      "private void log(java.lang.String);",
+      "private void startBus();",
+      "private void stopBus(boolean);",
+      "private void updateSignal();",
+      "private void refresh();",
+      "private void openBrowser();",
+      "private void exportCsv();",
+      "private static java.lang.String rootMessage(java.lang.Throwable);",
+      "static void validatePort(int);",
+      "static java.lang.String csv(java.util.List<QuantumBrowserBus$Sample>);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "quantum-mind",
+    "family": "family_7",
+    "class_name": "QuantumMindConsole",
+    "inspected": true,
+    "methods": [
+      "public QuantumMindConsole();",
+      "QuantumMindConsole(boolean);",
+      "javax.swing.JPanel buildTop();",
+      "javax.swing.JSplitPane buildCenter();",
+      "javax.swing.JPanel buildControls();",
+      "void wireActions();",
+      "void selectBit(int);",
+      "void sendText();",
+      "void filter();",
+      "void updateCount();",
+      "void apply(QuantumMindConsole$Snapshot);",
+      "static java.lang.String runtimeSummary(java.util.List<QuantumMindConsole$RuntimeProcess>, java.lang.String);",
+      "void log(java.lang.String);",
+      "void shutdown();",
+      "static javax.swing.JPanel panel(java.awt.LayoutManager);",
+      "static javax.swing.JPanel card(java.awt.LayoutManager);",
+      "static javax.swing.JLabel label(java.lang.String, java.awt.Color, int);",
+      "static javax.swing.JButton button(java.lang.String, boolean);",
+      "static javax.swing.JToggleButton toggle(java.lang.String);",
+      "static void styleButton(javax.swing.AbstractButton, boolean);",
+      "static void styleInput(javax.swing.JComponent);",
+      "static java.lang.String memory(long);",
+      "static java.lang.String bits(java.lang.String);",
+      "static void quality(java.awt.Graphics2D);",
+      "static java.lang.String runtimeLanguage(java.lang.String);",
+      "static java.lang.String baseName(java.lang.String);",
+      "static java.util.List<java.lang.String> tokenize(java.lang.String);",
+      "static java.lang.String applicationLabel(java.lang.String, java.util.List<java.lang.String>);",
+      "static void configureTheme();",
+      "public static void main(java.lang.String[]) throws java.lang.Exception;",
+      "static void require(boolean, java.lang.String);",
+      "static void selfTest() throws java.lang.Exception;",
+      "static void uiTest(java.lang.String) throws java.lang.Exception;"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "beacon-run",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.core.MainDashboardFrame",
+    "inspected": true,
+    "methods": [
+      "public net.activeinference.beacon.core.MainDashboardFrame();",
+      "private void initializeInfrastructureTopology();",
+      "private void buildGraphicalInterface();",
+      "private void applyLatticeBorder(javax.swing.JComponent, java.lang.String);",
+      "private void activateLatticeProcessingLoops();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "beacon-run6gridkernel",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.translation.SixGridKernelFluxWorkbench",
+    "inspected": true,
+    "methods": [
+      "private net.activeinference.beacon.translation.SixGridKernelFluxWorkbench();",
+      "private javax.swing.JPanel buildTitle();",
+      "private javax.swing.JPanel cardPanel();",
+      "private javax.swing.JLabel sectionTitle(java.lang.String, java.awt.Color);",
+      "private void styleTextArea(javax.swing.JTextArea, boolean);",
+      "private javax.swing.JPanel buildTextInputCard();",
+      "private javax.swing.JPanel stageRow(java.lang.String, java.lang.String[], java.lang.String[], net.activeinference.beacon.translation.SixGridKernelFluxWorkbench$FluxGridPanel[], java.awt.Color[]);",
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.SixGridKernelFluxWorkbench$FluxGridPanel, java.awt.Color);",
+      "private javax.swing.JPanel buildRandomOutputCard();",
+      "private javax.swing.JPanel buildFinalOutputCard();",
+      "private javax.swing.JPanel buildStatusFooter();",
+      "private javax.swing.JButton button(java.lang.String, java.awt.Color);",
+      "private void translateText();",
+      "private void generateRandomOutput();",
+      "private void advanceGrids();",
+      "private void sampleSystemCpu();",
+      "private java.lang.String bytesToBits(byte[]);",
+      "private byte[] bitsToBytes(java.lang.String);",
+      "private int[] toBalancedTernary(java.math.BigInteger);",
+      "private java.math.BigInteger fromBalancedTernary(int[]);",
+      "private int[] toQutritStates(int[]);",
+      "private int[] fromQutritStates(int[]);",
+      "private java.lang.String toFixedWidthBinary(java.math.BigInteger, int);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [
+      "private javax.swing.JPanel stageRow(java.lang.String, java.lang.String[], java.lang.String[], net.activeinference.beacon.translation.SixGridKernelFluxWorkbench$FluxGridPanel[], java.awt.Color[]);",
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.SixGridKernelFluxWorkbench$FluxGridPanel, java.awt.Color);",
+      "private void translateText();"
+    ],
+    "status": "direct_adapter",
+    "implementation": "Shared BinaryTernaryQutritTranslator",
+    "boundary": "Explicit bits or UTF-8 text. No process sampling, browser access or script execution."
+  },
+  {
+    "id": "beacon-run7.8resonance",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.resonance.ResonanceFluxDashboard",
+    "inspected": true,
+    "methods": [
+      "public net.activeinference.beacon.resonance.ResonanceFluxDashboard();",
+      "private void buildGraphicalLayout();",
+      "private void applyLatticePanelStyle(javax.swing.JPanel, java.lang.String);",
+      "public void activateResonanceSubstrate();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "beacon-runbackbone",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.backbone.SubstrateNetworkBus",
+    "inspected": true,
+    "methods": [
+      "public net.activeinference.beacon.backbone.SubstrateNetworkBus();",
+      "private void executeSubstrateDiscoveryAudit();",
+      "public void activateNetworkBusSubstrate();",
+      "private void handleClientNodeStreaming(java.net.Socket);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "beacon-runemcorbit",
+    "family": "family_8",
+    "class_name": "CyclicFluxDashboard",
+    "inspected": true,
+    "methods": [
+      "public CyclicFluxDashboard();",
+      "private void buildInterfaceTopology();",
+      "private void applyContainerBorder(javax.swing.JComponent, java.lang.String);",
+      "private void executeSubstrateCyclicShift();",
+      "private void updateGraphicalDisplayMatrix();",
+      "private javax.swing.JPanel createVectorCellPanel(java.lang.String, java.lang.String, java.awt.Color);",
+      "private void styleDisplayCell(javax.swing.JPanel, java.lang.String);",
+      "private java.lang.String buildArrayDisplayString(int[], boolean);",
+      "private java.lang.String buildQuantumMatrixString();",
+      "public void startSubstrateLoops();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "beacon-rungen",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.generator.VirtueGenerationDashboard",
+    "inspected": true,
+    "methods": [
+      "public net.activeinference.beacon.generator.VirtueGenerationDashboard();",
+      "private void assembleGraphicalInterface();",
+      "private void applyLatticePanelBorder(javax.swing.JComponent, java.lang.String);",
+      "private void runEnvironmentDiscoveryAudit();",
+      "private void triggerHighVirtueCodeGeneration();",
+      "public void initializeSubstratePipeline();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "beacon-runjavaflux",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.system.SystemJavaFluxDashboard",
+    "inspected": true,
+    "methods": [
+      "public net.activeinference.beacon.system.SystemJavaFluxDashboard();",
+      "private void buildGraphicalLayout();",
+      "private void applyLatticePanelStyle(javax.swing.JPanel, java.lang.String);",
+      "private void executeNativeProcessAudit();",
+      "public void activateSystemFluxSubstrate();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "beacon-runkernelgrid",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.translation.KernelCpuFluxWorkbench",
+    "inspected": true,
+    "methods": [
+      "private net.activeinference.beacon.translation.KernelCpuFluxWorkbench();",
+      "private javax.swing.JPanel buildHeader();",
+      "private javax.swing.JPanel rowPanel();",
+      "private javax.swing.JLabel rowLabel(java.lang.String);",
+      "private javax.swing.JPanel buildBinaryRow();",
+      "private javax.swing.JPanel buildTextRow();",
+      "private javax.swing.JPanel buildProcessRow();",
+      "private javax.swing.JPanel buildGrids();",
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.KernelCpuFluxWorkbench$FluxGridPanel, java.awt.Color);",
+      "private javax.swing.JPanel buildFooter();",
+      "private javax.swing.JButton button(java.lang.String, java.awt.Color);",
+      "private void translateBinary();",
+      "private void translateText();",
+      "private void useSystemCpu();",
+      "private void passThrough(java.lang.String, java.lang.String);",
+      "private void sampleTelemetry();",
+      "private net.activeinference.beacon.translation.KernelCpuFluxWorkbench$CpuSnapshot readCpuSnapshot(long);",
+      "private void updateSnapshot(net.activeinference.beacon.translation.KernelCpuFluxWorkbench$CpuSnapshot);",
+      "private java.lang.String encodeCpuFrame(net.activeinference.beacon.translation.KernelCpuFluxWorkbench$CpuSnapshot, boolean);",
+      "private void refreshProcesses();",
+      "private java.lang.String executableName(java.lang.ProcessHandle);",
+      "private int[] toBalancedTernary(java.math.BigInteger);",
+      "private java.lang.String bytesToBits(byte[]);",
+      "private void resetProcessDelta();",
+      "private java.lang.String message(java.lang.Throwable);",
+      "private void showError(java.lang.String);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.KernelCpuFluxWorkbench$FluxGridPanel, java.awt.Color);",
+      "private void translateBinary();",
+      "private void translateText();",
+      "private net.activeinference.beacon.translation.KernelCpuFluxWorkbench$CpuSnapshot readCpuSnapshot(long);",
+      "private void updateSnapshot(net.activeinference.beacon.translation.KernelCpuFluxWorkbench$CpuSnapshot);",
+      "private java.lang.String encodeCpuFrame(net.activeinference.beacon.translation.KernelCpuFluxWorkbench$CpuSnapshot, boolean);"
+    ],
+    "status": "direct_adapter",
+    "implementation": "Shared BinaryTernaryQutritTranslator",
+    "boundary": "Explicit bits or UTF-8 text. No process sampling, browser access or script execution."
+  },
+  {
+    "id": "beacon-runlivegrid",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.translation.LiveTranslationWorkbench",
+    "inspected": true,
+    "methods": [
+      "private net.activeinference.beacon.translation.LiveTranslationWorkbench();",
+      "private javax.swing.JPanel buildHeader();",
+      "private javax.swing.JPanel buildBinaryRow();",
+      "private javax.swing.JPanel buildTextRow();",
+      "private javax.swing.JPanel buildProcessRow();",
+      "private javax.swing.JPanel sourceRow();",
+      "private javax.swing.JLabel sourceLabel(java.lang.String);",
+      "private javax.swing.JPanel buildGridArea();",
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.LiveTranslationWorkbench$MatrixGridPanel, java.awt.Color);",
+      "private javax.swing.JPanel buildFooter();",
+      "private javax.swing.JButton button(java.lang.String, java.awt.Color);",
+      "private void translateBinary();",
+      "private void translateText();",
+      "private java.lang.String bytesToBits(byte[]);",
+      "private void translateSelectedProcess();",
+      "private void sampleWatchedProcess();",
+      "private void sampleProcess(net.activeinference.beacon.translation.LiveTranslationWorkbench$ProcessEntry);",
+      "private java.lang.String executableName(java.lang.ProcessHandle, java.lang.String);",
+      "private void refreshProcesses();",
+      "private java.lang.String safeMessage(java.lang.Exception);",
+      "private void runTranslation(java.lang.String, java.lang.String);",
+      "private void showError(java.lang.String);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.LiveTranslationWorkbench$MatrixGridPanel, java.awt.Color);",
+      "private void translateBinary();",
+      "private void translateText();",
+      "private void translateSelectedProcess();",
+      "private void sampleProcess(net.activeinference.beacon.translation.LiveTranslationWorkbench$ProcessEntry);"
+    ],
+    "status": "direct_adapter",
+    "implementation": "Shared BinaryTernaryQutritTranslator",
+    "boundary": "Explicit bits or UTF-8 text. No process sampling, browser access or script execution."
+  },
+  {
+    "id": "beacon-runoperaflux",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.translation.OperaFluxWorkbench",
+    "inspected": true,
+    "methods": [
+      "private net.activeinference.beacon.translation.OperaFluxWorkbench();",
+      "private javax.swing.JPanel buildHeader();",
+      "private javax.swing.JPanel sourceRow();",
+      "private javax.swing.JLabel label(java.lang.String);",
+      "private javax.swing.JPanel buildBinaryRow();",
+      "private javax.swing.JPanel buildTextRow();",
+      "private javax.swing.JPanel buildOperaRow();",
+      "private javax.swing.JPanel buildGrids();",
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.OperaFluxWorkbench$FluxGridPanel, java.awt.Color);",
+      "private javax.swing.JPanel buildFooter();",
+      "private javax.swing.JButton button(java.lang.String, java.awt.Color);",
+      "private void translateBinary();",
+      "private void translateText();",
+      "private void passThrough(java.lang.String, java.lang.String);",
+      "private int[] toBalancedTernary(java.math.BigInteger);",
+      "private void translateSelectedOpera();",
+      "private void sampleSelectedOpera();",
+      "private double currentFluxRate();",
+      "private void refreshOperaProcesses();",
+      "private java.lang.String executableName(java.lang.ProcessHandle);",
+      "private java.lang.String bytesToBits(byte[]);",
+      "private void showStatus(java.lang.String);",
+      "private void showError(java.lang.String);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.OperaFluxWorkbench$FluxGridPanel, java.awt.Color);",
+      "private void translateBinary();",
+      "private void translateText();",
+      "private void translateSelectedOpera();"
+    ],
+    "status": "direct_adapter",
+    "implementation": "Shared BinaryTernaryQutritTranslator",
+    "boundary": "Explicit bits or UTF-8 text. No process sampling, browser access or script execution."
+  },
+  {
+    "id": "beacon-runscriptfluxbus",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.translation.ScriptFluxBusWorkbench",
+    "inspected": true,
+    "methods": [
+      "private net.activeinference.beacon.translation.ScriptFluxBusWorkbench();",
+      "private javax.swing.JPanel buildHeader();",
+      "private javax.swing.JPanel rowPanel();",
+      "private javax.swing.JLabel rowLabel(java.lang.String);",
+      "private javax.swing.JPanel buildTextRow();",
+      "private javax.swing.JPanel buildProcessRow();",
+      "private javax.swing.JPanel buildGrids();",
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.ScriptFluxBusWorkbench$FluxGridPanel, java.awt.Color);",
+      "private javax.swing.JPanel buildFooter();",
+      "private javax.swing.JButton button(java.lang.String, java.awt.Color);",
+      "private void queueText();",
+      "private void forwardNextFrame();",
+      "private void passThrough(java.lang.String, java.lang.String);",
+      "private void scanScripts(long);",
+      "private java.util.Map<java.nio.file.Path, java.util.Set<java.lang.Long>> discoverScripts(long);",
+      "private java.util.List<java.lang.String> scriptPathCandidates(java.lang.String);",
+      "private void addCandidate(java.util.List<java.lang.String>, java.lang.String);",
+      "private java.lang.String extensionFor(java.lang.String);",
+      "private boolean hasExtension(java.nio.file.Path, java.lang.String);",
+      "private int streamScript(java.nio.file.Path, long, long) throws java.lang.Exception;",
+      "private void refreshProcesses();",
+      "private java.lang.String executableName(java.lang.ProcessHandle);",
+      "private void replaceScriptList(java.util.List<net.activeinference.beacon.translation.ScriptFluxBusWorkbench$ScriptItem>);",
+      "private void sampleSystemCpu();",
+      "private java.lang.String bytesToBits(byte[]);",
+      "private int[] toBalancedTernary(java.math.BigInteger);",
+      "private java.lang.String safeMessage(java.lang.Throwable);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [
+      "private javax.swing.JPanel stageCard(java.lang.String, java.lang.String, net.activeinference.beacon.translation.ScriptFluxBusWorkbench$FluxGridPanel, java.awt.Color);",
+      "private void replaceScriptList(java.util.List<net.activeinference.beacon.translation.ScriptFluxBusWorkbench$ScriptItem>);"
+    ],
+    "status": "direct_adapter",
+    "implementation": "Shared BinaryTernaryQutritTranslator",
+    "boundary": "Explicit bits or UTF-8 text. No process sampling, browser access or script execution."
+  },
+  {
+    "id": "beacon-runtranslator",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.translation.TranslationWorkbench",
+    "inspected": true,
+    "methods": [
+      "private net.activeinference.beacon.translation.TranslationWorkbench();",
+      "private javax.swing.JPanel buildHeader();",
+      "private javax.swing.JPanel buildStages();",
+      "private javax.swing.JPanel createStageCard(java.lang.String, java.lang.String, javax.swing.JTextArea, java.awt.Color);",
+      "private javax.swing.JPanel buildFooter();",
+      "private void translateInput();",
+      "private java.lang.String formatQutrits(java.util.List<net.activeinference.beacon.translation.BinaryTernaryQutritTranslator$QutritState>);",
+      "private java.lang.String formatComplex(net.activeinference.beacon.translation.BinaryTernaryQutritTranslator$ComplexAmplitude);",
+      "private java.lang.String group(java.lang.String, int);",
+      "private javax.swing.JTextArea createOutputArea();",
+      "private javax.swing.JButton makeButton(java.lang.String, java.awt.Color, java.awt.Color);",
+      "private void copyReport();",
+      "private void clearAll();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [
+      "private void translateInput();",
+      "private java.lang.String formatQutrits(java.util.List<net.activeinference.beacon.translation.BinaryTernaryQutritTranslator$QutritState>);",
+      "private java.lang.String formatComplex(net.activeinference.beacon.translation.BinaryTernaryQutritTranslator$ComplexAmplitude);"
+    ],
+    "status": "direct_adapter",
+    "implementation": "Shared BinaryTernaryQutritTranslator",
+    "boundary": "Explicit bits or UTF-8 text. No process sampling, browser access or script execution."
+  },
+  {
+    "id": "beacon-rununmod",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.carrier.CarrierWaveInferenceDashboard",
+    "inspected": true,
+    "methods": [
+      "public net.activeinference.beacon.carrier.CarrierWaveInferenceDashboard();",
+      "private void assembleGraphicalInterface();",
+      "private void applyLatticePanelBorder(javax.swing.JPanel, java.lang.String);",
+      "private void runEnvironmentDiscoveryAudit();",
+      "public void initializeSubstratePipeline();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "system-grid",
+    "family": "family_0",
+    "class_name": "SystemGridExplorer",
+    "inspected": true,
+    "methods": [
+      "public SystemGridExplorer();",
+      "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+      "private void log(java.lang.String);",
+      "private void buildFileTreeStructure(javax.swing.tree.DefaultMutableTreeNode);",
+      "private void ladderclimbLocalSystemHardware();",
+      "private java.lang.String bytesToMac(byte[]);",
+      "private void toggleNetworkProximityScan();",
+      "private void scanComplete();",
+      "private void runProximityPingerEngine();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-4-0",
+    "family": "family_import_4",
+    "class_name": "AllPrevSystemDashboard",
+    "inspected": true,
+    "methods": [
+      "public AllPrevSystemDashboard();",
+      "private javax.swing.JPanel createMetricCard(java.lang.String, java.lang.String, java.awt.Color);",
+      "private void appendLog(java.lang.String);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-6-0",
+    "family": "family_import_6",
+    "class_name": "AwtFrameworkVisualizer",
+    "inspected": true,
+    "methods": [
+      "public AwtFrameworkVisualizer();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-8-0",
+    "family": "family_import_8",
+    "class_name": "BiTerQuantumBridge",
+    "inspected": true,
+    "methods": [
+      "public BiTerQuantumBridge();",
+      "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+      "private void log(java.lang.String);",
+      "private void processQuantumCommand();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-10-0",
+    "family": "family_import_10",
+    "class_name": "ClownResolverEngine",
+    "inspected": true,
+    "methods": [
+      "public ClownResolverEngine();",
+      "private javax.swing.JPanel createSecurityCard(java.lang.String, java.awt.Color, java.awt.Color);",
+      "private void bootstrapSecurityMonitor();",
+      "private void executeTargetSweep();",
+      "private void stepUpPurityMetrics();",
+      "private void executeAbsoluteClownPurge();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-12-0",
+    "family": "family_import_12",
+    "class_name": "ConflictGraphApp",
+    "inspected": true,
+    "methods": [
+      "public ConflictGraphApp();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-13-0",
+    "family": "family_import_13",
+    "class_name": "ConsolidatedConsole",
+    "inspected": true,
+    "methods": [
+      "public ConsolidatedConsole();",
+      "private void handleStateToggle(java.awt.event.ActionEvent);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-15-0",
+    "family": "family_import_15",
+    "class_name": "CosmicAlignmentApp",
+    "inspected": true,
+    "methods": [
+      "public CosmicAlignmentApp();",
+      "private javax.swing.JButton createStyledButton(java.lang.String);",
+      "private void logToConsole(java.lang.String);",
+      "private void runMicrocosmicOrbit();",
+      "private void alignXinxing();",
+      "private void triggerGnosticAscent();",
+      "private void executeJusticeFork();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-16-0",
+    "family": "family_import_16",
+    "class_name": "DeepestStrataEngine",
+    "inspected": true,
+    "methods": [
+      "public DeepestStrataEngine();",
+      "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+      "private void log(java.lang.String);",
+      "private void executeGridCommand();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-18-0",
+    "family": "family_import_18",
+    "class_name": "EconomicFloorGridVisualizer",
+    "inspected": true,
+    "methods": [
+      "public EconomicFloorGridVisualizer();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-20-0",
+    "family": "family_import_20",
+    "class_name": "ElementalRecursiveWorld",
+    "inspected": true,
+    "methods": [
+      "public ElementalRecursiveWorld();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-21-0",
+    "family": "family_import_21",
+    "class_name": "FinancialSystemMap",
+    "inspected": true,
+    "methods": [
+      "public FinancialSystemMap();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-28-0",
+    "family": "family_import_28",
+    "class_name": "GlobalFinancialVisualizer",
+    "inspected": true,
+    "methods": [
+      "public GlobalFinancialVisualizer();",
+      "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+      "private void log(java.lang.String);",
+      "private void executeVisualizerCommand();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-30-0",
+    "family": "family_import_30",
+    "class_name": "GodInterfaceMainApp",
+    "inspected": true,
+    "methods": [
+      "public GodInterfaceMainApp();",
+      "private javax.swing.JButton createTerminalButton(java.lang.String);",
+      "private void styleButtonDefault(javax.swing.JButton);",
+      "private void appendLog(java.lang.String);",
+      "private void simulateBridgeStreamInbound();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [
+      "private void simulateBridgeStreamInbound();"
+    ],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-32-0",
+    "family": "family_import_32",
+    "class_name": "GodMindMasterEngine",
+    "inspected": true,
+    "methods": [
+      "public GodMindMasterEngine();",
+      "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+      "private void log(java.lang.String);",
+      "public static void main(java.lang.String[]);",
+      "private void handleCommandExecution();"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-34-0",
+    "family": "family_import_34",
+    "class_name": "GodMindShipVisualizer",
+    "inspected": true,
+    "methods": [
+      "public GodMindShipVisualizer();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-35-0",
+    "family": "family_import_35",
+    "class_name": "GodMindInteractiveVisualizer",
+    "inspected": true,
+    "methods": [
+      "public GodMindInteractiveVisualizer();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-37-0",
+    "family": "family_import_37",
+    "class_name": "GodParitySyncApp",
+    "inspected": true,
+    "methods": [
+      "public GodParitySyncApp();",
+      "private void configureSlider(javax.swing.JSlider);",
+      "private void styleButton(javax.swing.JButton, java.awt.Color, java.awt.Color);",
+      "private void log(java.lang.String);",
+      "private void processMicrocosmicOrbitCycle(java.awt.event.ActionEvent);",
+      "private void drawQuantumMatrix(java.awt.Graphics);",
+      "private void executeSecurityFlush();",
+      "private void executeRunAll();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-41-0",
+    "family": "family_import_41",
+    "class_name": "InferenceLabEngine",
+    "inspected": true,
+    "methods": [
+      "public InferenceLabEngine();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-43-0",
+    "family": "family_import_43",
+    "class_name": "JavaGridMonitor",
+    "inspected": true,
+    "methods": [
+      "public JavaGridMonitor();",
+      "private void setItemLayout();",
+      "private void updateTelemetry();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-44-0",
+    "family": "family_import_44",
+    "class_name": "KernelBridgeVisualizer",
+    "inspected": true,
+    "methods": [
+      "public KernelBridgeVisualizer();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-48-0",
+    "family": "family_import_48",
+    "class_name": "LocalInferenceBusEngine",
+    "inspected": true,
+    "methods": [
+      "public LocalInferenceBusEngine();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-49-0",
+    "family": "family_import_49",
+    "class_name": "MasterGridParityEngine",
+    "inspected": true,
+    "methods": [
+      "public MasterGridParityEngine();",
+      "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+      "private void log(java.lang.String);",
+      "private void executeGridCommand();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-50-0",
+    "family": "family_import_50",
+    "class_name": "MicrocosmicOrbitApp",
+    "inspected": true,
+    "methods": [
+      "public MicrocosmicOrbitApp();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-51-0",
+    "family": "family_import_51",
+    "class_name": "MicrocosmicOrbitDashboard",
+    "inspected": true,
+    "methods": [
+      "public MicrocosmicOrbitDashboard();",
+      "private javax.swing.JPanel createHeaderPanel();",
+      "private javax.swing.JPanel createTelemetryDashboard();",
+      "private javax.swing.JPanel createControlPanel();",
+      "private void executeVisualCycle();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-56-0",
+    "family": "family_import_56",
+    "class_name": "ParityStateApp",
+    "inspected": true,
+    "methods": [
+      "public ParityStateApp();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-57-0",
+    "family": "family_import_57",
+    "class_name": "QuantumLogicExplorer",
+    "inspected": true,
+    "methods": [
+      "public QuantumLogicExplorer();",
+      "private void initializeMatrix();",
+      "private void setupUserInterface();",
+      "private void renderMatrixGrid(java.awt.Graphics);",
+      "private void executeStateCycle();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-58-0",
+    "family": "family_import_58",
+    "class_name": "QuantumMindConsole",
+    "inspected": true,
+    "methods": [
+      "public QuantumMindConsole();",
+      "private void styleButton(javax.swing.JButton);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-61-0",
+    "family": "family_import_61",
+    "class_name": "RoadrunnerVelocityEngine",
+    "inspected": true,
+    "methods": [
+      "public RoadrunnerVelocityEngine();",
+      "private javax.swing.JPanel createKineticCard(java.lang.String, java.awt.Color, java.awt.Color);",
+      "private void bootstrapRoadrunnerStream();",
+      "private void fireSonicImpulse();",
+      "private void clearDesertOverlays();",
+      "private void lockSovereignVelocitySTASIS();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-62-0",
+    "family": "family_import_62",
+    "class_name": "SandcastleKarmicWorld",
+    "inspected": true,
+    "methods": [
+      "public SandcastleKarmicWorld();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-69-0",
+    "family": "family_import_69",
+    "class_name": "StickForestMatrixApp",
+    "inspected": true,
+    "methods": [
+      "public StickForestMatrixApp();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-73-0",
+    "family": "family_import_73",
+    "class_name": "VirtueDashboard",
+    "inspected": true,
+    "methods": [
+      "public VirtueDashboard();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-78-0",
+    "family": "family_import_78",
+    "class_name": "X4DefenseVirtueEngine",
+    "inspected": true,
+    "methods": [
+      "public X4DefenseVirtueEngine();",
+      "private void configureTacticalButton(javax.swing.JButton);",
+      "private void injectDirectCommandPayload(java.lang.String);",
+      "public void igniteSovereignBus();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-83-0",
+    "family": "family_import_83",
+    "class_name": "GodSelfInteractEngine",
+    "inspected": true,
+    "methods": [
+      "public GodSelfInteractEngine();",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  },
+  {
+    "id": "desktop-java-90-0",
+    "family": "family_import_90",
+    "class_name": "MatrixDisplay",
+    "inspected": true,
+    "methods": [
+      "public MatrixDisplay();",
+      "protected void paintComponent(java.awt.Graphics);",
+      "public static void main(java.lang.String[]);"
+    ],
+    "internal_candidates": [],
+    "status": "not_exposed",
+    "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review."
+  }
+]

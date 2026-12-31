@@ -9,7 +9,7 @@ def budget(messages,context_ceiling,output_ceiling,output_target,ratio=.6):
  context=min(context_ceiling,max(4096,((estimated+output+1024+4095)//4096)*4096))
  return {'context_tokens':context,'output_tokens':max(128,output),'estimated_input_tokens':estimated,'input_utf8_bytes':encoded,'context_ceiling':context_ceiling,'output_ceiling':int(output_ceiling),'estimate_only':True}
 
-def generate(endpoint,payload,*,context_ceiling,output_ceiling,stopped=lambda:False,progress=None,draft=None,structured=False,transport=None,stop_after_python_block=False,validate_text=None):
+def generate(endpoint,payload,*,context_ceiling,output_ceiling,stopped=lambda:False,progress=None,draft=None,thinking_draft=None,structured=False,transport=None,stop_after_python_block=False,validate_text=None):
  payload=json.loads(json.dumps(payload));attempts=[];context_recovered=False;output_recovered=False
  for attempt in range(3):
   if stopped():raise ValueError('Request cancelled or deadline reached')
@@ -21,13 +21,18 @@ def generate(endpoint,payload,*,context_ceiling,output_ceiling,stopped=lambda:Fa
     with urllib.request.urlopen(request,timeout=180) as response:
      if not payload.get('stream'):value=json.load(response)
      else:
-      chunks=[];size=0;thinking=0;native_calls=0;done=False;last_draft=0
+      chunks=[];thoughts=[];size=0;thinking=0;native_calls=0;done=False;last_draft=0
       for line in response:
        if stopped():raise ValueError('Request cancelled or deadline reached')
        if not line.strip():continue
        part=json.loads(line)
        if part.get('error'):raise ValueError(str(part['error'])[:300])
        message=part.get('message',{});content=message.get('content') or '';chunks.append(content);size+=len(content);thinking+=len(message.get('thinking') or '');native_calls+=len(message.get('tool_calls') or [])
+       thought=message.get('thinking') or ''
+       if thought:
+        thoughts.append(thought)
+        if thinking>131072:raise ValueError('Reasoning output exceeds the display budget')
+        if thinking_draft:thinking_draft(''.join(thoughts))
        if size>524288:raise ValueError('Response exceeds the bounded transport budget')
        if validate_text and size>=512:
         check=''.join(chunks)
@@ -51,7 +56,7 @@ def generate(endpoint,payload,*,context_ceiling,output_ceiling,stopped=lambda:Fa
          except SyntaxError:pass
        if part.get('done'):value=part;done=True;break
       if not done:raise ValueError('The model connection ended before completing its response; retry is available')
-      value['message']={'content':''.join(chunks)};value['thinking_characters']=thinking;value['native_calls']=native_calls
+      value['message']={'content':''.join(chunks),'thinking':''.join(thoughts)};value['thinking_characters']=thinking;value['native_calls']=native_calls
   except HTTPError as exc:
    detail=exc.read(16384).decode('utf-8',errors='replace')
    overflow=exc.code in (400,413) and bool(re.search(r'context|tokens.*exceed',detail,re.I))

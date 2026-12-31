@@ -23,11 +23,14 @@ def parse_date(text,day_first=False):
  match=re.fullmatch(r'([A-Za-z]+) (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})',text,re.I)
  if not match or match[1].lower() not in MONTHS:raise ValueError('Supply a complete date with a known month')
  return datetime.date(int(match[3]),MONTHS[match[1].lower()],int(match[2]))
-def shift(date,amount,unit):
+def shift(date,amount,unit,*,clamp=False):
  if unit in ('day','week'):return date+datetime.timedelta(days=amount*(7 if unit=='week' else 1))
  months=date.year*12+date.month-1+amount*(12 if unit=='year' else 1);year,month=divmod(months,12)
  try:return datetime.date(year,month+1,date.day)
- except ValueError:raise ValueError('The calendar shift has no matching day; clarify the end-of-month convention') from None
+ except ValueError:
+  if clamp and 1<=year<=9999:
+   return datetime.date(year,month+1,calendar.monthrange(year,month+1)[1])
+  raise ValueError('The calendar shift has no matching day; clarify the end-of-month convention') from None
 def quantity(value):
  return int(value) if value.isdigit() else WORDS.get(value.lower(),1)
 
@@ -63,6 +66,19 @@ def offset(text):
  return (-amount if match[3].startswith(('ago','before')) else amount,unit)
 
 def derived_anchor(body,day_first=False):
+ match=re.search(r'\btoday is the (first|last) day of the (first|second|third|fourth) quarter of (\d{4})\b',body,re.I)
+ if match:
+  month=ORDINALS[match[2].lower()]*3
+  year=int(match[3])
+  if match[1].lower()=='first':return datetime.date(year,month-2,1),match[0]
+  return datetime.date(year,month,calendar.monthrange(year,month)[1]),match[0]
+ match=re.search(r'\b(?:got|started) (?:\w+ )?job in (\d{4})\b',body,re.I)
+ anniversary=re.search(r'\btoday is (?:\w+ )?(\d+)-year work anniversary\b',body,re.I)
+ ordinal_day=re.search(r'\bon ('+MONTH+r' '+DAY+r'), (?:\w+ )?(first|second|third|fourth|fifth) day at work\b',body,re.I)
+ if match and anniversary and ordinal_day:
+  stated=parse_date(ordinal_day[1]+' '+match[1],day_first)
+  start=shift(stated,1-ORDINALS[ordinal_day[2].lower()],'day')
+  return shift(start,int(anniversary[1]),'year'),'Job year, workday ordinal and current work anniversary.'
  for pattern,factor in (
   (r'('+DATE+r')\s*,?\s+(?:which is |but that is actually )?('+QUANTITY+r') (day|week|month|year)s? (?:away from now)',-1),
   (r'('+DATE+r'),? .{0,100}? delayed by ('+QUANTITY+r') (day|week|month|year)s? to today',1),
@@ -96,6 +112,17 @@ def today_from_text(body,day_first):
  direct=re.findall(r"(?:^|[.!?;]\s+|\btherefore,\s+|\bbut\s+|\bif\s+)Today(?: is|,|'s date is)\s*(?:(?:actually|in fact) )?("+DATE+r')(?=$|[, .;])',body,re.I)
  direct+=re.findall(r'\b(?:It is|local time is \d{1,2}:\d{2} [ap]m of)\s+('+DATE+r')(?:\s+today|[.,]|$)',body,re.I)
  for value in direct:record(parse_date(value,day_first),value)
+ # A marked correction can inherit the year from the reported date. The
+ # stated offset independently checks that the correction implies that year.
+ correction=re.search(r'\bthought today (?:is|was) ('+DATE+r'),? but today is (?:in fact |actually )?('+
+                      MONTH+' '+DAY+r'),? which is ('+QUANTITY+r') days? (later|earlier)\b',body,re.I)
+ if correction:
+  reported=parse_date(correction[1],day_first)
+  delta=quantity(correction[3])*(1 if correction[4].lower()=='later' else -1)
+  inferred=shift(reported,delta,'day')
+  stated=parse_date(correction[2]+' '+str(inferred.year))
+  if inferred!=stated:raise ValueError('The corrected date and its stated offset disagree')
+  record(stated,correction[0])
  for correct in re.finditer(r'\b([A-Za-z]+) is correct\.',body,re.I):
   for claim in re.findall(r'\b'+re.escape(correct[1])+r' thinks today is ('+DATE+r')',body,re.I):
    record(parse_date(claim,day_first),claim)
@@ -139,7 +166,45 @@ def today_from_text(body,day_first):
    candidates=[(datetime.datetime(int(coming[1]),1,1)-datetime.timedelta(hours=int(coming[2]))).date()];evidence=[coming[0]]
  return candidates,evidence
 
+def explicit_calendar(text, make_result):
+ """Evaluate a sequence of exact or explicitly conventional calendar shifts."""
+ match=re.fullmatch(r'calendar from ('+DATE+r')(?: \((DMY|MDY)\))?:\s*(.+)',text,re.I)
+ if not match:return None
+ raw,order,steps=match.groups()
+ slash=re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})',raw)
+ if slash and not order:
+  first,second=map(int,slash.groups()[:2])
+  if first!=second and first<=12 and second<=12:
+   return {'status':'needs-clarification','answer':'Does '+raw+' use day/month (DMY) or month/day (MDY)?',
+           'reasoning_family':'calendar','calendar_pending':{'date':raw,'steps':steps},'model_calls':0}
+  order='DMY' if first>12 else 'MDY'
+ anchor=parse_date(raw,day_first=(order or '').upper()=='DMY')
+ operations=steps.rstrip('.?').split(';')
+ if not 1<=len(operations)<=8:raise ValueError('Use up to eight calendar steps')
+ current=anchor
+ trace=[]
+ for operation in operations:
+  step=re.fullmatch(r'(add|subtract) ('+QUANTITY+r') (day|week|month|year)s?(?: \((clamp)\))?',operation.strip(),re.I)
+  weekday=re.fullmatch(r'(next|previous) ('+WEEKDAY+r')',operation.strip(),re.I)
+  if step:
+   amount=quantity(step[2])
+   if amount>10000:raise ValueError('Calendar offset exceeds the bounded range')
+   following=shift(current,amount*(1 if step[1].lower()=='add' else -1),step[3].lower(),clamp=bool(step[4]))
+  elif weekday:
+   direction=1 if weekday[1].lower()=='next' else -1
+   distance=(list(calendar.day_name).index(weekday[2].title())-current.weekday())*direction%7 or 7
+   following=shift(current,distance*direction,'day')
+  else:
+   raise ValueError('Use add or subtract a duration, or next or previous weekday')
+  trace.append({'step':operation.strip(),'before':current.isoformat(),'after':following.isoformat()})
+  current=following
+ return make_result('calendar',current.isoformat(),{'reference_date':anchor.isoformat(),'steps':trace},
+                    'Applied each calendar step in the stated order.')
+
+
 def solve(text,parse_options,make_result):
+ sequence=explicit_calendar(text,make_result)
+ if sequence is not None:return sequence
  parsed=parse_options(text)
  if not parsed and '\nOptions:' in text:return None
  body,choices=parsed or (text,[])
@@ -157,6 +222,7 @@ def solve(text,parse_options,make_result):
  if not question:return None
  premise=body[:question.start()].strip()
  day_first=bool(re.search(r'day before (?:the )?month|DD/MM/YYYY',premise,re.I))
+ clamp=bool(re.search(r'\b(?:clamp to (?:the )?last day|use (?:the )?last day if needed)\b',premise,re.I))
  explicit=re.fullmatch('('+PERIOD+r') (before|after|from) ('+DATE+')',question[1],re.I)
  if explicit:
   if premise:return None
@@ -171,7 +237,7 @@ def solve(text,parse_options,make_result):
   if len(set(candidates))!=1:
    return {'status':'conflicting-reference-dates','answer':'The supplied dates imply different dates for today. Which one should I use?','reasoning_family':'calendar','evidence':{'candidate_dates':[d.isoformat() for d in candidates],'source_anchors':evidence},'model_calls':0}
   anchor=candidates[0]
- answer=shift(anchor,*movement)
+ answer=shift(anchor,*movement,clamp=clamp)
  fmt=(question[2] or 'YYYY-MM-DD').upper()
  formatted={'MM/DD/YYYY':f'{answer.month:02d}/{answer.day:02d}/{answer.year:04d}',
             'DD/MM/YYYY':f'{answer.day:02d}/{answer.month:02d}/{answer.year:04d}',

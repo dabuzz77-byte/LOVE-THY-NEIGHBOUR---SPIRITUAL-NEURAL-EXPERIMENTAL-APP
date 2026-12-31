@@ -337,6 +337,9 @@ class CognitiveCircuit:
    if self.enabled:
     try:
      services=[('investigations',self.investigations.tick),('controller',self.self_controller.tick)]+[(name,lambda service=service:service.tick(self)) for name,service in [('experimental',self.experimental_thought),('consequence',self.consequence_thought),('karma',self.world_karma),('correction',self.correction_projection),('welfare',self.souls_digits),('parallel-streams',self.parallel_thought_streams),('trainers',self.skill_trainers),('creative-sphere',self.creative_thought_sphere),('plane-orientations',self.plane_orientations),('neural-topology',self.neural_topology_views),('ethical-projection',self.ethical_projection),('software-theory',self.software_theory),('world-knowledge',self.world_knowledge)]]
+     ambient_mind=getattr(self,'ambient_mind',None)
+     if ambient_mind is not None and time.monotonic()>=ambient_mind.next_at:
+      services.insert(0,('ambient-mind',ambient_mind.tick))
      for name,callback in services:
       if not self.service_metrics.ready('thinking/'+name):continue
       service_started=time.perf_counter();service_error=None
@@ -364,6 +367,7 @@ class CognitiveCircuit:
    metrics=self.adaptive_rail.view().get('resource_metrics',{})
    pressure=max(metrics.get('cpu_percent',70)/100,metrics.get('memory_percent',70)/100,metrics.get('gpu_memory_percent',0)/100)
    duty=.75 if pressure<.7 else .4 if pressure<.85 else .15 if pressure<.93 else .05
+   duty=min(duty,self.activity_policy.for_circuit(self)['duty_target'])
    self.compute_budget={'duty_target':duty,'pressure':pressure,'reason':'Use available headroom; back off under shared-system pressure'}
    self.halt.wait(max(.01,cpu_used/duty-cpu_used))
    self.wake.wait(max(.02,self.interval/self.activity_policy.for_circuit(self)['multiplier']));self.wake.clear()

@@ -165,7 +165,7 @@
     "entry": "FluxBus-v2/source/app.py",
     "args": [
       "--data-dir",
-      "C:\\Users\\USER\\Documents\\Codex\\2026-10-24\\c-users-dabuz-desktop-chat-gpt\\outputs\\Neural Nexus\\sources\\FluxBus-v2\\FluxBus-data"
+      "C:\\Users\\dabuz\\Documents\\Codex\\2026-10-24\\c-users-dabuz-desktop-chat-gpt\\outputs\\Neural Nexus\\sources\\FluxBus-v2\\FluxBus-data"
     ],
     "depends": [
       "observatory"

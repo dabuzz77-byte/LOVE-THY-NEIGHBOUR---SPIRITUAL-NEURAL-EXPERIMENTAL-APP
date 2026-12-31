@@ -59,4 +59,3 @@ export function mountRoomToThrive(host) {
     setPaused(!figure.hasAttribute("data-paused"));
   });
 }
-

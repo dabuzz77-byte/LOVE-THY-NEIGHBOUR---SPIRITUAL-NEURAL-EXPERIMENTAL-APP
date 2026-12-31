@@ -1,0 +1,19 @@
+{
+  "named_streams_preserved": true,
+  "controls": [
+    {
+      "name": "alternating-control",
+      "status": "candidate-structure",
+      "gain_bits_per_byte": 0.042247049514697585,
+      "conditions_retained": true
+    },
+    {
+      "name": "shuffled-control",
+      "status": "no-validated-gain",
+      "gain_bits_per_byte": -0.9743024416830582,
+      "conditions_retained": true
+    }
+  ],
+  "model_calls": 0,
+  "scope": "Synthetic local regression inputs, not recordings or evidence of consciousness."
+}

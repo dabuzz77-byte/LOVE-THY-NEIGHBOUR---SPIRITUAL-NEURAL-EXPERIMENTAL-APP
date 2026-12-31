@@ -32,7 +32,7 @@ def create_server(runtime,port=8797,bus=None):
     from .bit_command import BitCommand
     bit_command=BitCommand(ambient_bus);potential_sphere.bit_command=bit_command;runtime.bit_command=bit_command
     from .language_learning import LearningCore
-    learning_core=LearningCore(runtime.data);runtime.language_learning_core=learning_core;ambient_bus.on_event=lambda event:(learning_core.observe_bus(event),backbone.observe(event),omni_cube.observe(event),tesseracts.observe(event),potential_sphere.observe(event),bit_command.observe(event))
+    learning_core=LearningCore(runtime.data);runtime.language_learning_core=learning_core;ambient_bus.on_event=lambda event:(learning_core.observe_bus(event,record_stage_output=runtime.settings['pace']!='low'),backbone.observe(event),omni_cube.observe(event),tesseracts.observe(event),potential_sphere.observe(event),bit_command.observe(event))
     def backbone_runtime_event(event):
         backbone.observe({'origin':'runtime-stage','target':event.get('section','all'),'payload':event})
         for core in getattr(runtime,'recursive_cores',{}).values():core.observe({'origin':'runtime-stage/'+str(event.get('section','all')),'target':event.get('section','all'),'payload':event})
@@ -88,6 +88,22 @@ def create_server(runtime,port=8797,bus=None):
     generation_cognition=GenerationCognition(ambient_bus,reasoner,start=False);runtime.generation_cognition=generation_cognition
     from .cognitive_circuit import CognitiveCircuit
     cognitive_circuit=CognitiveCircuit(ambient_bus,reasoner,start=False);runtime.cognitive_circuit=cognitive_circuit
+    cognitive_circuit.whole_mind_study.native_dialogue.engine_coordinator=whole_engines
+    if cognitive_circuit.activity_policy.mode == 'balanced' and runtime.settings['pace'] == 'low':
+        # Lower the volume of synthetic visualization traffic before it fans
+        # out. Explicit controls can raise these rates for active experiments.
+        native_matrix.cps = 64
+        process_grid.rate = 4
+        vector_grid.interval = 3
+        expression_field.rate = .25
+        potential_sphere.base = .35
+        potential_sphere.target_bps = 100_000
+        cognitive_circuit.model_substrate.next_at = time.monotonic() + 120
+        cognitive_circuit.adaptive_rail.interval = max(cognitive_circuit.adaptive_rail.interval, 2)
+        cognitive_circuit.ternary_layer.interval = 1
+        for core_engine in recursive_cores.values():
+            core_engine.rate = min(core_engine.rate, 2)
+        recursive_manifest.rate = min(recursive_manifest.rate, 2)
     prediction_emit_at=[0.]
     def emit_source_prediction(source,check):
         if time.monotonic()<prediction_emit_at[0]:return False
@@ -137,7 +153,33 @@ def create_server(runtime,port=8797,bus=None):
     threading.Thread(target=seed_reference_index,daemon=True,name='startup-reference-index').start()
     previous_bus_observer=ambient_bus.on_event
     cognition_observers=[('existing-generation-chain',previous_bus_observer),('reasoner',reasoner.observe),('native-matrix',native_matrix.observe),('process-grid',process_grid.observe),('vector-grid',vector_grid.observe),('trainer',native_trainer.observe),('expression-field',expression_field.observe),('recursive-core',recursive_core.observe),('recursive-core-2',recursive_core_2.observe),('recursive-core-3',recursive_core_3.observe),('generation-cognition',generation_cognition.observe)]
-    ambient_bus.on_event=lambda event:cognitive_circuit.dispatch(event,cognition_observers)
+    visualization_origins = {
+        'native-matrix-rain', 'potential-sphere', 'process-ascii-grid', 'vector-ascii-grid',
+        'expression-field', 'thought-expression', 'symbol-potential', 'backbone-atomic-layers',
+    }
+    sampled_at = {}
+    ambient_mind = None
+    def dispatch_runtime_event(event):
+        if ambient_mind is not None:
+            ambient_mind.observe(event)
+        origin = event['origin']
+        payload = event['payload']
+        if origin == 'flow-backbone' and isinstance(payload, dict):
+            source = payload.get('source_origin')
+            if isinstance(source, str) and source in visualization_origins:
+                origin = source + '/receipt'
+        if (event['kind'] in ('bit-input', 'stage-output')
+                and (origin.removesuffix('/receipt') in visualization_origins or origin == 'flow-backbone')
+                and runtime.settings['pace'] == 'low'
+                and cognitive_circuit.activity_policy.mode == 'balanced'):
+            now = time.monotonic()
+            if now - sampled_at.get(origin, float('-inf')) < 5:
+                return
+            sampled_at[origin] = now
+        cognitive_circuit.dispatch(event, cognition_observers)
+    # The bus records and delivers every event; the shared internal observers
+    # receive paced samples of repetitive visualization output at low pace.
+    ambient_bus.on_event = dispatch_runtime_event
     for service_name,service in [('adaptive-intelligence-rail',cognitive_circuit.adaptive_rail),('ternary-shadow',cognitive_circuit.ternary_layer),('cognitive-circuit',cognitive_circuit),('generation-cognition',generation_cognition),('thought-expression',thought_expression),('recursive-core-2',recursive_core_2),('recursive-core-3',recursive_core_3),('recursive-core',recursive_core),('recursive-manifest',recursive_manifest),('parallel-native-lanes',parallel_lanes),('expression-field',expression_field),('flow-backbone',backbone),('omni-cube',omni_cube),('tesseracts',tesseracts),('potential-sphere',potential_sphere),('grounded-reasoner',reasoner),('native-matrix',native_matrix),('process-ascii-grid',process_grid),('vector-ascii-grid',vector_grid),('native-trainer',native_trainer)]:
         service.worker=threading.Thread(target=service.loop,daemon=True,name=service_name);service.worker.start()
     cognitive_circuit.sphere_workspace.start()
@@ -149,6 +191,15 @@ def create_server(runtime,port=8797,bus=None):
     atmosphere=AtmosphereFeed(runtime.data,ambient_bus,learning_core,rails=ambience_rails);runtime.atmosphere_feed=atmosphere
     from .system_fractal import SystemFractal
     system_fractal=SystemFractal(runtime,ambient_bus)
+    from .ambient_mind import AmbientMind
+    ambient_mind=AmbientMind(atmosphere,ambience_rails,router_monitor,system_fractal,
+                            cognitive_circuit.video_ambience)
+    cognitive_circuit.ambient_mind=ambient_mind
+    cognitive_circuit.whole_mind_study.native_dialogue.ambient_mind=ambient_mind
+    runtime.ambient_mind=ambient_mind
+    from .whole_sphere_workbench import WholeSphereWorkbench
+    whole_sphere_workbench=WholeSphereWorkbench(whole_engines,cognitive_circuit,ambient_mind)
+    cognitive_circuit.sphere_functions.workbench=whole_sphere_workbench
     bus_settings=runtime.data/'ambient-bus-settings.json'
     try:
         configured_port=json.loads(bus_settings.read_text()).get('port',8800) if bus_settings.exists() else 8800
@@ -201,7 +252,7 @@ def create_server(runtime,port=8797,bus=None):
         def valid_host(self):
             host=self.headers.get('Host','').split(':')[0]
             return host in ('127.0.0.1','localhost')
-        def authorized(self):return secrets.compare_digest(self.headers.get('X-Neural-Token',''),token)
+        def authorized(self):return secrets.compare_digest(self.headers.get('X-Neural-Token','').encode(),token.encode())
         def do_OPTIONS(self):
             if self.valid_host() and urlsplit(self.path).path=='/api/automatic-flow/browser':
                 if not runtime.automatic_flow().valid_origin(self.headers.get('Origin','')):return self.send({'error':'Extension not paired'},403)
@@ -225,7 +276,7 @@ def create_server(runtime,port=8797,bus=None):
                     name=unquote(u.path[8:]);path=ROOT/'assets'/name
                     if Path(name).name!=name or not path.is_file():return self.send({'error':'Asset not found'},404)
                     return self.send(path.read_bytes(),kind=mimetypes.guess_type(name)[0] or 'application/octet-stream')
-                if not self.authorized() and not (u.path=='/api/ambient2/audio' and secrets.compare_digest(q.get('key',[''])[0],token)):return self.send({'error':'Reload the app to reconnect'},403)
+                if not self.authorized() and not (u.path=='/api/ambient2/audio' and secrets.compare_digest(q.get('key',[''])[0].encode(),token.encode())):return self.send({'error':'Reload the app to reconnect'},403)
                 if u.path=='/api/website-engines/latest':
                     with website_receipt_lock:
                         if website_receipt is None or time.monotonic() >= website_receipt[0]:
@@ -304,6 +355,7 @@ def create_server(runtime,port=8797,bus=None):
                         return self.send({'summary':study.rule_lab.view(),'latest':(study.latest or {}).get('rule_learning')})
                 if u.path=='/api/stochastic-structure':return self.send(cognitive_circuit.stochastic_structure.view())
                 if u.path=='/api/sphere-workspace':return self.send(cognitive_circuit.sphere_workspace.view())
+                if u.path=='/api/whole-sphere-workbench':return self.send(whole_sphere_workbench.view())
                 if u.path=='/api/sphere-functions':return self.send(cognitive_circuit.sphere_functions.view())
                 if u.path=='/api/reasoning-episode':return self.send({'episode':cognitive_circuit.sphere_workspace.view().get('reasoning_episode'),'bus':cognitive_circuit.episode_bus.view()})
                 if u.path=='/api/intelligence-spheres':
@@ -367,6 +419,7 @@ def create_server(runtime,port=8797,bus=None):
                     from .animal_kinship import lesson
                     return self.send(lesson())
                 if u.path=='/api/world-ai':return self.send(cognitive_circuit.world_ai.view())
+                if u.path=='/api/deep-engine-studies':return self.send(whole_engines.deep_studies.snapshot())
                 if u.path=='/api/whole-engine-coordinator':return self.send(whole_engines.view())
                 if u.path=='/api/whole-engine-coordinator/summary':
                     return self.send(whole_engines.summary())
@@ -398,6 +451,7 @@ def create_server(runtime,port=8797,bus=None):
                 if u.path=='/api/video-ambience':return self.send(cognitive_circuit.video_ambience.view())
                 if u.path=='/api/source-study':return self.send(cognitive_circuit.source_study.view())
                 if u.path=='/api/native-reasoning-engine':return self.send(reasoner.workbench.reasoning_engine.view())
+                if u.path=='/api/ambient-mind':return self.send(ambient_mind.view())
                 if u.path=='/api/active-thought':return self.send(cognitive_circuit.active_thought.view(q.get('stage',[None])[0]))
                 if u.path=='/api/world-knowledge':return self.send(cognitive_circuit.world_knowledge.view(q.get('kind',['industry'])[0]))
                 if u.path=='/api/game-trainer':return self.send(cognitive_circuit.game_trainer.view())
@@ -460,7 +514,7 @@ def create_server(runtime,port=8797,bus=None):
                 if u.path=='/api/tesseracts':return self.send(tesseracts.view())
                 if u.path=='/api/omni-cube':return self.send(omni_cube.view())
                 if u.path=='/api/flow-backbone':return self.send(backbone.view())
-                if u.path=='/api/system-fractal':return self.send(system_fractal.view())
+                if u.path=='/api/system-fractal':return self.send(system_fractal.view(details=True))
                 if u.path=='/api/router-monitor':return self.send(router_monitor.view())
                 if u.path=='/api/atmosphere':return self.send(atmosphere.view())
                 if u.path=='/api/atmosphere/signal':return self.send(atmosphere.signal())
@@ -628,6 +682,9 @@ def create_server(runtime,port=8797,bus=None):
                     result=review(b,lookup_receipt=runtime.receipts)
                     cognitive_circuit.choice_action_study.observe_provision(result)
                     return self.send(result)
+                if path=='/api/local-llm':
+                    from .local_llm import answer
+                    return self.send(answer(ROOT,runtime.data,b.get('text'),b.get('mode'),assessment=b.get('review')))
                 if path=='/api/native-only-chat/send':
                     dialogue=cognitive_circuit.whole_mind_study.native_dialogue
                     reply=dialogue.send(b);dialogue.start_goal_worker()
@@ -693,8 +750,11 @@ def create_server(runtime,port=8797,bus=None):
                     cognitive_circuit.bus.publish({'origin':'animal-kinship-practice','target':'all','kind':'stage-output','payload':{'passed':result['passed'],'provenance':'explicit-kinship-lesson-practice','stochastic':False,'predefined_text':True}})
                     return self.send(result)
                 if path=='/api/general-processing-core':return self.send(whole_engines.process(b))
+                if path=='/api/whole-sphere-workbench/evidence':return self.send(whole_sphere_workbench.add_evidence(b))
+                if path=='/api/whole-sphere-workbench/focus':return self.send(whole_sphere_workbench.submit(b))
+                if path=='/api/deep-engine-studies/run':return self.send(whole_engines.deep_studies.run(b.get('station')))
                 if path=='/api/whole-engine-coordinator':
-                    if isinstance(b,dict) and (set(b)=={'authorization_review'} or set(b)=={'online_action'}):
+                    if isinstance(b,dict) and set(b) in ({'authorization_review'},{'online_action'},{'original_inputs'}):
                         return self.send(whole_engines.process(b))
                     return self.send(whole_engines.configure(b.get('enabled')))
                 if path=='/api/teacher-intake/submit':
@@ -860,6 +920,11 @@ def create_server(runtime,port=8797,bus=None):
                     if selected is None:raise ValueError('Choose core 1, 2 or 3')
                     return self.send(selected.step())
                 if path=='/api/section-calculation':
+                    if isinstance(b,dict) and set(b)=={'stage','original_inputs'}:
+                        stage=b['stage']
+                        if not isinstance(stage,str) or (stage!='all' and stage not in cognitive_circuit.element_thinking.layers):
+                            raise ValueError('Choose an Intelligence Engine section')
+                        return self.send(whole_engines.run_original_tasks(b['original_inputs'],stage=stage))
                     from .section_calculation import run as calculate_section
                     return self.send(calculate_section(b,cognitive_circuit))
                 if path=='/api/generation-selector/configure':
@@ -942,5 +1007,5 @@ def create_server(runtime,port=8797,bus=None):
         system_fractal.close();router_monitor.close();atmosphere.close();llama_flow.close();knowledge_intake.close();learning_core.close();ambient_bus.stop();original_close()
     server.server_close=close_with_bus
     # Start once per shared runtime, independently of which view opens first.
-    whole_engines.configure(True)
+    whole_engines.configure(True, immediate=False)
     return server

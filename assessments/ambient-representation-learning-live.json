@@ -1,0 +1,10 @@
+{
+  "live_same_target_learning": true,
+  "selected_delay_model": "delay-memory",
+  "delay_error_reduction": 0.9999999996712394,
+  "random_error_reduction": 0.0,
+  "same_target": true,
+  "model_chosen_before_test": true,
+  "model_calls": 0,
+  "scope": "Controlled source forecasting; cosmic-labelled features are a software memory simulation, not physical zero-point sensing."
+}

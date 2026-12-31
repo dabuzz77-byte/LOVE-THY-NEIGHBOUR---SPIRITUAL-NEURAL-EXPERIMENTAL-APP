@@ -3,4 +3,3 @@ export function mountChildrenAtTheDoor(host) {
   const video = host.querySelector("[data-passover-video]");
   video.querySelector("source").addEventListener("error", () => { video.src = "https://buzdyganofgod.freehosting.dev/assets/passover-at-the-door-video.mp4"; }, { once: true });
 }
-

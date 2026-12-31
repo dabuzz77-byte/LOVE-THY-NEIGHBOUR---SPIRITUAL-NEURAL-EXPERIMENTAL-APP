@@ -1,0 +1,15 @@
+{
+  "live_rule_learning": true,
+  "verified_experiments": 3,
+  "retained_procedures": 3,
+  "reused_procedure_tasks": 0,
+  "latest_domain_checks": {
+    "passed": 256,
+    "total": 256,
+    "scope": "Exhaustive finite-domain comparison with the isolated experiment environment, after induction."
+  },
+  "shared_working_memory_connected": true,
+  "source_provenance": true,
+  "model_calls": 0,
+  "scope": "Source-seeded synthetic byte tasks, held-out induction and exhaustive finite-domain verification; not hidden semantic messages or physical zero-point sensing."
+}

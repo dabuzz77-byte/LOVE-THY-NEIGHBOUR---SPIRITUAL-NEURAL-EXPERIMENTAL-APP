@@ -1,0 +1,12 @@
+{
+  "live_active_experiments": true,
+  "questions_in_observed_task": 1,
+  "hypotheses_before": 9,
+  "hypotheses_after": 1,
+  "heldout_reserved": true,
+  "domain_checks_passed": 256,
+  "actively_verified_tasks": 1,
+  "shared_working_memory_connected": true,
+  "model_calls": 0,
+  "scope": "Active identification in a registered pure byte-operation environment; no physical zero-point measurement."
+}

@@ -20,4 +20,4 @@ def practice_delay(elapsed_seconds,user_active=False,multiplier=1.):
  """Bound shared training duty; yield more while the user is conversing."""
  multiplier=max(.25,min(12.,float(multiplier)))
  duty=.10 if user_active else .6 if multiplier>1 else .35 if multiplier>=1 else .1
- return max(.03,.2/multiplier,min(3.,max(0.,elapsed_seconds)*(1-duty)/duty))
+ return max(2. if multiplier<=.25 else .03,.2/multiplier,min(3.,max(0.,elapsed_seconds)*(1-duty)/duty))

@@ -1,0 +1,1752 @@
+{
+  "sections": [
+    {
+      "id": "allprev",
+      "family": "family_0",
+      "class_name": "AllPrevUnifiedEngine",
+      "inspected": true,
+      "methods": [
+        "public AllPrevUnifiedEngine();",
+        "private javax.swing.JPanel buildHeader();",
+        "private javax.swing.JPanel buildVisualization();",
+        "private javax.swing.JPanel buildControls();",
+        "private void styleProgress(javax.swing.JProgressBar, java.awt.Color);",
+        "private void sampleCpu();",
+        "private void toggleAnimation();",
+        "private static double clamp(double, double, double);",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 6
+    },
+    {
+      "id": "beacon-run",
+      "family": "family_8",
+      "class_name": "net.activeinference.beacon.core.MainDashboardFrame",
+      "inspected": true,
+      "methods": [
+        "public net.activeinference.beacon.core.MainDashboardFrame();",
+        "private void initializeInfrastructureTopology();",
+        "private void buildGraphicalInterface();",
+        "private void applyLatticeBorder(javax.swing.JComponent, java.lang.String);",
+        "private void activateLatticeProcessingLoops();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "Local allocation plan against the helper\u2019s original 25% reserve. No actual resources assigned.",
+      "helper_review_status": "direct_adapter",
+      "helper_operation": "ComputeIslandNode.allocate",
+      "source_files_scanned": 40
+    },
+    {
+      "id": "beacon-run7.8resonance",
+      "family": "family_8",
+      "class_name": "net.activeinference.beacon.resonance.ResonanceFluxDashboard",
+      "inspected": true,
+      "methods": [
+        "public net.activeinference.beacon.resonance.ResonanceFluxDashboard();",
+        "private void buildGraphicalLayout();",
+        "private void applyLatticePanelStyle(javax.swing.JPanel, java.lang.String);",
+        "public void activateResonanceSubstrate();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "Original display amplitude on supplied lattice coordinates and phase.",
+      "helper_review_status": "direct_adapter",
+      "helper_operation": "ResonanceFluxDashboard.latticeAmplitude",
+      "source_files_scanned": 40
+    },
+    {
+      "id": "beacon-runbackbone",
+      "family": "family_8",
+      "class_name": "net.activeinference.beacon.backbone.SubstrateNetworkBus",
+      "inspected": true,
+      "methods": [
+        "public net.activeinference.beacon.backbone.SubstrateNetworkBus();",
+        "private void executeSubstrateDiscoveryAudit();",
+        "public void activateNetworkBusSubstrate();",
+        "private void handleClientNodeStreaming(java.net.Socket);",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 40
+    },
+    {
+      "id": "beacon-rungen",
+      "family": "family_8",
+      "class_name": "net.activeinference.beacon.generator.VirtueGenerationDashboard",
+      "inspected": true,
+      "methods": [
+        "public net.activeinference.beacon.generator.VirtueGenerationDashboard();",
+        "private void assembleGraphicalInterface();",
+        "private void applyLatticePanelBorder(javax.swing.JComponent, java.lang.String);",
+        "private void runEnvironmentDiscoveryAudit();",
+        "private void triggerHighVirtueCodeGeneration();",
+        "public void initializeSubstratePipeline();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 40
+    },
+    {
+      "id": "beacon-runjavaflux",
+      "family": "family_8",
+      "class_name": "net.activeinference.beacon.system.SystemJavaFluxDashboard",
+      "inspected": true,
+      "methods": [
+        "public net.activeinference.beacon.system.SystemJavaFluxDashboard();",
+        "private void buildGraphicalLayout();",
+        "private void applyLatticePanelStyle(javax.swing.JPanel, java.lang.String);",
+        "private void executeNativeProcessAudit();",
+        "public void activateSystemFluxSubstrate();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 40
+    },
+    {
+      "id": "beacon-rununmod",
+      "family": "family_8",
+      "class_name": "net.activeinference.beacon.carrier.CarrierWaveInferenceDashboard",
+      "inspected": true,
+      "methods": [
+        "public net.activeinference.beacon.carrier.CarrierWaveInferenceDashboard();",
+        "private void assembleGraphicalInterface();",
+        "private void applyLatticePanelBorder(javax.swing.JPanel, java.lang.String);",
+        "private void runEnvironmentDiscoveryAudit();",
+        "public void initializeSubstratePipeline();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 40
+    },
+    {
+      "id": "system-grid",
+      "family": "family_0",
+      "class_name": "SystemGridExplorer",
+      "inspected": true,
+      "methods": [
+        "public SystemGridExplorer();",
+        "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+        "private void log(java.lang.String);",
+        "private void buildFileTreeStructure(javax.swing.tree.DefaultMutableTreeNode);",
+        "private void ladderclimbLocalSystemHardware();",
+        "private java.lang.String bytesToMac(byte[]);",
+        "private void toggleNetworkProximityScan();",
+        "private void scanComplete();",
+        "private void runProximityPingerEngine();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 6
+    },
+    {
+      "id": "desktop-java-4-0",
+      "family": "family_import_4",
+      "class_name": "AllPrevSystemDashboard",
+      "inspected": true,
+      "methods": [
+        "public AllPrevSystemDashboard();",
+        "private javax.swing.JPanel createMetricCard(java.lang.String, java.lang.String, java.awt.Color);",
+        "private void appendLog(java.lang.String);",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-6-0",
+      "family": "family_import_6",
+      "class_name": "AwtFrameworkVisualizer",
+      "inspected": true,
+      "methods": [
+        "public AwtFrameworkVisualizer();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-8-0",
+      "family": "family_import_8",
+      "class_name": "BiTerQuantumBridge",
+      "inspected": true,
+      "methods": [
+        "public BiTerQuantumBridge();",
+        "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+        "private void log(java.lang.String);",
+        "private void processQuantumCommand();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-10-0",
+      "family": "family_import_10",
+      "class_name": "ClownResolverEngine",
+      "inspected": true,
+      "methods": [
+        "public ClownResolverEngine();",
+        "private javax.swing.JPanel createSecurityCard(java.lang.String, java.awt.Color, java.awt.Color);",
+        "private void bootstrapSecurityMonitor();",
+        "private void executeTargetSweep();",
+        "private void stepUpPurityMetrics();",
+        "private void executeAbsoluteClownPurge();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-12-0",
+      "family": "family_import_12",
+      "class_name": "ConflictGraphApp",
+      "inspected": true,
+      "methods": [
+        "public ConflictGraphApp();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-13-0",
+      "family": "family_import_13",
+      "class_name": "ConsolidatedConsole",
+      "inspected": true,
+      "methods": [
+        "public ConsolidatedConsole();",
+        "private void handleStateToggle(java.awt.event.ActionEvent);",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-15-0",
+      "family": "family_import_15",
+      "class_name": "CosmicAlignmentApp",
+      "inspected": true,
+      "methods": [
+        "public CosmicAlignmentApp();",
+        "private javax.swing.JButton createStyledButton(java.lang.String);",
+        "private void logToConsole(java.lang.String);",
+        "private void runMicrocosmicOrbit();",
+        "private void alignXinxing();",
+        "private void triggerGnosticAscent();",
+        "private void executeJusticeFork();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-16-0",
+      "family": "family_import_16",
+      "class_name": "DeepestStrataEngine",
+      "inspected": true,
+      "methods": [
+        "public DeepestStrataEngine();",
+        "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+        "private void log(java.lang.String);",
+        "private void executeGridCommand();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-18-0",
+      "family": "family_import_18",
+      "class_name": "EconomicFloorGridVisualizer",
+      "inspected": true,
+      "methods": [
+        "public EconomicFloorGridVisualizer();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-20-0",
+      "family": "family_import_20",
+      "class_name": "ElementalRecursiveWorld",
+      "inspected": true,
+      "methods": [
+        "public ElementalRecursiveWorld();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-21-0",
+      "family": "family_import_21",
+      "class_name": "FinancialSystemMap",
+      "inspected": true,
+      "methods": [
+        "public FinancialSystemMap();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-28-0",
+      "family": "family_import_28",
+      "class_name": "GlobalFinancialVisualizer",
+      "inspected": true,
+      "methods": [
+        "public GlobalFinancialVisualizer();",
+        "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+        "private void log(java.lang.String);",
+        "private void executeVisualizerCommand();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-30-0",
+      "family": "family_import_30",
+      "class_name": "GodInterfaceMainApp",
+      "inspected": true,
+      "methods": [
+        "public GodInterfaceMainApp();",
+        "private javax.swing.JButton createTerminalButton(java.lang.String);",
+        "private void styleButtonDefault(javax.swing.JButton);",
+        "private void appendLog(java.lang.String);",
+        "private void simulateBridgeStreamInbound();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [
+        "private void simulateBridgeStreamInbound();"
+      ],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-32-0",
+      "family": "family_import_32",
+      "class_name": "GodMindMasterEngine",
+      "inspected": true,
+      "methods": [
+        "public GodMindMasterEngine();",
+        "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+        "private void log(java.lang.String);",
+        "public static void main(java.lang.String[]);",
+        "private void handleCommandExecution();"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-34-0",
+      "family": "family_import_34",
+      "class_name": "GodMindShipVisualizer",
+      "inspected": true,
+      "methods": [
+        "public GodMindShipVisualizer();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-35-0",
+      "family": "family_import_35",
+      "class_name": "GodMindInteractiveVisualizer",
+      "inspected": true,
+      "methods": [
+        "public GodMindInteractiveVisualizer();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-37-0",
+      "family": "family_import_37",
+      "class_name": "GodParitySyncApp",
+      "inspected": true,
+      "methods": [
+        "public GodParitySyncApp();",
+        "private void configureSlider(javax.swing.JSlider);",
+        "private void styleButton(javax.swing.JButton, java.awt.Color, java.awt.Color);",
+        "private void log(java.lang.String);",
+        "private void processMicrocosmicOrbitCycle(java.awt.event.ActionEvent);",
+        "private void drawQuantumMatrix(java.awt.Graphics);",
+        "private void executeSecurityFlush();",
+        "private void executeRunAll();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "Original cycle-indexed XNOR with explicit 14-bit operands.",
+      "helper_review_status": "direct_adapter",
+      "helper_operation": "GodParitySyncApp.cycleParity",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-41-0",
+      "family": "family_import_41",
+      "class_name": "InferenceLabEngine",
+      "inspected": true,
+      "methods": [
+        "public InferenceLabEngine();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "Original two-axis screen projection on supplied geometry.",
+      "helper_review_status": "direct_adapter",
+      "helper_operation": "InferenceLabEngine$TesseractPanel.projectToScreen",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-43-0",
+      "family": "family_import_43",
+      "class_name": "JavaGridMonitor",
+      "inspected": true,
+      "methods": [
+        "public JavaGridMonitor();",
+        "private void setItemLayout();",
+        "private void updateTelemetry();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-44-0",
+      "family": "family_import_44",
+      "class_name": "KernelBridgeVisualizer",
+      "inspected": true,
+      "methods": [
+        "public KernelBridgeVisualizer();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-48-0",
+      "family": "family_import_48",
+      "class_name": "LocalInferenceBusEngine",
+      "inspected": true,
+      "methods": [
+        "public LocalInferenceBusEngine();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-49-0",
+      "family": "family_import_49",
+      "class_name": "MasterGridParityEngine",
+      "inspected": true,
+      "methods": [
+        "public MasterGridParityEngine();",
+        "private javax.swing.JLabel createTelemetryLabel(java.lang.String);",
+        "private void log(java.lang.String);",
+        "private void executeGridCommand();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-50-0",
+      "family": "family_import_50",
+      "class_name": "MicrocosmicOrbitApp",
+      "inspected": true,
+      "methods": [
+        "public MicrocosmicOrbitApp();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-51-0",
+      "family": "family_import_51",
+      "class_name": "MicrocosmicOrbitDashboard",
+      "inspected": true,
+      "methods": [
+        "public MicrocosmicOrbitDashboard();",
+        "private javax.swing.JPanel createHeaderPanel();",
+        "private javax.swing.JPanel createTelemetryDashboard();",
+        "private javax.swing.JPanel createControlPanel();",
+        "private void executeVisualCycle();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-56-0",
+      "family": "family_import_56",
+      "class_name": "ParityStateApp",
+      "inspected": true,
+      "methods": [
+        "public ParityStateApp();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-57-0",
+      "family": "family_import_57",
+      "class_name": "QuantumLogicExplorer",
+      "inspected": true,
+      "methods": [
+        "public QuantumLogicExplorer();",
+        "private void initializeMatrix();",
+        "private void setupUserInterface();",
+        "private void renderMatrixGrid(java.awt.Graphics);",
+        "private void executeStateCycle();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "Original deterministic inversion isolated from the random and reset stages.",
+      "helper_review_status": "direct_adapter",
+      "helper_operation": "QuantumLogicExplorer.invertCell",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-58-0",
+      "family": "family_import_58",
+      "class_name": "QuantumMindConsole",
+      "inspected": true,
+      "methods": [
+        "public QuantumMindConsole();",
+        "private void styleButton(javax.swing.JButton);",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-61-0",
+      "family": "family_import_61",
+      "class_name": "RoadrunnerVelocityEngine",
+      "inspected": true,
+      "methods": [
+        "public RoadrunnerVelocityEngine();",
+        "private javax.swing.JPanel createKineticCard(java.lang.String, java.awt.Color, java.awt.Color);",
+        "private void bootstrapRoadrunnerStream();",
+        "private void fireSonicImpulse();",
+        "private void clearDesertOverlays();",
+        "private void lockSovereignVelocitySTASIS();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-62-0",
+      "family": "family_import_62",
+      "class_name": "SandcastleKarmicWorld",
+      "inspected": true,
+      "methods": [
+        "public SandcastleKarmicWorld();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-69-0",
+      "family": "family_import_69",
+      "class_name": "StickForestMatrixApp",
+      "inspected": true,
+      "methods": [
+        "public StickForestMatrixApp();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-73-0",
+      "family": "family_import_73",
+      "class_name": "VirtueDashboard",
+      "inspected": true,
+      "methods": [
+        "public VirtueDashboard();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-78-0",
+      "family": "family_import_78",
+      "class_name": "X4DefenseVirtueEngine",
+      "inspected": true,
+      "methods": [
+        "public X4DefenseVirtueEngine();",
+        "private void configureTacticalButton(javax.swing.JButton);",
+        "private void injectDirectCommandPayload(java.lang.String);",
+        "public void igniteSovereignBus();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-83-0",
+      "family": "family_import_83",
+      "class_name": "GodSelfInteractEngine",
+      "inspected": true,
+      "methods": [
+        "public GodSelfInteractEngine();",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    },
+    {
+      "id": "desktop-java-90-0",
+      "family": "family_import_90",
+      "class_name": "MatrixDisplay",
+      "inspected": true,
+      "methods": [
+        "public MatrixDisplay();",
+        "protected void paintComponent(java.awt.Graphics);",
+        "public static void main(java.lang.String[]);"
+      ],
+      "internal_candidates": [],
+      "status": "not_exposed",
+      "boundary": "No bounded task contract verified in this pass; class and candidate signatures retained for review.",
+      "deep_review_status": "not_exposed",
+      "verification_scope": "No independently verified task extracted in this pass. Source candidates are indexed by Java family.",
+      "helper_review_status": "not_exposed",
+      "source_files_scanned": 1
+    }
+  ],
+  "source_scan_by_family": {
+    "family_import_6": [
+      {
+        "source": "AwtFrameworkVisualizer.java",
+        "candidate_lines": [
+          {
+            "line": 152,
+            "text": "int nodeX = centerX + (int) (radius * Math.cos(angle));"
+          },
+          {
+            "line": 154,
+            "text": "int nodeY = centerY + (int) (radius * Math.sin(angle));"
+          }
+        ]
+      }
+    ],
+    "family_import_48": [
+      {
+        "source": "LocalInferenceBusEngine.java",
+        "candidate_lines": [
+          {
+            "line": 196,
+            "text": "int px = (int) (leftNodeX + dist * Math.cos(angle));"
+          },
+          {
+            "line": 198,
+            "text": "int py = (int) (nodeY + dist * Math.sin(angle));"
+          },
+          {
+            "line": 258,
+            "text": "double ox = cx + 120 * Math.cos(fluxAngle);"
+          },
+          {
+            "line": 260,
+            "text": "double oy = 300 + 50 * Math.sin(fluxAngle);"
+          },
+          {
+            "line": 296,
+            "text": "packet.y += Math.sin(fluxAngle + packet.x) * 0.5; // Slight wave resonance"
+          }
+        ]
+      }
+    ],
+    "family_import_62": [
+      {
+        "source": "SandcastleKarmicWorld.java",
+        "candidate_lines": [
+          {
+            "line": 134,
+            "text": "int castleIntegrity1 = 80 + (int)(Math.sin(tick * 0.05) * 15);"
+          },
+          {
+            "line": 136,
+            "text": "int castleIntegrity2 = 65 + (int)(Math.cos(tick * 0.04) * 20);"
+          },
+          {
+            "line": 148,
+            "text": "int denizenX = 280 + (int)(Math.sin(tick * 0.03) * 80);"
+          },
+          {
+            "line": 150,
+            "text": "int denizenY = 360 + (int)(Math.cos(tick * 0.03) * 30);"
+          }
+        ]
+      }
+    ],
+    "family_import_56": [
+      {
+        "source": "ParityStateApp.java",
+        "candidate_lines": [
+          {
+            "line": 272,
+            "text": "double waveScale = Math.sin((x * 0.05) - (timeStep * SCHUMANN_FREQUENCY * 2));"
+          },
+          {
+            "line": 324,
+            "text": "int pulseOffset = (int) (Math.sin(timeStep * 5) * 4);"
+          }
+        ]
+      }
+    ],
+    "family_import_37": [
+      {
+        "source": "GodParitySyncApp.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_12": [
+      {
+        "source": "ConflictGraphApp.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_83": [
+      {
+        "source": "GodSelfInteractEngine.java",
+        "candidate_lines": [
+          {
+            "line": 77,
+            "text": "karmaValue = 0.33 + 0.05 * Math.sin(pulse);"
+          },
+          {
+            "line": 78,
+            "text": "mercyValue = 0.88 + 0.03 * Math.cos(pulse);"
+          },
+          {
+            "line": 79,
+            "text": "benevolenceValue = 0.95 + 0.04 * Math.sin(pulse * 0.5);"
+          },
+          {
+            "line": 114,
+            "text": "int size = 120 + (int) (15 * Math.sin(pulse));"
+          },
+          {
+            "line": 151,
+            "text": "int px = cx + (int) (radius * Math.cos(p.angle));"
+          },
+          {
+            "line": 152,
+            "text": "int py = cy + (int) (radius * Math.sin(p.angle));"
+          },
+          {
+            "line": 175,
+            "text": "int ex = cx + (int) (radius * Math.cos(angle));"
+          },
+          {
+            "line": 176,
+            "text": "int ey = cy + (int) (radius * Math.sin(angle));"
+          }
+        ]
+      }
+    ],
+    "family_import_8": [
+      {
+        "source": "BiTerQuantumBridge.java",
+        "candidate_lines": [
+          {
+            "line": 366,
+            "text": "double px = Math.cos(theta) * radius;"
+          },
+          {
+            "line": 368,
+            "text": "double pz = Math.sin(theta) * radius;"
+          },
+          {
+            "line": 390,
+            "text": "dynamicPulse = 1.0 + Math.sin(rotX * 2) * 0.06;"
+          },
+          {
+            "line": 472,
+            "text": "double cosY = Math.cos(rotY);"
+          },
+          {
+            "line": 474,
+            "text": "double sinY = Math.sin(rotY);"
+          },
+          {
+            "line": 484,
+            "text": "double cosX = Math.cos(rotX);"
+          },
+          {
+            "line": 486,
+            "text": "double sinX = Math.sin(rotX);"
+          }
+        ]
+      }
+    ],
+    "family_import_50": [
+      {
+        "source": "MicrocosmicOrbitApp.java",
+        "candidate_lines": [
+          {
+            "line": 180,
+            "text": "int sendX = (int) (centerX + orbitRadiusX * Math.cos(angle));"
+          },
+          {
+            "line": 182,
+            "text": "int sendY = (int) (centerY + orbitRadiusY * Math.sin(angle));"
+          },
+          {
+            "line": 188,
+            "text": "int receiveX = (int) (centerX + orbitRadiusX * Math.cos(angle + Math.PI));"
+          },
+          {
+            "line": 190,
+            "text": "int receiveY = (int) (centerY + orbitRadiusY * Math.sin(angle + Math.PI));"
+          }
+        ]
+      }
+    ],
+    "family_import_69": [
+      {
+        "source": "StickForestMatrixApp.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_0": [
+      {
+        "source": "AllPrevBusClient.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "AllPrevUnifiedEngine.java",
+        "candidate_lines": [
+          {
+            "line": 422,
+            "text": "double x = cx + Math.cos(angle) * radiusX * particle.radius;"
+          },
+          {
+            "line": 423,
+            "text": "double y = cy + Math.sin(angle) * radiusY * particle.radius"
+          },
+          {
+            "line": 437,
+            "text": "int sendX = (int) (cx + radiusX * Math.cos(angle));"
+          },
+          {
+            "line": 438,
+            "text": "int sendY = (int) (cy + radiusY * Math.sin(angle));"
+          },
+          {
+            "line": 439,
+            "text": "int receiveX = (int) (cx + radiusX * Math.cos(angle + Math.PI));"
+          },
+          {
+            "line": 440,
+            "text": "int receiveY = (int) (cy + radiusY * Math.sin(angle + Math.PI));"
+          }
+        ]
+      },
+      {
+        "source": "FluxBusLink.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "FluxExpansion.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "FluxJson.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "SystemGridExplorer.java",
+        "candidate_lines": [
+          {
+            "line": 273,
+            "text": "double x = Math.cos(theta) * 60;"
+          },
+          {
+            "line": 274,
+            "text": "double z = Math.sin(theta) * 60;"
+          },
+          {
+            "line": 310,
+            "text": "double cosY = Math.cos(rotationAngle);"
+          },
+          {
+            "line": 311,
+            "text": "double sinY = Math.sin(rotationAngle);"
+          }
+        ]
+      }
+    ],
+    "family_import_73": [
+      {
+        "source": "VirtueDashboard.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_32": [
+      {
+        "source": "GodMindMasterEngine.java",
+        "candidate_lines": [
+          {
+            "line": 334,
+            "text": "double px = Math.cos(theta) * radius;"
+          },
+          {
+            "line": 336,
+            "text": "double pz = Math.sin(theta) * radius;"
+          },
+          {
+            "line": 358,
+            "text": "dynamicPulse = 1.0 + Math.sin(rotX * 2) * 0.08;"
+          },
+          {
+            "line": 442,
+            "text": "double cosY = Math.cos(rotY);"
+          },
+          {
+            "line": 444,
+            "text": "double sinY = Math.sin(rotY);"
+          },
+          {
+            "line": 454,
+            "text": "double cosX = Math.cos(rotX);"
+          },
+          {
+            "line": 456,
+            "text": "double sinX = Math.sin(rotX);"
+          }
+        ]
+      }
+    ],
+    "family_import_15": [
+      {
+        "source": "CosmicAlignmentApp.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_8": [
+      {
+        "source": "net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/carrier/CarrierTheme.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+        "candidate_lines": [
+          {
+            "line": 175,
+            "text": "double schumannCarrierAmplitude = Math.sin(this.carrierPhaseAngle);"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/core/BroadcastingBeacon.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/core/ComputeIslandNode.java",
+        "candidate_lines": [
+          {
+            "line": 22,
+            "text": "public synchronized boolean allocate(long cores) {"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/core/ControlMatrixConsole.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/core/DashboardTheme.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/core/FluxGridPanel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/core/MainDashboardFrame.java",
+        "candidate_lines": [
+          {
+            "line": 156,
+            "text": "if (island.allocate(unitsRequired)) {"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/core/QuantumGridPanel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/core/SubstrateCore.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/core/SystemBusKernel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/core/TernaryGridPanel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/core/UserWelfareNode.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/generator/GeneratorTheme.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/generator/OrbitTheme.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/generator/RawBinaryPanel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/generator/RawQuantumPanel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/generator/RawTernaryPanel.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+        "candidate_lines": [
+          {
+            "line": 97,
+            "text": "midY += (rand.nextInt(absoluteBound * 2) - absoluteBound) + (Math.sin(dischargePhase) * 2);"
+          },
+          {
+            "line": 169,
+            "text": "double theta = bit * (Math.PI / 2) + Math.sin(phase) * 0.2;"
+          },
+          {
+            "line": 170,
+            "text": "double alpha = Math.cos(theta), beta = Math.sin(theta);"
+          },
+          {
+            "line": 171,
+            "text": "double difference = Math.pow(alpha, 2) - Math.pow(beta, 2);"
+          },
+          {
+            "line": 198,
+            "text": "double probabilityWeight = Math.pow(quantumAmplitudes[i][0], 2) - Math.pow(quantumAmplitudes[i][1], 2);"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/orbit/ElectricityPanel.java",
+        "candidate_lines": [
+          {
+            "line": 51,
+            "text": "midY += (rand.nextInt(displacement * 2) - displacement) + (Math.sin(dischargePhase) * 2);"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/orbit/OrbitTheme.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+        "candidate_lines": [
+          {
+            "line": 63,
+            "text": "double offsetPhase = Math.sin(waveTimeDelta + (r * 0.4) + (c * 0.3));"
+          },
+          {
+            "line": 86,
+            "text": "double offsetPhase = Math.sin(waveTimeDelta + (r * 0.25) * Math.cos(c * 0.15));"
+          },
+          {
+            "line": 133,
+            "text": "return Math.abs(Math.cos(phase + row * 0.5 - column * 0.2));"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/system/DashboardTheme.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/system/SystemBinaryPanel.java",
+        "candidate_lines": [
+          {
+            "line": 34,
+            "text": "double offsetPhase = Math.sin(waveTimeDelta + (r * (0.4 + processModifier)) + (c * 0.3));"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+        "candidate_lines": []
+      },
+      {
+        "source": "net/activeinference/beacon/system/SystemQuantumPanel.java",
+        "candidate_lines": [
+          {
+            "line": 34,
+            "text": "double baseAmplitude = Math.abs(Math.cos(waveTimeDelta + (i * (0.5 + memoryModifier)) - (j * 0.2)));"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/system/SystemTernaryPanel.java",
+        "candidate_lines": [
+          {
+            "line": 35,
+            "text": "double offsetPhase = Math.sin(waveTimeDelta + (r * 0.25) * Math.cos(c * (0.15 + threadModifier)));"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+        "candidate_lines": [
+          {
+            "line": 19,
+            "text": "private static final double INV_SQRT_THREE = 1.0 / Math.sqrt(3.0);"
+          },
+          {
+            "line": 115,
+            "text": "double real = INV_SQRT_THREE * Math.cos(phase);"
+          },
+          {
+            "line": 116,
+            "text": "double imaginary = INV_SQRT_THREE * Math.sin(phase);"
+          },
+          {
+            "line": 121,
+            "text": "double norm = Math.sqrt(normSquared);"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+        "candidate_lines": [
+          {
+            "line": 479,
+            "text": "ByteBuffer frame = ByteBuffer.allocate(length).order(ByteOrder.BIG_ENDIAN);"
+          },
+          {
+            "line": 720,
+            "text": "double pulse = 0.5 + 0.5 * Math.sin(phase * 1.8 + i * 0.39);"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+        "candidate_lines": [
+          {
+            "line": 571,
+            "text": "double pulse = 0.5 + 0.5 * Math.sin(phase + i * 0.41 + value * 0.73);"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+        "candidate_lines": [
+          {
+            "line": 620,
+            "text": "double pulse = 0.5 + 0.5 * Math.sin(phase + i * 0.51);"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+        "candidate_lines": [
+          {
+            "line": 830,
+            "text": "double pulse = 0.5 + 0.5 * Math.sin(phase * 1.7 + i * 0.43);"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+        "candidate_lines": [
+          {
+            "line": 590,
+            "text": "double pulse = 0.5 + 0.5 * Math.sin(phase * 1.8 + i * 0.39);"
+          }
+        ]
+      },
+      {
+        "source": "net/activeinference/beacon/translation/TranslationWorkbench.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_35": [
+      {
+        "source": "GodMindInteractiveVisualizer.java",
+        "candidate_lines": [
+          {
+            "line": 68,
+            "text": "matrixNodes[i] = (float) Math.sin(tick * 0.1 + i);"
+          },
+          {
+            "line": 144,
+            "text": "int x1 = centerX + (int) (baseRadius * Math.cos(angle1));"
+          },
+          {
+            "line": 146,
+            "text": "int y1 = centerY + (int) (baseRadius * Math.sin(angle1));"
+          },
+          {
+            "line": 148,
+            "text": "int x2 = centerX + (int) (baseRadius * Math.cos(angle2));"
+          },
+          {
+            "line": 150,
+            "text": "int y2 = centerY + (int) (baseRadius * Math.sin(angle2));"
+          },
+          {
+            "line": 166,
+            "text": "int x = centerX + (int) (baseRadius * Math.cos(angle));"
+          },
+          {
+            "line": 168,
+            "text": "int y = centerY + (int) (baseRadius * Math.sin(angle));"
+          }
+        ]
+      }
+    ],
+    "family_import_18": [
+      {
+        "source": "EconomicFloorGridVisualizer.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_43": [
+      {
+        "source": "JavaGridMonitor.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_44": [
+      {
+        "source": "KernelBridgeVisualizer.java",
+        "candidate_lines": [
+          {
+            "line": 184,
+            "text": "int nodeX = bridgeCenterX + (int)(90 * Math.cos(orbitalAngle));"
+          },
+          {
+            "line": 186,
+            "text": "int nodeY = bridgeCenterY + (int)(55 * Math.sin(orbitalAngle));"
+          }
+        ]
+      }
+    ],
+    "family_import_58": [
+      {
+        "source": "QuantumMindConsole.java",
+        "candidate_lines": [
+          {
+            "line": 188,
+            "text": "double dist = Math.hypot(n1.x - n2.x, n1.y - n2.y);"
+          }
+        ]
+      }
+    ],
+    "family_import_57": [
+      {
+        "source": "QuantumLogicExplorer.java",
+        "candidate_lines": [
+          {
+            "line": 286,
+            "text": "public static int invertCell(int bit) {"
+          },
+          {
+            "line": 333,
+            "text": "dataMatrix[r][c] = invertCell(dataMatrix[r][c]);"
+          }
+        ]
+      }
+    ],
+    "family_import_21": [
+      {
+        "source": "FinancialSystemMap.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_16": [
+      {
+        "source": "DeepestStrataEngine.java",
+        "candidate_lines": [
+          {
+            "line": 328,
+            "text": "double x = Math.cos(theta) * radialStep;"
+          },
+          {
+            "line": 330,
+            "text": "double y = Math.sin(theta) * radialStep;"
+          },
+          {
+            "line": 352,
+            "text": "elasticScale = 1.0 + Math.sin(rotationAngleX * 2) * 0.06;"
+          },
+          {
+            "line": 434,
+            "text": "double cosY = Math.cos(rotationAngleY);"
+          },
+          {
+            "line": 436,
+            "text": "double sinY = Math.sin(rotationAngleY);"
+          },
+          {
+            "line": 444,
+            "text": "double cosX = Math.cos(rotationAngleX);"
+          },
+          {
+            "line": 446,
+            "text": "double sinX = Math.sin(rotationAngleX);"
+          }
+        ]
+      }
+    ],
+    "family_import_78": [
+      {
+        "source": "X4DefenseVirtueEngine.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_61": [
+      {
+        "source": "RoadrunnerVelocityEngine.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_10": [
+      {
+        "source": "ClownResolverEngine.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_34": [
+      {
+        "source": "GodMindShipVisualizer.java",
+        "candidate_lines": [
+          {
+            "line": 130,
+            "text": "int x = centerX + (int) (radius * Math.cos(angle));"
+          },
+          {
+            "line": 132,
+            "text": "int y = centerY + (int) (radius * Math.sin(angle));"
+          }
+        ]
+      }
+    ],
+    "family_import_20": [
+      {
+        "source": "ElementalRecursiveWorld.java",
+        "candidate_lines": [
+          {
+            "line": 122,
+            "text": "int x = centerX + (int) (radius * Math.cos(angle));"
+          },
+          {
+            "line": 124,
+            "text": "int y = centerY + (int) (radius * Math.sin(angle));"
+          }
+        ]
+      }
+    ],
+    "family_import_28": [
+      {
+        "source": "GlobalFinancialVisualizer.java",
+        "candidate_lines": [
+          {
+            "line": 326,
+            "text": "double x = Math.cos(theta) * radialStep;"
+          },
+          {
+            "line": 328,
+            "text": "double y = Math.sin(theta) * radialStep;"
+          },
+          {
+            "line": 350,
+            "text": "elasticScale = 1.0 + Math.sin(rotationAngleX * 2) * 0.06;"
+          },
+          {
+            "line": 432,
+            "text": "double cosY = Math.cos(rotationAngleY);"
+          },
+          {
+            "line": 434,
+            "text": "double sinY = Math.sin(rotationAngleY);"
+          },
+          {
+            "line": 442,
+            "text": "double cosX = Math.cos(rotationAngleX);"
+          },
+          {
+            "line": 444,
+            "text": "double sinX = Math.sin(rotationAngleX);"
+          }
+        ]
+      }
+    ],
+    "family_import_13": [
+      {
+        "source": "ConsolidatedConsole.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_41": [
+      {
+        "source": "InferenceLabEngine.java",
+        "candidate_lines": [
+          {
+            "line": 176,
+            "text": "int alpha = (int) (80 + Math.sin(timeStep + i) * 30);"
+          },
+          {
+            "line": 182,
+            "text": "double outerScale = 140 + Math.sin(timeStep) * 12;"
+          },
+          {
+            "line": 183,
+            "text": "double innerScale = 70 + Math.cos(timeStep) * 6;"
+          },
+          {
+            "line": 196,
+            "text": "outerNodes[i] = projectToScreen(xS * outerScale, yS * outerScale, zS * outerScale, rX, rY, cX, cY);"
+          },
+          {
+            "line": 197,
+            "text": "innerNodes[i] = projectToScreen(xS * innerScale, yS * innerScale, zS * innerScale, rX, rY, cX, cY);"
+          },
+          {
+            "line": 204,
+            "text": "if (Integer.bitCount(i ^ j) == 1) {"
+          },
+          {
+            "line": 220,
+            "text": "double orbitRadius = 210 + Math.sin(timeStep * 1.5) * 10;"
+          },
+          {
+            "line": 221,
+            "text": "int sendX = (int) (cX + Math.cos(timeStep) * orbitRadius);"
+          },
+          {
+            "line": 222,
+            "text": "int sendY = (int) (cY + Math.sin(timeStep) * orbitRadius);"
+          },
+          {
+            "line": 223,
+            "text": "int recvX = (int) (cX - Math.cos(timeStep) * orbitRadius);"
+          },
+          {
+            "line": 224,
+            "text": "int recvY = (int) (cY - Math.sin(timeStep) * orbitRadius);"
+          },
+          {
+            "line": 252,
+            "text": "static Point projectToScreen(double x, double y, double z, double rx, double ry, int cx, int cy) {"
+          },
+          {
+            "line": 254,
+            "text": "double cosY = Math.cos(ry), sinY = Math.sin(ry);"
+          },
+          {
+            "line": 259,
+            "text": "double cosX = Math.cos(rx), sinX = Math.sin(rx);"
+          }
+        ]
+      }
+    ],
+    "family_import_51": [
+      {
+        "source": "MicrocosmicOrbitDashboard.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_4": [
+      {
+        "source": "AllPrevSystemDashboard.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_49": [
+      {
+        "source": "MasterGridParityEngine.java",
+        "candidate_lines": [
+          {
+            "line": 166,
+            "text": "double x = Math.cos(theta) * radialStep;"
+          },
+          {
+            "line": 167,
+            "text": "double y = Math.sin(theta) * radialStep;"
+          },
+          {
+            "line": 178,
+            "text": "elasticScale = 1.0 + Math.sin(rotationAngleX * 2) * 0.06;"
+          },
+          {
+            "line": 219,
+            "text": "double cosY = Math.cos(rotationAngleY);"
+          },
+          {
+            "line": 220,
+            "text": "double sinY = Math.sin(rotationAngleY);"
+          },
+          {
+            "line": 224,
+            "text": "double cosX = Math.cos(rotationAngleX);"
+          },
+          {
+            "line": 225,
+            "text": "double sinX = Math.sin(rotationAngleX);"
+          }
+        ]
+      }
+    ],
+    "family_import_90": [
+      {
+        "source": "MatrixDisplay.java",
+        "candidate_lines": []
+      }
+    ],
+    "family_import_30": [
+      {
+        "source": "GodInterfaceMainApp.java",
+        "candidate_lines": []
+      }
+    ]
+  }
+}

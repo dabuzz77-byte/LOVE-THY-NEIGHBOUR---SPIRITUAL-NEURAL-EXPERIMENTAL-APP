@@ -100,4 +100,3 @@ export function releaseDesktopVideoFiles(content) {
     media.removeAttribute('src');
   }
 }
-

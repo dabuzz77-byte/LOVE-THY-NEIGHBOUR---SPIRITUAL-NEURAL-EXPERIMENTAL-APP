@@ -1,0 +1,8 @@
+{
+  "live_temporal_learning": true,
+  "captures": 3,
+  "dynamics_error_reduction": 0.9992689503411681,
+  "random_error_reduction": -0.01049036266752628,
+  "model_calls": 0,
+  "scope": "Synthetic nonlinear dynamics and random controls through the running app bus, not a vacuum-field measurement."
+}

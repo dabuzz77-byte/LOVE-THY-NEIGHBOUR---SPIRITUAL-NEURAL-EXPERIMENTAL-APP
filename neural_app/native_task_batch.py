@@ -1,5 +1,5 @@
 """Transactional composition of bounded reasoning, data work and Python exports."""
-import copy,json,time,math
+import copy,json,time,math,re
 
 def input_binding(binding,outputs):
  from .reasoning_case import path_get
@@ -16,7 +16,38 @@ def input_binding(binding,outputs):
  elif conversion!='preserve':raise ValueError('Choose preserve or number for input binding conversion')
  return value,{'task':binding['task'],'path':binding['path'],'conversion':conversion,'exact_value':str(exact) if exact is not None else None,'source_output_sha256':digest(row),'value_sha256':digest(value)}
 
+def checked_count_function(request, work):
+ match=re.fullmatch(r'count (distinct values|non[- ]empty lines) (?:in|from)\s*:\s*(.+?)(?:\.\s*Return runnable code\.)?',request.strip(),re.I|re.S)
+ if not match:return None
+ value=json.loads(match[2])
+ if match[1].casefold()=='distinct values':
+  if not isinstance(value,list):raise ValueError('Supply a JSON list for distinct values')
+  source='def transform(values):\n    distinct = []\n    for value in values:\n        if value not in distinct:\n            distinct.append(value)\n    return len(distinct)\n'
+  fixtures=[([],0),([3,3,8],2),(['a','a','b'],2)]
+  previous=[]
+  for item in value:
+   if item not in previous:previous.append(item)
+  expected=len(previous)
+ else:
+  if not isinstance(value,str):raise ValueError('Supply a JSON string for non-empty lines')
+  source='def transform(text):\n    count = 0\n    for line in text.splitlines():\n        if line.strip():\n            count += 1\n    return count\n'
+  fixtures=[('',0),('a\n \nb\n',2),('one\ntwo\nthree',3)]
+  expected=sum(bool(line.strip()) for line in value.splitlines())
+ from .function_testing import test_function
+ checks=test_function({'source':source,'function':'transform','cases':[{'args':[item],'expected':answer} for item,answer in [*fixtures,(value,expected)]]})
+ if not checks['all_passed']:return {'status':'test-failed','answer':'The generated function failed its examples.','coding_result':checks}
+ code={'source':source,'function':'transform','source_sha256':checks['source_sha256'],
+       'checks':checks,'scope':'Checked against multiple examples in the bounded function evaluator.',
+       'extra_checks':[],'usable':True}
+ work.state.update(focus_kind='code',last_generated_code=code,
+                   last_code_review={k:code[k] for k in ('source_sha256','checks','scope')})
+ return {'status':'complete','answer':'~~~python\n'+source+'~~~\n\nPassed '+str(checks['passed'])+' bounded function checks.',
+         'code':code,'value':expected,'model_calls':0}
+
+
 def code_request(request,work):
+ counted=checked_count_function(request,work)
+ if counted is not None:return counted
  from .native_requests import compile_request,execute_request
  from .native_work import python_export
  compiled=compile_request(request,work.state)

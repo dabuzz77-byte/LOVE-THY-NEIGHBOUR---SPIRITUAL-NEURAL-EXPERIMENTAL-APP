@@ -2,9 +2,10 @@
 import os,shutil,time
 from pathlib import Path
 class OSLearning:
- def __init__(self,reasoner):self.r=reasoner;self.sequence=0;self.last=0;self.current={};self.error=None
+ def __init__(self,reasoner):self.r=reasoner;self.sequence=0;self.last=0;self.quiet_start=time.monotonic()+75;self.current={};self.error=None
  def sample(self,force=False):
-  if not force and time.monotonic()-self.last<30:return self.current
+  now=time.monotonic();quiet=self.r.runtime.settings.get('pace')=='low'
+  if not force and ((quiet and now<self.quiet_start) or now-self.last<(120 if quiet else 30)):return self.current
   self.last=time.monotonic();self.sequence+=1
   from .system_access import SystemAccess
   tools={name:shutil.which(name) for name in ('python','java','javac','node','powershell','pwsh','cmd','bash','dotnet','ffmpeg')};files=[]

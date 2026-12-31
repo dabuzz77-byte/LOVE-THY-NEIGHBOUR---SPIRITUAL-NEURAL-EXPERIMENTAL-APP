@@ -1,0 +1,25 @@
+NEURAL APP - WINDOWS x64 PORTABLE EDITION
+
+1. Extract the entire RAR into a writable folder, such as Documents.
+2. Open the extracted Neural App folder and run Install Dependencies.cmd.
+3. Run Start Neural App.cmd.
+
+This package supplies a local Python 3.12 runtime, app libraries, a Java 26 JDK,
+and Microsoft's signed x64 WebView2 offline installer. Setup uses the bundled
+runtimes without installing Python or Java system-wide. It installs WebView2
+only if Windows reports that the runtime is missing. If a managed computer
+blocks installation, ask its administrator to install the WebView2 Runtime.
+
+The app prepares a fresh profile in the extracted folder's data directory.
+The original computer's accounts, conversation history, logs and live state
+were excluded. Local AI models, NVIDIA GPU add-ons and third-party music videos
+are separate. Other included video files have no audio track.
+
+First startup may take over a minute while local engines initialize.
+Native-only features run without a local language model. Optional online
+features require connectivity and their own setup on the destination PC.
+
+Third-party license notices remain with the bundled dependencies. The bundled
+Oracle JDK is supplied unmodified and without a fee under its included terms.
+Microsoft WebView2 information:
+https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution

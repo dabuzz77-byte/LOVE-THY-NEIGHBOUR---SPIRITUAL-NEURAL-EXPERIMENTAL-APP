@@ -131,6 +131,15 @@ class GroundedReasoner:
     return self.reply(request,'Task '+task['id'][:8]+' retained: '+task['status']+'. Open Task deliberation for predictions, branches, checks and the conclusion.',{'model_used':False,'deliberation_task':task['id']})
    from .chat_intent import assessment_request,assessment_reply
    if assessment_request(request):return self.reply(request,assessment_reply(self.runtime),{'model_used':False,'native_skill':'recorded-capability-assessment'})
+   from .native_engine_routing import run_request
+   engine_result=run_request(request,getattr(self.runtime,'whole_engine_coordinator',None))
+   if engine_result is not None:
+    answer,receipt=engine_result
+    return self.reply(request,answer,{'model_used':False,'native_skill':'original-engine-calculation','engine_task':receipt})
+   from .native_ambient_chat import answer as ambient_answer
+   ambient=ambient_answer(request,getattr(self.runtime,'ambient_mind',None))
+   if ambient is not None:
+    return self.reply(request,ambient['answer'],{'model_used':False,'native_skill':'ambient-observation',**ambient})
    coordinated=self.coordinator.handle(request)
    if coordinated is not None:return self.reply(request,coordinated['answer'],{'model_used':False,'work_result':coordinated,**({'proposal':coordinated['proposal']} if coordinated.get('proposal') else {})})
    if lower.startswith('train with qwen:'):

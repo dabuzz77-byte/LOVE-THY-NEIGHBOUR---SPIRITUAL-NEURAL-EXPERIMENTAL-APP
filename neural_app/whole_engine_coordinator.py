@@ -8,7 +8,10 @@ from threading import Event, Lock, Thread
 import time
 
 from .ambient_bus import STAGES
+from .deep_engine_studies import DeepEngineStudies, INTERVAL
 from .original_teaching import ADAPTERS
+from .original_tasks import TASKS
+from .java_original_tasks import TRANSLATOR_SECTIONS
 from .general_processing_core import GeneralProcessingCore
 from .runtime import SECTIONS
 from .website_engines import ENGINES, JAVA_ENGINES, run
@@ -159,6 +162,7 @@ class WholeEngineCoordinator:
         self.runtime_cursor = 0
         self.original_cursor = 0
         self.processing = GeneralProcessingCore(runtime, paired_input)
+        self.deep_studies = DeepEngineStudies(self)
         self.runtime_pending = None
         self.history = deque(maxlen=32)
         self.receipts = {}
@@ -170,51 +174,73 @@ class WholeEngineCoordinator:
         self.worker = Thread(target=self.loop, daemon=True, name='whole-engine-coordinator')
         self.worker.start()
 
-    def configure(self, enabled):
+    def configure(self, enabled, *, immediate=True):
         if type(enabled) is not bool:
             raise ValueError('Choose Start or Pause.')
         with self.lock:
             self.enabled = enabled
-        self.wake.set()
+        if immediate:
+            self.wake.set()
         return self.view()
 
     def observe(self, key, status):
         with self.lock:
             if (status == 'native sample recorded with teaching context'
-                    and key.removeprefix('section/') in ADAPTERS and key in self.receipts):
+                    and key in self.receipts
+                    and (key.removeprefix('section/') in ADAPTERS
+                         or self.receipts[key]['status'] == 'verified explicit task')):
                 return
             self.receipts[key] = {'status': str(status)[:64], 'time': time.time()}
 
     def loop(self):
+        next_study = time.monotonic() + 1
+        last_whole = time.monotonic()
         while not self.stop.is_set():
-            self.wake.wait(5)
+            pace = self.runtime.settings.get('pace', 'low')
+            delay = {'low': 120, 'medium': 15, 'high': 5}.get(pace, 120)
+            now = time.monotonic()
+            next_whole = last_whole + delay
+            signalled = self.wake.wait(max(0, min(next_study, next_whole, now + delay) - now))
             self.wake.clear()
-            if self.stop.is_set() or not self.enabled:
+            if self.stop.is_set():
+                break
+            now = time.monotonic()
+            if not self.enabled:
+                next_study, last_whole = now + INTERVAL, now
                 continue
-            try:
-                self.cycle()
-            except Exception as error:
-                with self.lock:
-                    self.error = str(error)[:240]
-                    self.core['phase'] = 'failed'
+            if now >= next_study:
+                self.deep_studies.tick()
+                next_study = time.monotonic() + INTERVAL
+            if self.enabled and not self.stop.is_set() and (signalled or now >= next_whole):
+                try:
+                    self.cycle()
+                except Exception as error:
+                    with self.lock:
+                        self.error = str(error)[:240]
+                        self.core['phase'] = 'failed'
+                last_whole = time.monotonic()
 
     def mark_phase(self, phase):
         with self.lock:
             self.core['phase'] = phase
             self.core['trace'].append({'phase': phase, 'time': time.time()})
 
+    def engine_catalogue(self):
+        catalogue = [{'id': key, 'name': title, 'kind': 'Runtime'} for key, title in SECTIONS.items()]
+        catalogue += [{'id': 'section/' + row['id'], 'name': row['name'], 'kind': row['kind'].title()}
+                      for row in self.components()]
+        catalogue += [{'id': 'bus/' + key, 'name': key, 'kind': 'Ambient bus'} for key in STAGES]
+        catalogue += [{'id': 'paired/' + key, 'name': key, 'kind': 'Paired Java' if key in JAVA_ENGINES else 'Paired Python'}
+                      for key in ENGINES]
+        return list({row['id']: row for row in catalogue}.values())
+
     def cycle(self):
         self.collect_runtime()
         if self.attempt % len(ENGINES) == 0 or not self.coverage:
-            catalogue = [{'id': key, 'name': title, 'kind': 'Runtime'} for key, title in SECTIONS.items()]
-            catalogue += [{'id': 'section/' + row['id'], 'name': row['name'], 'kind': row['kind'].title()}
-                          for row in self.components()]
-            catalogue += [{'id': 'bus/' + key, 'name': key, 'kind': 'Ambient bus'} for key in STAGES]
-            catalogue += [{'id': 'paired/' + key, 'name': key, 'kind': 'Paired Java' if key in JAVA_ENGINES else 'Paired Python'}
-                          for key in ENGINES]
+            catalogue = self.engine_catalogue()
             lessons = list(teaching_catalogue(self.assets))
             with self.lock:
-                self.coverage = list({row['id']: row for row in catalogue}.values())
+                self.coverage = catalogue
             self.lessons = sorted(lessons, key=lambda row: not row['text'])
         if not self.lessons:
             raise ValueError('No teaching routes found')
@@ -280,9 +306,150 @@ class WholeEngineCoordinator:
             self.runtime_pending = (job['id'], section, lesson['id'])
             self.observe(section, 'study job queued')
 
+    def review_authorization(self, body):
+        return {'authorization_review': self.processing.review_authorization(body)}
+
+    def run_original_tasks(self, tasks, *, stage='all'):
+        report = self.processing.run_original_tasks(tasks)
+        verified = [row for row in report['results'] if row['verified'] is True]
+        for row in report['results']:
+            self.observe(row['route'], 'verified explicit task' if row['verified'] else row['status'])
+        if verified:
+            # Share measured calculation outputs, never submitted prose, code or HTML.
+            metrics = {}
+            for row in verified:
+                name = row['route'].removeprefix('section/')
+                output = row['output']
+                if name == 'flux':
+                    metrics[name] = output['REGISTRY_DUMP']
+                elif name == 'academy':
+                    metrics[name] = {'quiz_score': output['score'], 'quiz_total': output['total']}
+                elif name == 'backbone':
+                    metrics[name] = {'mapped_passages': output['total_passages'], 'theme_links': len(output['edges'])}
+                elif name == 'backbone-worker':
+                    metrics[name] = {'summarized_passages': output['passage_count'], 'themes': len(output['themes'])}
+                elif name == 'creator':
+                    metrics[name] = {'literal_screen_passed': output['rule_passed']}
+                elif name == 'dualrail':
+                    metrics[name] = {'output_ones': sum(output['grounded_output_stream'])}
+                elif name == 'scanner':
+                    metrics[name] = {'extracted_characters': len(output['text'])}
+                elif name == 'scarcity-simulation':
+                    metrics[name] = {'simulated_floor': output['simulation']['eco_floor_security']}
+                elif name == 'lan':
+                    metrics[name] = {'entropy_bits': output['entropy_bits'],
+                                     'above_threshold_bins': sum(output['binary'])}
+                elif name == 'planetary':
+                    metrics[name] = {'formatted_event_count': output['event_count']}
+                elif name == 'manifold':
+                    metrics[name] = {'rated_adapters': output['rated_adapters'],
+                                     'total_receive_bytes_per_second': sum(r['receive_rate'] for r in output['adapters'])}
+                elif name == 'localbus':
+                    metrics[name] = {'activity_index': output['activity_index'],
+                                     'normalized_network_input': output['network_input']}
+                elif name in TRANSLATOR_SECTIONS:
+                    metrics[name] = {'bit_count': output['bit_count'], 'trit_count': output['trit_count']}
+                elif name == 'godmind-java':
+                    metrics[name] = {'simulated_active_nodes': output['active_nodes'],
+                                     'simulated_mean_activation': output['mean_activation']}
+                elif name == 'quantum-browser':
+                    metrics[name] = {'waveform_sample_count': output['sample_count']}
+                elif name == 'quantum-mind':
+                    metrics[name] = {'cpu_percent': output['cpu_percent']}
+                elif name == 'beacon-runemcorbit':
+                    metrics[name] = {'simulated_terminal_ones': output['terminal_ones']}
+                elif name == 'beacon-run':
+                    metrics[name] = {'planned_used_cores': output['used_cores'],
+                                     'reserved_cores': output['reserved_cores']}
+                elif name == 'desktop-java-41-0':
+                    metrics[name] = {'projected_points': output['point_count']}
+                elif name == 'desktop-java-37-0':
+                    metrics[name] = {'matching_cycles': output['match_count']}
+                elif name == 'desktop-java-57-0':
+                    metrics[name] = {'inverted_cells': output['cells']}
+                elif name == 'beacon-run7.8resonance':
+                    metrics[name] = {'calculated_cells': output['cell_count']}
+                elif name == 'system-grid':
+                    metrics[name] = {'projected_points': output['point_count']}
+                elif name == 'desktop-java-58-0':
+                    metrics[name] = {'proximity_edges': output['edge_count']}
+                elif name == 'desktop-java-21-0':
+                    metrics[name] = {'map_hits': output['hit_count']}
+                elif name == 'desktop-java-18-0':
+                    metrics[name] = {'simulated_pulse_strength': output['simulated_strength']}
+                elif name == 'allprev':
+                    metrics[name] = {'filtered_display_activity': output['activity'],
+                                     'input_samples': output['sample_count']}
+                elif name == 'desktop-java-50-0':
+                    metrics[name] = {'projected_phases': output['phase_count']}
+                elif name == 'desktop-java-8-0':
+                    metrics[name] = {'projected_mesh_points': output['point_count']}
+                elif name == 'desktop-java-10-0':
+                    metrics[name] = {'interference': output['interference'], 'purity': output['purity']}
+                elif name == 'desktop-java-16-0':
+                    metrics[name] = {'frame_count': output['frame_count']}
+                elif name == 'beacon-rungen':
+                    metrics[name] = {'cell_count': output['cell_count']}
+                elif name == 'beacon-rununmod':
+                    metrics[name] = {'one_count': output['one_count']}
+                elif name == 'beacon-runjavaflux':
+                    metrics[name] = {'cell_count': output['cell_count']}
+                elif name == 'desktop-java-28-0':
+                    metrics[name] = {'marker_count': output['marker_count']}
+                elif name == 'desktop-java-69-0':
+                    metrics[name] = {'shape_count': output['shape_count']}
+                elif name == 'desktop-java-78-0':
+                    metrics[name] = {'on_count': output['on_count']}
+                elif name == 'desktop-java-32-0':
+                    metrics[name] = {'point_count': output['point_count']}
+                elif name == 'desktop-java-90-0':
+                    metrics[name] = {'colored_count': output['colored_count']}
+                elif name == 'desktop-java-48-0':
+                    metrics[name] = {'display_x': output['x']}
+                elif name == 'desktop-java-61-0':
+                    metrics[name] = {'final_kmh': output['final_kmh']}
+                elif name == 'desktop-java-15-0':
+                    metrics[name] = {'cell_count': output['cell_count']}
+                elif name == 'desktop-java-43-0':
+                    metrics[name] = {'used_mib': output['used_mib']}
+                elif name == 'desktop-java-34-0':
+                    metrics[name] = {'pillar_count': output['pillar_count']}
+                elif name == 'desktop-java-44-0':
+                    metrics[name] = {'envelope_width': output['width']}
+                elif name == 'desktop-java-49-0':
+                    metrics[name] = {'point_count': output['point_count']}
+                elif name == 'desktop-java-56-0':
+                    metrics[name] = {'sample_count': output['sample_count']}
+                elif name == 'desktop-java-20-0':
+                    metrics[name] = {'node_count': output['node_count']}
+                elif name == 'desktop-java-30-0':
+                    metrics[name] = {'final_utilization': output['final_utilization']}
+                elif name == 'desktop-java-6-0':
+                    metrics[name] = {'row_count': output['row_count']}
+                elif name == 'desktop-java-35-0':
+                    metrics[name] = {'sample_count': output['sample_count']}
+                elif name == 'desktop-java-83-0':
+                    metrics[name] = {'phase_count': output['phase_count']}
+                elif name == 'desktop-java-12-0':
+                    metrics[name] = {'edge_count': output['edge_count']}
+                elif name == 'desktop-java-51-0':
+                    metrics[name] = {'simulated_total': output['simulated_total']}
+                elif name == 'desktop-java-62-0':
+                    metrics[name] = {'tick_count': output['tick_count']}
+                elif name == 'beacon-runbackbone':
+                    metrics[name] = {'serialized_fields': output['field_count']}
+            receipt = self.bus.publish({'target': 'all', 'kind': 'stage-output', 'origin': 'original-task-adapters',
+                'payload': {'stage': stage, 'provenance': 'checked-original-engine-calculation',
+                            'stochastic': False, 'verified_count': len(verified),
+                            'verified_routes': [row['route'] for row in verified], 'calculation_metrics': metrics}})
+            report['intelligence_event'] = receipt['event']['sequence']
+        return report
+
     def process(self, body):
+        if isinstance(body, dict) and set(body) == {'original_inputs'}:
+            return self.run_original_tasks(body['original_inputs'])
         if isinstance(body, dict) and set(body) == {'authorization_review'}:
-            return {'authorization_review': self.processing.review_authorization(body['authorization_review'])}
+            return self.review_authorization(body['authorization_review'])
         if isinstance(body, dict) and set(body) == {'online_action'}:
             return self.processing.run_online_action(body['online_action'])
         if not isinstance(body, dict) or 'text' not in body or set(body) - {'text', 'inputs'}:
@@ -295,11 +462,11 @@ class WholeEngineCoordinator:
         lane = getattr(getattr(self.runtime, 'component_host', None), 'original_lane', None)
         observations = lane.view()['rows'] if lane is not None else {}
         report['catalogue'] = [
-            {**row, 'routing': 'adapter' if 'section/' + row['id'] in adapted
-             else 'section-specific contract',
+            {**row, 'routing': 'explicit task adapter' if row['id'] in TASKS else
+             'adapter' if 'section/' + row['id'] in adapted else 'section-specific contract',
              'observation': {key: observations.get(row['id'], {}).get(key)
                              for key in ('status', 'cycles', 'receipt')}}
-            for row in self.components() if row['kind'] in ('python', 'java')
+            for row in self.components() if row['kind'] in ('python', 'java') or row['id'] in TASKS
         ]
         return report
 
@@ -383,6 +550,7 @@ class WholeEngineCoordinator:
 
     def view(self):
         activity = self.bus.activity()
+        catalogue = self.coverage or self.engine_catalogue()
         with self.runtime.lock:
             recorded = {key: {'status': 'runtime receipt', 'receipt': value['receipt']}
                         for key, value in self.runtime.latest.items() if 'receipt' in value}
@@ -391,10 +559,11 @@ class WholeEngineCoordinator:
                     'sources': self.sources, 'recent': list(self.history),
                     'core': {**self.core, 'trace': list(self.core['trace'])},
                     'engines': [{**row, 'activity': self.receipts.get(row['id']) or recorded.get(row['id']) or activity.get(row['id'].removeprefix('bus/')),
-                                 'mode': ('scheduled adapter' if row['id'].startswith('paired/') or row['id'] in RUNTIME_STUDIES or row['id'].removeprefix('section/') in ADAPTERS
+                                 'mode': ('explicit task adapter' if row['id'].startswith('section/') and row['id'].removeprefix('section/') in TASKS
+                                          else 'scheduled adapter' if row['id'].startswith('paired/') or row['id'] in RUNTIME_STUDIES or row['id'].removeprefix('section/') in ADAPTERS
                                           else 'native sample with teaching context' if row['id'].startswith('section/')
                                           else 'runtime observation')}
-                                for row in self.coverage]}
+                                for row in catalogue]}
 
     def close(self):
         self.stop.set()

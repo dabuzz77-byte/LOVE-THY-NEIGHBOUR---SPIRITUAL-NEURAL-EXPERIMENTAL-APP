@@ -92,12 +92,37 @@ class FunctionTest(RestrictedTest):
    return None
   finally:self.values=previous;self.depth-=1
  def expression(self,node):
+  if isinstance(node,ast.Attribute) and not node.attr.startswith('_'):
+   self.tick()
+   record=self.expression(node.value)
+   if type(record) is dict and record.keys()=={'$record'} and type(record['$record']) is dict:
+    return self.bounded(record['$record'][node.attr])
+   raise ValueError('Attribute reads require an explicit JSON record')
+  if isinstance(node,ast.Subscript) and isinstance(node.slice,ast.Slice):
+   self.tick()
+   value=self.expression(node.value)
+   bounds=[self.expression(part) if part is not None else None for part in (node.slice.lower,node.slice.upper,node.slice.step)]
+   if type(value) not in (str,list,tuple) or any(part is not None and type(part) is not int for part in bounds):
+    raise ValueError('Slicing requires a sequence and integer bounds')
+   return self.bounded(value[slice(*bounds)])
   if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in self.values:raise ValueError('Dynamic or shadowed local calls are outside this pure-function subset')
+  if isinstance(node,ast.Compare) and len(node.ops)==1 and isinstance(node.ops[0],(ast.Is,ast.IsNot)):
+   call=node.left;target=node.comparators[0]
+   types={'int':int,'float':float,'bool':bool,'str':str,'list':list,'dict':dict}
+   if isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id=='type' and 'type' not in self.values and 'type' not in self.functions and not call.keywords and len(call.args)==1 and isinstance(target,ast.Name) and target.id in types and target.id not in self.values and target.id not in self.functions:
+    self.tick()
+    equal=type(self.expression(call.args[0])) is types[target.id]
+    return equal if isinstance(node.ops[0],ast.Is) else not equal
   if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='sorted' and node.keywords:
    if len(node.args)!=1 or len(node.keywords)!=1 or node.keywords[0].arg!='reverse':raise ValueError('Only sorted reverse keyword is supported')
    self.tick();value=self.expression(node.args[0]);reverse=self.expression(node.keywords[0].value)
    if type(reverse) is not bool:raise ValueError('Sorted reverse must be boolean')
    data_budget(value);return self.bounded(sorted(value,reverse=reverse))
+  if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='_bounded_project_copy' and not node.keywords and len(node.args)==1:
+   self.tick()
+   value=self.expression(node.args[0])
+   data_budget(value)
+   return copy.deepcopy(value)
   if isinstance(node,ast.Tuple):self.tick();return self.bounded(tuple(self.expression(v) for v in node.elts))
   if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='isinstance' and len(node.args)==2 and not node.keywords and isinstance(node.args[1],ast.Name):
    types={'list':list,'dict':dict,'str':str,'int':int,'float':float,'bool':bool};kind=types.get(node.args[1].id)

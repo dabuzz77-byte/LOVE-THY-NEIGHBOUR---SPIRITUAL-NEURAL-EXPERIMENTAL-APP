@@ -3,4 +3,3 @@ export function mountKingOfKings(host) {
   const video = host.querySelector("[data-king-video]");
   video.querySelector("source").addEventListener("error", () => { video.src = "https://buzdyganofgod.freehosting.dev/assets/king-of-kings-crucifixion.mp4"; }, { once: true });
 }
-

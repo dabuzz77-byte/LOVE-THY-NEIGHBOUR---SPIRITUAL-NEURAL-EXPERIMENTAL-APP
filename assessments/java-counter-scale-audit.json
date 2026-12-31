@@ -1,0 +1,71 @@
+[
+  {
+    "id": "desktop-java-4-0",
+    "family": "family_import_4",
+    "class_name": "AllPrevSystemDashboard",
+    "helpers": [
+      "AllPrevSystemDashboard$1",
+      "AllPrevSystemDashboard$2",
+      "AllPrevSystemDashboard$3"
+    ],
+    "source_files": [
+      "src/AllPrevSystemDashboard.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Fixed metrics, display formatting, and a token-gated scripted status. No measured calculation behind the reported status."
+  },
+  {
+    "id": "desktop-java-10-0",
+    "family": "family_import_10",
+    "class_name": "ClownResolverEngine",
+    "helpers": [],
+    "source_files": [
+      "src/ClownResolverEngine.java"
+    ],
+    "status": "direct_adapter",
+    "operation": "nextInterference and nextPurity",
+    "scope": "Original simulated display counters and saturation, evaluated without running dashboard actions."
+  },
+  {
+    "id": "desktop-java-13-0",
+    "family": "family_import_13",
+    "class_name": "ConsolidatedConsole",
+    "helpers": [],
+    "source_files": [
+      "src/ConsolidatedConsole.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "A single boolean toggle drives the label and color. No distinct calculation beyond toggling the UI flag."
+  },
+  {
+    "id": "desktop-java-16-0",
+    "family": "family_import_16",
+    "class_name": "DeepestStrataEngine",
+    "helpers": [],
+    "source_files": [
+      "src/DeepestStrataEngine.java"
+    ],
+    "status": "direct_adapter",
+    "operation": "frameScale",
+    "scope": "Original angle-to-scale animation formula, using explicit angles."
+  },
+  {
+    "id": "desktop-java-73-0",
+    "family": "family_import_73",
+    "class_name": "VirtueDashboard",
+    "helpers": [
+      "VirtueDashboard$1",
+      "VirtueDashboard$2",
+      "VirtueDashboard$3",
+      "VirtueDashboard$4"
+    ],
+    "source_files": [
+      "src/VirtueDashboard.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Loop clicks increment a display counter. Other handlers set fixed UI status and simulated log text."
+  }
+]

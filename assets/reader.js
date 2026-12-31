@@ -772,4 +772,3 @@ export function installReader(descriptions){
   }).observe(content,{attributes:true,attributeFilter:['aria-busy']});
   filterRows();change(body.dataset.view||location.hash.slice(1)||'curriculum',true);
 }
-

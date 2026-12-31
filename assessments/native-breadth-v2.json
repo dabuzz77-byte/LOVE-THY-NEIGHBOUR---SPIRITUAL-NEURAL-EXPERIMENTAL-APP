@@ -1,0 +1,201 @@
+{
+  "protocol": "native-breadth-v2",
+  "source": "https://github.com/suzgunmirac/BIG-Bench-Hard",
+  "dataset_commit": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+  "code_sha256": "ccd2e9781df0dc841549e470e08fcd12e46657120887b01057f65b6eaab265ec",
+  "baseline": {
+    "passed": 170,
+    "total": 320,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 40,
+        "total": 40
+      },
+      "multistep_arithmetic_two": {
+        "passed": 40,
+        "total": 40
+      },
+      "word_sorting": {
+        "passed": 39,
+        "total": 40
+      },
+      "logical_deduction_three_objects": {
+        "passed": 10,
+        "total": 40
+      },
+      "causal_judgement": {
+        "passed": 0,
+        "total": 40
+      },
+      "disambiguation_qa": {
+        "passed": 0,
+        "total": 40
+      },
+      "temporal_sequences": {
+        "passed": 40,
+        "total": 40
+      },
+      "date_understanding": {
+        "passed": 1,
+        "total": 40
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 0.283,
+    "code_sha256": "0c1a922bf0501f98948f7f782a1ab3120cab2135e86c08f15ee7c5eb6d961941",
+    "generated_utc": "2026-11-21T06:29:00.250375+00:00",
+    "answered": 170,
+    "answered_correct": 170,
+    "unresolved": 150
+  },
+  "evaluation": {
+    "passed": 200,
+    "total": 320,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 40,
+        "total": 40
+      },
+      "multistep_arithmetic_two": {
+        "passed": 40,
+        "total": 40
+      },
+      "word_sorting": {
+        "passed": 40,
+        "total": 40
+      },
+      "logical_deduction_three_objects": {
+        "passed": 32,
+        "total": 40
+      },
+      "causal_judgement": {
+        "passed": 0,
+        "total": 40
+      },
+      "disambiguation_qa": {
+        "passed": 4,
+        "total": 40
+      },
+      "temporal_sequences": {
+        "passed": 40,
+        "total": 40
+      },
+      "date_understanding": {
+        "passed": 4,
+        "total": 40
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 0.303,
+    "code_sha256": "ccd2e9781df0dc841549e470e08fcd12e46657120887b01057f65b6eaab265ec",
+    "generated_utc": "2026-11-21T06:36:56.982072+00:00",
+    "answered": 201,
+    "answered_correct": 200,
+    "unresolved": 119
+  },
+  "repeated_evaluation": {
+    "passed": 200,
+    "total": 320,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 40,
+        "total": 40
+      },
+      "multistep_arithmetic_two": {
+        "passed": 40,
+        "total": 40
+      },
+      "word_sorting": {
+        "passed": 40,
+        "total": 40
+      },
+      "logical_deduction_three_objects": {
+        "passed": 32,
+        "total": 40
+      },
+      "causal_judgement": {
+        "passed": 0,
+        "total": 40
+      },
+      "disambiguation_qa": {
+        "passed": 4,
+        "total": 40
+      },
+      "temporal_sequences": {
+        "passed": 40,
+        "total": 40
+      },
+      "date_understanding": {
+        "passed": 4,
+        "total": 40
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 0.295,
+    "code_sha256": "ccd2e9781df0dc841549e470e08fcd12e46657120887b01057f65b6eaab265ec",
+    "generated_utc": "2026-11-21T06:36:56.988137+00:00",
+    "answered": 201,
+    "answered_correct": 200,
+    "unresolved": 119
+  },
+  "audit": {
+    "passed": 199,
+    "total": 320,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 40,
+        "total": 40
+      },
+      "multistep_arithmetic_two": {
+        "passed": 40,
+        "total": 40
+      },
+      "word_sorting": {
+        "passed": 40,
+        "total": 40
+      },
+      "logical_deduction_three_objects": {
+        "passed": 32,
+        "total": 40
+      },
+      "causal_judgement": {
+        "passed": 0,
+        "total": 40
+      },
+      "disambiguation_qa": {
+        "passed": 1,
+        "total": 40
+      },
+      "temporal_sequences": {
+        "passed": 40,
+        "total": 40
+      },
+      "date_understanding": {
+        "passed": 6,
+        "total": 40
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 0.294,
+    "code_sha256": "ccd2e9781df0dc841549e470e08fcd12e46657120887b01057f65b6eaab265ec",
+    "generated_utc": "2026-11-21T06:36:56.987106+00:00",
+    "answered": 199,
+    "answered_correct": 199,
+    "unresolved": 121
+  },
+  "independently_authored_questions": true,
+  "independently_administered": false,
+  "development_examples_per_domain": 4,
+  "targets_supplied_to_app": false,
+  "model_calls": 0,
+  "general_reasoning_established": false,
+  "limitations": [
+    "All phase-one item indices excluded",
+    "Four fresh development examples per domain informed implementation",
+    "Raw exact-answer benchmark score: suspected inconsistent labels were not corrected",
+    "Calendar development examples include demonstrably inconsistent supplied answers",
+    "Repeated evaluation is a reproducibility check, not additional independent items",
+    "Finite language rules and model calculations do not establish broad general reasoning",
+    "Human causal judgments are not substituted with simplistic but-for calculations"
+  ]
+}

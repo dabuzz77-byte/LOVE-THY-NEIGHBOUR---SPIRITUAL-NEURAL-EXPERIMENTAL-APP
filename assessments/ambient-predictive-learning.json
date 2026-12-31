@@ -1,0 +1,177 @@
+{
+  "ordered": [
+    {
+      "prior_captures": 0,
+      "selected_order": 0,
+      "gain_over_frequency_bits_per_byte": 0.0,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": null
+    },
+    {
+      "prior_captures": 1,
+      "selected_order": 0,
+      "gain_over_frequency_bits_per_byte": 0.0,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": 6.436124213927558
+    },
+    {
+      "prior_captures": 2,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 0.6658498792970591,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": 0.7929629010292444
+    },
+    {
+      "prior_captures": 3,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 0.8334346815901804,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": 0.16750846299290167
+    },
+    {
+      "prior_captures": 4,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 0.9254039587337298,
+      "recommendation": "retain-predictive-representation",
+      "learning_progress_bits_per_byte": 0.09189250685788597
+    },
+    {
+      "prior_captures": 5,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 0.9836247635760357,
+      "recommendation": "retain-predictive-representation",
+      "learning_progress_bits_per_byte": 0.058142187933469314
+    },
+    {
+      "prior_captures": 6,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 1.0231953105355425,
+      "recommendation": "retain-predictive-representation",
+      "learning_progress_bits_per_byte": 0.040118891828595404
+    },
+    {
+      "prior_captures": 7,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 1.0532533622768623,
+      "recommendation": "retain-predictive-representation",
+      "learning_progress_bits_per_byte": 0.029353999390365593
+    }
+  ],
+  "random": [
+    {
+      "prior_captures": 0,
+      "selected_order": 0,
+      "gain_over_frequency_bits_per_byte": 0.0,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": null
+    },
+    {
+      "prior_captures": 1,
+      "selected_order": 0,
+      "gain_over_frequency_bits_per_byte": 0.0,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": -0.12263820654226798
+    },
+    {
+      "prior_captures": 2,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 0.09060939291486858,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": 0.12262719959668189
+    },
+    {
+      "prior_captures": 3,
+      "selected_order": 1,
+      "gain_over_frequency_bits_per_byte": 0.052234267803656004,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": 9.258800414624346e-05
+    },
+    {
+      "prior_captures": 4,
+      "selected_order": 1,
+      "gain_over_frequency_bits_per_byte": 0.024268043715280154,
+      "recommendation": "frequency-baseline-sufficient",
+      "learning_progress_bits_per_byte": -0.004539069895213466
+    },
+    {
+      "prior_captures": 5,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 0.02512687178003643,
+      "recommendation": "frequency-baseline-sufficient",
+      "learning_progress_bits_per_byte": 0.004457488836653312
+    },
+    {
+      "prior_captures": 6,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 0.051188153666072954,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": -1.1006945584313144e-05
+    },
+    {
+      "prior_captures": 7,
+      "selected_order": 2,
+      "gain_over_frequency_bits_per_byte": 0.04689620899082674,
+      "recommendation": "frequency-baseline-sufficient",
+      "learning_progress_bits_per_byte": 5.503472792156572e-06
+    }
+  ],
+  "constant": [
+    {
+      "prior_captures": 0,
+      "selected_order": 0,
+      "gain_over_frequency_bits_per_byte": 0.0,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": null
+    },
+    {
+      "prior_captures": 1,
+      "selected_order": 0,
+      "gain_over_frequency_bits_per_byte": 0.0,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": 7.411234142214711
+    },
+    {
+      "prior_captures": 2,
+      "selected_order": 1,
+      "gain_over_frequency_bits_per_byte": 0.09962009849007224,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": 0.22743594602867595
+    },
+    {
+      "prior_captures": 3,
+      "selected_order": 1,
+      "gain_over_frequency_bits_per_byte": 0.09705070684701186,
+      "recommendation": "collect-fresh-captures",
+      "learning_progress_bits_per_byte": -0.0026473178029542965
+    },
+    {
+      "prior_captures": 4,
+      "selected_order": 1,
+      "gain_over_frequency_bits_per_byte": 0.09450258284518841,
+      "recommendation": "retain-predictive-representation",
+      "learning_progress_bits_per_byte": -0.002626130354544398
+    },
+    {
+      "prior_captures": 5,
+      "selected_order": 1,
+      "gain_over_frequency_bits_per_byte": 0.09189400582164553,
+      "recommendation": "retain-predictive-representation",
+      "learning_progress_bits_per_byte": -0.002686663685166457
+    },
+    {
+      "prior_captures": 6,
+      "selected_order": 1,
+      "gain_over_frequency_bits_per_byte": 0.0886841434083897,
+      "recommendation": "retain-predictive-representation",
+      "learning_progress_bits_per_byte": -0.0026606343865505644
+    },
+    {
+      "prior_captures": 7,
+      "selected_order": 1,
+      "gain_over_frequency_bits_per_byte": 0.08666910429917529,
+      "recommendation": "retain-predictive-representation",
+      "learning_progress_bits_per_byte": -0.0027206818513914044
+    }
+  ],
+  "scope": "Synthetic software sequences. This verifies adaptive prediction, not zero-point sensing or general intelligence."
+}

@@ -1,0 +1,3725 @@
+[
+  {
+    "id": "allprev",
+    "family": "family_0",
+    "class_name": "AllPrevUnifiedEngine",
+    "nested_classes": [
+      "AllPrevUnifiedEngine$1",
+      "AllPrevUnifiedEngine$ActivityCanvas",
+      "AllPrevUnifiedEngine$MatrixColumn",
+      "AllPrevUnifiedEngine$Particle"
+    ],
+    "nested_signatures": [
+      "AllPrevUnifiedEngine$1(AllPrevUnifiedEngine);",
+      "public void windowClosing(java.awt.event.WindowEvent);",
+      "private void perturb(double);",
+      "private AllPrevUnifiedEngine$ActivityCanvas();",
+      "private void setSignal(double, double);",
+      "private void setRandomInfluence(double);",
+      "private void recordCpuSample(double);",
+      "private void advance(double);",
+      "protected void paintComponent(java.awt.Graphics);",
+      "private void drawMatrixField(java.awt.Graphics2D, int, int);",
+      "private void drawPerspectiveGrid(java.awt.Graphics2D, int, int);",
+      "private void drawOrbitSystem(java.awt.Graphics2D, int, int);",
+      "private void drawParticleCloud(java.awt.Graphics2D, int, int, double, double);",
+      "private void drawOrbitNodes(java.awt.Graphics2D, int, int, double, double);",
+      "private void drawGlowingNode(java.awt.Graphics2D, int, int, java.awt.Color, int);",
+      "private void drawCore(java.awt.Graphics2D, int, int, double);",
+      "private void drawCpuGraph(java.awt.Graphics2D, int, int);",
+      "private void drawTelemetry(java.awt.Graphics2D);",
+      "private double latestCpu();",
+      "private void resetMotion();",
+      "private AllPrevUnifiedEngine$MatrixColumn(java.util.Random);",
+      "private void reset(java.util.Random);",
+      "private void advance(double);",
+      "private AllPrevUnifiedEngine$Particle(java.util.Random);",
+      "private void reset(java.util.Random);",
+      "private void advance(double, double, java.util.Random);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/AllPrevBusClient.java",
+        "candidates": [
+          {
+            "line": 7,
+            "source": "public final class AllPrevBusClient {"
+          }
+        ]
+      },
+      {
+        "file": "src/AllPrevUnifiedEngine.java",
+        "candidates": [
+          {
+            "line": 33,
+            "source": "public final class AllPrevUnifiedEngine extends SectionFrame {"
+          },
+          {
+            "line": 274,
+            "source": "return Math.max(minimum, Math.min(maximum, value));"
+          },
+          {
+            "line": 277,
+            "source": "private static final class ActivityCanvas extends JPanel {"
+          },
+          {
+            "line": 311,
+            "source": "historyCount = Math.min(historyCount + 1, cpuHistory.length);"
+          },
+          {
+            "line": 389,
+            "source": "double scale = Math.min(width, height);"
+          },
+          {
+            "line": 488,
+            "source": "int graphWidth = Math.min(250, Math.max(190, width / 4));"
+          },
+          {
+            "line": 559,
+            "source": "private static final class Particle {"
+          },
+          {
+            "line": 594,
+            "source": "private static final class MatrixColumn {"
+          }
+        ]
+      },
+      {
+        "file": "src/FluxBusLink.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "final class FluxBusLink implements AutoCloseable {"
+          },
+          {
+            "line": 116,
+            "source": "static String shortText(Object value,int max){String s=String.valueOf(value);return s.substring(0,Math.min(s.length(),max));}"
+          },
+          {
+            "line": 134,
+            "source": "if(udpSubscribers.size()>=128&&!udpSubscribers.containsKey(address))continue;"
+          },
+          {
+            "line": 164,
+            "source": "if(!(low.startsWith(\"java\")||low.startsWith(\"python\")||low.startsWith(\"pypy\")||low.contains(\"fluxbus\")||low.contains(\"postscarcity\")))return;"
+          },
+          {
+            "line": 168,
+            "source": "double percent=prev==null?0:Math.max(0,Math.min(100,(cpu-prev)/1e9/Math.max(.01,seconds)/cores*100));"
+          },
+          {
+            "line": 169,
+            "source": "Map<String,Object> row=new LinkedHashMap<>();row.put(\"pid\",p.pid());row.put(\"name\",name);row.put(\"entry\",entry);row.put(\"cpu_percent\",Math.round(percent*100)/10"
+          },
+          {
+            "line": 228,
+            "source": "if(tags.get(\"models\") instanceof List<?> rows)for(Object row:rows){String name=String.valueOf(FluxJson.object(row).get(\"name\"));if(name.toLowerCase(Locale.ROOT)"
+          }
+        ]
+      },
+      {
+        "file": "src/FluxExpansion.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "final class FluxExpansion extends JPanel implements AutoCloseable {"
+          },
+          {
+            "line": 30,
+            "source": "record Transfer(long due,long id,int bits,double energy){}"
+          },
+          {
+            "line": 47,
+            "source": "link=new FluxBusLink(e->{if(!pending.offer(e)){pending.poll();pending.offer(e);}},(name,value)->edt(()->{switch(name){case \"flux\"->flux.setText(value);case \"obs"
+          },
+          {
+            "line": 60,
+            "source": "if(influence>0&&random.nextDouble()<.012+influence*.065){long id=++simSequence;int bits=random.nextInt(256);double energy=Math.min(.7,influence*(.45+random.next"
+          },
+          {
+            "line": 70,
+            "source": "static final class BinaryGrid extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/FluxJson.java",
+        "candidates": [
+          {
+            "line": 4,
+            "source": "final class FluxJson {"
+          },
+          {
+            "line": 16,
+            "source": "private static class Parser {"
+          }
+        ]
+      },
+      {
+        "file": "src/SystemGridExplorer.java",
+        "candidates": [
+          {
+            "line": 25,
+            "source": "public class SystemGridExplorer extends SectionFrame {"
+          },
+          {
+            "line": 261,
+            "source": "class GridVisualPanel extends JPanel {"
+          },
+          {
+            "line": 262,
+            "source": "record Projection(int x, int y, int alpha) {}"
+          },
+          {
+            "line": 264,
+            "source": "static Projection project(double x, double y, double z, double angle, int cx, int cy) {"
+          },
+          {
+            "line": 274,
+            "source": "int alpha = (int) (Math.max(15, Math.min(255, 180 * perspectiveFactor)));"
+          },
+          {
+            "line": 326,
+            "source": "Projection projection = project(node.x, node.y, node.z, rotationAngle, cx, cy);"
+          },
+          {
+            "line": 343,
+            "source": "private static class Point3D {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "beacon-runbackbone",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.backbone.SubstrateNetworkBus",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public final class BusTelemetryPacket implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+        "candidates": [
+          {
+            "line": 32,
+            "source": "public class SubstrateNetworkBus {"
+          },
+          {
+            "line": 61,
+            "source": "int discoveredJavaInstances = (int)ProcessHandle.allProcesses().filter(v -> v.info().command().orElse(\"\").toLowerCase().contains(\"java\")).count();"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/CarrierTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class CarrierTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+        "candidates": [
+          {
+            "line": 22,
+            "source": "public class CarrierWaveInferenceDashboard extends SectionFrame implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class UnmodulatedBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class UnmodulatedQuantumPanel extends JPanel {"
+          },
+          {
+            "line": 32,
+            "source": "rawAmp = Math.min(1.0, Math.max(0.0, rawAmp));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class UnmodulatedTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/BroadcastingBeacon.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public class BroadcastingBeacon {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/ComputeIslandNode.java",
+        "candidates": [
+          {
+            "line": 5,
+            "source": "public class ComputeIslandNode {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/ControlMatrixConsole.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class ControlMatrixConsole extends JTextArea {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/DashboardTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class DashboardTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/FluxGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class FluxGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/MainDashboardFrame.java",
+        "candidates": [
+          {
+            "line": 15,
+            "source": "public class MainDashboardFrame extends SectionFrame {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/QuantumGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class QuantumGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/SubstrateCore.java",
+        "candidates": [
+          {
+            "line": 5,
+            "source": "public final class SubstrateCore {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/SystemBusKernel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class SystemBusKernel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/TernaryGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class TernaryGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/UserWelfareNode.java",
+        "candidates": [
+          {
+            "line": 7,
+            "source": "public class UserWelfareNode {"
+          },
+          {
+            "line": 23,
+            "source": "this.wellnessBuffer = Math.min(1.0, Math.max(0.0, this.wellnessBuffer + delta));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/GeneratorTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class GeneratorTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/OrbitTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class OrbitTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class RawBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class RawQuantumPanel extends JPanel {"
+          },
+          {
+            "line": 32,
+            "source": "rawAmp = Math.min(1.0, Math.max(0.0, rawAmp));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class RawTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+        "candidates": [
+          {
+            "line": 19,
+            "source": "public class VirtueGenerationDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 199,
+            "source": "codeBuffer.append(\"public class SynthesizedSubstrateNode {\\n\");"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 18,
+            "source": "public class CyclicFluxDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 55,
+            "source": "public static class ElectricityPanel extends JPanel {"
+          },
+          {
+            "line": 162,
+            "source": "public record Translation(double alpha, double beta, int ternary, int binary) {}"
+          },
+          {
+            "line": 171,
+            "source": "double difference = Math.pow(alpha, 2) - Math.pow(beta, 2);"
+          },
+          {
+            "line": 198,
+            "source": "double probabilityWeight = Math.pow(quantumAmplitudes[i][0], 2) - Math.pow(quantumAmplitudes[i][1], 2);"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/ElectricityPanel.java",
+        "candidates": [
+          {
+            "line": 12,
+            "source": "public class ElectricityPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/OrbitTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class OrbitTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 21,
+            "source": "public class ResonanceFluxDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 52,
+            "source": "private class WaveBinaryPanel extends JPanel {"
+          },
+          {
+            "line": 76,
+            "source": "private class WaveTernaryPanel extends JPanel {"
+          },
+          {
+            "line": 109,
+            "source": "private class WaveQuantumPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/DashboardTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class DashboardTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class SystemBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 19,
+            "source": "public class SystemJavaFluxDashboard extends SectionFrame implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class SystemQuantumPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class SystemTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "* This class performs ordinary classical calculations. It does not contact or"
+          },
+          {
+            "line": 17,
+            "source": "public final class BinaryTernaryQutritTranslator {"
+          },
+          {
+            "line": 130,
+            "source": "public static final class ComplexAmplitude {"
+          },
+          {
+            "line": 148,
+            "source": "public static final class QutritState {"
+          },
+          {
+            "line": 185,
+            "source": "public static final class Translation {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 44,
+            "source": "public final class KernelCpuFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 437,
+            "source": "selectedProcessLoad = Math.max(0.0, Math.min(1.0,"
+          },
+          {
+            "line": 452,
+            "source": "fluxRate = Math.min(0.90, fluxRate);"
+          },
+          {
+            "line": 597,
+            "source": "private static final class CpuSnapshot {"
+          },
+          {
+            "line": 616,
+            "source": "private static final class ProcessItem {"
+          },
+          {
+            "line": 631,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 705,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 710,
+            "source": "int end = Math.min(seeds.length, start + columns);"
+          },
+          {
+            "line": 750,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+        "candidates": [
+          {
+            "line": 43,
+            "source": "public final class LiveTranslationWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 480,
+            "source": "private static final class ProcessEntry {"
+          },
+          {
+            "line": 495,
+            "source": "private static final class MatrixGridPanel extends JPanel {"
+          },
+          {
+            "line": 532,
+            "source": "int rows = (Math.min(symbols.length, 240) + columns - 1) / columns;"
+          },
+          {
+            "line": 557,
+            "source": "int visible = Math.min(symbols.length, 240);"
+          },
+          {
+            "line": 621,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 42,
+            "source": "public final class OperaFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 324,
+            "source": "int previewCount = Math.min(24, balancedDigits.length);"
+          },
+          {
+            "line": 430,
+            "source": "return Math.max(0.35, Math.min(4.0, 0.35 + cpuDelta / 80.0));"
+          },
+          {
+            "line": 519,
+            "source": "private static final class OperaEntry {"
+          },
+          {
+            "line": 532,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 585,
+            "source": "int count = Math.min(seeds.length, 240);"
+          },
+          {
+            "line": 611,
+            "source": "int visible = Math.min(seeds.length, 240);"
+          },
+          {
+            "line": 658,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+        "candidates": [
+          {
+            "line": 56,
+            "source": "public final class ScriptFluxBusWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 505,
+            "source": "if (value.length() > 0 && !candidates.contains(value)) candidates.add(value);"
+          },
+          {
+            "line": 659,
+            "source": "private static final class ProcessItem {"
+          },
+          {
+            "line": 674,
+            "source": "private static final class ScriptItem {"
+          },
+          {
+            "line": 689,
+            "source": "private static final class FileStamp {"
+          },
+          {
+            "line": 711,
+            "source": "private static final class BusFrame {"
+          },
+          {
+            "line": 727,
+            "source": "private static final class ScanSummary {"
+          },
+          {
+            "line": 741,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 815,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 820,
+            "source": "int end = Math.min(seeds.length, first + columns);"
+          },
+          {
+            "line": 860,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 36,
+            "source": "public final class SixGridKernelFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 476,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 578,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 583,
+            "source": "int end = Math.min(seeds.length, start + columns);"
+          },
+          {
+            "line": 620,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/TranslationWorkbench.java",
+        "candidates": [
+          {
+            "line": 27,
+            "source": "public final class TranslationWorkbench extends SectionFrame {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "beacon-rungen",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.generator.VirtueGenerationDashboard",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public final class BusTelemetryPacket implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+        "candidates": [
+          {
+            "line": 32,
+            "source": "public class SubstrateNetworkBus {"
+          },
+          {
+            "line": 61,
+            "source": "int discoveredJavaInstances = (int)ProcessHandle.allProcesses().filter(v -> v.info().command().orElse(\"\").toLowerCase().contains(\"java\")).count();"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/CarrierTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class CarrierTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+        "candidates": [
+          {
+            "line": 22,
+            "source": "public class CarrierWaveInferenceDashboard extends SectionFrame implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class UnmodulatedBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class UnmodulatedQuantumPanel extends JPanel {"
+          },
+          {
+            "line": 32,
+            "source": "rawAmp = Math.min(1.0, Math.max(0.0, rawAmp));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class UnmodulatedTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/BroadcastingBeacon.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public class BroadcastingBeacon {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/ComputeIslandNode.java",
+        "candidates": [
+          {
+            "line": 5,
+            "source": "public class ComputeIslandNode {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/ControlMatrixConsole.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class ControlMatrixConsole extends JTextArea {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/DashboardTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class DashboardTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/FluxGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class FluxGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/MainDashboardFrame.java",
+        "candidates": [
+          {
+            "line": 15,
+            "source": "public class MainDashboardFrame extends SectionFrame {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/QuantumGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class QuantumGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/SubstrateCore.java",
+        "candidates": [
+          {
+            "line": 5,
+            "source": "public final class SubstrateCore {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/SystemBusKernel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class SystemBusKernel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/TernaryGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class TernaryGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/UserWelfareNode.java",
+        "candidates": [
+          {
+            "line": 7,
+            "source": "public class UserWelfareNode {"
+          },
+          {
+            "line": 23,
+            "source": "this.wellnessBuffer = Math.min(1.0, Math.max(0.0, this.wellnessBuffer + delta));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/GeneratorTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class GeneratorTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/OrbitTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class OrbitTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class RawBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class RawQuantumPanel extends JPanel {"
+          },
+          {
+            "line": 32,
+            "source": "rawAmp = Math.min(1.0, Math.max(0.0, rawAmp));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class RawTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+        "candidates": [
+          {
+            "line": 19,
+            "source": "public class VirtueGenerationDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 199,
+            "source": "codeBuffer.append(\"public class SynthesizedSubstrateNode {\\n\");"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 18,
+            "source": "public class CyclicFluxDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 55,
+            "source": "public static class ElectricityPanel extends JPanel {"
+          },
+          {
+            "line": 162,
+            "source": "public record Translation(double alpha, double beta, int ternary, int binary) {}"
+          },
+          {
+            "line": 171,
+            "source": "double difference = Math.pow(alpha, 2) - Math.pow(beta, 2);"
+          },
+          {
+            "line": 198,
+            "source": "double probabilityWeight = Math.pow(quantumAmplitudes[i][0], 2) - Math.pow(quantumAmplitudes[i][1], 2);"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/ElectricityPanel.java",
+        "candidates": [
+          {
+            "line": 12,
+            "source": "public class ElectricityPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/OrbitTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class OrbitTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 21,
+            "source": "public class ResonanceFluxDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 52,
+            "source": "private class WaveBinaryPanel extends JPanel {"
+          },
+          {
+            "line": 76,
+            "source": "private class WaveTernaryPanel extends JPanel {"
+          },
+          {
+            "line": 109,
+            "source": "private class WaveQuantumPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/DashboardTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class DashboardTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class SystemBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 19,
+            "source": "public class SystemJavaFluxDashboard extends SectionFrame implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class SystemQuantumPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class SystemTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "* This class performs ordinary classical calculations. It does not contact or"
+          },
+          {
+            "line": 17,
+            "source": "public final class BinaryTernaryQutritTranslator {"
+          },
+          {
+            "line": 130,
+            "source": "public static final class ComplexAmplitude {"
+          },
+          {
+            "line": 148,
+            "source": "public static final class QutritState {"
+          },
+          {
+            "line": 185,
+            "source": "public static final class Translation {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 44,
+            "source": "public final class KernelCpuFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 437,
+            "source": "selectedProcessLoad = Math.max(0.0, Math.min(1.0,"
+          },
+          {
+            "line": 452,
+            "source": "fluxRate = Math.min(0.90, fluxRate);"
+          },
+          {
+            "line": 597,
+            "source": "private static final class CpuSnapshot {"
+          },
+          {
+            "line": 616,
+            "source": "private static final class ProcessItem {"
+          },
+          {
+            "line": 631,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 705,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 710,
+            "source": "int end = Math.min(seeds.length, start + columns);"
+          },
+          {
+            "line": 750,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+        "candidates": [
+          {
+            "line": 43,
+            "source": "public final class LiveTranslationWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 480,
+            "source": "private static final class ProcessEntry {"
+          },
+          {
+            "line": 495,
+            "source": "private static final class MatrixGridPanel extends JPanel {"
+          },
+          {
+            "line": 532,
+            "source": "int rows = (Math.min(symbols.length, 240) + columns - 1) / columns;"
+          },
+          {
+            "line": 557,
+            "source": "int visible = Math.min(symbols.length, 240);"
+          },
+          {
+            "line": 621,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 42,
+            "source": "public final class OperaFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 324,
+            "source": "int previewCount = Math.min(24, balancedDigits.length);"
+          },
+          {
+            "line": 430,
+            "source": "return Math.max(0.35, Math.min(4.0, 0.35 + cpuDelta / 80.0));"
+          },
+          {
+            "line": 519,
+            "source": "private static final class OperaEntry {"
+          },
+          {
+            "line": 532,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 585,
+            "source": "int count = Math.min(seeds.length, 240);"
+          },
+          {
+            "line": 611,
+            "source": "int visible = Math.min(seeds.length, 240);"
+          },
+          {
+            "line": 658,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+        "candidates": [
+          {
+            "line": 56,
+            "source": "public final class ScriptFluxBusWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 505,
+            "source": "if (value.length() > 0 && !candidates.contains(value)) candidates.add(value);"
+          },
+          {
+            "line": 659,
+            "source": "private static final class ProcessItem {"
+          },
+          {
+            "line": 674,
+            "source": "private static final class ScriptItem {"
+          },
+          {
+            "line": 689,
+            "source": "private static final class FileStamp {"
+          },
+          {
+            "line": 711,
+            "source": "private static final class BusFrame {"
+          },
+          {
+            "line": 727,
+            "source": "private static final class ScanSummary {"
+          },
+          {
+            "line": 741,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 815,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 820,
+            "source": "int end = Math.min(seeds.length, first + columns);"
+          },
+          {
+            "line": 860,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 36,
+            "source": "public final class SixGridKernelFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 476,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 578,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 583,
+            "source": "int end = Math.min(seeds.length, start + columns);"
+          },
+          {
+            "line": 620,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/TranslationWorkbench.java",
+        "candidates": [
+          {
+            "line": 27,
+            "source": "public final class TranslationWorkbench extends SectionFrame {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "beacon-runjavaflux",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.system.SystemJavaFluxDashboard",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public final class BusTelemetryPacket implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+        "candidates": [
+          {
+            "line": 32,
+            "source": "public class SubstrateNetworkBus {"
+          },
+          {
+            "line": 61,
+            "source": "int discoveredJavaInstances = (int)ProcessHandle.allProcesses().filter(v -> v.info().command().orElse(\"\").toLowerCase().contains(\"java\")).count();"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/CarrierTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class CarrierTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+        "candidates": [
+          {
+            "line": 22,
+            "source": "public class CarrierWaveInferenceDashboard extends SectionFrame implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class UnmodulatedBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class UnmodulatedQuantumPanel extends JPanel {"
+          },
+          {
+            "line": 32,
+            "source": "rawAmp = Math.min(1.0, Math.max(0.0, rawAmp));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class UnmodulatedTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/BroadcastingBeacon.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public class BroadcastingBeacon {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/ComputeIslandNode.java",
+        "candidates": [
+          {
+            "line": 5,
+            "source": "public class ComputeIslandNode {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/ControlMatrixConsole.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class ControlMatrixConsole extends JTextArea {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/DashboardTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class DashboardTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/FluxGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class FluxGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/MainDashboardFrame.java",
+        "candidates": [
+          {
+            "line": 15,
+            "source": "public class MainDashboardFrame extends SectionFrame {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/QuantumGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class QuantumGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/SubstrateCore.java",
+        "candidates": [
+          {
+            "line": 5,
+            "source": "public final class SubstrateCore {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/SystemBusKernel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class SystemBusKernel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/TernaryGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class TernaryGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/UserWelfareNode.java",
+        "candidates": [
+          {
+            "line": 7,
+            "source": "public class UserWelfareNode {"
+          },
+          {
+            "line": 23,
+            "source": "this.wellnessBuffer = Math.min(1.0, Math.max(0.0, this.wellnessBuffer + delta));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/GeneratorTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class GeneratorTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/OrbitTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class OrbitTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class RawBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class RawQuantumPanel extends JPanel {"
+          },
+          {
+            "line": 32,
+            "source": "rawAmp = Math.min(1.0, Math.max(0.0, rawAmp));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class RawTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+        "candidates": [
+          {
+            "line": 19,
+            "source": "public class VirtueGenerationDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 199,
+            "source": "codeBuffer.append(\"public class SynthesizedSubstrateNode {\\n\");"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 18,
+            "source": "public class CyclicFluxDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 55,
+            "source": "public static class ElectricityPanel extends JPanel {"
+          },
+          {
+            "line": 162,
+            "source": "public record Translation(double alpha, double beta, int ternary, int binary) {}"
+          },
+          {
+            "line": 171,
+            "source": "double difference = Math.pow(alpha, 2) - Math.pow(beta, 2);"
+          },
+          {
+            "line": 198,
+            "source": "double probabilityWeight = Math.pow(quantumAmplitudes[i][0], 2) - Math.pow(quantumAmplitudes[i][1], 2);"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/ElectricityPanel.java",
+        "candidates": [
+          {
+            "line": 12,
+            "source": "public class ElectricityPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/OrbitTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class OrbitTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 21,
+            "source": "public class ResonanceFluxDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 52,
+            "source": "private class WaveBinaryPanel extends JPanel {"
+          },
+          {
+            "line": 76,
+            "source": "private class WaveTernaryPanel extends JPanel {"
+          },
+          {
+            "line": 109,
+            "source": "private class WaveQuantumPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/DashboardTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class DashboardTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class SystemBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 19,
+            "source": "public class SystemJavaFluxDashboard extends SectionFrame implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class SystemQuantumPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class SystemTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "* This class performs ordinary classical calculations. It does not contact or"
+          },
+          {
+            "line": 17,
+            "source": "public final class BinaryTernaryQutritTranslator {"
+          },
+          {
+            "line": 130,
+            "source": "public static final class ComplexAmplitude {"
+          },
+          {
+            "line": 148,
+            "source": "public static final class QutritState {"
+          },
+          {
+            "line": 185,
+            "source": "public static final class Translation {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 44,
+            "source": "public final class KernelCpuFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 437,
+            "source": "selectedProcessLoad = Math.max(0.0, Math.min(1.0,"
+          },
+          {
+            "line": 452,
+            "source": "fluxRate = Math.min(0.90, fluxRate);"
+          },
+          {
+            "line": 597,
+            "source": "private static final class CpuSnapshot {"
+          },
+          {
+            "line": 616,
+            "source": "private static final class ProcessItem {"
+          },
+          {
+            "line": 631,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 705,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 710,
+            "source": "int end = Math.min(seeds.length, start + columns);"
+          },
+          {
+            "line": 750,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+        "candidates": [
+          {
+            "line": 43,
+            "source": "public final class LiveTranslationWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 480,
+            "source": "private static final class ProcessEntry {"
+          },
+          {
+            "line": 495,
+            "source": "private static final class MatrixGridPanel extends JPanel {"
+          },
+          {
+            "line": 532,
+            "source": "int rows = (Math.min(symbols.length, 240) + columns - 1) / columns;"
+          },
+          {
+            "line": 557,
+            "source": "int visible = Math.min(symbols.length, 240);"
+          },
+          {
+            "line": 621,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 42,
+            "source": "public final class OperaFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 324,
+            "source": "int previewCount = Math.min(24, balancedDigits.length);"
+          },
+          {
+            "line": 430,
+            "source": "return Math.max(0.35, Math.min(4.0, 0.35 + cpuDelta / 80.0));"
+          },
+          {
+            "line": 519,
+            "source": "private static final class OperaEntry {"
+          },
+          {
+            "line": 532,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 585,
+            "source": "int count = Math.min(seeds.length, 240);"
+          },
+          {
+            "line": 611,
+            "source": "int visible = Math.min(seeds.length, 240);"
+          },
+          {
+            "line": 658,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+        "candidates": [
+          {
+            "line": 56,
+            "source": "public final class ScriptFluxBusWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 505,
+            "source": "if (value.length() > 0 && !candidates.contains(value)) candidates.add(value);"
+          },
+          {
+            "line": 659,
+            "source": "private static final class ProcessItem {"
+          },
+          {
+            "line": 674,
+            "source": "private static final class ScriptItem {"
+          },
+          {
+            "line": 689,
+            "source": "private static final class FileStamp {"
+          },
+          {
+            "line": 711,
+            "source": "private static final class BusFrame {"
+          },
+          {
+            "line": 727,
+            "source": "private static final class ScanSummary {"
+          },
+          {
+            "line": 741,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 815,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 820,
+            "source": "int end = Math.min(seeds.length, first + columns);"
+          },
+          {
+            "line": 860,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 36,
+            "source": "public final class SixGridKernelFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 476,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 578,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 583,
+            "source": "int end = Math.min(seeds.length, start + columns);"
+          },
+          {
+            "line": 620,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/TranslationWorkbench.java",
+        "candidates": [
+          {
+            "line": 27,
+            "source": "public final class TranslationWorkbench extends SectionFrame {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "beacon-rununmod",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.carrier.CarrierWaveInferenceDashboard",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public final class BusTelemetryPacket implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+        "candidates": [
+          {
+            "line": 32,
+            "source": "public class SubstrateNetworkBus {"
+          },
+          {
+            "line": 61,
+            "source": "int discoveredJavaInstances = (int)ProcessHandle.allProcesses().filter(v -> v.info().command().orElse(\"\").toLowerCase().contains(\"java\")).count();"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/CarrierTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class CarrierTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+        "candidates": [
+          {
+            "line": 22,
+            "source": "public class CarrierWaveInferenceDashboard extends SectionFrame implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class UnmodulatedBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class UnmodulatedQuantumPanel extends JPanel {"
+          },
+          {
+            "line": 32,
+            "source": "rawAmp = Math.min(1.0, Math.max(0.0, rawAmp));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class UnmodulatedTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/BroadcastingBeacon.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public class BroadcastingBeacon {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/ComputeIslandNode.java",
+        "candidates": [
+          {
+            "line": 5,
+            "source": "public class ComputeIslandNode {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/ControlMatrixConsole.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class ControlMatrixConsole extends JTextArea {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/DashboardTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class DashboardTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/FluxGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class FluxGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/MainDashboardFrame.java",
+        "candidates": [
+          {
+            "line": 15,
+            "source": "public class MainDashboardFrame extends SectionFrame {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/QuantumGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class QuantumGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/SubstrateCore.java",
+        "candidates": [
+          {
+            "line": 5,
+            "source": "public final class SubstrateCore {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/SystemBusKernel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class SystemBusKernel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/TernaryGridPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class TernaryGridPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/core/UserWelfareNode.java",
+        "candidates": [
+          {
+            "line": 7,
+            "source": "public class UserWelfareNode {"
+          },
+          {
+            "line": 23,
+            "source": "this.wellnessBuffer = Math.min(1.0, Math.max(0.0, this.wellnessBuffer + delta));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/GeneratorTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class GeneratorTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/OrbitTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class OrbitTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class RawBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class RawQuantumPanel extends JPanel {"
+          },
+          {
+            "line": 32,
+            "source": "rawAmp = Math.min(1.0, Math.max(0.0, rawAmp));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/RawTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "public class RawTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+        "candidates": [
+          {
+            "line": 19,
+            "source": "public class VirtueGenerationDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 199,
+            "source": "codeBuffer.append(\"public class SynthesizedSubstrateNode {\\n\");"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 18,
+            "source": "public class CyclicFluxDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 55,
+            "source": "public static class ElectricityPanel extends JPanel {"
+          },
+          {
+            "line": 162,
+            "source": "public record Translation(double alpha, double beta, int ternary, int binary) {}"
+          },
+          {
+            "line": 171,
+            "source": "double difference = Math.pow(alpha, 2) - Math.pow(beta, 2);"
+          },
+          {
+            "line": 198,
+            "source": "double probabilityWeight = Math.pow(quantumAmplitudes[i][0], 2) - Math.pow(quantumAmplitudes[i][1], 2);"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/ElectricityPanel.java",
+        "candidates": [
+          {
+            "line": 12,
+            "source": "public class ElectricityPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/orbit/OrbitTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class OrbitTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 21,
+            "source": "public class ResonanceFluxDashboard extends SectionFrame implements Serializable {"
+          },
+          {
+            "line": 52,
+            "source": "private class WaveBinaryPanel extends JPanel {"
+          },
+          {
+            "line": 76,
+            "source": "private class WaveTernaryPanel extends JPanel {"
+          },
+          {
+            "line": 109,
+            "source": "private class WaveQuantumPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/DashboardTheme.java",
+        "candidates": [
+          {
+            "line": 8,
+            "source": "public final class DashboardTheme {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemBinaryPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class SystemBinaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+        "candidates": [
+          {
+            "line": 19,
+            "source": "public class SystemJavaFluxDashboard extends SectionFrame implements Serializable {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemQuantumPanel.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class SystemQuantumPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/system/SystemTernaryPanel.java",
+        "candidates": [
+          {
+            "line": 10,
+            "source": "public class SystemTernaryPanel extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "* This class performs ordinary classical calculations. It does not contact or"
+          },
+          {
+            "line": 17,
+            "source": "public final class BinaryTernaryQutritTranslator {"
+          },
+          {
+            "line": 130,
+            "source": "public static final class ComplexAmplitude {"
+          },
+          {
+            "line": 148,
+            "source": "public static final class QutritState {"
+          },
+          {
+            "line": 185,
+            "source": "public static final class Translation {"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 44,
+            "source": "public final class KernelCpuFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 437,
+            "source": "selectedProcessLoad = Math.max(0.0, Math.min(1.0,"
+          },
+          {
+            "line": 452,
+            "source": "fluxRate = Math.min(0.90, fluxRate);"
+          },
+          {
+            "line": 597,
+            "source": "private static final class CpuSnapshot {"
+          },
+          {
+            "line": 616,
+            "source": "private static final class ProcessItem {"
+          },
+          {
+            "line": 631,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 705,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 710,
+            "source": "int end = Math.min(seeds.length, start + columns);"
+          },
+          {
+            "line": 750,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+        "candidates": [
+          {
+            "line": 43,
+            "source": "public final class LiveTranslationWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 480,
+            "source": "private static final class ProcessEntry {"
+          },
+          {
+            "line": 495,
+            "source": "private static final class MatrixGridPanel extends JPanel {"
+          },
+          {
+            "line": 532,
+            "source": "int rows = (Math.min(symbols.length, 240) + columns - 1) / columns;"
+          },
+          {
+            "line": 557,
+            "source": "int visible = Math.min(symbols.length, 240);"
+          },
+          {
+            "line": 621,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 42,
+            "source": "public final class OperaFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 324,
+            "source": "int previewCount = Math.min(24, balancedDigits.length);"
+          },
+          {
+            "line": 430,
+            "source": "return Math.max(0.35, Math.min(4.0, 0.35 + cpuDelta / 80.0));"
+          },
+          {
+            "line": 519,
+            "source": "private static final class OperaEntry {"
+          },
+          {
+            "line": 532,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 585,
+            "source": "int count = Math.min(seeds.length, 240);"
+          },
+          {
+            "line": 611,
+            "source": "int visible = Math.min(seeds.length, 240);"
+          },
+          {
+            "line": 658,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+        "candidates": [
+          {
+            "line": 56,
+            "source": "public final class ScriptFluxBusWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 505,
+            "source": "if (value.length() > 0 && !candidates.contains(value)) candidates.add(value);"
+          },
+          {
+            "line": 659,
+            "source": "private static final class ProcessItem {"
+          },
+          {
+            "line": 674,
+            "source": "private static final class ScriptItem {"
+          },
+          {
+            "line": 689,
+            "source": "private static final class FileStamp {"
+          },
+          {
+            "line": 711,
+            "source": "private static final class BusFrame {"
+          },
+          {
+            "line": 727,
+            "source": "private static final class ScanSummary {"
+          },
+          {
+            "line": 741,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 815,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 820,
+            "source": "int end = Math.min(seeds.length, first + columns);"
+          },
+          {
+            "line": 860,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+        "candidates": [
+          {
+            "line": 36,
+            "source": "public final class SixGridKernelFluxWorkbench extends SectionFrame {"
+          },
+          {
+            "line": 476,
+            "source": "private static final class FluxGridPanel extends JPanel {"
+          },
+          {
+            "line": 578,
+            "source": "int endRow = Math.min((seeds.length + columns - 1) / columns,"
+          },
+          {
+            "line": 583,
+            "source": "int end = Math.min(seeds.length, start + columns);"
+          },
+          {
+            "line": 620,
+            "source": "double t = Math.max(0.0, Math.min(1.0, amount));"
+          }
+        ]
+      },
+      {
+        "file": "src/net/activeinference/beacon/translation/TranslationWorkbench.java",
+        "candidates": [
+          {
+            "line": 27,
+            "source": "public final class TranslationWorkbench extends SectionFrame {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "system-grid",
+    "family": "family_0",
+    "class_name": "SystemGridExplorer",
+    "nested_classes": [
+      "SystemGridExplorer$1"
+    ],
+    "nested_signatures": [
+      "SystemGridExplorer$1(SystemGridExplorer);",
+      "public void windowClosing(java.awt.event.WindowEvent);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/AllPrevBusClient.java",
+        "candidates": [
+          {
+            "line": 7,
+            "source": "public final class AllPrevBusClient {"
+          }
+        ]
+      },
+      {
+        "file": "src/AllPrevUnifiedEngine.java",
+        "candidates": [
+          {
+            "line": 33,
+            "source": "public final class AllPrevUnifiedEngine extends SectionFrame {"
+          },
+          {
+            "line": 274,
+            "source": "return Math.max(minimum, Math.min(maximum, value));"
+          },
+          {
+            "line": 277,
+            "source": "private static final class ActivityCanvas extends JPanel {"
+          },
+          {
+            "line": 311,
+            "source": "historyCount = Math.min(historyCount + 1, cpuHistory.length);"
+          },
+          {
+            "line": 389,
+            "source": "double scale = Math.min(width, height);"
+          },
+          {
+            "line": 488,
+            "source": "int graphWidth = Math.min(250, Math.max(190, width / 4));"
+          },
+          {
+            "line": 559,
+            "source": "private static final class Particle {"
+          },
+          {
+            "line": 594,
+            "source": "private static final class MatrixColumn {"
+          }
+        ]
+      },
+      {
+        "file": "src/FluxBusLink.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "final class FluxBusLink implements AutoCloseable {"
+          },
+          {
+            "line": 116,
+            "source": "static String shortText(Object value,int max){String s=String.valueOf(value);return s.substring(0,Math.min(s.length(),max));}"
+          },
+          {
+            "line": 134,
+            "source": "if(udpSubscribers.size()>=128&&!udpSubscribers.containsKey(address))continue;"
+          },
+          {
+            "line": 164,
+            "source": "if(!(low.startsWith(\"java\")||low.startsWith(\"python\")||low.startsWith(\"pypy\")||low.contains(\"fluxbus\")||low.contains(\"postscarcity\")))return;"
+          },
+          {
+            "line": 168,
+            "source": "double percent=prev==null?0:Math.max(0,Math.min(100,(cpu-prev)/1e9/Math.max(.01,seconds)/cores*100));"
+          },
+          {
+            "line": 169,
+            "source": "Map<String,Object> row=new LinkedHashMap<>();row.put(\"pid\",p.pid());row.put(\"name\",name);row.put(\"entry\",entry);row.put(\"cpu_percent\",Math.round(percent*100)/10"
+          },
+          {
+            "line": 228,
+            "source": "if(tags.get(\"models\") instanceof List<?> rows)for(Object row:rows){String name=String.valueOf(FluxJson.object(row).get(\"name\"));if(name.toLowerCase(Locale.ROOT)"
+          }
+        ]
+      },
+      {
+        "file": "src/FluxExpansion.java",
+        "candidates": [
+          {
+            "line": 11,
+            "source": "final class FluxExpansion extends JPanel implements AutoCloseable {"
+          },
+          {
+            "line": 30,
+            "source": "record Transfer(long due,long id,int bits,double energy){}"
+          },
+          {
+            "line": 47,
+            "source": "link=new FluxBusLink(e->{if(!pending.offer(e)){pending.poll();pending.offer(e);}},(name,value)->edt(()->{switch(name){case \"flux\"->flux.setText(value);case \"obs"
+          },
+          {
+            "line": 60,
+            "source": "if(influence>0&&random.nextDouble()<.012+influence*.065){long id=++simSequence;int bits=random.nextInt(256);double energy=Math.min(.7,influence*(.45+random.next"
+          },
+          {
+            "line": 70,
+            "source": "static final class BinaryGrid extends JPanel {"
+          }
+        ]
+      },
+      {
+        "file": "src/FluxJson.java",
+        "candidates": [
+          {
+            "line": 4,
+            "source": "final class FluxJson {"
+          },
+          {
+            "line": 16,
+            "source": "private static class Parser {"
+          }
+        ]
+      },
+      {
+        "file": "src/SystemGridExplorer.java",
+        "candidates": [
+          {
+            "line": 25,
+            "source": "public class SystemGridExplorer extends SectionFrame {"
+          },
+          {
+            "line": 261,
+            "source": "class GridVisualPanel extends JPanel {"
+          },
+          {
+            "line": 262,
+            "source": "record Projection(int x, int y, int alpha) {}"
+          },
+          {
+            "line": 264,
+            "source": "static Projection project(double x, double y, double z, double angle, int cx, int cy) {"
+          },
+          {
+            "line": 274,
+            "source": "int alpha = (int) (Math.max(15, Math.min(255, 180 * perspectiveFactor)));"
+          },
+          {
+            "line": 326,
+            "source": "Projection projection = project(node.x, node.y, node.z, rotationAngle, cx, cy);"
+          },
+          {
+            "line": 343,
+            "source": "private static class Point3D {"
+          }
+        ]
+      }
+    ],
+    "status": "direct_adapter",
+    "operation": "GridVisualPanel.project",
+    "scope": "Bounded perspective projection over supplied geometry."
+  },
+  {
+    "id": "desktop-java-4-0",
+    "family": "family_import_4",
+    "class_name": "AllPrevSystemDashboard",
+    "nested_classes": [
+      "AllPrevSystemDashboard$1",
+      "AllPrevSystemDashboard$2",
+      "AllPrevSystemDashboard$3"
+    ],
+    "nested_signatures": [
+      "AllPrevSystemDashboard$1(AllPrevSystemDashboard);",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "AllPrevSystemDashboard$2(AllPrevSystemDashboard);",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "AllPrevSystemDashboard$3();",
+      "public void run();"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/AllPrevSystemDashboard.java",
+        "candidates": [
+          {
+            "line": 13,
+            "source": "public class AllPrevSystemDashboard extends SectionFrame {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-6-0",
+    "family": "family_import_6",
+    "class_name": "AwtFrameworkVisualizer",
+    "nested_classes": [
+      "AwtFrameworkVisualizer$1",
+      "AwtFrameworkVisualizer$MatrixPanel"
+    ],
+    "nested_signatures": [
+      "AwtFrameworkVisualizer$1();",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "AwtFrameworkVisualizer$MatrixPanel(AwtFrameworkVisualizer);",
+      "protected void paintComponent(java.awt.Graphics);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/AwtFrameworkVisualizer.java",
+        "candidates": [
+          {
+            "line": 12,
+            "source": "public class AwtFrameworkVisualizer extends SectionFrame {"
+          },
+          {
+            "line": 62,
+            "source": "class MatrixPanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-8-0",
+    "family": "family_import_8",
+    "class_name": "BiTerQuantumBridge",
+    "nested_classes": [
+      "BiTerQuantumBridge$1"
+    ],
+    "nested_signatures": [
+      "BiTerQuantumBridge$1(BiTerQuantumBridge);",
+      "public void windowClosing(java.awt.event.WindowEvent);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/BiTerQuantumBridge.java",
+        "candidates": [
+          {
+            "line": 30,
+            "source": "public class BiTerQuantumBridge extends SectionFrame {"
+          },
+          {
+            "line": 276,
+            "source": "if (input.toLowerCase().contains(\"buyout\") || input.toLowerCase().contains(\"money\")) {"
+          },
+          {
+            "line": 332,
+            "source": "class QuantumMeshPanel extends JPanel {"
+          },
+          {
+            "line": 504,
+            "source": "int opacity = (int) (Math.max(20, Math.min(255, 200 * factor)));"
+          },
+          {
+            "line": 534,
+            "source": "private static class Vector3D {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-10-0",
+    "family": "family_import_10",
+    "class_name": "ClownResolverEngine",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/ClownResolverEngine.java",
+        "candidates": [
+          {
+            "line": 16,
+            "source": "public class ClownResolverEngine extends SectionFrame {"
+          },
+          {
+            "line": 342,
+            "source": "systemPurityPercent = Math.min(systemPurityPercent + 25, 100);"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-12-0",
+    "family": "family_import_12",
+    "class_name": "ConflictGraphApp",
+    "nested_classes": [
+      "ConflictGraphApp$Edge",
+      "ConflictGraphApp$GraphPanel",
+      "ConflictGraphApp$Node"
+    ],
+    "nested_signatures": [
+      "ConflictGraphApp$Edge(ConflictGraphApp$Node, ConflictGraphApp$Node, java.lang.String, java.lang.String);",
+      "public ConflictGraphApp$GraphPanel();",
+      "protected void paintComponent(java.awt.Graphics);",
+      "ConflictGraphApp$Node(java.lang.String, int, int, java.awt.Color);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/ConflictGraphApp.java",
+        "candidates": [
+          {
+            "line": 16,
+            "source": "public class ConflictGraphApp extends SectionFrame {"
+          },
+          {
+            "line": 40,
+            "source": "private static class GraphPanel extends JPanel {"
+          },
+          {
+            "line": 176,
+            "source": "private static class Node {"
+          },
+          {
+            "line": 202,
+            "source": "private static class Edge {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-13-0",
+    "family": "family_import_13",
+    "class_name": "ConsolidatedConsole",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/ConsolidatedConsole.java",
+        "candidates": [
+          {
+            "line": 18,
+            "source": "public class ConsolidatedConsole extends SectionFrame {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-15-0",
+    "family": "family_import_15",
+    "class_name": "CosmicAlignmentApp",
+    "nested_classes": [
+      "CosmicAlignmentApp$MatrixPanel"
+    ],
+    "nested_signatures": [
+      "public CosmicAlignmentApp$MatrixPanel(CosmicAlignmentApp);",
+      "protected void paintComponent(java.awt.Graphics);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/CosmicAlignmentApp.java",
+        "candidates": [
+          {
+            "line": 20,
+            "source": "public class CosmicAlignmentApp extends SectionFrame {"
+          },
+          {
+            "line": 328,
+            "source": "private class MatrixPanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-16-0",
+    "family": "family_import_16",
+    "class_name": "DeepestStrataEngine",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/DeepestStrataEngine.java",
+        "candidates": [
+          {
+            "line": 30,
+            "source": "public class DeepestStrataEngine extends SectionFrame {"
+          },
+          {
+            "line": 248,
+            "source": "if (input.toLowerCase().contains(\"buyout\") || input.toLowerCase().contains(\"money\")) {"
+          },
+          {
+            "line": 296,
+            "source": "class StrataGridPanel extends JPanel {"
+          },
+          {
+            "line": 464,
+            "source": "int layerAlpha = (int) (Math.max(20, Math.min(255, 200 * projectionRatio)));"
+          },
+          {
+            "line": 494,
+            "source": "private static class StrataCoordinate3D {"
+          },
+          {
+            "line": 498,
+            "source": "// Fixed: Constructor name updated to perfectly match its class declaration type"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-18-0",
+    "family": "family_import_18",
+    "class_name": "EconomicFloorGridVisualizer",
+    "nested_classes": [
+      "EconomicFloorGridVisualizer$1",
+      "EconomicFloorGridVisualizer$GridPanel"
+    ],
+    "nested_signatures": [
+      "EconomicFloorGridVisualizer$1(EconomicFloorGridVisualizer, EconomicFloorGridVisualizer$GridPanel);",
+      "public void mouseClicked(java.awt.event.MouseEvent);",
+      "EconomicFloorGridVisualizer$GridPanel(EconomicFloorGridVisualizer);",
+      "protected void paintComponent(java.awt.Graphics);",
+      "private void drawStrataFloor(java.awt.Graphics2D, int, int, java.lang.String, int, java.awt.Color);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/EconomicFloorGridVisualizer.java",
+        "candidates": [
+          {
+            "line": 15,
+            "source": "public class EconomicFloorGridVisualizer extends SectionFrame {"
+          },
+          {
+            "line": 85,
+            "source": "return Math.min(100.0, strength + 10.0);"
+          },
+          {
+            "line": 91,
+            "source": "class GridPanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "direct_adapter",
+    "operation": "EconomicFloorGridVisualizer.nextPulseStrength",
+    "scope": "Original bounded simulated display update."
+  },
+  {
+    "id": "desktop-java-20-0",
+    "family": "family_import_20",
+    "class_name": "ElementalRecursiveWorld",
+    "nested_classes": [
+      "ElementalRecursiveWorld$1",
+      "ElementalRecursiveWorld$WorldCanvas"
+    ],
+    "nested_signatures": [
+      "ElementalRecursiveWorld$1();",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "ElementalRecursiveWorld$WorldCanvas(ElementalRecursiveWorld);",
+      "protected void paintComponent(java.awt.Graphics);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/ElementalRecursiveWorld.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "public class ElementalRecursiveWorld extends SectionFrame {"
+          },
+          {
+            "line": 64,
+            "source": "class WorldCanvas extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-21-0",
+    "family": "family_import_21",
+    "class_name": "FinancialSystemMap",
+    "nested_classes": [
+      "FinancialSystemMap$1",
+      "FinancialSystemMap$MapCanvas",
+      "FinancialSystemMap$SystemNode"
+    ],
+    "nested_signatures": [
+      "FinancialSystemMap$1(FinancialSystemMap, FinancialSystemMap$MapCanvas);",
+      "public void mouseClicked(java.awt.event.MouseEvent);",
+      "private FinancialSystemMap$MapCanvas(FinancialSystemMap);",
+      "protected void paintComponent(java.awt.Graphics);",
+      "private void drawLine(java.awt.Graphics2D, FinancialSystemMap$SystemNode, FinancialSystemMap$SystemNode);",
+      "public FinancialSystemMap$SystemNode(java.lang.String, int, int, java.lang.String, java.lang.String);",
+      "public boolean contains(int, int);",
+      "public void draw(java.awt.Graphics2D, boolean);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/FinancialSystemMap.java",
+        "candidates": [
+          {
+            "line": 40,
+            "source": "public class FinancialSystemMap extends SectionFrame {"
+          },
+          {
+            "line": 112,
+            "source": "if (node.contains(e.getX(), e.getY())) {"
+          },
+          {
+            "line": 176,
+            "source": "private class MapCanvas extends JPanel {"
+          },
+          {
+            "line": 244,
+            "source": "private static class SystemNode {"
+          },
+          {
+            "line": 276,
+            "source": "public boolean contains(int px, int py) {"
+          },
+          {
+            "line": 290,
+            "source": "} else if (tier.contains(\"Edge\")) {"
+          },
+          {
+            "line": 294,
+            "source": "} else if (tier.contains(\"Core\")) {"
+          }
+        ]
+      }
+    ],
+    "status": "direct_adapter",
+    "operation": "FinancialSystemMap$SystemNode.contains",
+    "scope": "Original inclusive map hit test and first-hit ordering."
+  },
+  {
+    "id": "desktop-java-28-0",
+    "family": "family_import_28",
+    "class_name": "GlobalFinancialVisualizer",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/GlobalFinancialVisualizer.java",
+        "candidates": [
+          {
+            "line": 30,
+            "source": "public class GlobalFinancialVisualizer extends SectionFrame {"
+          },
+          {
+            "line": 246,
+            "source": "if (input.toLowerCase().contains(\"buyout\") || input.toLowerCase().contains(\"money\")) {"
+          },
+          {
+            "line": 294,
+            "source": "class DeepBeaconPanel extends JPanel {"
+          },
+          {
+            "line": 462,
+            "source": "int layerAlpha = (int) (Math.max(20, Math.min(255, 200 * projectionRatio)));"
+          },
+          {
+            "line": 498,
+            "source": "static class FinancialNode3D {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-30-0",
+    "family": "family_import_30",
+    "class_name": "GodInterfaceMainApp",
+    "nested_classes": [
+      "GodInterfaceMainApp$1",
+      "GodInterfaceMainApp$NetworkTopologyPanel"
+    ],
+    "nested_signatures": [
+      "GodInterfaceMainApp$1(GodInterfaceMainApp);",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "public GodInterfaceMainApp$NetworkTopologyPanel(GodInterfaceMainApp);",
+      "public void computeDrift();",
+      "public void purgeAllThreatVectors();",
+      "protected void paintComponent(java.awt.Graphics);",
+      "private void renderLinkPath(java.awt.Graphics2D, int, int, int, int, double);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/GodInterfaceMainApp.java",
+        "candidates": [
+          {
+            "line": 9,
+            "source": "public class GodInterfaceMainApp extends SectionFrame {"
+          },
+          {
+            "line": 135,
+            "source": "class NetworkTopologyPanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-32-0",
+    "family": "family_import_32",
+    "class_name": "GodMindMasterEngine",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/GodMindMasterEngine.java",
+        "candidates": [
+          {
+            "line": 26,
+            "source": "public class GodMindMasterEngine extends SectionFrame {"
+          },
+          {
+            "line": 256,
+            "source": "if (input.toLowerCase().contains(\"buyout\") || input.toLowerCase().contains(\"money\")) {"
+          },
+          {
+            "line": 304,
+            "source": "class MasterVisualPanel extends JPanel {"
+          },
+          {
+            "line": 478,
+            "source": "int opacity = (int) (Math.max(15, Math.min(255, 190 * factor)));"
+          },
+          {
+            "line": 502,
+            "source": "private static class Vector3D {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-34-0",
+    "family": "family_import_34",
+    "class_name": "GodMindShipVisualizer",
+    "nested_classes": [
+      "GodMindShipVisualizer$1",
+      "GodMindShipVisualizer$ShipPanel"
+    ],
+    "nested_signatures": [
+      "GodMindShipVisualizer$1();",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "GodMindShipVisualizer$ShipPanel(GodMindShipVisualizer);",
+      "protected void paintComponent(java.awt.Graphics);",
+      "private void drawShipCompartments(java.awt.Graphics2D);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/GodMindShipVisualizer.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "public class GodMindShipVisualizer extends SectionFrame {"
+          },
+          {
+            "line": 66,
+            "source": "class ShipPanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-35-0",
+    "family": "family_import_35",
+    "class_name": "GodMindInteractiveVisualizer",
+    "nested_classes": [
+      "GodMindInteractiveVisualizer$1",
+      "GodMindInteractiveVisualizer$InteractivePanel"
+    ],
+    "nested_signatures": [
+      "GodMindInteractiveVisualizer$1();",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "GodMindInteractiveVisualizer$InteractivePanel(GodMindInteractiveVisualizer);",
+      "protected void paintComponent(java.awt.Graphics);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/GodMindInteractiveVisualizer.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "public class GodMindInteractiveVisualizer extends SectionFrame {"
+          },
+          {
+            "line": 84,
+            "source": "class InteractivePanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-43-0",
+    "family": "family_import_43",
+    "class_name": "JavaGridMonitor",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/JavaGridMonitor.java",
+        "candidates": [
+          {
+            "line": 18,
+            "source": "public class JavaGridMonitor extends SectionFrame {"
+          },
+          {
+            "line": 186,
+            "source": "p.info().command().get().toLowerCase().contains(\"java\"))"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-44-0",
+    "family": "family_import_44",
+    "class_name": "KernelBridgeVisualizer",
+    "nested_classes": [
+      "KernelBridgeVisualizer$1",
+      "KernelBridgeVisualizer$BridgePanel"
+    ],
+    "nested_signatures": [
+      "KernelBridgeVisualizer$1();",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "KernelBridgeVisualizer$BridgePanel(KernelBridgeVisualizer);",
+      "protected void paintComponent(java.awt.Graphics);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/KernelBridgeVisualizer.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "public class KernelBridgeVisualizer extends SectionFrame {"
+          },
+          {
+            "line": 68,
+            "source": "class BridgePanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-48-0",
+    "family": "family_import_48",
+    "class_name": "LocalInferenceBusEngine",
+    "nested_classes": [
+      "LocalInferenceBusEngine$BusPacket",
+      "LocalInferenceBusEngine$InferenceBusPanel"
+    ],
+    "nested_signatures": [
+      "public LocalInferenceBusEngine$BusPacket(float, float);",
+      "public LocalInferenceBusEngine$InferenceBusPanel();",
+      "protected void paintComponent(java.awt.Graphics);",
+      "public void actionPerformed(java.awt.event.ActionEvent);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/LocalInferenceBusEngine.java",
+        "candidates": [
+          {
+            "line": 28,
+            "source": "public class LocalInferenceBusEngine extends SectionFrame {"
+          },
+          {
+            "line": 48,
+            "source": "private static class InferenceBusPanel extends JPanel implements ActionListener {"
+          },
+          {
+            "line": 322,
+            "source": "private static class BusPacket {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-49-0",
+    "family": "family_import_49",
+    "class_name": "MasterGridParityEngine",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/MasterGridParityEngine.java",
+        "candidates": [
+          {
+            "line": 16,
+            "source": "public class MasterGridParityEngine extends SectionFrame {"
+          },
+          {
+            "line": 126,
+            "source": "if (input.toLowerCase().contains(\"buyout\") || input.toLowerCase().contains(\"money\")) {"
+          },
+          {
+            "line": 150,
+            "source": "class ParityGridPanel extends JPanel {"
+          },
+          {
+            "line": 234,
+            "source": "int layerAlpha = (int) (Math.max(20, Math.min(255, 200 * projectionRatio)));"
+          },
+          {
+            "line": 249,
+            "source": "private static class GridCoordinate3D {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-50-0",
+    "family": "family_import_50",
+    "class_name": "MicrocosmicOrbitApp",
+    "nested_classes": [
+      "MicrocosmicOrbitApp$QuantumCorePanel"
+    ],
+    "nested_signatures": [
+      "public MicrocosmicOrbitApp$QuantumCorePanel();",
+      "protected void paintComponent(java.awt.Graphics);",
+      "public void actionPerformed(java.awt.event.ActionEvent);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/MicrocosmicOrbitApp.java",
+        "candidates": [
+          {
+            "line": 22,
+            "source": "public class MicrocosmicOrbitApp extends SectionFrame {"
+          },
+          {
+            "line": 46,
+            "source": "private static class QuantumCorePanel extends JPanel implements ActionListener {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-51-0",
+    "family": "family_import_51",
+    "class_name": "MicrocosmicOrbitDashboard",
+    "nested_classes": [
+      "MicrocosmicOrbitDashboard$1",
+      "MicrocosmicOrbitDashboard$2"
+    ],
+    "nested_signatures": [
+      "MicrocosmicOrbitDashboard$1(MicrocosmicOrbitDashboard);",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "MicrocosmicOrbitDashboard$2();",
+      "public void run();"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/MicrocosmicOrbitDashboard.java",
+        "candidates": [
+          {
+            "line": 30,
+            "source": "public class MicrocosmicOrbitDashboard extends SectionFrame {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-56-0",
+    "family": "family_import_56",
+    "class_name": "ParityStateApp",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/ParityStateApp.java",
+        "candidates": [
+          {
+            "line": 20,
+            "source": "public class ParityStateApp extends SectionFrame {"
+          },
+          {
+            "line": 80,
+            "source": "class SimulationContainer extends JPanel implements ActionListener {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-58-0",
+    "family": "family_import_58",
+    "class_name": "QuantumMindConsole",
+    "nested_classes": [
+      "QuantumMindConsole$Node",
+      "QuantumMindConsole$SimulationPanel"
+    ],
+    "nested_signatures": [
+      "QuantumMindConsole$Node(double, double, java.lang.String);",
+      "public QuantumMindConsole$SimulationPanel(QuantumMindConsole);",
+      "public void triggerAlignment();",
+      "public void triggerGrounding();",
+      "protected void paintComponent(java.awt.Graphics);",
+      "public void actionPerformed(java.awt.event.ActionEvent);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/QuantumMindConsole.java",
+        "candidates": [
+          {
+            "line": 19,
+            "source": "public class QuantumMindConsole extends SectionFrame {"
+          },
+          {
+            "line": 95,
+            "source": "public static boolean linked(double x1, double y1, double x2, double y2) {"
+          },
+          {
+            "line": 97,
+            "source": "return Math.hypot(x1 - x2, y1 - y2) < 80;"
+          },
+          {
+            "line": 103,
+            "source": "private class SimulationPanel extends JPanel implements ActionListener {"
+          },
+          {
+            "line": 199,
+            "source": "if (linked(n1.x, n1.y, n2.x, n2.y)) {"
+          },
+          {
+            "line": 297,
+            "source": "private static class Node {"
+          }
+        ]
+      }
+    ],
+    "status": "direct_adapter",
+    "operation": "QuantumMindConsole.linked",
+    "scope": "Original strict distance cutoff evaluated over supplied points."
+  },
+  {
+    "id": "desktop-java-61-0",
+    "family": "family_import_61",
+    "class_name": "RoadrunnerVelocityEngine",
+    "nested_classes": [],
+    "nested_signatures": [],
+    "source_candidates": [
+      {
+        "file": "src/RoadrunnerVelocityEngine.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "public class RoadrunnerVelocityEngine extends SectionFrame {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-62-0",
+    "family": "family_import_62",
+    "class_name": "SandcastleKarmicWorld",
+    "nested_classes": [
+      "SandcastleKarmicWorld$1",
+      "SandcastleKarmicWorld$WorldPanel"
+    ],
+    "nested_signatures": [
+      "SandcastleKarmicWorld$1();",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "SandcastleKarmicWorld$WorldPanel(SandcastleKarmicWorld);",
+      "protected void paintComponent(java.awt.Graphics);",
+      "private void drawSandcastle(java.awt.Graphics2D, int, int, java.lang.String, int);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/SandcastleKarmicWorld.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "public class SandcastleKarmicWorld extends SectionFrame {"
+          },
+          {
+            "line": 62,
+            "source": "class WorldPanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-69-0",
+    "family": "family_import_69",
+    "class_name": "StickForestMatrixApp",
+    "nested_classes": [
+      "StickForestMatrixApp$CanvasPanel"
+    ],
+    "nested_signatures": [
+      "StickForestMatrixApp$CanvasPanel(StickForestMatrixApp);",
+      "public void addShape(java.lang.String);",
+      "protected void paintComponent(java.awt.Graphics);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/StickForestMatrixApp.java",
+        "candidates": [
+          {
+            "line": 12,
+            "source": "public class StickForestMatrixApp extends SectionFrame {"
+          },
+          {
+            "line": 156,
+            "source": "class CanvasPanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-73-0",
+    "family": "family_import_73",
+    "class_name": "VirtueDashboard",
+    "nested_classes": [
+      "VirtueDashboard$1",
+      "VirtueDashboard$2",
+      "VirtueDashboard$3",
+      "VirtueDashboard$4"
+    ],
+    "nested_signatures": [
+      "VirtueDashboard$1(VirtueDashboard);",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "VirtueDashboard$2(VirtueDashboard);",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "VirtueDashboard$3(VirtueDashboard);",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "VirtueDashboard$4();",
+      "public void run();"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/VirtueDashboard.java",
+        "candidates": [
+          {
+            "line": 14,
+            "source": "public class VirtueDashboard extends SectionFrame {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-78-0",
+    "family": "family_import_78",
+    "class_name": "X4DefenseVirtueEngine",
+    "nested_classes": [
+      "X4DefenseVirtueEngine$CoreExecutionTrackingLoop",
+      "X4DefenseVirtueEngine$StrategicDisplayPanel"
+    ],
+    "nested_signatures": [
+      "private X4DefenseVirtueEngine$CoreExecutionTrackingLoop(X4DefenseVirtueEngine);",
+      "public void actionPerformed(java.awt.event.ActionEvent);",
+      "public X4DefenseVirtueEngine$StrategicDisplayPanel();",
+      "public void refreshTacticalCoordinates(int);",
+      "protected void paintComponent(java.awt.Graphics);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/X4DefenseVirtueEngine.java",
+        "candidates": [
+          {
+            "line": 40,
+            "source": "public class X4DefenseVirtueEngine extends SectionFrame {"
+          },
+          {
+            "line": 306,
+            "source": "private class CoreExecutionTrackingLoop implements ActionListener {"
+          },
+          {
+            "line": 326,
+            "source": "int targetedParityMetric = Math.min(operationCycleCounter * 4, 100);"
+          },
+          {
+            "line": 398,
+            "source": "private static class StrategicDisplayPanel extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-83-0",
+    "family": "family_import_83",
+    "class_name": "GodSelfInteractEngine",
+    "nested_classes": [
+      "GodSelfInteractEngine$ControlPanel",
+      "GodSelfInteractEngine$DataPacket"
+    ],
+    "nested_signatures": [
+      "public GodSelfInteractEngine$ControlPanel();",
+      "public void updateState();",
+      "protected void paintComponent(java.awt.Graphics);",
+      "private void drawBackgroundGrid(java.awt.Graphics2D);",
+      "private void drawTesseractLogicCube(java.awt.Graphics2D, int, int);",
+      "private void drawMicrocosmicOrbitConduit(java.awt.Graphics2D, int, int);",
+      "private void drawMacroElementalPillars(java.awt.Graphics2D, int, int);",
+      "private void drawTelemetryDashboard(java.awt.Graphics2D);",
+      "private void drawExplicitActualityMeters(java.awt.Graphics2D);",
+      "private void renderProgressBar(java.awt.Graphics2D, java.lang.String, int, int, java.awt.Color);",
+      "public GodSelfInteractEngine$DataPacket(double);",
+      "public void advance();"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/GodSelfInteractEngine.java",
+        "candidates": [
+          {
+            "line": 13,
+            "source": "public class GodSelfInteractEngine extends SectionFrame {"
+          },
+          {
+            "line": 44,
+            "source": "private static class ControlPanel extends JPanel {"
+          },
+          {
+            "line": 240,
+            "source": "private static class DataPacket {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  },
+  {
+    "id": "desktop-java-90-0",
+    "family": "family_import_90",
+    "class_name": "MatrixDisplay",
+    "nested_classes": [
+      "MatrixDisplay$1"
+    ],
+    "nested_signatures": [
+      "MatrixDisplay$1(MatrixDisplay);",
+      "public void actionPerformed(java.awt.event.ActionEvent);"
+    ],
+    "source_candidates": [
+      {
+        "file": "src/MatrixDisplay.java",
+        "candidates": [
+          {
+            "line": 12,
+            "source": "public class MatrixDisplay extends JPanel {"
+          }
+        ]
+      }
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "No bounded calculation verified in this pass."
+  }
+]

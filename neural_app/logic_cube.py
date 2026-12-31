@@ -13,7 +13,7 @@ def transform(bits,labels,global_state='PASS'):
 
 class LogicCube:
     def __init__(self,runtime):
-        self.runtime=runtime;self.next_at=0;self.record_at=0;self.sweep_at=0;self.sweep=None;self.steps=0;self.last=None;self.receipt=None;self.enabled=True
+        self.runtime=runtime;self.next_at=time.monotonic()+45;self.record_at=0;self.sweep_at=0;self.sweep=None;self.steps=0;self.last=None;self.receipt=None;self.enabled=True
         from .ambient_logic import AmbientLogic
         self.parallel_processors=[AmbientLogic() for _ in range(5)]
         self.bus_cursor=0;self.bus_received=0;self.bus_output=None;self.spectrum=None
@@ -24,7 +24,7 @@ class LogicCube:
         self.enabled=enabled;self.path.write_text(json.dumps({'enabled':enabled}));return self.view()
     def tick(self):
         if not self.enabled or time.monotonic()<self.next_at:return
-        self.step();self.next_at=time.monotonic()+10
+        self.step();self.next_at=time.monotonic()+{'low':45,'medium':20,'high':10}[self.runtime.settings['pace']]
     def step(self,global_state='PASS',record=False):
         raw=os.urandom(512);selector=os.urandom(512);bits=''.join(format(b,'08b') for b in raw)
         # Stochastic proposals are matched to explicit educational cases. A random

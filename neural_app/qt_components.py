@@ -11,7 +11,10 @@ from .runtime import ROOT
 class QtSections:
  def __init__(self,runtime,entry):
   self.runtime=runtime;self.entry=entry;self.queue=queue.Queue(maxsize=16);self.ready=threading.Event();self.error=None;self.window=None;self.controls={};self.ids={};self.messages=[];self.path=None;self.confirm=False;self.dialog=None;self.dialog_values=None
-  self.stop=threading.Event();self.thread=threading.Thread(target=self.loop,name='neural-qt-components',daemon=True);self.thread.start();self.ready.wait(30)
+  self.stop=threading.Event();self.thread=threading.Thread(target=self.loop,name='neural-qt-components',daemon=True);self.thread.start()
+  if not self.ready.wait(30):
+   self.stop.set()
+   raise ValueError('Flux UI did not initialize within 30 seconds')
   if self.error:raise ValueError(self.error)
  def loop(self):
   try:
@@ -50,9 +53,13 @@ class QtSections:
    while not self.stop.is_set():
     try:fn,args,future=self.queue.get(timeout=.25)
     except queue.Empty:self.app.processEvents();continue
-    try:future.set_result(fn(*args));self.app.processEvents()
-    except BaseException as error:future.set_exception(error)
+    try:
+     if future.set_running_or_notify_cancel():
+      try:result=fn(*args)
+      except BaseException as error:future.set_exception(error)
+      else:future.set_result(result)
     finally:self.queue.task_done()
+    self.app.processEvents()
    import shiboken6
    if self.window is not None:
     self.window.close();self.controls.clear();self.ids.clear();shiboken6.delete(self.window);self.window=None
@@ -60,16 +67,24 @@ class QtSections:
   except BaseException:self.error=traceback.format_exc();self.ready.set()
  def call(self,fn,*args):
   if threading.current_thread() is self.thread:return fn(*args)
-  future=Future();self.queue.put_nowait((fn,args,future));return future.result(60)
+  if not self.thread.is_alive() or self.stop.is_set():
+   raise ValueError('Flux UI worker is unavailable')
+  future=Future();self.queue.put_nowait((fn,args,future))
+  try:return future.result(60)
+  except TimeoutError:
+   future.cancel()
+   raise
  def _open(self):
   if self.window is None:
    module=importlib.import_module(self.entry['package']+'.source.app');monitor=importlib.import_module(self.entry['package']+'.source.monitor')
    from .shared_credentials import install
    self.provider_settings=install(module.__package__,self.runtime)
-   from .section_storage import section_data
-   self.window=module.GraphicalVirtueMatrixEngine(monitor.SystemBusMonitor(),section_data(self.runtime,'flux'),start_services=False);self.window.resize(1320,900)
+   # Flux databases are runtime history, not seed assets for another profile.
+   data_dir=self.runtime.data/'sections'/'flux'
+   self.window=module.GraphicalVirtueMatrixEngine(monitor.SystemBusMonitor(),data_dir,start_services=False);self.window.resize(1320,900)
    from .flux_components import FluxScheduler
    self.scheduler=FluxScheduler(self.window,self.runtime)
+   self.window.bus_monitor.start()
    for provider,controls in self.window.cloud_controls.items():
     selected='chatgpt' if provider=='openai' else provider
     controls['model'].setEditText(self.provider_settings.settings()[selected]['model'])
@@ -85,7 +100,11 @@ class QtSections:
    for widget in self.window.findChildren(self.W.QWidget):
     if widget.layout():widget.layout().activate()
   return self._describe()
- def open(self):return self.call(self._open)
+ def open(self,activate=True):return self.call(self._open_view,activate)
+ def _open_view(self,activate):
+  result=self._open()
+  if activate:self._active(True)
+  return result
  def _active(self,value):
   if self.window is None:return
   if value:
@@ -127,9 +146,7 @@ class QtSections:
     if controls['key'].text()==self.synced_keys[provider]:controls['key'].setText(key)
     if controls['model'].currentText()==self.synced_models[provider]:controls['model'].setEditText(model)
     self.synced_keys[provider]=key;self.synced_models[provider]=model
-  if time.monotonic()-getattr(self,'last_sample',0)>1.5:
-   self.last_sample=time.monotonic();self.window.bus_monitor.sample_once();self.window.tick()
-  self.app.processEvents();graphics=[{'id':self.key(w),'type':'graphic','class':type(w).__name__,'width':max(200,w.width()),'height':max(160,w.height())} for w in self.window.findChildren(self.W.QWidget) if 'paintEvent' in type(w).__dict__ and not type(w).__module__.startswith('PySide6')]
+  graphics=[{'id':self.key(w),'type':'graphic','class':type(w).__name__,'width':max(200,w.width()),'height':max(160,w.height())} for w in self.window.findChildren(self.W.QWidget) if 'paintEvent' in type(w).__dict__ and not type(w).__module__.startswith('PySide6')]
   return {'id':'flux','title':'Flux Bus · full calculation studio','windows':0,'implementation':'Integrated Qt controls and drawing library','ui':self.walk(self.window),'all_graphics':graphics,'engine_fields':{'route':clean(self.window.route),'global_virtue_state':self.window.global_virtue_state},'messages':self.messages[-10:],'dialog':self.dialog}
  def _action(self,b):
   self._open();before_clipboard=self.app.clipboard().text();self.messages.clear();self.path=b.get('path');self.confirm=bool(b.get('confirm'));self.dialog_values=b.get('dialog');self.dialog=None;w=self.controls[b['control']];action=b.get('action','click');value=b.get('value');W=self.W
@@ -168,7 +185,8 @@ class QtSections:
   result['receipt']=self.runtime.component_result('flux',{'control':b['control'],'action':action},result);return result
  def action(self,b):return self.call(self._action,b)
  def _graphic(self,control,width,height):
-  self._open();w=self.controls[control]
+  if self.window is None:self._open()
+  w=self.controls[control]
   from PySide6.QtSvg import QSvgGenerator
   array=self.C.QByteArray();buffer=self.C.QBuffer(array);buffer.open(self.C.QIODevice.OpenModeFlag.WriteOnly)
   generator=QSvgGenerator();generator.setOutputDevice(buffer);generator.setSize(w.size());generator.setViewBox(w.rect())

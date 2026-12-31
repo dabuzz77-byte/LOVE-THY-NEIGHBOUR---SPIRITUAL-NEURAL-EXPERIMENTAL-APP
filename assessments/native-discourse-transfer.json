@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-22",
+  "kind": "fresh-parameter-transfer-check",
+  "scope": "New option counts, lower-case names, sentence orders, decimal prices and time units within the implemented cost/time grammar. Not a benchmark of unrestricted general reasoning or conversation.",
+  "passed": 519,
+  "total": 519,
+  "seconds": 0.2249,
+  "failed": []
+}

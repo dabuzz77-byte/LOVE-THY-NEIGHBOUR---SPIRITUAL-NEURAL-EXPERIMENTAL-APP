@@ -6,7 +6,7 @@ from .python_components import LOCK
 class SectionBackground:
  def __init__(self,host):self.host=host;self.future=None;self.last=0;self.closed=False;self.cycles={}
  def pulse(self):
-  now=time.monotonic();interval={'low':2,'medium':.5,'high':.1}[self.host.runtime.settings['pace']]
+  now=time.monotonic();interval={'low':6,'medium':1,'high':.25}[self.host.runtime.settings['pace']]
   if self.closed or now-self.last<interval or self.future and not self.future.done():return
   self.last=now;self.future=section_threads.compute.submit(self.step)
  def step(self):

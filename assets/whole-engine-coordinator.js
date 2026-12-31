@@ -139,9 +139,28 @@ export function mountWholeEngineCoordinator(host, api, navigation) {
     <details><summary>Optional native engine inputs</summary>
     <label class="field">JSON operands keyed by paired engine name<textarea name="inputs" maxlength="64000" placeholder='{"java-feedback":{"bits":"101010"}}'></textarea></label></details>
     <button type="submit">Run across connected engines</button>
+    <button type="submit" data-original-tasks formnovalidate>Run explicit original tasks</button>
+    <p>For original tasks, use the operands box with section IDs such as flux, academy, backbone, backbone-worker, creator, dualrail, scanner, scarcity-simulation, lan, planetary, manifold, localbus, godmind-java, quantum-browser, quantum-mind, beacon-runemcorbit, a translation workbench ID such as beacon-runtranslator, or a helper-backed section such as beacon-run or allprev.</p>
   </form>
   <p data-general-status role="status"></p>
   <div data-general-results></div>
+  <details>
+    <summary>Four Way Authorization Review</summary>
+    <p>Compare a barrier with the proposed action. Leave unverified claims unknown.</p>
+    <form data-authorization-review>
+      <label class="field">Domain <select name="domain">
+        <option value="learning">Learning</option><option value="coding">Coding</option>
+        <option value="engine_bus">Engine bus</option><option value="online_action">Online action</option>
+        <option value="provision">Provision</option>
+      </select></label>
+      <label class="field">Goal <input name="goal" required maxlength="500"></label>
+      <label class="field">Exact operation <input name="operation" required maxlength="500"></label>
+      <label class="field">Target <input name="target" required maxlength="500"></label>
+      <div data-authorization-bits></div>
+      <button type="submit">Review authorization</button>
+    </form>
+    <div data-authorization-result role="status"></div>
+  </details>
   <details>
     <summary>Review a proposed change before using it as engine input</summary>
     <p>Review evidence for the current and candidate help plans separately.</p>
@@ -193,6 +212,75 @@ export function mountWholeEngineCoordinator(host, api, navigation) {
     parent.append(element);
     return element;
   }
+
+  const authorization = find('[data-authorization-review]');
+  const authorizationResult = find('[data-authorization-result]');
+  const authorizationLabels = {
+    barrier_protective: 'Barrier protects a legitimate interest',
+    barrier_blocks_benefit: 'Barrier blocks a beneficial action',
+    action_beneficial: 'Proposed action has a supported benefit',
+    action_harmful: 'Proposed action causes a supported harm',
+    abusive_or_deceptive_conduct: 'Abusive or deceptive conduct is evidenced',
+    authority_in_scope: 'Permission covers this exact operation and target',
+    outcome_verified: 'Outcome is verified',
+  };
+  const authorizationFields = Object.entries(authorizationLabels).map(([bit, label]) => {
+    const group = append(find('[data-authorization-bits]'), 'fieldset', '');
+    append(group, 'legend', label);
+    const value = append(group, 'select', '');
+    value.setAttribute('aria-label', label);
+    for (const state of ['unknown', 'true', 'false']) append(value, 'option', state);
+    const status = append(group, 'select', '');
+    status.setAttribute('aria-label', 'Evidence status for ' + label);
+    for (const state of ['reported', 'observed', 'hypothesis', 'disputed']) append(status, 'option', state);
+    const source = append(group, 'input', '');
+    source.setAttribute('aria-label', 'Source for ' + label);
+    source.placeholder = 'Source or receipt reference';
+    source.maxLength = 300;
+    return {bit, value, status, source};
+  });
+  authorization.onsubmit = async event => {
+    event.preventDefault();
+    const button = authorization.querySelector('button');
+    button.disabled = true;
+    authorizationResult.replaceChildren();
+    try {
+      const evidence = authorizationFields.filter(row => row.value.value !== 'unknown' || row.source.value.trim())
+        .map(row => ({
+          bit: row.bit, value: row.value.value === 'unknown' ? null : row.value.value === 'true',
+          status: row.status.value, source: row.source.value.trim(),
+        }));
+      const payload = Object.fromEntries(['domain', 'goal', 'operation', 'target'].map(name => [
+        name, authorization.elements[name].value.trim(),
+      ]));
+      const result = await api('whole-engine-coordinator', {authorization_review: {...payload, evidence}});
+      if (disposed) return;
+      const report = result.authorization_review;
+      const show = value => value === null ? 'unknown (null)' : typeof value === 'boolean' ?
+        (value ? 'true (1)' : 'false (0)') : value.replaceAll('_', ' ');
+      append(authorizationResult, 'p', 'Barrier verdict: ' + show(report.verdicts.barrier));
+      append(authorizationResult, 'p', 'Proposed action verdict: ' + show(report.verdicts.proposed_action));
+      const bits = append(authorizationResult, 'ul', '');
+      for (const [bit, value] of Object.entries(report.bits)) {
+        append(bits, 'li', authorizationLabels[bit] + ': ' + show(value) +
+          (report.conflicts.includes(bit) ? ' · conflicting evidence' : ''));
+      }
+      const guidance = append(authorizationResult, 'ul', '');
+      for (const next of report.next_checks) append(guidance, 'li', next);
+      const rubric = append(authorizationResult, 'details', '');
+      append(rubric, 'summary', 'Four Way rubric and original evidence');
+      for (const [key, text] of Object.entries(report.four_way)) append(rubric, 'p', show(key) + ' · ' + text);
+      for (const [bit, rows] of Object.entries(report.cast_back)) {
+        for (const row of rows) append(rubric, 'p', authorizationLabels[bit] + ' · ' + show(row.value) +
+          ' · ' + row.status + ' · ' + row.source);
+      }
+      append(authorizationResult, 'p', 'Review only · no action ran.');
+    } catch (error) {
+      if (!disposed) append(authorizationResult, 'p', error.message);
+    } finally {
+      if (!disposed) button.disabled = false;
+    }
+  };
   const trajectory = find('[data-general-trajectory]');
   const sweepResult = find('[data-sweep-result]');
   const runSweep = () => {
@@ -221,23 +309,27 @@ export function mountWholeEngineCoordinator(host, api, navigation) {
     generalStatus.textContent = 'Running the processing lanes…';
     generalResults.replaceChildren();
     try {
-      const payload = {text: general.elements.text.value};
       const operands = general.elements.inputs.value.trim();
-      if (operands) payload.inputs = JSON.parse(operands);
+      const direct = event.submitter?.hasAttribute('data-original-tasks');
+      const payload = direct ? {original_inputs: JSON.parse(operands)} : {text: general.elements.text.value};
+      if (!direct && operands) payload.inputs = JSON.parse(operands);
       const result = await api('general-processing-core', payload);
       if (disposed) return;
-      generalStatus.textContent = result.counts.complete + ' complete · ' +
+      generalStatus.textContent = (result.verified_count == null ? '' : result.verified_count + ' verified · ') +
+        result.counts.complete + ' complete · ' +
         result.counts.paused + ' paused · ' + result.counts.error + ' errors';
       for (const row of result.results) {
         const item = append(generalResults, 'details', '');
         append(item, 'summary', row.language + ' · ' + row.route + ' · ' + row.status +
+          (row.verified === true ? ' · verified' : '') +
           (row.input_mode ? ' · ' + row.input_mode : '') +
           (row.elapsed_ms == null ? '' : ' · ' + row.elapsed_ms + ' ms'));
         if (row.error || row.output_preview || row.output != null) {
           append(item, 'pre', row.error || row.output_preview || JSON.stringify(row.output, null, 2));
         }
       }
-      const remaining = result.catalogue.filter(row => row.routing !== 'adapter');
+      if (!result.catalogue) return;
+      const remaining = result.catalogue.filter(row => row.routing === 'section-specific contract');
       const coverage = append(generalResults, 'details', '');
       append(coverage, 'summary', remaining.length + ' imported sections with section-specific inputs');
       const list = append(coverage, 'ul', '');

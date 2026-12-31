@@ -7,4 +7,3 @@ export function mountWaywardAngel(host) {
     video.src = 'https://buzdyganofgod.freehosting.dev/assets/andy-leech-mt-fuji-715pm.mp4';
   }, { once: true });
 }
-

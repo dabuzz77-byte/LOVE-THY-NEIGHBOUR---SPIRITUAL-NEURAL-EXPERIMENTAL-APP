@@ -8,7 +8,7 @@ export function mountEmpowerHer(host) {
     <div data-player style="display:grid;place-items:center;aspect-ratio:16/9;background:#362940;border-radius:14px;overflow:hidden">
       <button type="button">Play Unstoppable</button>
     </div>
-    <p><a style="color:#51416a" href="https://www.youtube.com/watch?v=YaEG2aWJnZ8" target="_blank" rel="noopener">Watch the official video on YouTube ↗</a></p>
+    <p><a style="color:#51416a" href="https://www.youtube.com/watch?v=YaEG2aWJnZ8" target="_blank" rel="noopener">Watch the official video on YouTube ↗</a> · <a style="color:#51416a" href="https://buzdyganofgod.freehosting.dev/empowerher-player.html">Open alternate player in this window</a></p>
     <h3>Notice your first feeling</h3>
     <p>Choose the performer who drew your eye. What did you feel first when you saw her? Tenderness, worry, admiration, or something you struggle to name? Find one detail in her movement or bearing that stirred it. Then watch the same moment again and look for a quality you missed the first time.</p>
     <h3>Let the song change how you see her</h3>

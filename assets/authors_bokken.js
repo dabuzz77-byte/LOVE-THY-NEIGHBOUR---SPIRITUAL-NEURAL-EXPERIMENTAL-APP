@@ -100,4 +100,3 @@ export function mountAuthorsBokken(host) {
     show(1, null);
   });
 }
-

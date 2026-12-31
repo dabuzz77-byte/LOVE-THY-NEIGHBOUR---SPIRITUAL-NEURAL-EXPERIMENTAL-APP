@@ -1,0 +1,473 @@
+[
+  {
+    "id": "beacon-rungen",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.generator.VirtueGenerationDashboard",
+    "helpers": [],
+    "source_files": [
+      "src/net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+      "src/net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+      "src/net/activeinference/beacon/carrier/CarrierTheme.java",
+      "src/net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+      "src/net/activeinference/beacon/core/BroadcastingBeacon.java",
+      "src/net/activeinference/beacon/core/ComputeIslandNode.java",
+      "src/net/activeinference/beacon/core/ControlMatrixConsole.java",
+      "src/net/activeinference/beacon/core/DashboardTheme.java",
+      "src/net/activeinference/beacon/core/FluxGridPanel.java",
+      "src/net/activeinference/beacon/core/MainDashboardFrame.java",
+      "src/net/activeinference/beacon/core/QuantumGridPanel.java",
+      "src/net/activeinference/beacon/core/SubstrateCore.java",
+      "src/net/activeinference/beacon/core/SystemBusKernel.java",
+      "src/net/activeinference/beacon/core/TernaryGridPanel.java",
+      "src/net/activeinference/beacon/core/UserWelfareNode.java",
+      "src/net/activeinference/beacon/generator/GeneratorTheme.java",
+      "src/net/activeinference/beacon/generator/OrbitTheme.java",
+      "src/net/activeinference/beacon/generator/RawBinaryPanel.java",
+      "src/net/activeinference/beacon/generator/RawQuantumPanel.java",
+      "src/net/activeinference/beacon/generator/RawTernaryPanel.java",
+      "src/net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+      "src/net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+      "src/net/activeinference/beacon/orbit/ElectricityPanel.java",
+      "src/net/activeinference/beacon/orbit/OrbitTheme.java",
+      "src/net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+      "src/net/activeinference/beacon/system/DashboardTheme.java",
+      "src/net/activeinference/beacon/system/SystemBinaryPanel.java",
+      "src/net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+      "src/net/activeinference/beacon/system/SystemQuantumPanel.java",
+      "src/net/activeinference/beacon/system/SystemTernaryPanel.java",
+      "src/net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+      "src/net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+      "src/net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+      "src/net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/TranslationWorkbench.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "beacon-runjavaflux",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.system.SystemJavaFluxDashboard",
+    "helpers": [],
+    "source_files": [
+      "src/net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+      "src/net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+      "src/net/activeinference/beacon/carrier/CarrierTheme.java",
+      "src/net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+      "src/net/activeinference/beacon/core/BroadcastingBeacon.java",
+      "src/net/activeinference/beacon/core/ComputeIslandNode.java",
+      "src/net/activeinference/beacon/core/ControlMatrixConsole.java",
+      "src/net/activeinference/beacon/core/DashboardTheme.java",
+      "src/net/activeinference/beacon/core/FluxGridPanel.java",
+      "src/net/activeinference/beacon/core/MainDashboardFrame.java",
+      "src/net/activeinference/beacon/core/QuantumGridPanel.java",
+      "src/net/activeinference/beacon/core/SubstrateCore.java",
+      "src/net/activeinference/beacon/core/SystemBusKernel.java",
+      "src/net/activeinference/beacon/core/TernaryGridPanel.java",
+      "src/net/activeinference/beacon/core/UserWelfareNode.java",
+      "src/net/activeinference/beacon/generator/GeneratorTheme.java",
+      "src/net/activeinference/beacon/generator/OrbitTheme.java",
+      "src/net/activeinference/beacon/generator/RawBinaryPanel.java",
+      "src/net/activeinference/beacon/generator/RawQuantumPanel.java",
+      "src/net/activeinference/beacon/generator/RawTernaryPanel.java",
+      "src/net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+      "src/net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+      "src/net/activeinference/beacon/orbit/ElectricityPanel.java",
+      "src/net/activeinference/beacon/orbit/OrbitTheme.java",
+      "src/net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+      "src/net/activeinference/beacon/system/DashboardTheme.java",
+      "src/net/activeinference/beacon/system/SystemBinaryPanel.java",
+      "src/net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+      "src/net/activeinference/beacon/system/SystemQuantumPanel.java",
+      "src/net/activeinference/beacon/system/SystemTernaryPanel.java",
+      "src/net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+      "src/net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+      "src/net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+      "src/net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/TranslationWorkbench.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "beacon-rununmod",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.carrier.CarrierWaveInferenceDashboard",
+    "helpers": [],
+    "source_files": [
+      "src/net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+      "src/net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+      "src/net/activeinference/beacon/carrier/CarrierTheme.java",
+      "src/net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+      "src/net/activeinference/beacon/core/BroadcastingBeacon.java",
+      "src/net/activeinference/beacon/core/ComputeIslandNode.java",
+      "src/net/activeinference/beacon/core/ControlMatrixConsole.java",
+      "src/net/activeinference/beacon/core/DashboardTheme.java",
+      "src/net/activeinference/beacon/core/FluxGridPanel.java",
+      "src/net/activeinference/beacon/core/MainDashboardFrame.java",
+      "src/net/activeinference/beacon/core/QuantumGridPanel.java",
+      "src/net/activeinference/beacon/core/SubstrateCore.java",
+      "src/net/activeinference/beacon/core/SystemBusKernel.java",
+      "src/net/activeinference/beacon/core/TernaryGridPanel.java",
+      "src/net/activeinference/beacon/core/UserWelfareNode.java",
+      "src/net/activeinference/beacon/generator/GeneratorTheme.java",
+      "src/net/activeinference/beacon/generator/OrbitTheme.java",
+      "src/net/activeinference/beacon/generator/RawBinaryPanel.java",
+      "src/net/activeinference/beacon/generator/RawQuantumPanel.java",
+      "src/net/activeinference/beacon/generator/RawTernaryPanel.java",
+      "src/net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+      "src/net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+      "src/net/activeinference/beacon/orbit/ElectricityPanel.java",
+      "src/net/activeinference/beacon/orbit/OrbitTheme.java",
+      "src/net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+      "src/net/activeinference/beacon/system/DashboardTheme.java",
+      "src/net/activeinference/beacon/system/SystemBinaryPanel.java",
+      "src/net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+      "src/net/activeinference/beacon/system/SystemQuantumPanel.java",
+      "src/net/activeinference/beacon/system/SystemTernaryPanel.java",
+      "src/net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+      "src/net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+      "src/net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+      "src/net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/TranslationWorkbench.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-4-0",
+    "family": "family_import_4",
+    "class_name": "AllPrevSystemDashboard",
+    "helpers": [
+      "AllPrevSystemDashboard$1",
+      "AllPrevSystemDashboard$2",
+      "AllPrevSystemDashboard$3"
+    ],
+    "source_files": [
+      "src/AllPrevSystemDashboard.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-6-0",
+    "family": "family_import_6",
+    "class_name": "AwtFrameworkVisualizer",
+    "helpers": [
+      "AwtFrameworkVisualizer$1",
+      "AwtFrameworkVisualizer$MatrixPanel"
+    ],
+    "source_files": [
+      "src/AwtFrameworkVisualizer.java"
+    ],
+    "status": "direct_adapter",
+    "operation": "rotateRow",
+    "scope": "Deterministic original display calculation with supplied inputs."
+  },
+  {
+    "id": "desktop-java-10-0",
+    "family": "family_import_10",
+    "class_name": "ClownResolverEngine",
+    "helpers": [],
+    "source_files": [
+      "src/ClownResolverEngine.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-13-0",
+    "family": "family_import_13",
+    "class_name": "ConsolidatedConsole",
+    "helpers": [],
+    "source_files": [
+      "src/ConsolidatedConsole.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-15-0",
+    "family": "family_import_15",
+    "class_name": "CosmicAlignmentApp",
+    "helpers": [
+      "CosmicAlignmentApp$MatrixPanel"
+    ],
+    "source_files": [
+      "src/CosmicAlignmentApp.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-16-0",
+    "family": "family_import_16",
+    "class_name": "DeepestStrataEngine",
+    "helpers": [],
+    "source_files": [
+      "src/DeepestStrataEngine.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-20-0",
+    "family": "family_import_20",
+    "class_name": "ElementalRecursiveWorld",
+    "helpers": [
+      "ElementalRecursiveWorld$1",
+      "ElementalRecursiveWorld$WorldCanvas"
+    ],
+    "source_files": [
+      "src/ElementalRecursiveWorld.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-28-0",
+    "family": "family_import_28",
+    "class_name": "GlobalFinancialVisualizer",
+    "helpers": [],
+    "source_files": [
+      "src/GlobalFinancialVisualizer.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-30-0",
+    "family": "family_import_30",
+    "class_name": "GodInterfaceMainApp",
+    "helpers": [
+      "GodInterfaceMainApp$1",
+      "GodInterfaceMainApp$NetworkTopologyPanel"
+    ],
+    "source_files": [
+      "src/GodInterfaceMainApp.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-32-0",
+    "family": "family_import_32",
+    "class_name": "GodMindMasterEngine",
+    "helpers": [],
+    "source_files": [
+      "src/GodMindMasterEngine.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-34-0",
+    "family": "family_import_34",
+    "class_name": "GodMindShipVisualizer",
+    "helpers": [
+      "GodMindShipVisualizer$1",
+      "GodMindShipVisualizer$ShipPanel"
+    ],
+    "source_files": [
+      "src/GodMindShipVisualizer.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-35-0",
+    "family": "family_import_35",
+    "class_name": "GodMindInteractiveVisualizer",
+    "helpers": [
+      "GodMindInteractiveVisualizer$1",
+      "GodMindInteractiveVisualizer$InteractivePanel"
+    ],
+    "source_files": [
+      "src/GodMindInteractiveVisualizer.java"
+    ],
+    "status": "direct_adapter",
+    "operation": "sampleNode",
+    "scope": "Deterministic original display calculation with supplied inputs."
+  },
+  {
+    "id": "desktop-java-43-0",
+    "family": "family_import_43",
+    "class_name": "JavaGridMonitor",
+    "helpers": [],
+    "source_files": [
+      "src/JavaGridMonitor.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-44-0",
+    "family": "family_import_44",
+    "class_name": "KernelBridgeVisualizer",
+    "helpers": [
+      "KernelBridgeVisualizer$1",
+      "KernelBridgeVisualizer$BridgePanel"
+    ],
+    "source_files": [
+      "src/KernelBridgeVisualizer.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-48-0",
+    "family": "family_import_48",
+    "class_name": "LocalInferenceBusEngine",
+    "helpers": [
+      "LocalInferenceBusEngine$BusPacket",
+      "LocalInferenceBusEngine$InferenceBusPanel"
+    ],
+    "source_files": [
+      "src/LocalInferenceBusEngine.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-49-0",
+    "family": "family_import_49",
+    "class_name": "MasterGridParityEngine",
+    "helpers": [],
+    "source_files": [
+      "src/MasterGridParityEngine.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-56-0",
+    "family": "family_import_56",
+    "class_name": "ParityStateApp",
+    "helpers": [],
+    "source_files": [
+      "src/ParityStateApp.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-61-0",
+    "family": "family_import_61",
+    "class_name": "RoadrunnerVelocityEngine",
+    "helpers": [],
+    "source_files": [
+      "src/RoadrunnerVelocityEngine.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-69-0",
+    "family": "family_import_69",
+    "class_name": "StickForestMatrixApp",
+    "helpers": [
+      "StickForestMatrixApp$CanvasPanel"
+    ],
+    "source_files": [
+      "src/StickForestMatrixApp.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-73-0",
+    "family": "family_import_73",
+    "class_name": "VirtueDashboard",
+    "helpers": [
+      "VirtueDashboard$1",
+      "VirtueDashboard$2",
+      "VirtueDashboard$3",
+      "VirtueDashboard$4"
+    ],
+    "source_files": [
+      "src/VirtueDashboard.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-78-0",
+    "family": "family_import_78",
+    "class_name": "X4DefenseVirtueEngine",
+    "helpers": [
+      "X4DefenseVirtueEngine$CoreExecutionTrackingLoop",
+      "X4DefenseVirtueEngine$StrategicDisplayPanel"
+    ],
+    "source_files": [
+      "src/X4DefenseVirtueEngine.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  },
+  {
+    "id": "desktop-java-83-0",
+    "family": "family_import_83",
+    "class_name": "GodSelfInteractEngine",
+    "helpers": [
+      "GodSelfInteractEngine$ControlPanel",
+      "GodSelfInteractEngine$DataPacket"
+    ],
+    "source_files": [
+      "src/GodSelfInteractEngine.java"
+    ],
+    "status": "direct_adapter",
+    "operation": "karmaMeter, mercyMeter, benevolenceMeter",
+    "scope": "Deterministic original display calculation with supplied inputs."
+  },
+  {
+    "id": "desktop-java-90-0",
+    "family": "family_import_90",
+    "class_name": "MatrixDisplay",
+    "helpers": [
+      "MatrixDisplay$1"
+    ],
+    "source_files": [
+      "src/MatrixDisplay.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Reviewed in this pass. No distinct bounded task was integrated."
+  }
+]

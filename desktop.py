@@ -4,7 +4,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'runtime'))
 sys.path.insert(0,str(ROOT/'vendor-java'))
-temporary=ROOT/'data'/'temp';temporary.mkdir(parents=True,exist_ok=True)
+temporary = Path(os.environ.get('NEURAL_DESKTOP_TEMP_DIR') or ROOT / 'data' / 'temp').resolve()
+temporary.mkdir(parents=True, exist_ok=True)
 os.environ['TEMP']=str(temporary);os.environ['TMP']=str(temporary)
 import tempfile
 tempfile.tempdir=str(temporary)
@@ -31,19 +32,66 @@ def existing_service_url(port, attempts=None):
             time.sleep(min(.25, max(0, deadline - time.monotonic())))
     return None
 
-def open_desktop_window(url, connected=False):
+def attach_website_publisher(webview, owner, publisher):
+    from neural_app.public_activity import ENDPOINT
+    origin = ENDPOINT.rsplit('/', 1)[0]
+    companion_url = origin + '/activity-publisher.html'
+    companion = webview.create_window('Neural App · Website connection', companion_url, hidden=True)
+    ready = threading.Event()
+    companion.events.loaded += ready.set
+    owner.events.closed += companion.destroy
+
+    def publish(payload):
+        if not ready.wait(12):
+            raise TimeoutError('Waiting for the website publisher to load.')
+        response = []
+        replied = threading.Event()
+
+        def complete(value):
+            response.append(value)
+            replied.set()
+
+        companion.evaluate_js(f'''
+          (async () => {{
+            if (location.origin !== {json.dumps(origin)} || location.pathname !== "/activity-publisher.html")
+                return {{ok: false, error: "Waiting for the website publisher page."}};
+            try {{
+              const r = await fetch({json.dumps(ENDPOINT)}, {{
+                method: "POST", headers: {{"Content-Type": "application/json"}},
+                body: JSON.stringify({json.dumps(payload, ensure_ascii=True)}),
+                signal: AbortSignal.timeout(8000), redirect: "error"
+              }});
+              if (!r.headers.get("content-type")?.includes("application/json"))
+                return {{ok: false, error: "The host is still verifying the website session."}};
+              return await r.json();
+            }} catch {{
+              return {{ok: false, error: "Website activity relay unavailable."}};
+            }}
+          }})()
+        ''', callback=complete)
+        if not replied.wait(10) or not response[0]:
+            raise TimeoutError('Website publisher did not acknowledge the update.')
+        return response[0]
+
+    publisher.browser_publish = publish
+    publisher.wake.set()
+
+
+def open_desktop_window(url, connected=False, *, storage_path=None, publisher=None):
     """A second launch is a client window, never another state-writing runtime."""
     configure_desktop_identity()
     import webview
     files=DesktopFiles()
     window=webview.create_window('Neural App · Integrated Neural Studio',url,width=1520,height=980,min_size=(1060,700),background_color='#080d16',js_api=files)
     files._window=window
+    if publisher and publisher.view()['enabled']:
+        attach_website_publisher(webview, window, publisher)
     from urllib.parse import urlsplit
     port = urlsplit(url).port
     profile = 'desktop-profile'
     if connected:
         profile = 'desktop-client-profile' if port == 8797 else f'desktop-client-{port}-profile'
-    webview.start(gui='edgechromium',private_mode=False,storage_path=str(ROOT/'data'/profile),icon=str(ROOT/'nexus.ico'))
+    webview.start(gui='edgechromium',private_mode=False,storage_path=str(storage_path if storage_path is not None else ROOT/'data'/profile),icon=str(ROOT/'nexus.ico'))
 
 def configure_desktop_identity():
     """Keep the app distinct from Python/IDLE in the Windows shell."""
@@ -87,13 +135,21 @@ def main():
     def close():
         if server:server.shutdown();server.server_close()
         if bus:bus.close()
-        runtime.close()
+        try:runtime.close()
+        finally:
+            from neural_app.java_components import close_bridge
+            close_bridge()
     try:
         from neural_app.java_components import bridge
         bridge()  # Initialize the single embedded JVM on the desktop owner thread.
         if not hasattr(runtime,'component_host'):
             from neural_app.component_host import ComponentHost
             ComponentHost(runtime)
+        # Load native Qt libraries and restore Flux before accepting page requests.
+        try:
+            runtime.component_host.open('flux')
+        except Exception as error:
+            runtime.errors.append('Flux startup: '+str(error))
         bus=Bus(runtime,args.bus_port,args.discovery_port,args.lan);server=create_server(runtime,args.port,bus)
         thread=threading.Thread(target=server.serve_forever,name='neural-local-http',daemon=True);thread.start()
         url='http://127.0.0.1:'+str(server.server_address[1])
@@ -111,7 +167,7 @@ def main():
                 while not runtime.halt.wait(1):pass
             except KeyboardInterrupt:pass
         else:
-            open_desktop_window(url)
+            open_desktop_window(url, publisher=runtime.website_activity_publisher)
     finally:close();lock.close()
 
 if __name__=='__main__':

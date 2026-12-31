@@ -25,7 +25,7 @@ export function mountLandBeforeTime(host) {
     </section>
     <section>
       <h3>Watch Littlefoot and Rooter in <em>The Land Before Time</em></h3>
-      <div class="land-video"><button type="button">Play the scene</button></div>
+      <div class="land-video" data-video="uGHtklw6T68" data-title="The Land Before Time — Littlefoot and Rooter"><button type="button">Play the scene</button></div>
       <p><a href="https://www.youtube.com/watch?v=uGHtklw6T68" target="_blank" rel="noopener">Watch the scene on YouTube ↗</a></p>
     </section>
     <section>
@@ -36,16 +36,30 @@ export function mountLandBeforeTime(host) {
       <p>If a memory comes to you, let it be small. It might be an expression, a way of looking after someone, or a thing they did that made you feel at home. You can write it down, tell someone about it, or carry it into one act of care when you feel ready.</p>
       <p><a href="#internalark">The Internal Ark</a> · <a href="#curriculum">Guided Curriculum</a></p>
     </section>
+    <section aria-labelledby="judith-barsi-memorial">
+      <h3 id="judith-barsi-memorial">In loving memory of Judith Barsi</h3>
+      <p>Judith Barsi gave Ducky her bright, playful voice in the original <em>The Land Before Time</em>. In July 1988, when Judith was ten, her father killed her and her mother, Maria Barsi, after a history of threats at home. We remember Judith for the joy she brought to others, and we remember Maria by name beside her.</p>
+      <p><a href="https://www.latimes.com/archives/la-xpm-1988-08-07-me-382-story.html" target="_blank" rel="noopener">Contemporary reporting from the Los Angeles Times ↗</a></p>
+      <div class="land-video" data-video="4koD9QORIeI" data-title="In loving memory of Judith Barsi"><button type="button">Play the memorial video</button></div>
+      <p><a href="https://www.youtube.com/watch?v=4koD9QORIeI" target="_blank" rel="noopener">Watch the memorial video on YouTube ↗</a></p>
+      <h3>A prayer for Judith, Maria, and all who suffer violence at home</h3>
+      <blockquote>
+        <p>Our Father in heaven, hold Judith and Maria in your love. Thank you for Judith’s laughter and for the joy that still reaches us through her voice. May both of their names be spoken with tenderness.</p>
+        <p>Be close to every child who is afraid at home, every person living under threats, and every family grieving a life taken by violence. Give them safe shelter and people who will hear them. Give us courage to listen early, take their words seriously, and act to protect them.</p>
+        <p>Comfort those who carry these losses. Teach us to make our homes places of gentleness and safety. Deliver us from evil, and let your love reach every child. Amen.</p>
+      </blockquote>
+    </section>
   </article>`;
-  const player = host.querySelector('.land-video');
-  player.querySelector('button').addEventListener('click', () => {
-    const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/uGHtklw6T68?autoplay=1';
-    frame.title = 'The Land Before Time — Littlefoot and Rooter';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    player.replaceChildren(frame);
-  });
+  for (const player of host.querySelectorAll('.land-video')) {
+    player.querySelector('button').addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + player.dataset.video + '?autoplay=1';
+      frame.title = player.dataset.title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.replaceChildren(frame);
+    });
+  }
   return () => host.replaceChildren();
 }

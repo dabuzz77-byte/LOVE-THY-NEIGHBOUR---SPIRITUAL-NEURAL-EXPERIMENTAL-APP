@@ -2,19 +2,31 @@
  const host=document.querySelector('#neuralActivity');if(!host)return;
  host.innerHTML='<div class="neural-activity-head"><div><span class="lesson-overline">SHARED NEURAL ACTIVITY</span><h2>One living process</h2><p>Source → binary / ternary / qutrit → engines → learning → inference output</p></div><button id="neuralMotion">Pause motion</button></div><canvas id="neuralActivityCanvas" role="img" aria-label="Live 96-node recurrent field, measured processing stages and exact snapshot binary grid"></canvas><div id="neuralActivityMetrics" class="neural-activity-metrics" role="status">Waiting for runtime state…</div><ol id="neuralProcessStream" aria-label="Recorded process stream"></ol><small>The nodes represent the shared 96-node field. Light intensity follows field values; paths and moving highlights illustrate the flow. The flux grid encodes the selected counters and field bits exactly. Socket writes report local transport, not remote reading or learning.</small>';
  const canvas=host.querySelector('canvas'),ctx=canvas.getContext('2d'),metrics=host.querySelector('#neuralActivityMetrics'),stream=host.querySelector('ol');
- let state=null,encoded='',moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true,lastFrame=0,phase=0,pulseAt=0,lastCompleted=0;
- const motion=host.querySelector('button');const label=()=>motion.textContent=moving?'Pause motion':'Resume motion';label();motion.onclick=()=>{moving=!moving;label();draw(performance.now())};
- new IntersectionObserver(entries=>{visible=entries[0].isIntersecting}).observe(host);
+ let state=null,encoded='',moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,frameId=0,lastFrame=0,phase=0,pulseAt=0,lastCompleted=0;
+ const motion=host.querySelector('button');const label=()=>motion.textContent=moving?'Pause motion':'Resume motion';label();motion.onclick=()=>{moving=!moving;label();draw(performance.now());syncAnimation()};
+ const lifetime=new AbortController();
+ const options={signal:lifetime.signal};
+ const observer=new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  if(visible)draw(performance.now());
+  syncAnimation();
+ });
+ observer.observe(host);
+ document.addEventListener('visibilitychange',syncAnimation,options);
+ window.addEventListener('pagehide',event=>{
+  if(event.persisted)return;
+  lifetime.abort();observer.disconnect();cancelAnimationFrame(frameId);state=null;
+ },options);
  const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  document.addEventListener('neural-runtime-snapshot',event=>{
-  state=event.detail;const o=state.observatory||{},l=state.learning||{},d=state.delivery||{};
+  state=event.detail;if(!visible||document.hidden)return;const o=state.observatory||{},l=state.learning||{},d=state.delivery||{};
   if((o.completed||0)>lastCompleted)pulseAt=performance.now();lastCompleted=o.completed||0;
   const payload={queue:state.queue,completed:o.completed||0,learned:l.updates||0,subscribers:d.subscribers||0,writes:d.peer_writes||0,field_bits:state.field.bits||[]};
   encoded=[...new TextEncoder().encode(JSON.stringify(payload))].map(b=>b.toString(2).padStart(8,'0')).join('');
   metrics.textContent=(o.completed||0)+' results · '+(l.updates||0)+' learned updates · '+(l.reviewed_updates||0)+' reviews · '+(state.queue||0)+'/16 queued · '+(d.subscribers||0)+' subscribers · '+(d.peer_writes||0)+' socket writes · '+encoded.length+' selected bits';
   stream.innerHTML=(o.events||[]).slice(-5).reverse().map(e=>'<li><time>'+escape(new Date(e.at*1000).toLocaleTimeString())+'</time><b>'+escape(e.section)+'</b><span>'+escape(e.stage)+(e.receipt?' · receipt '+escape(e.receipt):'')+'</span></li>').join('')||'<li>Ready for a recorded process. Run a section or research query.</li>';
   draw(performance.now());
- });
+ },options);
  function draw(now){
   if(!visible||document.hidden)return;
   const w=Math.max(320,canvas.clientWidth),h=w<650?390:300,dpr=Math.min(devicePixelRatio||1,2);
@@ -35,5 +47,15 @@
   stages.forEach((name,i)=>{const x=start+(end-start)*i/4;ctx.fillStyle=i===4&&!(state?.delivery?.subscribers)?'#607789':'#c8e9ee';ctx.beginPath();ctx.arc(x,pathY,3+pulse*3,0,Math.PI*2);ctx.fill();ctx.font='9px system-ui';ctx.textAlign=i===0?'left':i===4?'right':'center';ctx.fillText(name,x,pathY-10)});
   if(moving&&pulse>0){const x=start+(end-start)*((phase*.4)%1);ctx.shadowBlur=12;ctx.shadowColor='#f8d89b';ctx.fillStyle='#ffe4aa';ctx.beginPath();ctx.arc(x,pathY,4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
  }
- function frame(now){if(now-lastFrame>50){if(moving)phase+=Math.min(.1,(now-lastFrame)/1000);lastFrame=now;if(moving)draw(now)}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+ function syncAnimation(){
+  const active=moving&&visible&&!document.hidden&&host.isConnected;
+  if(active&&!frameId)frameId=requestAnimationFrame(frame);
+  else if(!active&&frameId){cancelAnimationFrame(frameId);frameId=0;lastFrame=0;}
+ }
+ function frame(now){
+  frameId=0;
+  if(!moving||!visible||document.hidden||!host.isConnected)return;
+  if(now-lastFrame>50){phase+=lastFrame?Math.min(.1,(now-lastFrame)/1000):0;lastFrame=now;draw(now);}
+  syncAnimation();
+ }
 })();

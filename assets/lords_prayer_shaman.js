@@ -43,4 +43,3 @@ export function mountLordsPrayerShaman(host) {
   button.addEventListener('click', clearLocal);
   return () => { stop(); clearLocal(); };
 }
-

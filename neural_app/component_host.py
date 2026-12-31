@@ -7,7 +7,7 @@ from .python_components import PythonSections
 
 class ComponentHost:
  def __init__(self,runtime):
-  self.runtime=runtime;self.python=PythonSections(runtime);self.java=None;self.qt=None;self.ticks={};self.paused=set();self.adapter_lock=threading.RLock()
+  self.runtime=runtime;self.python=PythonSections(runtime);self.java=None;self.qt=None;self.ticks={};self.paused=set();self.adapter_lock=threading.RLock();self.qt_lock=threading.Lock()
   from . import section_threads
   section_threads.ensure_pool()
   from .section_background import SectionBackground
@@ -66,7 +66,6 @@ class ComponentHost:
      if name not in ('master','children','root','runtime','module'):release(child,depth+1)
   for item in self.python.loaded.values():release(item['controller'])
  def open(self,ident):
-  if self.qt:self.qt.active(self.original_lane.enabled or ident=='flux')
   if ident=='academy':return {'id':ident,'kind':'curriculum','ui':{'type':'label','text':'Built-in curriculum: lessons, quizzes, notes, search, timer and backup.'}}
   if ident in self.web:return {'id':ident,'kind':'web','bundle':self.web[ident]}
   if ident in self.java_index:
@@ -75,10 +74,12 @@ class ComponentHost:
     self.java=JavaSections(self.runtime)
    return {'kind':'controls',**self.java.open(ident)}
   if ident=='flux':
-   if self.qt is None:
-    from .qt_components import QtSections
-    self.qt=QtSections(self.runtime,self.python.index['flux'])
-   return {'kind':'controls',**self.qt.open()}
+   with self.qt_lock:
+    if self.qt is None:
+     from .qt_components import QtSections
+     self.qt=QtSections(self.runtime,self.python.index['flux'])
+    qt=self.qt
+   return {'kind':'controls',**qt.open(activate='flux' not in self.paused)}
   return {'kind':'controls',**self.python.open(ident)}
  def pause(self,ident,value):
   if value:self.paused.add(ident)
@@ -88,7 +89,7 @@ class ComponentHost:
   return {'section':ident,'paused':bool(value)}
  def active(self,ident,value):
   # Page visibility controls painting, not the shared background calculation lane.
-  if self.qt:self.qt.active(self.original_lane.enabled or ident=='flux' and value)
+  if ident=='flux' and self.qt:self.qt.active(self.original_lane.enabled or value)
   return {'section':ident,'active':bool(value)}
  def action(self,b):
   b=self.checked(b)
@@ -104,7 +105,9 @@ class ComponentHost:
   return json.loads(b''.join(translation.decode(packet) for packet in transport['packets']))
  def graphic(self,ident,control,width,height):
   if ident in self.java_index:self.open(ident);return self.java.graphic(ident,control,width,height),'image/svg+xml'
-  if ident=='flux':self.open(ident);return self.qt.graphic(control,width,height),'image/svg+xml'
+  if ident=='flux':
+   if self.qt is None:self.open(ident)
+   return self.qt.graphic(control,width,height),'image/svg+xml'
   return self.python.graphic(ident,control,width,height),'image/svg+xml'
  def adapter(self,ident):
   with self.adapter_lock:return self._adapter(ident)

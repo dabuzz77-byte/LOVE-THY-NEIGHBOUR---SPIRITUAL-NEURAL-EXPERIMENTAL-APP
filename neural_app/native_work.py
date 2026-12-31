@@ -25,6 +25,12 @@ def parse_steps(instruction):
    result.append({'op':'group','field':field,'aggregate':aggregate,**({'value_field':measure} if measure else {})});continue
   replacement=re.fullmatch(r'''replace ["'](.*?)["'] with ["'](.*?)["']''',original,re.I)
   if replacement:result.append({'op':'replace','old':replacement[1],'new':replacement[2]});continue
+  ranked=re.fullmatch(r'(?:show|keep|take) (?:the )?(top|bottom) ([1-9][0-9]{0,2}) (?:rows?|items?|records?) by ([a-zA-Z_][\w-]{0,63})',original,re.I)
+  if ranked:
+   direction,count,field=ranked.groups()
+   result.extend([{'op':'sort','field':field,'descending':direction.casefold()=='top'},
+                  {'op':'take','count':int(count)}])
+   continue
   if chunk=='sort descending':result.append({'op':'sort','descending':True});continue
   field_sort=re.fullmatch(r'sort by ([a-zA-Z_][\w-]{0,63})(?: (ascending|descending))?',original,re.I)
   if field_sort:result.append({'op':'sort','field':field_sort[1],'descending':(field_sort[2] or '').lower()=='descending'});continue
@@ -215,10 +221,10 @@ class NativeWork:
   from .native_reading_knowledge import respond as reading_knowledge
   return reading_knowledge(text,self.state)
  def _broad_response(self,text):
-  from .broad_reasoning import respond
-  previous=self.state.get('broad_reasoning_result') if self.state.get('focus_kind')=='broad-reasoning' else None
-  broad=respond(text,previous)
-  if broad is not None:
+  from .case_correction import response
+  broad=response(text,self.state)
+  forgotten=text.strip().casefold().rstrip('?.!')=='forget this reasoning correction'
+  if broad is not None and not broad.get('hypothetical') and not forgotten:
    self.state['broad_reasoning_result']=copy.deepcopy(broad)
    self.state['focus_kind']='broad-reasoning'
   return broad
@@ -316,9 +322,6 @@ class NativeWork:
    result=run(copy.deepcopy(body),self)
    if result['committed']:self.state.pop('previewed_tasks',None)
    return result
-  from .reference_language import clarify
-  clarified=clarify(text,self.state.get('broad_reasoning_result')) if self.state.get('focus_kind')=='broad-reasoning' else None
-  if clarified is not None:self.state['broad_reasoning_result']=copy.deepcopy(clarified);return clarified
   if '\nOptions:\n' not in text:
    broad=self._broad_response(text)
    if broad is not None:return broad
@@ -598,6 +601,23 @@ class NativeWork:
    from .constraint_reasoning import solve
    spec=json.loads(text.split(':',1)[1]);result=solve(spec);self.state.update(last_constraint_spec=copy.deepcopy(spec),last_constraint_result=copy.deepcopy(result),focus_kind='constraints')
    return {'answer':json.dumps(result,ensure_ascii=False,indent=2),'value':result,'status':'incomplete' if result['status']=='incomplete' else 'complete','verification':'Bounded native constraint solver; its completeness status is retained.'}
+  if key.startswith(('review python project:','repair python project:')):
+   from .python_project_checks import repair_project,review_project
+   body=json.loads(text.split(':',1)[1])
+   if not isinstance(body,dict):raise ValueError('Supply a Python project review object')
+   operation=repair_project if key.startswith('repair python project:') else review_project
+   result=operation(body)
+   self.state['focus_kind']='code'
+   from .authorization_review import review
+   validated = result['status'] in ('validated-proposal', 'already-passing')
+   rejected = result['status'] in ('validation-failed', 'needs-reproduction')
+   result['four_way_review']=review({'domain':'coding','goal':'Check a supplied Python project',
+    'operation':'Evaluate a bounded repair proposal','target':body['module'][:250]+'.'+body['function'][:200],
+    'evidence':[{'bit':'outcome_verified','value':True if validated else False if rejected else None,
+                 'source':'Independent function validation cases','status':'observed'}]})
+   result['model_calls']=0
+   return {'answer':json.dumps(result,ensure_ascii=False,indent=2),'coding_result':result,
+           'status':result['status'],'model_calls':0}
   if key.startswith(('test python:','repair python:')):
    body=json.loads(text.split(':',1)[1])
    if not isinstance(body,dict) or 'path' in body:raise ValueError('Supply explicit source, function and cases for the pure function checker')

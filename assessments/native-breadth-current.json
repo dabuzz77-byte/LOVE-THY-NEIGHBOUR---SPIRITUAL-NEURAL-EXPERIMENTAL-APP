@@ -2,7 +2,7 @@
   "protocol": "native-breadth-v2-native-reasoning-rerun",
   "source": "https://github.com/suzgunmirac/BIG-Bench-Hard",
   "dataset_commit": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
-  "code_sha256": "546302594c23aa5b0bb3bcc51c3d37b376a1c7c32431f15a2bafd0743c2715b9",
+  "code_sha256": "b6f367803789bdedb73b6cc4765a05cf291dd4590b35b600c2d6396e4d783904",
   "baseline": {
     "passed": 170,
     "total": 320,
@@ -49,7 +49,7 @@
     "unresolved": 150
   },
   "evaluation": {
-    "passed": 262,
+    "passed": 294,
     "total": 320,
     "domains": {
       "boolean_expressions": {
@@ -69,11 +69,11 @@
         "total": 40
       },
       "causal_judgement": {
-        "passed": 21,
+        "passed": 34,
         "total": 40
       },
       "disambiguation_qa": {
-        "passed": 18,
+        "passed": 31,
         "total": 40
       },
       "temporal_sequences": {
@@ -81,59 +81,15 @@
         "total": 40
       },
       "date_understanding": {
-        "passed": 23,
+        "passed": 29,
         "total": 40
       }
     },
-    "model_calls": 0,
-    "elapsed_seconds": 0.449,
-    "code_sha256": "546302594c23aa5b0bb3bcc51c3d37b376a1c7c32431f15a2bafd0743c2715b9",
-    "generated_utc": "2026-12-24T06:10:29.791427+00:00"
-  },
-  "repeated_evaluation": {
-    "passed": 262,
-    "total": 320,
-    "domains": {
-      "boolean_expressions": {
-        "passed": 40,
-        "total": 40
-      },
-      "multistep_arithmetic_two": {
-        "passed": 40,
-        "total": 40
-      },
-      "word_sorting": {
-        "passed": 40,
-        "total": 40
-      },
-      "logical_deduction_three_objects": {
-        "passed": 40,
-        "total": 40
-      },
-      "causal_judgement": {
-        "passed": 21,
-        "total": 40
-      },
-      "disambiguation_qa": {
-        "passed": 18,
-        "total": 40
-      },
-      "temporal_sequences": {
-        "passed": 40,
-        "total": 40
-      },
-      "date_understanding": {
-        "passed": 23,
-        "total": 40
-      }
-    },
-    "model_calls": 0,
-    "elapsed_seconds": 0.454,
-    "code_sha256": "546302594c23aa5b0bb3bcc51c3d37b376a1c7c32431f15a2bafd0743c2715b9",
-    "generated_utc": "2026-12-24T06:10:30.415216+00:00"
+    "generated_utc": "2026-12-31T11:36:38.669774+00:00",
+    "model_calls": 0
   },
   "audit": {
-    "passed": 261,
+    "passed": 278,
     "total": 320,
     "domains": {
       "boolean_expressions": {
@@ -153,11 +109,11 @@
         "total": 40
       },
       "causal_judgement": {
-        "passed": 20,
+        "passed": 22,
         "total": 40
       },
       "disambiguation_qa": {
-        "passed": 16,
+        "passed": 27,
         "total": 40
       },
       "temporal_sequences": {
@@ -165,14 +121,12 @@
         "total": 40
       },
       "date_understanding": {
-        "passed": 25,
+        "passed": 29,
         "total": 40
       }
     },
-    "model_calls": 0,
-    "elapsed_seconds": 0.443,
-    "code_sha256": "546302594c23aa5b0bb3bcc51c3d37b376a1c7c32431f15a2bafd0743c2715b9",
-    "generated_utc": "2026-12-24T06:10:31.039504+00:00"
+    "generated_utc": "2026-12-31T11:36:38.692891+00:00",
+    "model_calls": 0
   },
   "independently_authored_questions": true,
   "independently_administered": false,
@@ -193,5 +147,643 @@
   ],
   "assessment_kind": "regression-of-previously-evaluated-questions",
   "historical_fresh_assessment": "native-breadth-v2.json",
-  "latest_feature_validation": "Calendar arithmetic, references, ordering and causal language. Both previously used question sets rerun with isolated sessions. The second evaluation returned identical answers."
+  "latest_feature_validation": {
+    "date_sequences": true,
+    "open_reference_clarification": true,
+    "minimal_joint_counterfactuals": true,
+    "validated_date_phrasing": true,
+    "threshold_causal_evidence": true,
+    "date_order_clarification": true,
+    "elapsed_day_phrasing": true,
+    "case_scoped_corrections": true,
+    "causal_evidence_hypotheticals": true,
+    "reported_indirect_causal_paths": true,
+    "causal_attribution_patterns": true,
+    "transfer_from_agreeing_causal_corrections": true,
+    "conflicting_causal_corrections_block_transfer": true,
+    "causal_transfer_heldout": {
+      "matching_cases": 12,
+      "successful_transfers": 12,
+      "nearby_controls": 24,
+      "inappropriate_transfers": 0,
+      "scope": "Synthetic variations of one assigned-duty omission pattern with a deliberately reversed training judgment."
+    },
+    "cross_pattern_causal_transfer": {
+      "patterns": [
+        "assigned-omission",
+        "independently-sufficient-alternative",
+        "explicit-rule-departure"
+      ],
+      "matching_cases": 18,
+      "successful_transfers": 18,
+      "conflict_isolated_to_pattern": true,
+      "scope": "Synthetic cases with intentionally reversed judgments, testing learning behavior rather than correctness."
+    },
+    "audit_regression_gate": "Aggregate per-rule audit regressions informed rejection of experimental rules. The audit is a regression check, not a fresh independent holdout.",
+    "fresh_causal_cases": {
+      "passed": 23,
+      "baseline": 15,
+      "total": 24,
+      "fixture_sha256": "edde478d100c4b418ea68eb80ca2c4db7f5b4d428e340097b29c20f5f0468063",
+      "scope": "Locally authored synthetic cases frozen before edits. No independent authorship. An unresolved answer includes abstentions and unsupported forms."
+    },
+    "extended_causal_transfer": {
+      "patterns": 19,
+      "passed": 114,
+      "total": 114
+    },
+    "prior_synthetic_causal_regression": {
+      "passed": 24,
+      "total": 24,
+      "fixture_sha256": "edde478d100c4b418ea68eb80ca2c4db7f5b4d428e340097b29c20f5f0468063"
+    },
+    "independent_copa": {
+      "source": "https://asgordon.github.io/copa.html",
+      "items": "501\u2013600",
+      "correct": 0,
+      "wrong": 0,
+      "abstained": 100,
+      "scope": "Choice of more plausible cause or effect, distinct from BBH yes/no attribution."
+    },
+    "independent_copa_current": {
+      "source": "https://github.com/drwiner/COPA/blob/master/datasets/copa-all.xml",
+      "source_blob": "173af6ce3f7153736c3e7172f94365ddb0046e05",
+      "fixture_sha256": "1cda19a91df293fd3317b9c49adff23e87e7e32b4fbf8f3b45a68856f21dde6c",
+      "items": "601\u2013700",
+      "development_rows": 499,
+      "development_validation_correct": 58,
+      "development_validation_total": 99,
+      "correct": 61,
+      "wrong": 39,
+      "abstained": 0,
+      "always_first": 51
+    },
+    "copa_development_only_experiments": {
+      "development_rows": 499,
+      "retained_model": "round-nine",
+      "semantic_ensemble": {
+        "fresh_items": "701\u2013800",
+        "correct": 50,
+        "total": 100,
+        "retained_model_correct": 51
+      },
+      "contrastive_retrieval": {
+        "fresh_items": "801\u2013900",
+        "correct": 44,
+        "total": 100,
+        "retained_model_correct": 44
+      }
+    },
+    "copa_event_transition_experiment": {
+      "items": "901\u20131000",
+      "dev_cases": 499,
+      "candidate_correct": 58,
+      "old_ranker_correct": 58,
+      "total": 100,
+      "always_first": 55,
+      "retained": "old ranker"
+    },
+    "ecare_copa_dev_transfer": {
+      "source": "https://github.com/Waste-Wood/e-CARE",
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "fixture_sha256": "fa650fc76e030229d61d6663b8c59a30c988f86c29cf2c55651e1708481310a8",
+      "sample": "first 100 public development entries, evaluation only",
+      "development_rows": 499,
+      "development_cv_correct": 267,
+      "candidate_correct": 55,
+      "old_ranker_correct": 57,
+      "total": 100,
+      "always_first": 45,
+      "abstained_each": 0
+    },
+    "ecare_copa_evidence_experiment": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "selection": "rows 101\u2013200 in source order",
+      "development_rows": 499,
+      "development_validation_correct": 57,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 64,
+      "old_ranker_correct": 66,
+      "always_first_correct": 57,
+      "old_abstained": 0,
+      "model_calls": 0
+    },
+    "ecare_copa_prototype_experiment": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "selection": "rows 201\u2013300 in source order",
+      "development_rows": 499,
+      "development_validation_correct": 57,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 41,
+      "old_ranker_correct": 43,
+      "always_first_correct": 50,
+      "old_abstained": 0,
+      "model_calls": 0
+    },
+    "ecare_copa_event_compatibility": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "selection": "rows 301\u2013400 in source order",
+      "development_rows": 499,
+      "development_validation_correct": 60,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 45,
+      "old_ranker_correct": 63,
+      "always_first_correct": 42,
+      "old_abstained": 0,
+      "model_calls": 0
+    },
+    "ecare_copa_background_knowledge": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "selection": "rows 401\u2013500 in source order",
+      "development_rows": 499,
+      "development_validation_correct": 52,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 47,
+      "old_ranker_correct": 46,
+      "always_first_correct": 43,
+      "old_abstained": 0,
+      "model_calls": 0,
+      "without_knowledge_correct": 47,
+      "knowledge_changed_answer": 0,
+      "paired": {
+        "both": 42,
+        "neither": 49,
+        "candidate_only": 5,
+        "old_only": 4
+      }
+    },
+    "ecare_copa_scaled_knowledge": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "selection": "rows 501\u2013600 in source order",
+      "development_rows": 499,
+      "development_validation_correct": 52,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 49,
+      "without_knowledge_correct": 48,
+      "knowledge_changed_answer": 1,
+      "knowledge_nonzero_margin": 6,
+      "knowledge_fixed": 1,
+      "knowledge_broke": 0,
+      "old_ranker_correct": 51,
+      "always_first_correct": 54,
+      "old_abstained": 0,
+      "model_calls": 0
+    },
+    "ecare_copa_fact_retrieval": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "selection": "rows 601\u2013700 in source order",
+      "development_rows": 499,
+      "development_validation_correct": 52,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 63,
+      "without_knowledge_correct": 63,
+      "knowledge_changed_answer": 0,
+      "knowledge_nonzero_margin": 1,
+      "knowledge_fixed": 0,
+      "knowledge_broke": 0,
+      "old_ranker_correct": 61,
+      "always_first_correct": 50,
+      "old_abstained": 0,
+      "model_calls": 0
+    },
+    "ecare_copa_paraphrase_retrieval": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "selection": "rows 701\u2013800 in source order",
+      "development_rows": 499,
+      "fact_count": 70,
+      "development_validation_correct": 53,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 49,
+      "without_knowledge_correct": 48,
+      "knowledge_changed_answer": 3,
+      "knowledge_nonzero_margin": 7,
+      "knowledge_fixed": 2,
+      "knowledge_broke": 1,
+      "old_ranker_correct": 49,
+      "always_first_correct": 50,
+      "old_abstained": 0,
+      "model_calls": 0
+    },
+    "ecare_copa_filtered_retrieval": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "selection": "rows 801\u2013900 in source order",
+      "development_rows": 499,
+      "fact_count": 70,
+      "indexed_development_examples": 499,
+      "threshold": 1.1,
+      "development_validation_correct": 53,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 50,
+      "without_knowledge_correct": 50,
+      "knowledge_changed_answer": 0,
+      "knowledge_nonzero_margin": 5,
+      "knowledge_fixed": 0,
+      "knowledge_broke": 0,
+      "old_ranker_correct": 49,
+      "always_first_correct": 55,
+      "old_abstained": 0,
+      "model_calls": 0
+    },
+    "ecare_copa_retrieval_gate": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "selection": "rows 901\u20131000 in source order",
+      "development_rows": 499,
+      "fact_count": 70,
+      "indexed_development_examples": 499,
+      "threshold": 1.1,
+      "development_validation_correct": 53,
+      "development_validation_changes": 6,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 54,
+      "without_knowledge_correct": 53,
+      "knowledge_changed_answer": 5,
+      "knowledge_nonzero_margin": 6,
+      "knowledge_fixed": 3,
+      "knowledge_broke": 2,
+      "old_ranker_correct": 50,
+      "always_first_correct": 52,
+      "old_abstained": 0,
+      "model_calls": 0
+    },
+    "ecare_copa_frozen_retrieval_gate": {
+      "source_blob": "9c2bd53207d51c0b242ee9a392f038b9bd8a1aac",
+      "model_sha256": "abe05c8e2e63785c2bf35524123354692eed5bed335ada5510fc67b7923af3b0",
+      "gate_code_sha256": "ecc356b7a3ebf9fbe48ec75b0c1f1d374d618a43a39b259c8d917f11aa5264ff",
+      "development_sha256": "d48f0f2c6bb66e83ee161b55117ab964aceb6c90f46215b843b6abbdfa013dda",
+      "refitted": false,
+      "selection": "rows 1001\u20131100 in source order",
+      "development_rows": 499,
+      "fact_count": 70,
+      "indexed_development_examples": 499,
+      "threshold": 1.1,
+      "development_validation_correct": 53,
+      "development_validation_changes": 6,
+      "development_validation_total": 99,
+      "total": 100,
+      "candidate_correct": 55,
+      "without_knowledge_correct": 54,
+      "knowledge_changed_answer": 3,
+      "knowledge_nonzero_margin": 6,
+      "knowledge_fixed": 2,
+      "knowledge_broke": 1,
+      "old_ranker_correct": 53,
+      "always_first_correct": 50,
+      "old_abstained": 0,
+      "model_calls": 0
+    },
+    "local_llama_matched_comparison": {
+      "model": "hf.co/larped/llama3.2_1b_2025_uncensored_v2-Q3_K_M-GGUF:Q3_K_M",
+      "splits": {
+        "evaluation": {
+          "native": {
+            "correct": 289,
+            "total": 320,
+            "causal_correct": 33
+          },
+          "local-llm": {
+            "correct": 15,
+            "total": 320,
+            "causal_correct": 3
+          },
+          "hybrid": {
+            "correct": 16,
+            "total": 320,
+            "causal_correct": 0
+          }
+        },
+        "audit": {
+          "native": {
+            "correct": 274,
+            "total": 320,
+            "causal_correct": 22
+          },
+          "local-llm": {
+            "correct": 20,
+            "total": 320,
+            "causal_correct": 6
+          },
+          "hybrid": {
+            "correct": 13,
+            "total": 320,
+            "causal_correct": 0
+          }
+        }
+      },
+      "max_output_tokens": 20,
+      "temperature": 0,
+      "case_records_sha256": "d044f32b64b7aa0b400c1c3cfa768a326cf6a7c45d73ff08afea99a4f03c5d64",
+      "default": "native",
+      "review_live_smoke_passed": true
+    },
+    "local_llama_structured_comparison": {
+      "model": "hf.co/larped/llama3.2_1b_2025_uncensored_v2-Q3_K_M-GGUF:Q3_K_M",
+      "splits": {
+        "evaluation": {
+          "native": {
+            "correct": 289,
+            "total": 320,
+            "causal_correct": 33,
+            "invalid_format": 0,
+            "output_limit_reached": 0
+          },
+          "local-llm": {
+            "correct": 73,
+            "total": 320,
+            "causal_correct": 20,
+            "invalid_format": 9,
+            "output_limit_reached": 9
+          },
+          "hybrid": {
+            "correct": 160,
+            "total": 320,
+            "causal_correct": 20,
+            "invalid_format": 3,
+            "output_limit_reached": 3
+          }
+        },
+        "audit": {
+          "native": {
+            "correct": 274,
+            "total": 320,
+            "causal_correct": 22,
+            "invalid_format": 0,
+            "output_limit_reached": 0
+          },
+          "local-llm": {
+            "correct": 62,
+            "total": 320,
+            "causal_correct": 20,
+            "invalid_format": 8,
+            "output_limit_reached": 8
+          },
+          "hybrid": {
+            "correct": 162,
+            "total": 320,
+            "causal_correct": 20,
+            "invalid_format": 9,
+            "output_limit_reached": 9
+          }
+        }
+      },
+      "max_output_tokens": 128,
+      "temperature": 0,
+      "structured_field": "final_answer",
+      "matched_previous_case_count": 640,
+      "case_records_sha256": "fab3aa9f8b0cc1b02ae7a2ccd08ffa59c4cae7a5c09ba8a5a5733a34b862b035",
+      "default": "native",
+      "review_live_smoke_passed": true
+    },
+    "offline_teacher_transfer": {
+      "comparison": {
+        "causal_judgement": {
+          "total": 16,
+          "native": 8,
+          "llama": 9,
+          "qwen": 7,
+          "native_after": 9
+        },
+        "disambiguation_qa": {
+          "total": 16,
+          "native": 12,
+          "llama": 6,
+          "qwen": 10,
+          "native_after": 13
+        }
+      },
+      "held_out": {
+        "disambiguation_qa": {
+          "total": 30,
+          "before": 18,
+          "after": 19,
+          "fixed": 2,
+          "regressed": 1
+        },
+        "causal_judgement": {
+          "total": 24,
+          "before": 15,
+          "after": 15,
+          "fixed": 0,
+          "regressed": 0
+        }
+      },
+      "held_out_sha256": "141bfce7655a8a0ff803f765a94b226145af477a0cd02d2ff45f6d8736ecd2d8",
+      "native_runtime_model_calls": 0
+    },
+    "offline_teacher_causal_round_two": {
+      "holdout_sha256": "d45439de7d5e6572fca093fcb07b65300d0bb1601487bfb8a2bc066f83b5aba0",
+      "synthetic": true,
+      "total": 30,
+      "before": 13,
+      "after": 22,
+      "fixed": 9,
+      "regressed": 0,
+      "offline_teacher_correct": {
+        "qwen": 9,
+        "llama": 7
+      },
+      "offline_teacher_cases": 9,
+      "native_runtime_model_calls": 0
+    },
+    "idle_and_spiritual_routing_maintenance": {
+      "native_runtime_model_calls": 0,
+      "tests": {
+        "native": 70,
+        "spiritual": 10,
+        "action_evidence": 2,
+        "daily_provision": 6
+      },
+      "backend_cpu_before": 113.3,
+      "backend_cpu_after": 41.5,
+      "backend_later_window_cpu": 52.3,
+      "verified_spiritual_prompts": 6
+    },
+    "offline_intelligence_section_transfer": {
+      "before": {
+        "checks": {
+          "copied_text_grouped_across_publishers": false,
+          "references_stay_separate": true,
+          "independence_left_open": false,
+          "nested_failure_controls_record": false,
+          "receipt_alone_unverified": false,
+          "model_explanation_unverified": false,
+          "paired_forecast_comparison": false,
+          "trend_enabled_after_validation": true,
+          "empty_selection_requests_evidence": false
+        },
+        "passed": 2,
+        "total": 9,
+        "lanes": 34,
+        "lanes_with_shared_evidence_status": 0,
+        "runtime_model_calls": 0
+      },
+      "after": {
+        "checks": {
+          "copied_text_grouped_across_publishers": true,
+          "references_stay_separate": true,
+          "independence_left_open": true,
+          "nested_failure_controls_record": true,
+          "receipt_alone_unverified": true,
+          "model_explanation_unverified": true,
+          "paired_forecast_comparison": true,
+          "trend_enabled_after_validation": true,
+          "empty_selection_requests_evidence": true
+        },
+        "passed": 9,
+        "total": 9,
+        "lanes": 34,
+        "lanes_with_shared_evidence_status": 34,
+        "runtime_model_calls": 0
+      },
+      "offline_review": {
+        "qwen": "JonathanColetti Qwen3.8 27B uncensored IQ2_M",
+        "llama": "larped Llama 3.2 1B uncensored Q3_K_M",
+        "free_response_count": 8,
+        "llama_constrained_checks_correct": 3,
+        "llama_constrained_checks_total": 4,
+        "adopted": [
+          "Compare forecasts on the same prior observations",
+          "Group copied source text",
+          "Hold receipts without acceptance evidence as unverified",
+          "Require a retained decision before suggesting selection"
+        ],
+        "rejected": [
+          "Treating matching text on different domains as independent corroboration",
+          "Trusting an outer pass flag over a nested failed check",
+          "Treating an explanation from a model as evidence of completion"
+        ]
+      }
+    },
+    "offline_teacher_weak_intelligence": {
+      "conditional": {
+        "total": 8,
+        "before": 0,
+        "after": 8
+      },
+      "causal": {
+        "total": 6,
+        "before": 0,
+        "after": 6
+      },
+      "guard": {
+        "total": 1,
+        "before": 1,
+        "after": 1
+      },
+      "sections": {
+        "total": 5,
+        "passed": 5
+      },
+      "teachers": {
+        "qwen": 5,
+        "llama": 2
+      },
+      "teacher_cases_each": 5,
+      "holdout_sha256": "49e6b25c379b846f4e074721f15f8ebdf3a5c1543f776e18768d0f6976a14158",
+      "native_runtime_model_calls": 0
+    },
+    "native_conversation_continuity": {
+      "conversations": 7,
+      "turns": 19,
+      "before": 11,
+      "after": 19,
+      "private_turns": 16,
+      "teacher_scores": {
+        "qwen": 3,
+        "llama": 1
+      },
+      "teacher_cases_each": 3,
+      "runtime_model_calls": 0,
+      "holdout_sha256": "2ebbad7982d27eb1d526bd495720eb90bf2a12092862e594c9e0158e2d456fbc"
+    },
+    "native_conversation_work_and_coding": {
+      "runtime_model_calls": 0,
+      "verified_native_features": [
+        "resume previous reasoning topic",
+        "rank rows by a named field",
+        "count records by group",
+        "test-driven boolean and division/remainder repairs"
+      ]
+    },
+    "native_project_and_dialogue": {
+      "conversation_scenarios": 2,
+      "three_file_proposals": 2,
+      "rejected_validation_examples": 2,
+      "model_calls": 0
+    },
+    "native_cross_file_repair": {
+      "fresh_conversation_scenarios": 3,
+      "fresh_repair_cases": 2,
+      "rejected_validation_cases": 1,
+      "model_calls": 0
+    },
+    "native_real_repository": {
+      "topic_switch_turns": 7,
+      "seeded_repo_repairs": 2,
+      "two_file_repairs": 1,
+      "runtime_model_calls": 0
+    },
+    "external_real_bugs_and_long_conversation": {
+      "bugsinpy_cases": [
+        "thefuck/27",
+        "thefuck/32"
+      ],
+      "held_out_examples_passed": 6,
+      "conversation_turns_passed": 17,
+      "topics": 5,
+      "named_returns": 6,
+      "runtime_model_calls": 0
+    },
+    "native_request_to_result": {
+      "assessment_cases": 5,
+      "fresh_cases": 3,
+      "turns": 14,
+      "four_way_and_receipt_checks": 8,
+      "runtime_model_calls": 0
+    },
+    "native_request_topic_switch": {
+      "fresh_chats": 2,
+      "turns": 18,
+      "named_returns": 5,
+      "four_way_and_receipt_checks": 8,
+      "runtime_model_calls": 0
+    },
+    "offline_qwen_native_transfer": {
+      "matched_task_count": 6,
+      "native_before": 1,
+      "native_after": 6,
+      "native_runtime_model_calls": 0,
+      "four_way_and_receipt_checks": 8,
+      "scope": "Task family comparison with development exposure, not a blind benchmark.",
+      "qwen": 6,
+      "qwen_model": "hf.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF:IQ2_M",
+      "qwen_retries": 2
+    },
+    "native_vs_offline_qwen_frozen": {
+      "suite_sha256": "f0ff743ad4bf0c58a6635d86d1b94ed9d5704b42a0098dab62cfa9c292fc5da7",
+      "total": 6,
+      "native": 3,
+      "qwen_first_pass": 3,
+      "qwen_with_structured_coding_retries": 5,
+      "native_runtime_model_calls": 0,
+      "four_way_and_receipt_checks": 8,
+      "scope": "Six newly authored and frozen tasks, no implementation tuning on these cases."
+    },
+    "qwen_guided_request_and_repair": {
+      "prior_blind_native": 3,
+      "development_replay_native": 6,
+      "fresh_regression_scenarios": 5,
+      "four_way_and_receipts": 8,
+      "native_runtime_model_calls": 0,
+      "scope": "Offline Qwen transcripts guided development. Previously blind tasks were replayed after tuning and do not constitute a new blind score."
+    }
+  }
 }

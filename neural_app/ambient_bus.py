@@ -14,18 +14,23 @@ from .sphere_functions import PROFILES as SPHERE_PROFILES
 STAGES=tuple(dict.fromkeys((*STAGES,'ambient','unified','particles','rain','cloud','cymatics','neural','beacon','prayer','intelligence-engine','reasoning-episode','self-improvement-engine',*SPHERE_PROFILES)))
 class AmbientBus:
  def __init__(self):
-  self.lock=threading.RLock();self.events=deque(maxlen=256);self.sequence=0;self.server=None;self.port=None;self.error=None;self.on_event=None;self.control_handler=None
+  self.lock=threading.RLock();self.listener_lock=threading.Lock();self.events=deque(maxlen=256);self.sequence=0;self.server=None;self.port=None;self.error=None;self.on_event=None;self.control_handler=None
  def start(self,port,token):
+  with self.listener_lock:
+   return self._start(port,token.encode())
+ def _start(self,port,token):
   port=int(port)
   if not 1024<=port<=65535:raise ValueError('Choose a port from 1024 to 65535')
-  if self.server and self.port==port:return self.view(self.sequence)
+  if self.server and self.port==port:
+   self.server.session_token=token
+   return self.view(self.sequence)
   bus=self
   class Handler(BaseHTTPRequestHandler):
    def log_message(self,*args):pass
    def send(self,value,status=200):
     raw=json.dumps(value,ensure_ascii=False,allow_nan=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(raw)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(raw)
    def allowed(self):
-    if not secrets.compare_digest(self.headers.get('X-Neural-Token',''),token):self.send({'error':'Current app session token required'},403);return False
+    if not secrets.compare_digest(self.headers.get('X-Neural-Token','').encode(),self.server.session_token):self.send({'error':'Current app session token required'},403);return False
     if self.headers.get('Host','').split(':')[0] not in ('localhost','127.0.0.1'):self.send({'error':'Invalid host'},403);return False
     if self.headers.get('Origin'):self.send({'error':'Use the authenticated main-app API for browser requests'},403);return False
     return True
@@ -40,14 +45,15 @@ class AmbientBus:
      if not 0<size<=32768:raise ValueError('Use a JSON message below 32 KB')
      self.send(bus.publish(json.loads(self.rfile.read(size))))
     except (ValueError,TypeError) as e:self.send({'error':str(e)},400)
-  server=ThreadingHTTPServer(('127.0.0.1',port),Handler);server.daemon_threads=True
+  server=ThreadingHTTPServer(('127.0.0.1',port),Handler);server.daemon_threads=True;server.session_token=token
   old=self.server;self.server=server;self.port=server.server_address[1];self.error=None
   threading.Thread(target=server.serve_forever,daemon=True,name='ambient-input-bus').start()
   if old:old.shutdown();old.server_close()
   return self.view(self.sequence)
  def stop(self):
-  server=self.server;self.server=None;self.port=None
-  if server:server.shutdown();server.server_close()
+  with self.listener_lock:
+   server=self.server;self.server=None;self.port=None
+   if server:server.shutdown();server.server_close()
  def publish(self,value):
   if not isinstance(value,dict):raise ValueError('Expected a JSON object')
   target=value.get('target','all')

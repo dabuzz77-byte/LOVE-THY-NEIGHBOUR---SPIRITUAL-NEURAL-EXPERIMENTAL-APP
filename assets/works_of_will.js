@@ -76,4 +76,3 @@ export function mountWorksOfWill(host) {
   setPaused(matchMedia('(prefers-reduced-motion: reduce)').matches);
   motion.addEventListener('click', () => setPaused(!figure.hasAttribute('data-paused')));
 }
-

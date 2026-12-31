@@ -3,7 +3,7 @@ import time,threading,collections,io,wave,math,copy
 from pathlib import Path
 from .media_skills import pcm
 LESSONS=[('Rhythm and sequencing','Build a 16-step pattern; compare pulse, subdivision, syncopation and rests.'),('Pitch and harmony','Use MIDI note numbers, intervals, scales and chord voicings.'),('Synthesis','Compare sine, triangle, sawtooth and square oscillators with amplitude envelopes.'),('Sampling','Study sample rate, pitch, envelopes, looping and source permissions.'),('Arrangement','Develop patterns into sections with contrast and continuity.'),('Mixing','Balance levels and panning; preserve headroom and compare masking.'),('Equalisation','Study frequency balance and the difference between gain and filtering.'),('Dynamics','Study compression, limiting, transient shape and loudness.'),('Space','Study delay, reverberation and stereo placement.'),('Automation','Change a parameter over time and inspect the resulting envelope.'),('Plugin workflow','Distinguish instrument, effect and host; inventory presence does not establish activation or licence.'),('Export and review','Render PCM WAV and compare timing, peak level and duration.')]
-ROOTS=['C:/Program Files/Common Files/VST3','C:/Program Files/VstPlugins','C:/Program Files/Steinberg/VstPlugins','C:/Program Files/Image-Line/FL Studio 2025/Plugins','C:/Users/USER/Documents/Image-Line/FL Studio/Presets/Plugin database']
+ROOTS=['C:/Program Files/Common Files/VST3','C:/Program Files/VstPlugins','C:/Program Files/Steinberg/VstPlugins','C:/Program Files/Image-Line/FL Studio 2025/Plugins','C:/Users/dabuz/Documents/Image-Line/FL Studio/Presets/Plugin database']
 def inventory():
  result=[];seen=set();visited=0
  for base in ROOTS:

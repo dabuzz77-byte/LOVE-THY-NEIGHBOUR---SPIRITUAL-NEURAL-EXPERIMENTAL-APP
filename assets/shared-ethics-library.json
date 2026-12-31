@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "name": "Souls over digits · shared definition library",
-  "spiritual_intent": "The Lord’s Prayer guides the author’s aspiration to choose good and protect life.",
+  "name": "Souls over digits \u00b7 shared definition library",
+  "spiritual_intent": "The Lord\u2019s Prayer guides the author\u2019s aspiration to choose good and protect life.",
   "scope": "Operational ethical definitions for software decisions; not a claim of exhaustive knowledge or divine authority.",
   "priority": "Human and living-being welfare takes priority over profit, reputation and institutional convenience. Money and institutions are assessed by their effects.",
   "categories": {
@@ -323,7 +323,7 @@
   ],
   "emergency": {
     "assessment": "Compare immediate protection, delay and alternatives against a specific imminent threat. Emergency labels do not grant remote takeover authority.",
-    "device_distinction": "Owner-authorized recovery and modification differ from covert access to another person’s device.",
+    "device_distinction": "Owner-authorized recovery and modification differ from covert access to another person\u2019s device.",
     "protected_identity": "Do not infer guilt or threat from religion, ethnicity or other identity."
   },
   "source_records": [

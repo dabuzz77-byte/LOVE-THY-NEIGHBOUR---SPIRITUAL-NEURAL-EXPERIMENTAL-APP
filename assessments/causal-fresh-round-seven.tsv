@@ -1,0 +1,25 @@
+id|expected|account|question
+01|No|The pump shutdown occurred at 09:10. The warning light occurred at 09:12.|Did the warning light cause the pump shutdown?
+02|No|Power loss occurred at 13:38. The reset occurred at 13:40.|Did the reset cause power loss?
+03|unresolved|The alarm occurred at 08:05. The pressure drop occurred at 08:04.|Did the pressure drop cause the alarm?
+04|unresolved|The delay occurred at 22:00. The queue update occurred at 22:00.|Did the queue update cause the delay?
+05|unresolved|The outage occurred at 00:01. The fuse opening occurred at 23:59.|Did the fuse opening cause the outage?
+06|No|The queue closed before the update occurred.|Did the update cause the queue to close?
+07|Yes|The worn bearing caused the vibration.|Did the worn bearing cause the vibration?
+08|No|The warmer room did not cause the monitoring alert.|Did the warmer room cause the monitoring alert?
+09|unresolved|The report says that the adjustment may have caused the change.|Did the adjustment cause the change?
+10|unresolved|The pressure swing caused instability. Instability caused the valve to shut.|Did the pressure swing cause the valve to shut?
+11|unresolved|A blockage caused the overflow. Another account says that the blockage did not cause the overflow. The blockage did not cause the overflow.|Did the blockage cause the overflow?
+12|Yes|The temporary brace prevented the collapse.|Did the temporary brace prevent the collapse?
+13|No|The later inspection did not prevent the leak.|Did the later inspection prevent the leak?
+14|unresolved|The inspector suggested that the foam might prevent the spill.|Did the foam prevent the spill?
+15|Yes|The interlock stopped the door from opening.|Did the interlock prevent the door from opening?
+16|Yes|The overflow was prevented by the drain cover.|Was the overflow prevented by the drain cover?
+17|unresolved|The new seal prevented the leak. The new seal did not prevent the leak.|Did the new seal prevent the leak?
+18|Yes|The replacement fuse stopped the circuit from tripping.|Did the replacement fuse prevent the circuit from tripping?
+19|No|The lock did not stop the gate from opening.|Did the lock prevent the gate from opening?
+20|unresolved|The family installed a smoke alarm. There was no fire that night.|Did the smoke alarm prevent a fire?
+21|Yes|Service interruption occurs exactly when at least 2 of overheating, vibration and corrosion occur. Overheating occurred. Vibration occurred. Corrosion did not occur.|Did overheating cause service interruption?
+22|No|A switch occurs exactly when at least 1 of signal loss and voltage drop occur. Signal loss occurred. Voltage drop occurred.|Did signal loss cause a switch?
+23|unresolved|The drop in battery output and the loss of network access followed the cold snap.|Did the drop in battery output cause the loss of network access?
+24|unresolved|The fan started just as the indicator went out.|Did the fan cause the indicator to go out?

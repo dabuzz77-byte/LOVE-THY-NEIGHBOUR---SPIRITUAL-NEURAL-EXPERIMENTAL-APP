@@ -1,0 +1,173 @@
+[
+  {
+    "id": "beacon-rungen",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.generator.VirtueGenerationDashboard",
+    "helpers": [],
+    "source_files": [
+      "src/net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+      "src/net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+      "src/net/activeinference/beacon/carrier/CarrierTheme.java",
+      "src/net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+      "src/net/activeinference/beacon/core/BroadcastingBeacon.java",
+      "src/net/activeinference/beacon/core/ComputeIslandNode.java",
+      "src/net/activeinference/beacon/core/ControlMatrixConsole.java",
+      "src/net/activeinference/beacon/core/DashboardTheme.java",
+      "src/net/activeinference/beacon/core/FluxGridPanel.java",
+      "src/net/activeinference/beacon/core/MainDashboardFrame.java",
+      "src/net/activeinference/beacon/core/QuantumGridPanel.java",
+      "src/net/activeinference/beacon/core/SubstrateCore.java",
+      "src/net/activeinference/beacon/core/SystemBusKernel.java",
+      "src/net/activeinference/beacon/core/TernaryGridPanel.java",
+      "src/net/activeinference/beacon/core/UserWelfareNode.java",
+      "src/net/activeinference/beacon/generator/GeneratorTheme.java",
+      "src/net/activeinference/beacon/generator/OrbitTheme.java",
+      "src/net/activeinference/beacon/generator/RawBinaryPanel.java",
+      "src/net/activeinference/beacon/generator/RawQuantumPanel.java",
+      "src/net/activeinference/beacon/generator/RawTernaryPanel.java",
+      "src/net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+      "src/net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+      "src/net/activeinference/beacon/orbit/ElectricityPanel.java",
+      "src/net/activeinference/beacon/orbit/OrbitTheme.java",
+      "src/net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+      "src/net/activeinference/beacon/system/DashboardTheme.java",
+      "src/net/activeinference/beacon/system/SystemBinaryPanel.java",
+      "src/net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+      "src/net/activeinference/beacon/system/SystemQuantumPanel.java",
+      "src/net/activeinference/beacon/system/SystemTernaryPanel.java",
+      "src/net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+      "src/net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+      "src/net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+      "src/net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/TranslationWorkbench.java"
+    ],
+    "status": "direct_adapter",
+    "operation": "RawQuantumPanel.displayAmplitude",
+    "scope": "Display amplitude using supplied heap counter, grid coordinates, and sample."
+  },
+  {
+    "id": "beacon-rununmod",
+    "family": "family_8",
+    "class_name": "net.activeinference.beacon.carrier.CarrierWaveInferenceDashboard",
+    "helpers": [],
+    "source_files": [
+      "src/net/activeinference/beacon/backbone/BusTelemetryPacket.java",
+      "src/net/activeinference/beacon/backbone/SubstrateNetworkBus.java",
+      "src/net/activeinference/beacon/carrier/CarrierTheme.java",
+      "src/net/activeinference/beacon/carrier/CarrierWaveInferenceDashboard.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedBinaryPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedQuantumPanel.java",
+      "src/net/activeinference/beacon/carrier/UnmodulatedTernaryPanel.java",
+      "src/net/activeinference/beacon/core/BroadcastingBeacon.java",
+      "src/net/activeinference/beacon/core/ComputeIslandNode.java",
+      "src/net/activeinference/beacon/core/ControlMatrixConsole.java",
+      "src/net/activeinference/beacon/core/DashboardTheme.java",
+      "src/net/activeinference/beacon/core/FluxGridPanel.java",
+      "src/net/activeinference/beacon/core/MainDashboardFrame.java",
+      "src/net/activeinference/beacon/core/QuantumGridPanel.java",
+      "src/net/activeinference/beacon/core/SubstrateCore.java",
+      "src/net/activeinference/beacon/core/SystemBusKernel.java",
+      "src/net/activeinference/beacon/core/TernaryGridPanel.java",
+      "src/net/activeinference/beacon/core/UserWelfareNode.java",
+      "src/net/activeinference/beacon/generator/GeneratorTheme.java",
+      "src/net/activeinference/beacon/generator/OrbitTheme.java",
+      "src/net/activeinference/beacon/generator/RawBinaryPanel.java",
+      "src/net/activeinference/beacon/generator/RawQuantumPanel.java",
+      "src/net/activeinference/beacon/generator/RawTernaryPanel.java",
+      "src/net/activeinference/beacon/generator/VirtueGenerationDashboard.java",
+      "src/net/activeinference/beacon/orbit/CyclicFluxDashboard.java",
+      "src/net/activeinference/beacon/orbit/ElectricityPanel.java",
+      "src/net/activeinference/beacon/orbit/OrbitTheme.java",
+      "src/net/activeinference/beacon/resonance/ResonanceFluxDashboard.java",
+      "src/net/activeinference/beacon/system/DashboardTheme.java",
+      "src/net/activeinference/beacon/system/SystemBinaryPanel.java",
+      "src/net/activeinference/beacon/system/SystemJavaFluxDashboard.java",
+      "src/net/activeinference/beacon/system/SystemQuantumPanel.java",
+      "src/net/activeinference/beacon/system/SystemTernaryPanel.java",
+      "src/net/activeinference/beacon/translation/BinaryTernaryQutritTranslator.java",
+      "src/net/activeinference/beacon/translation/KernelCpuFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/LiveTranslationWorkbench.java",
+      "src/net/activeinference/beacon/translation/OperaFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/ScriptFluxBusWorkbench.java",
+      "src/net/activeinference/beacon/translation/SixGridKernelFluxWorkbench.java",
+      "src/net/activeinference/beacon/translation/TranslationWorkbench.java"
+    ],
+    "status": "direct_adapter",
+    "operation": "UnmodulatedBinaryPanel.displayBit",
+    "scope": "Display parity using supplied process count, grid coordinates, and sample."
+  },
+  {
+    "id": "desktop-java-4-0",
+    "family": "family_import_4",
+    "class_name": "AllPrevSystemDashboard",
+    "helpers": [
+      "AllPrevSystemDashboard$1",
+      "AllPrevSystemDashboard$2",
+      "AllPrevSystemDashboard$3"
+    ],
+    "source_files": [
+      "src/AllPrevSystemDashboard.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Dashboard card and state controls."
+  },
+  {
+    "id": "desktop-java-10-0",
+    "family": "family_import_10",
+    "class_name": "ClownResolverEngine",
+    "helpers": [],
+    "source_files": [
+      "src/ClownResolverEngine.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Command and simulated cleanup state transitions."
+  },
+  {
+    "id": "desktop-java-13-0",
+    "family": "family_import_13",
+    "class_name": "ConsolidatedConsole",
+    "helpers": [],
+    "source_files": [
+      "src/ConsolidatedConsole.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Interactive state toggle and console output."
+  },
+  {
+    "id": "desktop-java-16-0",
+    "family": "family_import_16",
+    "class_name": "DeepestStrataEngine",
+    "helpers": [],
+    "source_files": [
+      "src/DeepestStrataEngine.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Layered ring and projection family overlaps existing adapters."
+  },
+  {
+    "id": "desktop-java-73-0",
+    "family": "family_import_73",
+    "class_name": "VirtueDashboard",
+    "helpers": [
+      "VirtueDashboard$1",
+      "VirtueDashboard$2",
+      "VirtueDashboard$3",
+      "VirtueDashboard$4"
+    ],
+    "source_files": [
+      "src/VirtueDashboard.java"
+    ],
+    "status": "not_exposed",
+    "operation": null,
+    "scope": "Dashboard event handlers and display state."
+  }
+]

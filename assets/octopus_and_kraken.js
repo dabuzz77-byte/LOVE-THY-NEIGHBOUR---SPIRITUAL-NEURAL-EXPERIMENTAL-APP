@@ -24,4 +24,3 @@ for (const button of host.querySelectorAll('[data-video]')) {
 
   return () => host.querySelectorAll(".octopus-study iframe").forEach(frame => frame.remove());
 }
-

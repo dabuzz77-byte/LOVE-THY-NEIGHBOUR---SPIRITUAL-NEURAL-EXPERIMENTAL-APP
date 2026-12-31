@@ -94,9 +94,91 @@ def reference_question(text):
  from .reference_language import solve
  return solve(text,options,result)
 
+def _proposition(text):
+ """Normalize narrow copular negation while preserving the proposition."""
+ text=' '.join(text.casefold().strip().split())
+ if text.startswith('it is not the case that '):
+  return text.removeprefix('it is not the case that '),False
+ negative=re.fullmatch(r'(.+?\b(?:is|are|was|were|has|have|did|does|do|can|will)) not (.+)',text)
+ if negative:return negative[1]+' '+negative[2],False
+ return text,True
+
+
+def conditional_argument(text):
+ """Evaluate one stated material implication by enumerating countermodels."""
+ match=re.fullmatch(
+  r'If ([^,.?!]+),\s*([^.!?]+)\.\s+([^.!?]+)\.\s+'
+  r'Therefore[,]?\s+([^.!?]+)\.\s+'
+  r'(?:Is (?:this|the) (?:(?:argument|reasoning|inference) )?valid|Does the conclusion follow)\?',
+  text,re.I)
+ if not match:return None
+ antecedent,consequent,fact,conclusion=map(_proposition,match.groups())
+ atoms={antecedent[0],consequent[0]}
+ if len(atoms)!=2:return None
+ def bind(proposition):
+  name,polarity=proposition
+  if name in atoms:return proposition
+  # Match ordinary do-support and progressive wording only to a unique
+  # proposition already present in the supplied conditional.
+  auxiliary=re.fullmatch(r'(.+?) (?:did|does|do) ([a-z]+)(.*)',name)
+  progressive=re.fullmatch(r'(.+?) (?:is|are|was|were) ([a-z]+)ing(.*)',name)
+  form=auxiliary or progressive
+  if not form:return None
+  subject,verb,tail=form.groups()
+  if re.search(r'\b(?:and|or|unless|if)\b',tail):return None
+  third=verb[:-1]+'ies' if re.search(r'[^aeiou]y$',verb) else verb+('es' if verb.endswith(('s','x','z','sh','ch','o')) else 's')
+  stem=verb[:-1] if verb.endswith('e') else verb
+  candidates={subject+' '+variant+tail for variant in
+              (verb,third,verb+'ed',stem+'ed','is '+stem+'ing','was '+stem+'ing','are '+stem+'ing','were '+stem+'ing')}
+  matches=atoms&candidates
+  return (next(iter(matches)),polarity) if len(matches)==1 else None
+ fact,conclusion=map(bind,(fact,conclusion))
+ if fact is None or conclusion is None:return None
+ names=sorted(atoms)
+ models=[]
+ counterexamples=[]
+ for left in (False,True):
+  for right in (False,True):
+   values=dict(zip(names,(left,right)))
+   def holds(proposition):
+    name,polarity=proposition
+    return values[name] is polarity
+   if (not holds(antecedent) or holds(consequent)) and holds(fact):
+    models.append(values)
+    if not holds(conclusion):counterexamples.append(values)
+ return result('conditional-validity','Invalid' if counterexamples else 'Valid',
+               {'models_satisfying_premises':len(models),'counterexamples':counterexamples,
+                'implication':[match[1],match[2]],'stated_fact':match[3],'conclusion':match[4]},
+               'A counterexample satisfies the premises while making the conclusion false.'
+               if counterexamples else 'The conclusion holds in every assignment satisfying the stated premises.')
+
+
+def temporal_cause_claim(text):
+ """Distinguish a timing-only argument from a supported causal attribution."""
+ timing=r'\b(?:timing|sequence|order|precedence)\b'
+ question=re.search(r'([^.!?]*\?)$',text.strip())
+ if question:
+  prompt=question[1]
+  if (re.search(timing,prompt,re.I) and re.search(
+      r'\b(?:alone|by itself|enough|proof)\b',prompt,re.I) and re.search(
+      r'\b(?:caus\w*|turned|trigger\w*|made)\b',prompt,re.I) and re.search(
+      r'\b(?:before|after|earlier|later|while|at)\b',text[:question.start()],re.I)):
+   return result('causal-evidence','No',{'basis':'temporal-evidence-only'},
+                 'Timing can establish order or coexistence. Establishing a cause requires evidence of the connection.')
+ inference=re.fullmatch(r'([^.!?]+\bbefore\b[^.!?]+)\.\s+'
+                        r'([^.!?]+\btherefore\b[^.!?]*\bcaus\w+[^.!?]*)\.\s+'
+                        r'Is (?:this|the) causal inference valid\?',text,re.I)
+ if inference:
+  return result('causal-evidence','Invalid',{'basis':'temporal-evidence-only','observation':inference[1],
+                                             'claimed_conclusion':inference[2]},
+                'The stated order permits an alternative cause, so the inference is unsupported.')
+ return None
+
+
 def causal_question(text):
  from .causal_language import judgment
- return judgment(text,result)
+ from .causal_alternatives import solve
+ return solve(text,options,result) or judgment(text,result) or temporal_cause_claim(text)
 
 def compositional_question(text):
  from .compositional_language import respond
@@ -108,11 +190,16 @@ def narrative_question(text):
 def respond(text,previous=None):
  if not isinstance(text,str) or not text.strip() or len(text)>16000:return None
  original=text;text=re.sub(r'^reason about:\s*','',text.strip(),flags=re.I)
+ if previous and previous.get('calendar_pending'):
+  order=re.fullmatch(r'(?:use )?(DMY|MDY)[.!]?',text,re.I)
+  if order:
+   pending=previous['calendar_pending']
+   text='calendar from '+pending['date']+' ('+order[1].upper()+'): '+pending['steps']
  if previous and previous.get('reasoning_family')=='narrative-state':
   from .narrative_reasoning import followup
   answer=followup(text,previous,result)
   if answer is not None:return {**answer,'input_sha256':hashlib.sha256(original.encode()).hexdigest()}
- for solver in (boolean_expression,arithmetic,word_sort,ordering,schedule,date_question,reference_question,causal_question,compositional_question,narrative_question):
+ for solver in (conditional_argument,boolean_expression,arithmetic,word_sort,ordering,schedule,date_question,reference_question,causal_question,compositional_question,narrative_question):
   try:answer=solver(text)
   except (ValueError,SyntaxError,OverflowError) as exc:
    return {'status':'needs-clarification','answer':str(exc),'reasoning_family':solver.__name__,'model_calls':0,'input_sha256':hashlib.sha256(original.encode()).hexdigest()}

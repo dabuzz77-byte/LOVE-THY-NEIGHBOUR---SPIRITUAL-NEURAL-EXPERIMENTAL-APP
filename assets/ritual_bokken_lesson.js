@@ -32,4 +32,3 @@ export function mountRitualBokken(host) {
   </article>`;
   mountAuthorsBokken(host.querySelector("[data-authors-bokken]"));
 }
-

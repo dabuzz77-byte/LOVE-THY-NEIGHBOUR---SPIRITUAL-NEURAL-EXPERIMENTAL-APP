@@ -6,6 +6,7 @@ from threading import Lock
 from time import monotonic
 
 from .original_teaching import ADAPTERS, study
+from .original_tasks import JAVA_TASKS, TASKS
 from .website_engines import ENGINES, JAVA_ENGINES, run
 
 
@@ -34,6 +35,13 @@ class GeneralProcessingCore:
                 host = getattr(self.runtime, 'component_host', None)
                 if host is not None and target in host.paused:
                     return {'route': route, 'language': language, 'status': 'paused'}
+                if target in TASKS:
+                    result, checks = TASKS[target](operands)
+                    verified = bool(checks) and all(checks.values())
+                    return {'route': route, 'language': language, 'input_mode': 'native operands',
+                            'status': 'complete' if verified else 'check_failed',
+                            'verified': verified, 'checks': checks, 'output': result,
+                            'elapsed_ms': round(1000 * (monotonic() - started), 1)}
                 result = study(target, packet)
             else:
                 data = operands if operands is not None else self.paired_input(target, packet, 0)
@@ -50,6 +58,29 @@ class GeneralProcessingCore:
         except Exception as error:
             return {'route': route, 'language': language, 'status': 'error', 'error': str(error)[:240]}
 
+    def run_original_tasks(self, tasks):
+        if not isinstance(tasks, dict) or not tasks or any(
+                key not in TASKS or not isinstance(value, dict) for key, value in tasks.items()):
+            raise ValueError('Supply explicit task JSON for: ' + ', '.join(TASKS))
+        if len(json.dumps(tasks, allow_nan=False).encode()) > 64000:
+            raise ValueError('The batch accepts up to 64 KB of native operands.')
+        if not self.batch_lock.acquire(blocking=False):
+            raise ValueError('A processing batch is running. Try again after it finishes.')
+        try:
+            futures = []
+            for key, value in tasks.items():
+                language = 'Java' if key in JAVA_TASKS else 'Qt/Python' if key == 'flux' else 'Python'
+                pool = self.java if language == 'Java' else self.python
+                futures.append(pool.submit(self.calculate, 'section/' + key, language, None, value))
+            rows = [future.result() for future in futures]
+        finally:
+            self.batch_lock.release()
+        for row in rows:
+            row.setdefault('verified', None)
+        return {'results': rows, 'counts': {status: sum(row['status'] == status for row in rows)
+                for status in ('complete', 'check_failed', 'paused', 'error')},
+                'verified_count': sum(row['verified'] is True for row in rows)}
+
     @staticmethod
     def review_authorization(body):
         from .authorization_review import review
@@ -60,7 +91,12 @@ class GeneralProcessingCore:
         from .online_autonomy import run
         return {'online_action': run(body)}
 
-    def process(self, text, *, routes=None, label='general-app-input', scope='local general processing', inputs=None):
+    def process(self, text=None, *, routes=None, label='general-app-input', scope='local general processing', inputs=None,
+                authorization_review=None):
+        if authorization_review is not None:
+            if text is not None or inputs is not None or routes is not None:
+                raise ValueError('Submit an authorization review separately from a calculation batch')
+            return {'authorization_review': self.review_authorization(authorization_review)}
         if not isinstance(text, str) or not 1 <= len(text.strip()) <= 240:
             raise ValueError('Enter 1–240 characters for the processing core.')
         if inputs is None:

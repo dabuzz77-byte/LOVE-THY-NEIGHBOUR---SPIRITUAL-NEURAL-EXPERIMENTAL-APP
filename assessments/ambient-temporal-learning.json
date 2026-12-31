@@ -1,0 +1,25 @@
+{
+  "dynamics": {
+    "status": "cross-capture-evaluated",
+    "model_mse": 3.8009024790826e-05,
+    "mean_baseline_mse": 0.3566794474957153,
+    "persistence_baseline_mse": 1.0787967596385857,
+    "relative_error_reduction": 0.9998934364593819
+  },
+  "random": {
+    "status": "cross-capture-evaluated",
+    "model_mse": 0.3355145765266066,
+    "mean_baseline_mse": 0.3346861141173509,
+    "persistence_baseline_mse": 0.6934631644761049,
+    "relative_error_reduction": -0.0024753414447461395
+  },
+  "constant": {
+    "status": "cross-capture-evaluated",
+    "model_mse": 1.1453290042106832e-14,
+    "mean_baseline_mse": 6.478828332918661e-29,
+    "persistence_baseline_mse": 0.0,
+    "relative_error_reduction": null
+  },
+  "elapsed_ms": 80.88,
+  "scope": "Synthetic nonlinear dynamics, independent random bytes and constant controls; no physical zero-point sensor."
+}

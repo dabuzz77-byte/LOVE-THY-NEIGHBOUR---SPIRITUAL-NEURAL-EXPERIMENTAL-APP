@@ -21,4 +21,3 @@ export function mountJesusOurJewishBrother(host) {
   preference.addEventListener('change', onMotionChange);
   return () => preference.removeEventListener("change", onMotionChange);
 }
-

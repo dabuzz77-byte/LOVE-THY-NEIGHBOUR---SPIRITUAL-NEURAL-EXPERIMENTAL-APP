@@ -1,0 +1,15 @@
+{
+  "environments": 20,
+  "mean_heldout_log_errors": {
+    "6/capture": 0.05278497787615579,
+    "6/fixed-random": 0.0368277563911635,
+    "6/spread-design": 0.01765948346256414,
+    "10/capture": 0.02127947177232912,
+    "10/fixed-random": 0.02264561519684881,
+    "10/spread-design": 0.014267618557881178,
+    "16/capture": 0.014965918711115394,
+    "16/fixed-random": 0.01970561747247992,
+    "16/spread-design": 0.012355900935974141
+  },
+  "scope": "Synthetic matched-budget development experiment, not independent intelligence benchmark"
+}

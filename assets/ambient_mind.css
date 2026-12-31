@@ -1,0 +1,42 @@
+.ambient-mind{--am-bg:#111c28;--am-card:#192b3c;--am-ink:#eff6fa;--am-dim:#b7cddd;--am-line:#38576b;--am-check:#7de1dc;--am-shadow:#293b59;--am-warn:#f0ca88;min-width:0;padding:clamp(14px,3vw,32px);border:1px solid var(--am-line);background:var(--am-bg);color:var(--am-ink);border-radius:18px}
+.ambient-mind :is(h2,h3,h4,strong,span,dd){color:inherit}
+.ambient-mind :is(h2,h3,h4,p,dt,dd,ol,dl){margin:0}
+.ambient-mind p,.ambient-mind small,.ambient-mind dt{color:var(--am-dim)}
+.ambient-mind a{color:var(--am-check);text-underline-offset:3px}
+.am-hero{background:radial-gradient(ellipse at 90% 0%,#354765 0%,transparent 68%),var(--am-card);border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.ambient-mind .am-hero h2{font-size:clamp(25px,4vw,44px);letter-spacing:-.03em;line-height:1.12;margin:6px 0 9px}
+.ambient-mind .am-status{padding:16px 0;color:var(--am-check)}
+.am-board{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;margin-bottom:18px}
+.am-sources{border-right:2px solid var(--am-line);display:grid;gap:7px;padding-right:16px}
+.ambient-mind .am-sources button{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border-radius:8px;border:1px solid var(--am-line);color:var(--am-ink);background:var(--am-card);padding:9px 12px}
+.am-sources button small{display:block;font-size:.76rem}
+.am-sources button::after{content:"";position:absolute;width:16px;border-top:1px dashed var(--am-line);right:-17px;top:50%}
+.am-sources button[data-status="checked"]::after,.am-sources button[data-status="context"]::after{border-top:2px solid var(--am-check)}
+.ambient-mind .am-sources button[aria-pressed="true"]{border-color:var(--am-check);background:#243d50}
+.ambient-mind .am-badge{white-space:nowrap;border:1px solid var(--am-line);border-radius:20px;padding:3px 8px;font-size:.75rem}
+.ambient-mind [data-status="checked"] .am-badge,.ambient-mind [data-status="context"] .am-badge{color:var(--am-check)}
+.ambient-mind [data-status="stale"] .am-badge{color:var(--am-warn)}
+.am-cycle,.am-detail,.am-review{background:var(--am-card);border:1px solid var(--am-line);border-radius:12px;padding:16px}
+.am-cycle ol{padding:0;list-style:none;display:grid;gap:12px;margin-top:13px}
+.am-cycle li{position:relative;display:grid;gap:2px;border-left:3px solid var(--am-check);background:#142331;border-radius:5px;padding:8px 11px}
+.am-cycle li:not(:last-child)::after{content:"↓";position:absolute;color:var(--am-check);bottom:-14px;left:10px;line-height:1}
+.am-detail header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.am-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.am-metric{min-width:0;background:var(--am-bg);border-radius:8px;border:1px solid var(--am-line);padding:12px}
+.am-metric>strong{display:block;color:var(--am-check);font-size:1.65rem;margin-top:4px}
+.am-metric>strong small{font-size:.85rem}
+.am-metric svg{display:block;width:100%;height:63px;margin:4px 0}
+.am-metric path,.am-metric polyline{fill:none;stroke-width:1.5;stroke:var(--am-check)}
+.am-metric path{stroke:var(--am-line);stroke-dasharray:3 4}
+.am-placeholder,.am-info{display:block;padding:8px 0;color:var(--am-dim)}
+.am-metric dl div,.am-review dl div{padding:6px 0;border-top:1px solid var(--am-line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.am-metric dt,.am-metric dd{font-size:.78rem;overflow-wrap:anywhere}
+.am-review{margin-top:12px}
+.am-review summary{cursor:pointer}
+.am-review dl{margin-top:10px}
+.am-entry-link{display:inline-block;margin:0 0 12px;padding:8px 12px;border:1px solid currentColor;border-radius:8px}
+@media(max-width:680px){.am-hero,.am-detail header{align-items:flex-start;flex-direction:column}.am-board{grid-template-columns:minmax(0,1fr);gap:12px}.am-sources{border-right:0;padding-right:0}.am-sources button::after{display:none}}
+
+.am-attention{display:grid;gap:7px;margin-top:16px;padding-top:12px;border-top:1px solid var(--am-line)}
+.ambient-mind .am-attention button{display:block;width:100%;text-align:left;background:var(--am-bg);border:1px solid var(--am-line);border-radius:7px;color:var(--am-ink);padding:7px 9px}
+.am-attention small{display:block}

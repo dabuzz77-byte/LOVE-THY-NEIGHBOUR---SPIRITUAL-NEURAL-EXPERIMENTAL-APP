@@ -78,7 +78,7 @@ class TernaryLayer:
     if self.circuit and self.circuit.enabled:self.tick(self.circuit)
     self.worker_error=None
    except Exception as exc:self.worker_error=str(exc)[:200]
-   self.halt.wait(.2)
+   self.halt.wait(getattr(self,'interval',.2))
  def close(self):
   self.halt.set()
   if self.worker and self.worker is not threading.current_thread():self.worker.join(3)

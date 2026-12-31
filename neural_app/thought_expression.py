@@ -3,7 +3,7 @@ import ast,collections,hashlib,json,math,random,threading,time
 from .translation import base3
 class ThoughtExpression:
  def __init__(self,bus,cores,manifest,start=True):
-  self.bus=bus;self.cores=cores;self.manifest=manifest;self.lock=threading.RLock();self.halt=threading.Event();self.worker=None;self.enabled=True;self.rate=24.;self.sequence=0;self.started=time.monotonic();self.points=collections.deque(maxlen=2400);self.counts=collections.Counter();self.coverage=collections.Counter();self.last=None;self.last_publish=0;self.error=None
+  self.bus=bus;self.cores=cores;self.manifest=manifest;self.lock=threading.RLock();self.halt=threading.Event();self.worker=None;self.enabled=True;self.rate=4.;self.sequence=0;self.started=time.monotonic();self.points=collections.deque(maxlen=2400);self.counts=collections.Counter();self.coverage=collections.Counter();self.last=None;self.last_publish=0;self.error=None
   if start:self.worker=threading.Thread(target=self.loop,daemon=True,name='thought-expression');self.worker.start()
  def configure(self,b):
   if 'enabled' in b:

@@ -31,6 +31,8 @@ class Chat(Conversations):
             try:
                 with urlopen(settings['llama']['endpoint']+'/api/tags',timeout=4) as response:models=[r['name'] for r in json.load(response).get('models',[])[:128]]
             except Exception as exc:error=str(exc)[:200]
+            from .assistant_models import installed
+            models=list(dict.fromkeys(models+[r['name'] for r in installed()]))
             return {'providers':settings,'local_models':models,'local_error':error,'scope':'Installed local models and configured provider adapters; selecting a provider does not make a paid request.'}
         if path=='model-limits':return self.model_limits(q.get('model',[None])[0])
         if path=='intersect':return self.intersect.result(q.get('id',[''])[0])

@@ -1,0 +1,29 @@
+{
+  "live_verified": true,
+  "models": {
+    "hydrogen": {
+      "coefficient": 13.598433,
+      "powers": [
+        2.0,
+        -2.0
+      ]
+    },
+    "stellar": {
+      "coefficient": 1361.0,
+      "powers": [
+        1.0,
+        -2.0
+      ]
+    },
+    "earth": {
+      "coefficient": 45.82284693171542,
+      "powers": [
+        0.25,
+        0.25
+      ]
+    }
+  },
+  "fresh_combination_transfers": 3,
+  "model_calls": 0,
+  "scope": "Controlled idealised software experiments"
+}

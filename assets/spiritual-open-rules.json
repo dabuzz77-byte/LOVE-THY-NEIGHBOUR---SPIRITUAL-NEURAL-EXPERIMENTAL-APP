@@ -31,6 +31,60 @@
     "option":"You can reflect on what it means to you and keep the question of its cause open. If you want to explore a factual claim, say what other observations would help distinguish it from alternatives.",
     "question":"Are you looking to explore its meaning, or to examine evidence for a cause?"
   },
+{
+  "id": "doubt",
+  "name": "Doubt and self-judgment",
+  "lesson": "doubtdiscernment",
+  "signals": [
+    [
+      "\\b(doubt\\w*|question\\w*|unsure|uncertain|not sure|stopped believing|losing my faith|do not believe|don.t believe)\\b"
+    ],
+    [
+      "\\b(god|faith|belief|believ\\w*|religio\\w*|prayer)\\b"
+    ]
+  ],
+  "listen": "Doubt can feel especially heavy when you have been taught to judge yourself for it.",
+  "discern": "Having doubts about God or faith does not make you a bad person. Questions about what you believe can coexist with honesty and care for others.",
+  "option": "Give yourself room to name the doubt in your own words. You can talk with someone who listens without asking you to profess certainty.",
+  "question": "Is the harder part the uncertainty itself, or the fear of what it says about you?"
+},
+{
+  "id": "neighbour-boundary",
+  "name": "Loving your neighbour with boundaries",
+  "lesson": "correctionreturns",
+  "signals": [
+    [
+      "\\b(lov\\w* (?:your|my|one.s) neighbou?r|forgiv\\w*|mercy|love (?:my|your|an?) enem\\w*)\\b"
+    ],
+    [
+      "\\b(hurt\\w*|harm\\w*|abus\\w*|trust|betray\\w*|boundar\\w*)\\b"
+    ]
+  ],
+  "listen": "It can be hard to think about love or forgiveness while you are still dealing with the harm.",
+  "discern": "Loving your neighbour can include protecting yourself and telling the truth about what happened. Forgiveness does not require renewed contact, immediate trust, or reconciliation.",
+  "option": "Choose a boundary that protects you. Any later repair depends on changed behavior and the consent of the people involved.",
+  "question": "Are you deciding how to respond now, or trying to work out what forgiveness means to you?"
+},
+{
+  "id": "christian-karuna",
+  "name": "Christian compassion and Buddhist karuṇā",
+  "lesson": "what-is-in-a-name",
+  "signals": [
+    [
+      "\\b(christian\\w*|christ\\b|jesus)\\b"
+    ],
+    [
+      "\\b(buddhis\\w*|buddha|karuna|karuṇā)\\b"
+    ],
+    [
+      "\\b(compassion|compare|difference|similar\\w*|karuna|karuṇā)(?:\\b|(?=\\s|$))"
+    ]
+  ],
+  "listen": "Both Christian compassion and Buddhist karuṇā ask people to notice suffering and respond with care.",
+  "discern": "Christian accounts often ground care in love of God and neighbour. In Buddhist practice, karuṇā means compassion directed toward relieving suffering and is cultivated as a quality of mind. Each has its own wider account of practice and liberation.",
+  "option": "Consider the same example in each tradition: how might you relieve someone’s distress while respecting what they want?",
+  "question": "Would you like to compare their practical exercises or their underlying beliefs?"
+},
   {
     "id":"interfaith", "name":"Hearing a different tradition", "lesson":"what-is-in-a-name",
     "signals":[["\\b(muslim|islam|sikh|jewish|jew|christian|buddhis\\w*|hindu\\w*|tradition\\w*|religion\\w*|interfaith)\\b"],["\\b(friend|neighbou?r|ask|listen\\w*|disagree\\w*|view|define|dialogue|other|share)\\b"]],

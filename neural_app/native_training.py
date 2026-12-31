@@ -165,6 +165,7 @@ class NativeTrainer:
   summary={'kind':kind,'sequence':row['sequence'],'training_passed':result['training_passed'],'validation_passed':result['validation_passed'],'lesson':result.get('lesson'),'scope':result.get('scope'),'focus_points':focus,'curricula':['command phrasing','generated script formats','multi-step transforms','scheduling','network parsing'],'sphere_io':'omnidirectional registered software bus','ethical_review':{'library':'/api/definition-library','criteria':['actual benefit and harm','false-positive harmful classification','action and inaction','affected people and authority','outcome verification and repair'],'classification':'unresolved until task-specific evidence supports it','bit_rule':'good hold / harmful state propose correction then verify / unresolved hold','universal_certainty':False},'bridge_direction':'all','stochastic':False,'provenance':'observed-training-outcome'}
   self.bus.publish({'target':'all','kind':'stage-output','origin':'native-trainer','payload':summary});return row
  def loop(self):
+  if self.runtime.settings.get('pace')=='low' and self.halt.wait(120):return
   while not self.halt.is_set():
    if self.s['enabled'] and not self.reasoner.user_active:
     try:self.step()
@@ -172,7 +173,8 @@ class NativeTrainer:
      with self.lock:self.s['worker_error']=str(e)[:200]
    busy=self.reasoner.user_active
    queued=sum(t['status'] in ('queued','running') for t in self.reasoner.s['tasks'])
-   self.halt.wait(max(self.s['interval'],3. if busy else 2. if queued else .75))
+   autonomous_floor=30. if self.runtime.settings.get('pace')=='low' else .75
+   self.halt.wait(max(self.s['interval'],3. if busy else 2. if queued else autonomous_floor))
  def summary(self):
   with self.lock:return {'sequence':self.s['sequence'],'enabled':self.s['enabled'],'skills':json.loads(json.dumps(self.s['skills'])),'focus_points':list(self.s['focus_points']),'last':{k:v for k,v in (self.s['recent'][-1] if self.s['recent'] else {}).items() if k in ('kind','lesson','training_passed','validation_passed','time')},'input_events':self.last_input,'all_points_connected':len(self.registry),'benchmark':self.s.get('benchmark'),'curricula':['command phrasing','script generation','multi-step work','scheduler','network protocols','independent component benchmark'],'routing':'all registered points connected; exercise and attention selected from measured skill gaps and source activity'}
  def view(self):

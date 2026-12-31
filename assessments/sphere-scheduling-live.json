@@ -1,0 +1,20 @@
+{
+  "registered_roles": 34,
+  "role_records": 34,
+  "functional_cycles_before": 329853,
+  "functional_cycles_after": 329856,
+  "fair_scheduler_active": true,
+  "training_slice_active": true,
+  "role_errors": [],
+  "choice_processing": {
+    "interval_seconds": 2.0,
+    "batch_limit": 32,
+    "processed_values": 597,
+    "last_batch_values": 32,
+    "last_compute_ms": 197.69639999140054,
+    "idle_passes": 0,
+    "is_idle": false,
+    "mode": "change-driven bounded round-robin, adaptive yielding; unchanged values are not new studies"
+  },
+  "max_role_age_seconds": 8.92
+}

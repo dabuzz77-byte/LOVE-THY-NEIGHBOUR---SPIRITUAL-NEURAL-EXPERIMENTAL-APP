@@ -1,0 +1,295 @@
+{
+  "original_files": 48,
+  "unique_files": 48,
+  "all_copied": true,
+  "files": [
+    {
+      "source": "AllPrevUnifiedEngine-FluxExpanded\\Preview-Llama.png",
+      "asset": "01-Preview-Llama.png",
+      "bytes": 162262,
+      "sha256": "b070ae7f45c71be7ea457216c7ae9b7d7b6a08f76703e32cf8b3fc17f261e3c9"
+    },
+    {
+      "source": "AllPrevUnifiedEngine-FluxExpanded\\Preview.png",
+      "asset": "02-Preview.png",
+      "bytes": 158282,
+      "sha256": "89a201e255ab41b38430567555350ee6e94e92af8648640c090b7dd3d27ba9a6"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-audit.png",
+      "asset": "08-Preview-audit.png",
+      "bytes": 110751,
+      "sha256": "8f198443e9c7915de479cea6b61c15d849b42dd2f8c0c4035b659914d9695d5f"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-binary-layout.png",
+      "asset": "09-Preview-binary-layout.png",
+      "bytes": 112388,
+      "sha256": "cce2da2dd4646ead97a00fb4229939cc503dbe01e36b505966b2576352d1a6d0"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-ChatGPT.png",
+      "asset": "03-Preview-ChatGPT.png",
+      "bytes": 119960,
+      "sha256": "a50cd7d6efcc6331b6d5d8b7f1c07cda070b9427dba2ce8e60bc046cbaac2ebe"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-engine-chooser.png",
+      "asset": "10-Preview-engine-chooser.png",
+      "bytes": 40624,
+      "sha256": "2f313095001ff7286b4e2f60af13bc646ad81c939891c27766c34f34c1924e8c"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-Gemini.png",
+      "asset": "04-Preview-Gemini.png",
+      "bytes": 125233,
+      "sha256": "be52d94cd491c8cacbfec1293785ba3a17018d48e8f6622e78ea9ed937c7f7a7"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-Google-AI.png",
+      "asset": "05-Preview-Google-AI.png",
+      "bytes": 151129,
+      "sha256": "c958ddc5d8d7c6e286456b9e6967b0f98efe6fcda058fb4b87e73c22dc7742fd"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-karmic-welfare.png",
+      "asset": "11-Preview-karmic-welfare.png",
+      "bytes": 157638,
+      "sha256": "6e479761e5b6cd59ee486227672e935b0a7d3db42d16578a030d47ff74471d6b"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-live-flux.png",
+      "asset": "12-Preview-live-flux.png",
+      "bytes": 164213,
+      "sha256": "cc3df3844f71d353f548da03332342e807e6e0c20a0dfa797952d428ae045ae5"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-Llama.png",
+      "asset": "06-Preview-Llama.png",
+      "bytes": 94219,
+      "sha256": "a600092f36915a3e4a8c730f0b3078b2f53cdc6d4e38515355ab35e39b5c26d5"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-mesh.png",
+      "asset": "13-Preview-mesh.png",
+      "bytes": 165601,
+      "sha256": "070b3491cad5207660ea89083098532847d659e5bcca2c1927b8487f4e298aea"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-neural-learning.png",
+      "asset": "14-Preview-neural-learning.png",
+      "bytes": 152183,
+      "sha256": "6d631f925930c8096beb812eccb956727e8fdbd98e53e97f263ccbe6e7076a88"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-overview.png",
+      "asset": "15-Preview-overview.png",
+      "bytes": 211804,
+      "sha256": "f843da4a489b9d4dc5788cc743df783ae83e15a36d956d601642eb01b34e1778"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-Pipeline.png",
+      "asset": "07-Preview-Pipeline.png",
+      "bytes": 155761,
+      "sha256": "34b7595f0f9ecc04ba93ec24a07bf9741ea72cf2dc5c9d09688830c386035b8e"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-platform-alignment.png",
+      "asset": "16-Preview-platform-alignment.png",
+      "bytes": 194393,
+      "sha256": "8d00f39feda42acecfd9dc587380b33098659ad9f8b454650176df29bc0482de"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-reference-harmonics.png",
+      "asset": "17-Preview-reference-harmonics.png",
+      "bytes": 176333,
+      "sha256": "6e37e8007e0e03d6f8371e9e39efa239fbe45ccd66e727136a551fa8f91a0d9e"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-reference-navigation.png",
+      "asset": "18-Preview-reference-navigation.png",
+      "bytes": 164879,
+      "sha256": "b08bec270d7e19687e57573780086b63e8b1a07d2244abbf74a9737bf346ee4c"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-reference-performance.png",
+      "asset": "19-Preview-reference-performance.png",
+      "bytes": 117682,
+      "sha256": "204a5c6d0bae16758ffa3181e3084aaef989239bf6482b60ca735c168e842b6c"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-reference-processes.png",
+      "asset": "20-Preview-reference-processes.png",
+      "bytes": 111476,
+      "sha256": "a6c22eba7f764f07ae93a88470142ced869464c3045792fd0c623f2fe61f12a3"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-reference-resources.png",
+      "asset": "21-Preview-reference-resources.png",
+      "bytes": 167390,
+      "sha256": "22edf32151f4ccb38e8b47f5da8edf87d39e3cde56af25bf6d85bc97c7b0dfa1"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-reference-signing.png",
+      "asset": "22-Preview-reference-signing.png",
+      "bytes": 157555,
+      "sha256": "b4a87cec88da03ada53ed74b66a0e969ed3386792f05186548224e70246b829d"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-reference-source.png",
+      "asset": "23-Preview-reference-source.png",
+      "bytes": 237523,
+      "sha256": "e783aac6b20403c6368df3fa37ccf0ca36c9fc9e680b68f67a9874f58ac54631"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-reference-weights.png",
+      "asset": "24-Preview-reference-weights.png",
+      "bytes": 153407,
+      "sha256": "e69bd5188e916debd1768134bd52244171eb2d7efd7788a39a4503dddfe25c7b"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-summary.png",
+      "asset": "25-Preview-summary.png",
+      "bytes": 136217,
+      "sha256": "eb87688563a2cb74b7f7124a0faa93c7bb2b212e835a97433d712bf3bcf42eb7"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-ternary-converter.png",
+      "asset": "26-Preview-ternary-converter.png",
+      "bytes": 143621,
+      "sha256": "c6f260c5131cb2090e1cedd81073267fba48c4a50076e9f9d408f0139abe9056"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-text-pipeline.png",
+      "asset": "27-Preview-text-pipeline.png",
+      "bytes": 169447,
+      "sha256": "1a0452360f8f71ee2b71923e1da8ca78ed93187c2ac57e0d6312f1bd05c485ce"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-unified.png",
+      "asset": "28-Preview-unified.png",
+      "bytes": 135598,
+      "sha256": "50558b8ec4b0548f2a790f5c664b80ffc11c0c54d3506ff1bbbdd02812147d98"
+    },
+    {
+      "source": "FluxBus-v2\\Preview-web-research.png",
+      "asset": "29-Preview-web-research.png",
+      "bytes": 97940,
+      "sha256": "dea9ecf2e9458f7b4e6ef6c35b5febac9c45e0344167328b41cf505a694b2f0d"
+    },
+    {
+      "source": "HydrogenMesh\\Matrix preview.png",
+      "asset": "31-Matrix preview.png",
+      "bytes": 48610,
+      "sha256": "5e591833b4c3cc204402fde06ad29309adbc4d352e5ac137ff380aded23edde3"
+    },
+    {
+      "source": "InferenceObservatory\\Preview-automatic-inputs.png",
+      "asset": "38-Preview-automatic-inputs.png",
+      "bytes": 23894,
+      "sha256": "85c1d1875f9bde6ad698bf575482b128d6002821ed8aa61bf55ba65cf43a49ba"
+    },
+    {
+      "source": "InferenceObservatory\\Preview-background-engine.png",
+      "asset": "39-Preview-background-engine.png",
+      "bytes": 73469,
+      "sha256": "faacc3eae3eabb9a20f052b0385d5726db11b15581238725964c3ddb8331e21a"
+    },
+    {
+      "source": "InferenceObservatory\\Preview-native-research.png",
+      "asset": "40-Preview-native-research.png",
+      "bytes": 66005,
+      "sha256": "053ce8231e39640ab4ba3c901ca2cddcc15a6e28922b406ca2a1685211e2dddc"
+    },
+    {
+      "source": "NeuralAtelier\\portal-reference.jpg",
+      "asset": "42-portal-reference.jpg",
+      "bytes": 245831,
+      "sha256": "f881b43a188b825caf7243169cee23ff178be7c8c01238037cb7c73966eaac9a"
+    },
+    {
+      "source": "unified\\neural_engine_preview.png",
+      "asset": "43-neural_engine_preview.png",
+      "bytes": 74065,
+      "sha256": "178281543cbf97ad0093bd022cba85b52a82a1a9f9bd79979958157db3cd10fb"
+    },
+    {
+      "source": "ai-genesis-node\\public\\favicon.svg",
+      "asset": "00-favicon.svg",
+      "bytes": 244,
+      "sha256": "f6983969da323d7c4ffca310ac0dcbe2ad9eb040b3ebdf72e4f4acfbc0a99091"
+    },
+    {
+      "source": "FluxBus-v2\\source\\assets\\FluxBus.ico",
+      "asset": "e88da231e52e81ca-FluxBus.ico",
+      "bytes": 67646,
+      "sha256": "e88da231e52e81caca4faf3aaad13d854ead71c8986558391f840f8c43d57303"
+    },
+    {
+      "source": "FluxBus-v2\\source\\assets\\IBMPlexMono-Regular.ttf",
+      "asset": "6a3412f058c7d8df-IBMPlexMono-Regular.ttf",
+      "bytes": 135580,
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+    },
+    {
+      "source": "FluxBus-v2\\source\\assets\\Inter.ttf",
+      "asset": "29160a80ff49ddca-Inter.ttf",
+      "bytes": 876576,
+      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+    },
+    {
+      "source": "Force Academy Desktop\\Force Academy\\Force Academy.ico",
+      "asset": "7a2026912344f055-Force Academy.ico",
+      "bytes": 20054,
+      "sha256": "7a2026912344f0555bebb79ea8fed05d4e8e55879c96424ec87487ee4c77e4c0"
+    },
+    {
+      "source": "Force Academy Desktop\\Force Academy\\symbol.svg",
+      "asset": "30-symbol.svg",
+      "bytes": 1362,
+      "sha256": "a6b99f31e8acc402fc42177034066d55555e2e6a0a9ea58bbb0b03a546ecbc82"
+    },
+    {
+      "source": "HydrogenMesh\\Previews\\Cosmos.png",
+      "asset": "32-Cosmos.png",
+      "bytes": 223303,
+      "sha256": "9cf7962f6c6c2ac76593cf3ffacd53cb8bd7b5575dca1e855ba8df92167c3318"
+    },
+    {
+      "source": "HydrogenMesh\\Previews\\Dyson.png",
+      "asset": "33-Dyson.png",
+      "bytes": 303869,
+      "sha256": "57a1a4af1ee6f53f00a1c03c96397596c46d4e0632fa8ef9216a6998932b9a70"
+    },
+    {
+      "source": "HydrogenMesh\\Previews\\Earth.png",
+      "asset": "34-Earth.png",
+      "bytes": 99543,
+      "sha256": "916f0ea860c251a87f9cbfbe793f3ac8ec6726b7977eadf5e7063e0406bec4a5"
+    },
+    {
+      "source": "HydrogenMesh\\Previews\\Hydrogen.png",
+      "asset": "35-Hydrogen.png",
+      "bytes": 46185,
+      "sha256": "149fb5684570ed1c66dc07c30b1d26305b540071baa9b34f6a99f1e66da32a20"
+    },
+    {
+      "source": "HydrogenMesh\\Previews\\Matrix.png",
+      "asset": "36-Matrix.png",
+      "bytes": 64140,
+      "sha256": "71167a3a0c80f0f38f5a210e50d61007e05c37118fe2c6b3482bf2151e22b70b"
+    },
+    {
+      "source": "HydrogenMesh\\Previews\\Stellar.png",
+      "asset": "37-Stellar.png",
+      "bytes": 302691,
+      "sha256": "f623dc09a044586d70cf43725212a1b5bb5999b220d745c5d4aedffd0b2ca11f"
+    },
+    {
+      "source": "MatrixBus\\public\\icon.svg",
+      "asset": "41-icon.svg",
+      "bytes": 247,
+      "sha256": "41f4adb12bb4e3edd533517aa771b384453a3ae8ac44f66a11730f683fabc70b"
+    }
+  ]
+}

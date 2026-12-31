@@ -1,0 +1,188 @@
+{
+  "protocol": "native-breadth-v1",
+  "source": "https://github.com/suzgunmirac/BIG-Bench-Hard",
+  "dataset_commit": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+  "code_sha256": "0c1a922bf0501f98948f7f782a1ab3120cab2135e86c08f15ee7c5eb6d961941",
+  "baseline": {
+    "passed": 0,
+    "total": 400,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 0,
+        "total": 50
+      },
+      "multistep_arithmetic_two": {
+        "passed": 0,
+        "total": 50
+      },
+      "word_sorting": {
+        "passed": 0,
+        "total": 50
+      },
+      "logical_deduction_three_objects": {
+        "passed": 0,
+        "total": 50
+      },
+      "causal_judgement": {
+        "passed": 0,
+        "total": 50
+      },
+      "disambiguation_qa": {
+        "passed": 0,
+        "total": 50
+      },
+      "temporal_sequences": {
+        "passed": 0,
+        "total": 50
+      },
+      "date_understanding": {
+        "passed": 0,
+        "total": 50
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 3.196,
+    "code_sha256": "a9ccf6e95ad4fc1c0ad2a56d514a0746c00a4e895fc402a04384728c01263bec",
+    "generated_utc": "2026-11-21T06:18:54.856338+00:00"
+  },
+  "evaluation": {
+    "passed": 212,
+    "total": 400,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 50,
+        "total": 50
+      },
+      "multistep_arithmetic_two": {
+        "passed": 50,
+        "total": 50
+      },
+      "word_sorting": {
+        "passed": 46,
+        "total": 50
+      },
+      "logical_deduction_three_objects": {
+        "passed": 13,
+        "total": 50
+      },
+      "causal_judgement": {
+        "passed": 0,
+        "total": 50
+      },
+      "disambiguation_qa": {
+        "passed": 0,
+        "total": 50
+      },
+      "temporal_sequences": {
+        "passed": 50,
+        "total": 50
+      },
+      "date_understanding": {
+        "passed": 3,
+        "total": 50
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 0.349,
+    "code_sha256": "0c1a922bf0501f98948f7f782a1ab3120cab2135e86c08f15ee7c5eb6d961941",
+    "generated_utc": "2026-11-21T06:25:11.448699+00:00"
+  },
+  "repeated_evaluation": {
+    "passed": 212,
+    "total": 400,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 50,
+        "total": 50
+      },
+      "multistep_arithmetic_two": {
+        "passed": 50,
+        "total": 50
+      },
+      "word_sorting": {
+        "passed": 46,
+        "total": 50
+      },
+      "logical_deduction_three_objects": {
+        "passed": 13,
+        "total": 50
+      },
+      "causal_judgement": {
+        "passed": 0,
+        "total": 50
+      },
+      "disambiguation_qa": {
+        "passed": 0,
+        "total": 50
+      },
+      "temporal_sequences": {
+        "passed": 50,
+        "total": 50
+      },
+      "date_understanding": {
+        "passed": 3,
+        "total": 50
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 0.352,
+    "code_sha256": "0c1a922bf0501f98948f7f782a1ab3120cab2135e86c08f15ee7c5eb6d961941",
+    "generated_utc": "2026-11-21T06:25:11.937941+00:00"
+  },
+  "audit": {
+    "passed": 216,
+    "total": 400,
+    "domains": {
+      "boolean_expressions": {
+        "passed": 50,
+        "total": 50
+      },
+      "multistep_arithmetic_two": {
+        "passed": 50,
+        "total": 50
+      },
+      "word_sorting": {
+        "passed": 49,
+        "total": 50
+      },
+      "logical_deduction_three_objects": {
+        "passed": 17,
+        "total": 50
+      },
+      "causal_judgement": {
+        "passed": 0,
+        "total": 50
+      },
+      "disambiguation_qa": {
+        "passed": 0,
+        "total": 50
+      },
+      "temporal_sequences": {
+        "passed": 50,
+        "total": 50
+      },
+      "date_understanding": {
+        "passed": 0,
+        "total": 50
+      }
+    },
+    "model_calls": 0,
+    "elapsed_seconds": 0.313,
+    "code_sha256": "0c1a922bf0501f98948f7f782a1ab3120cab2135e86c08f15ee7c5eb6d961941",
+    "generated_utc": "2026-11-21T06:25:13.552185+00:00"
+  },
+  "independently_authored_questions": true,
+  "independently_administered": false,
+  "development_examples_per_domain": 3,
+  "targets_supplied_to_app": false,
+  "model_calls": 0,
+  "general_reasoning_established": false,
+  "limitations": [
+    "Eight selected public task families, not the full benchmark",
+    "Known-template development; public benchmark familiarity cannot be excluded",
+    "Unsupported and unanswered questions count as failures",
+    "Repeat runs check reproducibility, not a larger independent sample",
+    "Audit questions were not used to tune the frozen problem solvers",
+    "No evaluation of unrestricted world knowledge, conversational breadth or real-world actions"
+  ]
+}

@@ -18,6 +18,8 @@ def parse(text):
     if column:return {'op':'field','name':column[1]}
     sort=re.fullmatch(r'sort (?:rows|items|values) by ('+FIELD+r') from (lowest to highest|highest to lowest)',text,re.I)
     if sort:return {'op':'sort','field':sort[1],'descending':sort[2].casefold()=='highest to lowest'}
+    counted=re.fullmatch(r'count (?:the )?(?:rows|items|records) (?:by|per|for each) ('+FIELD+r')',text,re.I)
+    if counted:return {'op':'group','field':counted[1],'aggregate':'count'}
     aggregate=re.fullmatch(r'(total|average|minimum|maximum) ('+FIELD+r') for each ('+FIELD+r')',text,re.I)
     if aggregate:return {'op':'group','field':aggregate[3],'aggregate':{'total':'sum','average':'mean','minimum':'minimum','maximum':'maximum'}[aggregate[1].casefold()],'value_field':aggregate[2]}
     filtered=re.fullmatch(r'(?:keep|retain)(?: only)? (?:(?:rows|items) where ('+FIELD+r')(?: is)?|(?:numbers|values)) ('+REL+r') (.+)',text,re.I)
