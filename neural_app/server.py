@@ -693,7 +693,10 @@ def create_server(runtime,port=8797,bus=None):
                     cognitive_circuit.bus.publish({'origin':'animal-kinship-practice','target':'all','kind':'stage-output','payload':{'passed':result['passed'],'provenance':'explicit-kinship-lesson-practice','stochastic':False,'predefined_text':True}})
                     return self.send(result)
                 if path=='/api/general-processing-core':return self.send(whole_engines.process(b))
-                if path=='/api/whole-engine-coordinator':return self.send(whole_engines.configure(b.get('enabled')))
+                if path=='/api/whole-engine-coordinator':
+                    if isinstance(b,dict) and (set(b)=={'authorization_review'} or set(b)=={'online_action'}):
+                        return self.send(whole_engines.process(b))
+                    return self.send(whole_engines.configure(b.get('enabled')))
                 if path=='/api/teacher-intake/submit':
                     result=cognitive_circuit.teacher_intake.submit(b)
                     cognitive_circuit.bus.publish({'origin':'teacher-intake','target':'all','kind':'stage-output','payload':{'retained':result['retained'],'checks_passed':result['checks_passed'],'checks_total':result['checks_total'],'provenance':'independent-native-teacher-fixtures','stochastic':False,'predefined_text':True}})

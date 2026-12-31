@@ -281,6 +281,10 @@ class WholeEngineCoordinator:
             self.observe(section, 'study job queued')
 
     def process(self, body):
+        if isinstance(body, dict) and set(body) == {'authorization_review'}:
+            return {'authorization_review': self.processing.review_authorization(body['authorization_review'])}
+        if isinstance(body, dict) and set(body) == {'online_action'}:
+            return self.processing.run_online_action(body['online_action'])
         if not isinstance(body, dict) or 'text' not in body or set(body) - {'text', 'inputs'}:
             raise ValueError('Supply a text input for general processing.')
         report = self.processing.process(body['text'], inputs=body.get('inputs'))

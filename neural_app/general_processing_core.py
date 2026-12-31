@@ -50,6 +50,16 @@ class GeneralProcessingCore:
         except Exception as error:
             return {'route': route, 'language': language, 'status': 'error', 'error': str(error)[:240]}
 
+    @staticmethod
+    def review_authorization(body):
+        from .authorization_review import review
+        return review(body)
+
+    @staticmethod
+    def run_online_action(body):
+        from .online_autonomy import run
+        return {'online_action': run(body)}
+
     def process(self, text, *, routes=None, label='general-app-input', scope='local general processing', inputs=None):
         if not isinstance(text, str) or not 1 <= len(text.strip()) <= 240:
             raise ValueError('Enter 1–240 characters for the processing core.')
