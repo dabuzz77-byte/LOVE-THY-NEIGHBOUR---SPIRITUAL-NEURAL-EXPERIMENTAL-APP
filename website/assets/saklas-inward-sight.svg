@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title">
+  <title id="title">Saklas · From partial sight to discernment</title>
+  <rect width="960" height="600" rx="24" fill="#10282c"/>
+  <rect x="17" y="17" width="926" height="566" rx="16" fill="none" stroke="#81aaa2"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#92c5b9"/></marker></defs>
+  <g text-anchor="middle" font-family="Georgia, serif">
+    <text x="480" y="67" font-size="31" fill="#f5eee2">SAKLAS · FROM PARTIAL SIGHT TO DISCERNMENT</text>
+    <rect x="72" y="116" width="348" height="109" rx="14" fill="#131b31" stroke="#8a9abd"/>
+    <rect x="540" y="116" width="348" height="109" rx="14" fill="#f3eedf" stroke="#afc5ba"/>
+    <g fill="#f5eee2"><text x="246" y="158" font-size="25">TOTAL DARKNESS</text><text x="246" y="192" font-size="21">Too little light to see detail</text></g>
+    <g fill="#163438"><text x="714" y="158" font-size="25">TOTAL LIGHT</text><text x="714" y="192" font-size="21">Glare washes detail away</text></g>
+    <g fill="none" stroke="#92c5b9" stroke-width="2" marker-end="url(#arrow)"><path d="M246 226v23l132 34"/><path d="M714 226v23l-132 34"/><path d="M480 387v62"/></g>
+    <rect x="178" y="286" width="604" height="100" rx="15" fill="#1f464b" stroke="#92c5b9"/>
+    <g fill="#f5eee2"><text x="480" y="326" font-size="26">DISCERNMENT · LET THE EYE ADJUST</text><text x="480" y="360" font-size="20">Pray, listen, and ask who bears the consequences</text></g>
+    <rect x="178" y="450" width="604" height="83" rx="15" fill="#d5e6da"/>
+    <g fill="#163438"><text x="480" y="486" font-size="25">HUMILITY · HUMOR · REPAIR</text><text x="480" y="514" font-size="18">See the part you missed and respond with care</text></g>
+  </g>
+</svg>

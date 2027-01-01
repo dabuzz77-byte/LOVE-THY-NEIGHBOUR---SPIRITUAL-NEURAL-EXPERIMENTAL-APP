@@ -1,0 +1,16 @@
+export function mountYaldabaoth(host) {
+  const art = new URL("./yaldabaoth-matter-prison.webp", import.meta.url).href;
+  const diagram = new URL("./yaldabaoth-matter-prison.svg", import.meta.url).href;
+  host.innerHTML = `<article class="panel pad"><h2>Yaldabaoth · God of the Evil of the Matter Prison</h2>
+<p>I came to the name Yaldabaoth while studying matter with direct intent. I kept finding myself calling the figure by that name as I explored what I experienced as interactions between intention and matter. In the Gnostic <em>Apocryphon of John</em>, Yaldabaoth and Samael name the same ruler. That text gives me a name for the figure in my account. <a href="https://www.gnosis.org/naghamm/apocjn-meyer.html">Read the <em>Apocryphon of John</em>, translated by Marvin Meyer.</a></p>
+<figure><img style="display:block;max-width:100%;height:auto" src="${art}" width="1024" height="1024" alt="A horned, lion-faced figure with a coiled serpent body within concentric rings."><figcaption>The supplied image evokes the hidden form I perceived.</figcaption></figure>
+<h2>The cycle that makes and feeds us</h2>
+<p>In my spiritual account, the encounter between spirit and matter gives rise to a cycle that forms bodies and feeds the lives it has made. We enter that cycle as beings who need nourishment. The food chain makes the cost visible. What sustains one life can come at the expense of another. I use <em>samsara</em> for this recurring condition of embodied dependence and <em>karma</em> for the consequences that carry through it.</p>
+<p>I call Yaldabaoth the <em>karma of matter</em> at the point where that dependence becomes a claim on the will. In my account, what I call harnessing matter by intent brought me face to face with that claim. I could wish for an effect, but I also had to ask what the work drew upon and who would bear the cost. That is the karmic payment I am describing.</p>
+<figure><a href="${diagram}"><img style="display:block;max-width:100%;height:auto" src="${diagram}" width="1040" height="680" alt="Four stages connect spirit and matter, embodied need, nourishment, and direct intent. A branch marks the encounter with the shadow of deficiency."></a><figcaption>Select the diagram to open it at full size.</figcaption></figure>
+<h2>The hidden face of deficiency</h2>
+<p>Sometimes the figure appeared to me as a man with a darkness I experienced as terribly unclean. At other times the impression resembled the supplied image. As I worked to cleanse my intention and felt closer to what I call matter harnessing, I experienced a surge of fear and rage. It felt like sabotage aimed precisely at what I was trying to keep pure. I understand these as experiences within my spiritual practice.</p>
+<p>That is why I speak of Yaldabaoth as the spirit of deficiency. The evil I am naming is what emerges when lack turns into the urge to possess or rule. The cycle feeds me and helped make me. I have to answer to the lives within it when I ask what I may do with what I receive.</p>
+<h2>Practice</h2>
+<p>Take one ordinary thing you use or eat. Trace what made it possible, who or what bore its cost, and what part of that cost you can lessen. Then ask how your intention changes when those lives stay in view.</p></article>`;
+}
