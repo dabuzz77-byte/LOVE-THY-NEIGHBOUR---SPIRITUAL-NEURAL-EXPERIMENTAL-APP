@@ -1,6 +1,9 @@
 """Local, bounded provision planning and outcome review."""
 import re
 
+from .emerge_outcome import emerge
+from .intelligence_action_controls import controls
+
 PLANS = {
     'food': (
         'Check a local food bank, community pantry or council food assistance service for same-day collection.',
@@ -85,5 +88,9 @@ def review(body, *, lookup_receipt=None):
             'false_evil': 'A workable option is dismissed before checking the person’s actual circumstances.',
             'true_evil': 'The response knowingly deceives, coerces or exploits someone seeking help.',
         },
+        'action_controls': controls(testing=True, take_action=False if outcome == 'worsened' else None,
+                                    proposed=('take_action',), source='Local Daily Provision plan'),
+        'authority_in_scope': None, 'model_calls': 0,
+        'emerge': emerge(None, scope='Guidance outcome pending confirmation', evidence=outcome),
         'orientation': 'Daily bread, dignity, voluntary action and repair. Count the effect on the person.',
     }

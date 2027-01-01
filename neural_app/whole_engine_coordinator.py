@@ -169,10 +169,28 @@ class WholeEngineCoordinator:
         self.coverage = []
         self.sources = {}
         self.current_teaching = None
+        self.ambient_investigation = None
         self.error = ''
         self.core = {'phase': 'idle', 'attempt': 0, 'trace': []}
         self.worker = Thread(target=self.loop, daemon=True, name='whole-engine-coordinator')
         self.worker.start()
+
+    def receive_ambient_investigation(self, evidence, four_way_review):
+        result = self.processing.assess_ambient_investigation(evidence)
+        if result is None:
+            return None
+        receipt = {**result, 'source': 'Whole Engine Sphere', 'extended_capture': evidence['sequence'],
+                   'original_capture': evidence['original_field'].get('capture'),
+                   'four_way_review': four_way_review}
+        with self.lock:
+            previous = self.ambient_investigation
+            if previous is None or receipt['extended_capture'] >= previous['extended_capture']:
+                self.ambient_investigation = receipt
+        return receipt
+
+    def current_ambient_investigation(self):
+        with self.lock:
+            return self.ambient_investigation
 
     def configure(self, enabled, *, immediate=True):
         if type(enabled) is not bool:
@@ -311,7 +329,7 @@ class WholeEngineCoordinator:
 
     def run_original_tasks(self, tasks, *, stage='all'):
         report = self.processing.run_original_tasks(tasks)
-        verified = [row for row in report['results'] if row['verified'] is True]
+        verified = [row for row in report['results'] if row['action_controls']['use_result']['can'] == 1]
         for row in report['results']:
             self.observe(row['route'], 'verified explicit task' if row['verified'] else row['status'])
         if verified:
@@ -557,6 +575,7 @@ class WholeEngineCoordinator:
         with self.lock:
             return {'enabled': self.enabled, 'sequence': self.sequence, 'error': self.error,
                     'sources': self.sources, 'recent': list(self.history),
+                    'ambient_investigation': self.ambient_investigation,
                     'core': {**self.core, 'trace': list(self.core['trace'])},
                     'engines': [{**row, 'activity': self.receipts.get(row['id']) or recorded.get(row['id']) or activity.get(row['id'].removeprefix('bus/')),
                                  'mode': ('explicit task adapter' if row['id'].startswith('section/') and row['id'].removeprefix('section/') in TASKS

@@ -41,30 +41,41 @@ function metricCard(metric) {
       '<div><dt>' + escape(label) + '</dt><dd>' + escape(value) + '</dd></div>').join('') + '</dl></article>';
 }
 
-export function mountAmbientMind(host, api) {
-  let stopped = false, fetching = false, selected = 'systemfractal', report = null, lastSequence = null;
+export function mountAmbientMind(host, api, {field = false} = {}) {
+  let stopped = false, fetching = false, selected = field ? 'particleflux' : 'systemfractal';
+  let report = null, lastSequence = null, selectedStream = '', failed = false;
   const root = document.createElement('section');
   root.className = 'ambient-mind';
-  root.innerHTML = '<header class="am-hero"><div><p>Intelligence Engine</p><h2>Ambient Thinking Mind</h2>' +
+  root.innerHTML = '<header class="am-hero"><div><p>Intelligence Engine</p><h2>' +
+    (field ? 'Ambient Field · Stream Intelligence' : 'Ambient Thinking Mind') + '</h2>' +
     '<p>Follow each ambient source from its latest observation to the next native check.</p></div>' +
     '<a href="#thinkingmindspace">Open Thinking Mind</a></header>' +
     '<p class="am-status" role="status">Waiting for the first ambient receipt.</p>' +
-    '<div class="am-board"><div class="am-sources" aria-label="Ambient inputs"></div>' +
+    '<p class="am-hypotheses"></p><div class="am-board"><div class="am-sources" aria-label="Ambient inputs"></div>' +
     '<div class="am-cycle"><h3>Thinking cycle</h3><ol>' +
     '<li><span>Receive</span><small>Identify the source and its timestamp.</small></li>' +
     '<li><span>Check</span><small>Keep the units and evidence type attached.</small></li>' +
     '<li><span>Compare</span><small>Score the previous estimate on a new reading.</small></li>' +
     '<li><span>Adapt</span><small>Choose last value or trend using recent errors.</small></li>' +
-    '</ol><div class="am-attention"></div></div></div><section class="am-detail" aria-label="Selected lane evidence"></section>' +
+    '</ol><div class="am-attention"></div></div></div><section class="am-detail" aria-label="Selected lane evidence">' +
+    '<div class="am-lane-heading"></div><label class="am-stream-picker" hidden>Named stream <select></select></label>' +
+    '<div class="am-lane-metrics"></div></section>' +
     '<details class="am-review"><summary>Four Way Review</summary><div></div></details>';
   host.append(root);
   const sourcePanel = root.querySelector('.am-sources');
   const detail = root.querySelector('.am-detail');
+  const picker = detail.querySelector('.am-stream-picker');
+  const streamSelect = picker.querySelector('select');
+  streamSelect.addEventListener('change', () => { selectedStream = streamSelect.value; render(); });
   function render() {
     if (!report) return;
     root.querySelector('.am-status').textContent = report.fresh_lanes + ' of ' + report.lanes.length +
       ' lanes with fresh inputs · ' + report.rolling_forecast_checks +
       ' recent forecast checks · ' + report.model_calls + ' runtime model calls';
+    const switches = Object.values(report.extended_field?.hypothesis_switches || {});
+    root.querySelector('.am-hypotheses').textContent = switches.length ?
+      switches.filter(row => row.enable_bit === 1).length + ' hypotheses in passive replication · ' +
+      switches.filter(row => row.evidence === null).length + ' unresolved' : '';
     if (!sourcePanel.children.length) {
       for (const lane of report.lanes) {
         const button = document.createElement('button');
@@ -95,12 +106,24 @@ export function mountAmbientMind(host, api) {
       });
     }
     const lane = report.lanes.find(item => item.id === selected);
-    detail.innerHTML = '<header><div><h3>' + escape(lane.title) + '</h3><p>' + escape(lane.question) +
+    const sources = [...new Set(lane.metrics.map(metric => metric.source))].sort();
+    const isField = lane.id === 'particleflux';
+    if (isField && !sources.includes(selectedStream)) selectedStream = sources[0] ?? '';
+    picker.hidden = !isField || !sources.length;
+    if (isField && JSON.stringify(sources) !== streamSelect.dataset.sources) {
+      streamSelect.replaceChildren(...sources.map(source => new Option(source, source)));
+      streamSelect.dataset.sources = JSON.stringify(sources);
+    }
+    if (isField) streamSelect.value = selectedStream;
+    detail.querySelector('.am-lane-heading').innerHTML = '<header><div><h3>' + escape(lane.title) + '</h3><p>' + escape(lane.question) +
       '</p></div><a href="#' + lane.id + '">Open source page</a></header>' +
       (lane.id === 'animalcams' ? '<p class="am-info">Camera provider descriptions only. Video and audio are not analysed here.</p>' :
-       lane.id === 'ambientflowsummary' ? '<p class="am-info">Counts recent arrivals on the local bus. Visit the source page for the wider chain.</p>' : '') +
-      (lane.metrics.length ? '<div class="am-metrics">' + lane.metrics.map(metricCard).join('') + '</div>' :
-        '<p class="am-info">Waiting for a usable observation from this source.</p>');
+       lane.id === 'ambientflowsummary' ? '<p class="am-info">Counts recent arrivals on the local bus. Visit the source page for the wider chain.</p>' :
+       isField ? '<p class="am-info">' + sources.length + ' named streams retained. Forecasts concern the composition of later software captures. Keep Ambient Field open to gather captures.</p>' : '');
+    const metrics = isField ? lane.metrics.filter(metric => metric.source === selectedStream) : lane.metrics;
+    detail.querySelector('.am-lane-metrics').innerHTML = metrics.length ?
+      '<div class="am-metrics">' + metrics.map(metricCard).join('') + '</div>' :
+      '<p class="am-info">Waiting for a usable observation from this source.</p>';
     const guard = report.four_way_review;
     if (!root.querySelector('.am-review div').children.length) {
       const labels = {true_good:'True good',false_good:'False good',false_evil:'False evil',true_evil:'True evil'};
@@ -114,18 +137,28 @@ export function mountAmbientMind(host, api) {
     fetching = true;
     try {
       const next = await api('ambient-mind');
-      if (!stopped && next.sequence !== lastSequence) {
+      const screenSequence=next.sequence+":"+next.extended_field?.sequence+":"+next.extended_field?.status;
+      if (!stopped && (screenSequence !== lastSequence || failed)) {
         report = next;
-        lastSequence = next.sequence;
+        lastSequence = screenSequence;
         render();
+        failed = false;
       }
     } catch (error) {
-      if (!stopped && error.name !== 'AbortError') root.querySelector('.am-status').textContent = error.message;
+      if (!stopped && error.name !== 'AbortError') {
+        failed = true;
+        root.querySelector('.am-status').textContent = error.message;
+      }
     } finally {
       fetching = false;
     }
   }
   void poll();
   const timer = setInterval(poll, 3000);
-  return () => { stopped = true; clearInterval(timer); };
+  document.addEventListener('visibilitychange', poll);
+  return () => {
+    stopped = true;
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', poll);
+  };
 }

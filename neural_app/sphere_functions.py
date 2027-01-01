@@ -423,6 +423,14 @@ class SphereFunctions:
   for i,name in enumerate(('source','hypothesis','choice','experiment','forecast','feedback')):
    angle=2*math.pi*i/6
    nodes.append({'id':'ambient-'+name,'point':[math.cos(angle)*.9,math.sin(angle)*.9,.15],'symbol':str(i+1),'phase':1,'selected':ambient.get('status')=='completed','source':ambient.get('source'),'source_digest':seed,'thought_stage':name,'case_id':ambient.get('case_id'),'birth':ambient.get('updated_at'),'scope':'Generated-source reasoning trace node; not a new physical observation.'})
+  workbench=getattr(self,'workbench',None)
+  if workbench and work.get('function') in ('forecast','selection','diagnosis','coordination','experiment','improvement'):
+   investigation=workbench.coordinator.current_ambient_investigation()
+   if investigation:
+    work['ambient_hypothesis_control']={key:investigation[key] for key in
+     ('extended_capture','replication_queue','eligible_hypotheses','next_test','model_calls')}
+    work['ambient_hypothesis_control']['shadow_decisions']=investigation.get('shadow_decisions')
+    work['ambient_hypothesis_control']['forecast_actions']=investigation.get('forecast_actions', {})
   return {**frame,'functional_work':work,'ambient_reasoning_nodes':nodes if ambient.get('status')=='completed' else []}
 
  def drain(self):

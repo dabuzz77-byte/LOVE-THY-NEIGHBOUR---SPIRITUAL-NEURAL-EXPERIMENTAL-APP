@@ -20,6 +20,7 @@ export function reviewProvision(body,rules) {
   }
   return {area:resolved,urgency,outcome,choice:{selected,fallback},action:{next_step,externally_executed:false},
     consequence:{follow_up:rules.outcomes[outcome],reported_outcome:outcome,independently_verified:false,assistant_reference_receipt:assistant_receipt},
+    emerge:{status:null,verified:null,scope:'Guidance outcome pending confirmation',evidence:outcome},
     four_way:structuredClone(rules.four_way),orientation:rules.orientation};
 }
 async function publicAPI(path,body) {
@@ -52,7 +53,7 @@ export async function mountProvisionWorkspace(host,id) {
   host.replaceChildren(shell);
   const navigate=id=>{location.hash=id;};
   if(id==='dailyprovision'){
-    const {mountDailyProvision}=await import('./daily_provision.js?v=action-review-1');
+    const {mountDailyProvision}=await import('./daily_provision.js?v=emerge-outcome');
     return mountDailyProvision(shell,publicAPI,navigate);
   }
   const {mountAssistantFlux}=await import('./assistant_flux.js?v=provision-release-1');

@@ -109,7 +109,9 @@ class WholeSphereWorkbench:
                             'study_examples':sum(len(row.get('evidence',{})) for row in deep['stations']),
                             'groups':dict(groups), 'sequence':coordinator['sequence']},
                 'ambient': {'total':len(ambient['lanes']), 'fresh':ambient['fresh_lanes'],
-                            'forecast_checks':ambient['rolling_forecast_checks']},
+                            'forecast_checks':ambient['rolling_forecast_checks'],
+                            'physical_forecast':ambient.get('physical_forecast_evidence'),
+                            'extended_field':ambient.get('extended_field')},
                 'native': {'total':len(deliberation['tasks']),
                            'verified':sum(t['status']=='verified' for t in deliberation['tasks']),
                            'sequence':deliberation['sequence']},
@@ -126,6 +128,7 @@ class WholeSphereWorkbench:
             selected = {key:anchor[key] for key in ('id','stage','scope','text')}
             lessons = [selected, *(row for row in lessons if row['id'] != anchor['id'])][:4]
         ambient = answer_ambient(question,self.ambient) if 'ambient' in families else None
+        current_ambient = self.ambient.view() if 'ambient' in families else None
         checks = []
         if 'engines' in families:
             engine = sources['engines']
@@ -139,7 +142,13 @@ class WholeSphereWorkbench:
                            'result':ambient['answer'] if ambient else
                                     f"{summary['fresh']} of {summary['total']} ambient lanes have fresh input. "
                                     f"Their current rolling windows contain {summary['forecast_checks']} forecast comparisons.",
+                           'receipt':ambient.get('ambient_receipt') if ambient else None,
                            'next':'Check freshness, units and source before using an observation to answer the question.'})
+            extension = current_ambient.get('extended_field')
+            if extension:
+                checks.append({'family':'ambient','kind':'extended field experiment',
+                               'result':f"Automatic extended capture {extension['sequence']} · {extension['status']}.",
+                               'receipt':extension, 'next':extension.get('next_test', 'Wait for a current capture.')})
         causal = causal_question(question) if 'native' in families else None
         if 'native' in families:
             count = sources['native']
@@ -194,6 +203,34 @@ class WholeSphereWorkbench:
             status = 'evidence assembled'
             gap = ('The records establish what was observed and which checks ran. For a claim about the world, '
                    'identify a separate observation that could confirm or contradict it.')
+        physical = ambient['ambient_receipt']['physical_forecast'] if ambient else None
+        if performed is None and not probe_checks and physical and physical['status'] == 'fresh':
+            slowdown = physical.get('slowdown_forecast')
+            about_slowdown = slowdown and any(term in question.lower() for term in ('slowdown', 'timer delay'))
+            if about_slowdown:
+                if slowdown['status'] == 'combined-ahead':
+                    gap = 'Replicate the joint forecast advantage under a different workload before using it.'
+                else:
+                    gap = 'Keep the strongest matched comparator and test joint CPU and memory forecasting on another workload.'
+            selected = 'Memory used (%)' if 'memory' in question.lower() else 'CPU busy (%)'
+            observation = physical['sources'].get(selected)
+            if not about_slowdown and observation and observation['status'] == 'no-baseline-advantage':
+                gap = f'{selected}: keep the better baseline and score the challenger on another workload.'
+            elif not about_slowdown and observation and observation['status'] == 'model-ahead':
+                gap = f'{selected}: repeat under a different workload before relying on the measured advantage.'
+        if performed is None and not probe_checks and 'ambient' in families:
+            extension = current_ambient.get('extended_field')
+            if extension and any(word in question.lower() for word in ('slowdown', 'per-core', 'extended field')):
+                gap = extension.get('next_test', gap)
+        handoff = None
+        if 'ambient' in families and 'spheres' in families:
+            extension = current_ambient.get('extended_field')
+            if extension and extension.get('status') in ('candidate-ahead', 'baseline-retained', 'unavailable'):
+                handoff = self.coordinator.receive_ambient_investigation(extension, four_way)
+                if handoff and performed is None and not probe_checks and any(
+                    word in question.lower() for word in ('slowdown', 'per-core', 'extended field', 'timer delay')
+                ):
+                    gap = handoff['next_test']
         roles = {'curriculum':('source-study', 'synthesis'), 'engines':('action-study','experiment'),
                  'ambient':('consequence-study','original'), 'native':('whole-mind-study','choice-study'),
                  'spheres':('synthesis','self-analysis')}
@@ -202,7 +239,7 @@ class WholeSphereWorkbench:
                          for row in snapshot['lanes'] if row['id'] in targets]
         return {'question':question,'status':status,'families':list(families),'checks':checks,'role_receipts':role_receipts,
                 'lessons':lessons,'calculation':performed,'investigation':investigation,'probe':probe,'causal_judgment':causal,'four_way_review':four_way,
-                'next_test':gap,'alternatives':alternatives,'forecast_audit':ambient_audit,
+                'next_test':gap,'ambient_intelligence_handoff':handoff, 'emerge': (handoff or {}).get('emerge'),'alternatives':alternatives,'forecast_audit':ambient_audit,
                 'model_calls':0,'time':datetime.now(timezone.utc).isoformat()}
 
     def tick(self):
@@ -217,9 +254,15 @@ class WholeSphereWorkbench:
         mismatch = tuple((item['source'],item['label'],item['receipt']) for item in snapshot['forecast_checks']
                          if not item['passed'])
         anchor = None
+        physical = snapshot['sources']['ambient']['physical_forecast']
         if mismatch and mismatch != self.last_mismatch:
             self.last_mismatch = mismatch
             question, families = 'Which reported forecast errors disagree with recomputation?', ('ambient','spheres')
+        elif index % 2 == 0 and physical and physical['status'] == 'fresh' and physical['capture'] != getattr(self, 'last_physical_capture', None):
+            self.last_physical_capture = physical['capture']
+            question, families = 'How does the current CPU forecast compare with the baselines?', ('ambient','spheres')
+        elif index % 3 == 1 and (snapshot['sources']['ambient'].get('extended_field') or {}).get('scored', 0) >= 24:
+            question, families = 'What should the extended field test next about timer slowdown?', ('ambient','spheres')
         elif index == len(ANGLES) and self.lessons:
             anchor = self.lessons[self.lesson_cursor % len(self.lessons)]
             self.lesson_cursor += 1

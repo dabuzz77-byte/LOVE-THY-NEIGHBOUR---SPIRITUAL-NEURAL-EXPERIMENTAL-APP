@@ -1,5 +1,5 @@
 """Explicit ambient sources feeding bounded native thinking and forecast checks."""
-from collections import defaultdict, deque
+from collections import OrderedDict, defaultdict, deque
 from datetime import datetime, timezone
 import copy
 import math
@@ -45,8 +45,11 @@ def source_metric(source, label, unit, value, observed_at, sequence):
 
 class AmbientMind:
     cadence = 5
+    stream_limit = 28
 
-    def __init__(self, atmosphere, rails, router, system, video):
+    def __init__(self, atmosphere, rails, router, system, video, physical_streams=None):
+        self.physical_streams = physical_streams
+        self.extended_field = None
         self.atmosphere, self.rails, self.router = atmosphere, rails, router
         self.system, self.video = system, video
         self.section = SectionMind()
@@ -54,8 +57,10 @@ class AmbientMind:
         self.next_at = 0
         self.rows = {}
         self.history = defaultdict(lambda: deque(maxlen=24))
-        self.last_samples = {}
+        self.last_samples = OrderedDict()
         self.latest_streams = {}
+        self.generated_streams = OrderedDict()
+        self.combined_stream = None
         self.weather_cache = None
         self.sequence = 0
 
@@ -128,10 +133,14 @@ class AmbientMind:
         if not isinstance(source, str):
             return []
         source = source[:100]
+        metrics = [('Sample length', 'characters', len(sample)),
+                   ('Distinct characters', 'characters', len(set(sample))),
+                   ('Binary character share', '%', 100 * sum(c in '01' for c in sample) / len(sample))]
+        if len(sample) > 1:
+            metrics.append(('Adjacent characters repeated', '%',
+                            100 * sum(a == b for a, b in zip(sample, sample[1:])) / (len(sample) - 1)))
         return [source_metric(source, label, unit, value, event['time'], event['sequence'])
-                for label, unit, value in (
-                    ('Distinct characters', 'characters', len(set(sample))),
-                    ('Binary character share', '%', 100 * sum(c in '01' for c in sample) / len(sample)))]
+                for label, unit, value in metrics]
 
     def cameras(self):
         if not self.video.enabled:
@@ -151,13 +160,40 @@ class AmbientMind:
             return
         payload = event['payload']
         record = {key: event[key] for key in ('sequence', 'time')}
-        if origin in ('ambient-source-stream', 'combined-3d-cloud') and isinstance(payload, dict):
+        if origin in ('ambient-source-stream', 'combined-3d-cloud'):
+            if not isinstance(payload, dict):
+                return
             record['payload'] = {key: payload.get(key) for key in
                                  ('name', 'stochastic', 'predefined_text', 'contains_model_text')}
             text = payload.get('text')
-            if (payload.get('stochastic') is True and payload.get('predefined_text') is False
-                    and payload.get('contains_model_text') is False and isinstance(text, str)):
-                record['payload']['text'] = text[:4096]
+            if not (payload.get('stochastic') is True and payload.get('predefined_text') is False
+                    and payload.get('contains_model_text') is False and isinstance(text, str) and text):
+                return
+            record['payload']['text'] = text[:4096]
+            if origin == 'ambient-source-stream':
+                name = payload.get('name')
+                if not isinstance(name, str) or not name.strip():
+                    return
+                record['payload']['name'] = name.strip()[:100]
+                with self.lock:
+                    name = record['payload']['name']
+                    prior = self.generated_streams.get(name)
+                    self.latest_streams[origin] = {'sequence': event['sequence'], 'time': event['time']}
+                    if prior and prior['payload']['text'] == record['payload']['text']:
+                        # An identical delivery is transport activity, not a second observation.
+                        return
+                    self.generated_streams[name] = record
+                    self.generated_streams.move_to_end(name)
+                    while len(self.generated_streams) > self.stream_limit:
+                        self.generated_streams.popitem(last=False)
+                return
+            else:
+                with self.lock:
+                    prior = self.combined_stream
+                    if not prior or prior['payload']['text'] != record['payload']['text']:
+                        self.combined_stream = record
+                    self.latest_streams[origin] = {'sequence': event['sequence'], 'time': event['time']}
+                return
         with self.lock:
             self.latest_streams[origin] = record
 
@@ -169,6 +205,8 @@ class AmbientMind:
         moment = time.time()
         with self.lock:
             latest = dict(self.latest_streams)
+            generated = list(self.generated_streams.values())
+            combined = self.combined_stream
         active = [event for event in latest.values()
                   if moment - event['time'] <= LANES['ambientflowsummary'][3]]
         flow = [source_metric('Authenticated local ambient bus', 'Fresh source routes', 'routes',
@@ -176,8 +214,9 @@ class AmbientMind:
         inputs = {
             'atmosphere': self.weather(), 'solarobservatory': self.solar(), 'routermonitor': self.network(),
             'systemfractal': self.resources(), 'animalcams': self.cameras(), 'ambientflowsummary': flow,
-            'particleflux': self.generated('ambient-source-stream', latest.get('ambient-source-stream')),
-            'ambientcombined': self.generated('combined-3d-cloud', latest.get('combined-3d-cloud')),
+            'particleflux': [item for event in reversed(generated)
+                             for item in self.generated('ambient-source-stream', event)],
+            'ambientcombined': self.generated('combined-3d-cloud', combined),
         }
         rows = {}
         for key, (title, basis, question, max_age) in LANES.items():
@@ -193,7 +232,7 @@ class AmbientMind:
                 if key not in ('animalcams', 'ambientflowsummary') and fresh:
                     old = self.last_samples.get(identity)
                     sample_id = item['sequence']
-                    if old is None or stamp > old[0] and sample_id != old[1]:
+                    if old is None or stamp >= old[0] and sample_id != old[1]:
                         checked = self.section.process({
                             'id': key + '/' + item['label'], 'source': item['source'],
                             'parent_event': item['sequence'], 'title': title,
@@ -201,6 +240,7 @@ class AmbientMind:
                         })
                         forecast = checked['forecast_tests'][0]
                         self.last_samples[identity] = (stamp, sample_id, forecast)
+                        self.last_samples.move_to_end(identity)
                         self.history[identity].append(item['value'])
                     else:
                         forecast = old[2]
@@ -211,7 +251,7 @@ class AmbientMind:
                 'stale' if metrics else 'waiting')
             rows[key] = {'id': key, 'title': title, 'basis': basis, 'question': question,
                          'status': state, 'metrics': metrics, 'fresh_metrics': fresh_count}
-        while len(self.last_samples) > 64:
+        while len(self.last_samples) > 128:
             identity = next(iter(self.last_samples))
             self.last_samples.pop(identity)
             self.history.pop(identity, None)
@@ -254,7 +294,16 @@ class AmbientMind:
             elif row['status'] == 'waiting':
                 agenda.append({'lane': row['id'], 'priority': 2, 'title': row['title'] + ' is waiting',
                                'detail': 'Inspect the source for an available observation.'})
+        extension = self.extended_field.view() if self.extended_field else None
+        if extension is not None:
+            extension['original_ambient_context'] = {
+                'sequence': sequence,
+                'lanes': [{'id': row['id'], 'status': row['status'],
+                           'fresh_metrics': row['fresh_metrics']} for row in rows],
+            }
         return {'sequence': sequence, 'cadence_seconds': self.cadence, 'lanes': rows,
                 'attention': sorted(agenda, key=lambda item: item['priority'])[:4],
                 'fresh_lanes': sum(bool(row['fresh_metrics']) for row in rows),
-                'rolling_forecast_checks': tested, 'four_way_review': guard, 'model_calls': 0}
+                'rolling_forecast_checks': tested, 'four_way_review': guard, 'model_calls': 0,
+                'physical_forecast_evidence': self.physical_streams.evidence() if self.physical_streams else None,
+                'extended_field': extension}

@@ -7,6 +7,8 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from .authorization_review import review
+from .emerge_outcome import emerge
+from .intelligence_action_controls import controls
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -54,8 +56,15 @@ def run(body):
                and bits['action_beneficial'] is True and bits['action_harmful'] is False
                and bits['abusive_or_deceptive_conduct'] is not True
                and bits['barrier_protective'] is not True)
-    result = {'status': 'held_for_review', 'authorization_review': assessment, 'receipt': None}
-    if not allowed:
+    blocked = (authority is False or bits['action_beneficial'] is False
+               or bits['action_harmful'] is True or bits['abusive_or_deceptive_conduct'] is True
+               or bits['barrier_protective'] is True)
+    action = True if allowed else False if blocked else None
+    source = 'Local exact HTTPS HEAD grant and Four Way Review'
+    result = {'status': 'held_for_review', 'authorization_review': assessment, 'receipt': None,
+              'action_controls': controls(take_action=action, proposed=('take_action',), source=source),
+              'emerge': emerge(None, scope='Scoped read-only HTTPS response'), 'model_calls': 0}
+    if result['action_controls']['take_action']['can'] != 1:
         return result
 
     assessment['execution_authorized'] = True
@@ -70,4 +79,8 @@ def run(body):
             result.update(status='remote_rejected', receipt={'http_status': error.code})
     except (URLError, OSError):
         result['status'] = 'unavailable'
+    use_result = True if result['status'] == 'completed' else False if result['status'] == 'remote_rejected' else None
+    result['emerge'] = emerge(use_result, scope='Scoped read-only HTTPS response', evidence=result['receipt'])
+    result['action_controls'] = controls(use_result=use_result, take_action=action,
+                                        proposed=('use_result','take_action'), source=source)
     return result

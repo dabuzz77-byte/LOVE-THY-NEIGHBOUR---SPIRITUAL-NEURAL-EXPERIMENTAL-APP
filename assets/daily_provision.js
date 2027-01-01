@@ -13,7 +13,7 @@ export function mountDailyProvision(host, api, navigate) {
     <div data-results hidden>
       <h3>Choice</h3><p data-choice></p>
       <h3>Action</h3><p data-action></p><p data-fallback></p>
-      <h3>Consequence</h3><p data-consequence></p>
+      <h3>Consequence</h3><p data-consequence></p><p data-emerge-outcome></p>
       <details><summary>Four-way assessment</summary><dl data-fourway></dl></details>
       <button data-flux>Review this plan in Assistant Flux</button>
       <p data-reference hidden></p>
@@ -37,6 +37,7 @@ export function mountDailyProvision(host, api, navigate) {
       get('action').textContent=result.action.next_step;
       get('fallback').textContent='Fallback: '+result.choice.fallback;
       get('consequence').textContent=result.consequence.follow_up;
+      get('emerge-outcome').textContent='EMERGE · '+String(result.emerge?.status ?? null)+' · guidance outcome requires confirmation';
       get('fourway').replaceChildren();
       for(const [key,label] of Object.entries({true_good:'True good',false_good:'False good',false_evil:'Falsely condemned good',true_evil:'True evil'})){
         const term=document.createElement('dt'),definition=document.createElement('dd');
@@ -86,6 +87,44 @@ function reviewReady(review) {
       after: review.assessment}).verdict === 'pass');
 }
 
+export function foodHandoffCan(record) {
+  const stage = record?.stage;
+  const issue = record?.events?.some(event => event.stage === 'issue');
+  const assessment = assessProvision(record?.review?.assessment);
+  const harm = !!issue || stage === 'cancelled' || assessment.decision === 'repair' ||
+    (record?.review?.plan && sweepPlan({current: record.review.plan, changes: {},
+      before: record.review.assessment, after: record.review.assessment}).verdict === 'fail');
+  const ready = !harm && reviewReady(record?.review);
+  const reference = record?.events?.some(event => event.stage === stage &&
+    typeof event.reference === 'string' && event.reference.trim());
+  const usable = harm ? 0 : ready && reference && ['accepted', 'received'].includes(stage) ? 1 : null;
+  const gate = (can, requested) => ({
+    can,
+    decision: can === 1 ? 'do' : can === 0 ? 'do-not' : 'hold',
+    good_holds_evil_flips: {
+      input: can === 0 && requested ? 1 : can,
+      output: can,
+      operation: can === null ? 'hold' : can === 0 && requested ? 'flip' : 'preserve',
+    },
+  });
+  return {
+    testing: gate(stage === 'cancelled' ? 0 : FOOD_STAGES.includes(stage) ? 1 : null, false),
+    use_result: gate(usable, !!harm),
+    take_action: gate(harm ? 0 : null, !!harm),
+    authority_in_scope: null,
+    emerge: {
+      status: stage === 'received' && usable === 1 ? 'confirmed' : null,
+      verified: stage === 'received' && usable === 1 ? true : null,
+      scope: issue ? 'Receipt or arrangement disputed in the handoff log' :
+        stage === 'received' && usable === 1 ? 'Coordinator-recorded receipt, based on supplied confirmation' :
+          'Receipt outcome pending',
+    },
+    result_scope: usable === 1 ? 'Coordinator-recorded ' + stage : 'No usable stage confirmation',
+    independently_verified: null,
+    model_calls: 0,
+  };
+}
+
 export function advanceFoodHandoff(record, next, evidence, now = new Date().toISOString()) {
   if (typeof evidence !== 'string' || !evidence.trim() || evidence.trim().length > 120) {
     throw Error('Enter a short confirmation reference, without any personal details.');
@@ -94,7 +133,9 @@ export function advanceFoodHandoff(record, next, evidence, now = new Date().toIS
     if (!record || record.stage === 'cancelled') throw Error('This handoff cannot receive an issue.');
   } else if (next === 'cancelled') {
     if (!record || !['proposed', 'accepted'].includes(record.stage)) throw Error('Only open handoffs can be cancelled.');
-  } else if (!record || !FOOD_STAGES.includes(record.stage) || FOOD_STAGES[FOOD_STAGES.indexOf(record.stage) + 1] !== next || !reviewReady(record.review) || record.events.some(event => event.stage === 'issue')) {
+  } else if (!record || !FOOD_STAGES.includes(record.stage) || FOOD_STAGES[FOOD_STAGES.indexOf(record.stage) + 1] !== next || !reviewReady(record.review) || foodHandoffCan(record).testing.can !== 1 ||
+      foodHandoffCan(record).take_action.can === 0 ||
+      (next === 'received' && foodHandoffCan(record).use_result.can !== 1)) {
     throw Error('This handoff cannot advance. Check its current stage and review.');
   }
   return {...record, stage: next === 'issue' ? record.stage : next,
@@ -311,6 +352,17 @@ function mountFoodPilot(host) {
       for (const event of record.events) {
         text('li', event.stage + ' · ' + new Date(event.at).toLocaleString() + ' · ' + event.reference, history);
       }
+      const gates = foodHandoffCan(record);
+      const controlList = text('ul', '', review);
+      controlList.dataset.handoffCan = '';
+      for (const [label, key] of [['Testing', 'testing'], ['Use result', 'use_result'], ['Take action', 'take_action']]) {
+        const gate = gates[key];
+        text('li', label + ' · ' + String(gate.can) + ' · ' + gate.decision +
+          ' · ' + gate.good_holds_evil_flips.operation, controlList);
+      }
+      text('p', gates.result_scope + ' · delivery authority null · 0 model calls', review);
+      const outcome = text('p', 'EMERGE · ' + String(gates.emerge.status) + ' · ' + gates.emerge.scope, section);
+      outcome.dataset.handoffEmerge = '';
       const issue = record.events.some(event => event.stage === 'issue');
       if (issue) text('p', 'Issue reported. Review the confirmation before counting the result.', section);
       if (record.stage === 'proposed' && !issue) {
@@ -361,7 +413,8 @@ function mountFoodPilot(host) {
       field.className = 'field';
       const input = text('input', '', field);
       input.maxLength = 120;
-      const canAdvance = !issue && reviewReady(record.review);
+      const canAdvance = reviewReady(record.review) && gates.testing.can === 1 && gates.take_action.can !== 0 &&
+        (record.stage !== 'accepted' || gates.use_result.can === 1);
       const actions = [];
       if (record.stage === 'proposed' && canAdvance) actions.push(['accepted', 'Record acceptance']);
       if (record.stage === 'accepted' && canAdvance) actions.push(['received', 'Record receipt']);

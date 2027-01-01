@@ -131,6 +131,7 @@ export function mountWholeEngineCoordinator(host, api, navigation) {
   @media(prefers-reduced-motion:reduce){.whole-engine .pulse,.whole-engine [data-running=true] .tc-heart{animation:none}}
   </style><section class="whole-engine">
   <p>The Tesseract Processing Core routes the lesson catalogue through the shared scheduler, local Python and Java calculations, and the engine bus.</p>
+  <p data-ambient-investigation role="status">Waiting for a checked Ambient Field investigation from Whole Engine Sphere.</p>
   <div class="controls"><button type="button" data-toggle>Start continuous study</button><span data-status role="status"></span></div>
   <h2>General App Processing</h2>
   <p>Send one local input to the imported calculation adapters. Python workers and the Java lane collect their own outputs.</p>
@@ -194,6 +195,7 @@ export function mountWholeEngineCoordinator(host, api, navigation) {
   const find = selector => host.querySelector(selector);
   const toggle = find('[data-toggle]');
   const status = find('[data-status]');
+  const ambientInvestigation = find('[data-ambient-investigation]');
   const filter = find('[data-filter]');
   const drawScene = makeCoreScene(find('.core-art'));
   let disposed = false;
@@ -265,6 +267,10 @@ export function mountWholeEngineCoordinator(host, api, navigation) {
         append(bits, 'li', authorizationLabels[bit] + ': ' + show(value) +
           (report.conflicts.includes(bit) ? ' · conflicting evidence' : ''));
       }
+      const controls = append(authorizationResult, 'ul', '');
+      for (const [name, gate] of Object.entries(report.action_controls || {})) {
+        append(controls, 'li', name.replaceAll('_', ' ') + ': ' + String(gate.can) + ' · ' + gate.decision.replaceAll('-', ' '));
+      }
       const guidance = append(authorizationResult, 'ul', '');
       for (const next of report.next_checks) append(guidance, 'li', next);
       const rubric = append(authorizationResult, 'details', '');
@@ -324,6 +330,13 @@ export function mountWholeEngineCoordinator(host, api, navigation) {
           (row.verified === true ? ' · verified' : '') +
           (row.input_mode ? ' · ' + row.input_mode : '') +
           (row.elapsed_ms == null ? '' : ' · ' + row.elapsed_ms + ' ms'));
+        if (row.emerge) append(item, 'p', 'EMERGE · ' + String(row.emerge.status) + ' · ' + row.emerge.scope);
+        if (row.action_controls) {
+          const list = append(item, 'ul', '');
+          for (const [name, gate] of Object.entries(row.action_controls)) {
+            append(list, 'li', name.replaceAll('_', ' ') + ': ' + String(gate.can) + ' · ' + gate.decision);
+          }
+        }
         if (row.error || row.output_preview || row.output != null) {
           append(item, 'pre', row.error || row.output_preview || JSON.stringify(row.output, null, 2));
         }
@@ -417,6 +430,14 @@ export function mountWholeEngineCoordinator(host, api, navigation) {
   }
 
   function draw() {
+    const investigation = state.ambient_investigation;
+    if (investigation) {
+      ambientInvestigation.textContent = 'Ambient Field via Whole Engine Sphere · ' +
+        investigation.matched_forecasts + ' matched forecasts · ' + investigation.next_test +
+        (investigation.spike_forecast ? ' Spike forecasts: '+investigation.spike_forecast.scored+' scored.' : '')+
+        (investigation.replication_queue?.length ? ' Auto-replicating: '+investigation.replication_queue.map(name=>name.replaceAll('_',' ')).join(', ')+'.' : '')+
+        (investigation.forecast_actions?.timer_delay ? ' Delay forecast: '+investigation.forecast_actions.timer_delay.selected.replaceAll('_',' ')+'.' : '');
+    }
     toggle.textContent = state.enabled ? 'Pause continuous study' : 'Start continuous study';
     status.textContent = `${state.enabled ? 'Running' : 'Paused'} · ${state.sequence} completed · ${state.engines.length} mapped${state.error ? ' · ' + state.error : ''}`;
     const sources = state.sources;

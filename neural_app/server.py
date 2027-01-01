@@ -17,6 +17,23 @@ def create_server(runtime,port=8797,bus=None):
                 component_instance.append(runtime.component_host if hasattr(runtime,'component_host') else ComponentHost(runtime))
                 runtime.component_host=component_instance[0]
             return component_instance[0]
+    from .ambient_physical_streams import PhysicalStreamStudy, read_host_telemetry
+    def measure_timer_delay():
+        start = time.perf_counter()
+        time.sleep(.01)
+        return max(0., (time.perf_counter() - start) * 1000 - 10.)
+    physical_stream_study = PhysicalStreamStudy(read_host_telemetry, measure_timer_delay)
+    from .ambient_extended_field import ExtendedAmbientField
+    def sample_extended_field():
+        try:
+            import psutil
+            per_cpu = psutil.cpu_percent(interval=.05, percpu=True)
+            if per_cpu:
+                return (sum(per_cpu)/len(per_cpu), psutil.virtual_memory().percent, max(per_cpu),
+                        measure_timer_delay(), sum(value >= 90. for value in per_cpu)/len(per_cpu))
+        except (ImportError, OSError, RuntimeError):
+            return None
+    extended_field = ExtendedAmbientField(sample_extended_field, physical_stream_study.evidence)
     from .ambient_bus import AmbientBus
     ambient_bus=AmbientBus();runtime.ambient_cube_bus=ambient_bus
     from .control_bus import ControlBus
@@ -194,6 +211,8 @@ def create_server(runtime,port=8797,bus=None):
     from .ambient_mind import AmbientMind
     ambient_mind=AmbientMind(atmosphere,ambience_rails,router_monitor,system_fractal,
                             cognitive_circuit.video_ambience)
+    ambient_mind.physical_streams = physical_stream_study
+    ambient_mind.extended_field = extended_field
     cognitive_circuit.ambient_mind=ambient_mind
     cognitive_circuit.whole_mind_study.native_dialogue.ambient_mind=ambient_mind
     runtime.ambient_mind=ambient_mind
@@ -451,6 +470,7 @@ def create_server(runtime,port=8797,bus=None):
                 if u.path=='/api/video-ambience':return self.send(cognitive_circuit.video_ambience.view())
                 if u.path=='/api/source-study':return self.send(cognitive_circuit.source_study.view())
                 if u.path=='/api/native-reasoning-engine':return self.send(reasoner.workbench.reasoning_engine.view())
+                if u.path=='/api/ambient-extended-field':return self.send(ambient_mind.view()['extended_field'])
                 if u.path=='/api/ambient-mind':return self.send(ambient_mind.view())
                 if u.path=='/api/active-thought':return self.send(cognitive_circuit.active_thought.view(q.get('stage',[None])[0]))
                 if u.path=='/api/world-knowledge':return self.send(cognitive_circuit.world_knowledge.view(q.get('kind',['industry'])[0]))
@@ -957,6 +977,7 @@ def create_server(runtime,port=8797,bus=None):
                     return self.send(ambient_bus.publish({'target':'all','kind':'input','origin':'tesseract-user','payload':{'tesseract_channel':channel,'text':str(b.get('text',''))[:8000],'stochastic':False,'provenance':'user-input'}}))
                 if path=='/api/omni-cube/configure':return self.send(omni_cube.configure(b))
                 if path=='/api/omni-cube/input':return self.send(ambient_bus.publish({'target':'all','kind':'input','origin':'omni-cube-user','payload':{'text':str(b.get('text',''))[:8000],'provenance':'user-input','stochastic':False}}))
+                if path=='/api/ambient-physical-capture':return self.send(physical_stream_study.capture())
                 if path=='/api/flow-backbone/input':return self.send(backbone.process({'origin':'manual-backbone','target':b.get('entry','all'),'payload':b}))
                 if path=='/api/router-monitor/configure':return self.send(router_monitor.configure(b))
                 if path=='/api/atmosphere/configure':return self.send(atmosphere.configure(b))
@@ -1000,6 +1021,7 @@ def create_server(runtime,port=8797,bus=None):
     threading.Thread(target=start_component_intake,daemon=True,name='shared-component-intake').start()
     original_close=server.server_close
     def close_with_bus():
+        extended_field.close()
         whole_engines.close()
         public_activity.close()
         chat_requests.close();cognitive_circuit.whole_mind_study.deliberation.close();science_library.close();cognitive_circuit.close();generation_cognition.close();thought_expression.close();recursive_manifest.close();recursive_core_3.close();recursive_core_2.close();recursive_core.close();parallel_lanes.close();expression_field.close();native_trainer.close();bit_command.checkpoint();vector_grid.close();process_grid.close();native_matrix.close();potential_sphere.close();reasoner.close();tesseracts.close();omni_cube.close();backbone.close();
@@ -1008,4 +1030,5 @@ def create_server(runtime,port=8797,bus=None):
     server.server_close=close_with_bus
     # Start once per shared runtime, independently of which view opens first.
     whole_engines.configure(True, immediate=False)
+    extended_field.start()
     return server

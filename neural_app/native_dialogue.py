@@ -185,6 +185,8 @@ class NativeDialogue:
  def send(self,body):
   try:
    record=self._send(body)
+   from .emerge_outcome import emerge
+   record.setdefault('emerge', emerge(None, scope='Native reply; no independent outcome receipt'))
    if self.on_result and not record.get('session_only'):
     try:record['shared_engine_receipt']=self.on_result(record)
     except Exception as exc:record['shared_engine_error']=str(exc)[:200]
