@@ -1,4 +1,4 @@
-export const CURRICULUM_REVISION='flight-of-dragons-truth-mercy';
+export const CURRICULUM_REVISION='flight-of-dragons-truth-mercy the-path-beneath-the-cross';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=(id,title,why,goal,practice,question,routes)=>({id,title,why,goal,practice,question,routes:routes.split(' ').filter(Boolean)});
 export const curriculumStages=[
