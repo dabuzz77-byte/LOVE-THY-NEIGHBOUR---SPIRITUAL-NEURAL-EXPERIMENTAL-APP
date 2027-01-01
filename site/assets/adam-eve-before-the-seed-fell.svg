@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" role="img" aria-labelledby="title">
+  <title id="title">Adam and Eve · Before the Seed Fell</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#a1c3b6"/></marker></defs>
+  <rect width="960" height="660" rx="22" fill="#142a38"/>
+  <rect x="16" y="16" width="928" height="628" rx="14" fill="none" stroke="#82a99b"/>
+  <g text-anchor="middle" font-family="Georgia,serif" fill="#f6f0df">
+    <text x="480" y="60" font-size="33">ADAM AND EVE · BEFORE THE SEED FELL</text>
+    <rect x="227" y="94" width="506" height="96" rx="14" fill="#e3e9dc"/>
+    <g fill="#193b3f"><text x="480" y="132" font-size="27">God’s original knowledge</text><text x="480" y="164" font-size="20">Life already known in the fullness of light</text></g>
+    <rect x="227" y="232" width="506" height="91" rx="14" fill="#254853" stroke="#a1c3b6"/>
+    <text x="480" y="268" font-size="25">The seed enters the deep</text><text x="480" y="298" font-size="20">Life evolves through generations and within limits</text>
+    <rect x="227" y="365" width="506" height="91" rx="14" fill="#254853" stroke="#a1c3b6"/>
+    <text x="480" y="401" font-size="25">The Ouroboros · life feeds into life</text><text x="480" y="431" font-size="20">Discern what sustains life and who bears its cost</text>
+    <rect x="72" y="515" width="372" height="91" rx="14" fill="#393746" stroke="#9095a6"/>
+    <text x="258" y="551" font-size="25">The tempter hides the cost</text><text x="258" y="580" font-size="19">“What I want is enough”</text>
+    <rect x="516" y="515" width="372" height="91" rx="14" fill="#d7e7db"/>
+    <g fill="#193b3f"><text x="702" y="551" font-size="25">Discernment keeps it in view</text><text x="702" y="580" font-size="19">Choose fidelity and care</text></g>
+  </g>
+  <g stroke="#a1c3b6" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M480 193v34"/><path d="M480 326v34"/><path d="M480 459v25H258v26"/><path d="M480 459v25h222v26"/></g>
+</svg>
