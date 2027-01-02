@@ -42,7 +42,7 @@ export function mountTrueJediTemple(host) {
 .true-jedi-temple .practice {border-left:3px solid #b2a3d7;padding-left:1.25rem}
 </style>
 <p><strong>Stand in darkness. Cleanse the shadow. Choose what gives life.</strong> In this temple reading of <em>Star Wars</em> Episodes I–VI, the Force gives us a language for the relationship between inner choice and life around us. Light and darkness describe conditions in which we meet that choice. Good and evil describe what our will serves there.</p>
-<figure><img class="temple-art" src="${asset('temple-threshold.svg')}" width="960" height="510" alt="Two travellers cross dark water toward a temple whose doorway shines beneath a star."/><figcaption>Original artwork · At the threshold, both travellers approach the same doorway.</figcaption></figure>
+<figure><img class="temple-art" src="${asset('temple-threshold-silver.svg')}" width="1440" height="720" alt="Two travellers ascend silver steps toward an illuminated white temple between black mountains."/><figcaption>Original artwork · At the threshold, both travellers approach the same doorway.</figcaption></figure>
 <figure>
   <div class="emblems">
     <div class="emblem-plate"><img src="${asset('jedi-order-emblem.svg')}" alt="Jedi Order emblem"/>Jedi Order</div>
@@ -67,7 +67,7 @@ export function mountTrueJediTemple(host) {
   <figcaption>Both paths can involve tools. A prosthesis can restore movement, and a food-aid system can make a handoff easier. The same capacity to measure or persuade can be used to control. Ask who benefits, who bears the cost, and who can say no.</figcaption>
 </figure>
 <h2>The author’s workshop</h2>
-<p>The Moses Branch, Tesla Rod, author’s bokken and ornamental Faith Pistol give four different forms to the same question. When the author brings an object into prayer or reflection, what does his attention and will become capable of doing for life? Read the branch as simplicity, the rod as sustained attention, the bokken as restraint, and the ornamental flintlock form as a test of what the outward appearance of power brings up in us.</p>
+<p>The Moses Branch, Tesla Rod, author’s bokken and Faith Pistol give four different forms to the same question. When the author brings an object into prayer or reflection, what does his attention and will become capable of doing for life? Read the branch as simplicity, the rod as sustained attention, the bokken as restraint, and the flintlock form as a test of what the outward appearance of power brings up in us.</p>
 <h2>Temple practice · Centre, field and return</h2>
 <figure class="practice">
   <ol>

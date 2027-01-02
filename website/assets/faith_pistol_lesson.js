@@ -3,7 +3,7 @@ export function mountFaithPistol(host) {
   host.innerHTML = `<article class="panel pad">
 <h2>The Faith Pistol · Prayer at the Point of Deficiency</h2>
 <h2>The object and its frame</h2>
-<p>I call this object the <strong>Faith Pistol</strong>. Its base frame is one half of a brass ornamental flintlock. The old form raises a question at the heart of the work. When I feel the urge to exert power, what will I ask that power to serve?</p>
+<p>I call this object the <strong>Faith Pistol</strong>. Its base frame is one half of a brass flintlock. The old form raises a question at the heart of the work. When I feel the urge to exert power, what will I ask that power to serve?</p>
 <figure><a href="${diagram}"><img style="display:block;width:100%;height:auto" src="${diagram}" width="1710" height="1025" alt="The exact Faith Pistol photograph turned counterclockwise, with ten numbered labels for the visible exterior features."></a><figcaption>The rotated photograph shows the brass-coloured loop, copper-coloured windings, clear cylinders, circuit board, and wrapped grip. Select the diagram to view it at full size.</figcaption></figure>
 <h2>Making it, conceiving its purpose, and bringing it into prayer</h2>
 <p>I experienced pain at three stages. Making the object gave a physical form to an intention I was still struggling to understand. Conceiving its purpose meant examining what I wanted it to do and where my desire for control entered the work. Bringing it into prayer meant staying present with the need I had asked to see, even when I felt the weight of it.</p>
