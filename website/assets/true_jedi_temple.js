@@ -42,7 +42,7 @@ export function mountTrueJediTemple(host) {
 .true-jedi-temple .practice {border-left:3px solid #b2a3d7;padding-left:1.25rem}
 </style>
 <p><strong>Stand in darkness. Cleanse the shadow. Choose what gives life.</strong> In this temple reading of <em>Star Wars</em> Episodes I–VI, the Force gives us a language for the relationship between inner choice and life around us. Light and darkness describe conditions in which we meet that choice. Good and evil describe what our will serves there.</p>
-<figure><img class="temple-art" src="${asset('temple-threshold-silver.svg')}" width="1440" height="720" alt="Two travellers ascend silver steps toward an illuminated white temple between black mountains."/><figcaption>Original artwork · At the threshold, both travellers approach the same doorway.</figcaption></figure>
+<figure><img class="temple-art" src="${asset('temple-force-threshold.jpg')}" width="1774" height="887" alt="A lone figure stands beside a river before a vast black stone sanctuary cut into the mountainside."/><figcaption>The same current crosses daylight and shadow. In this reading of the Force, the whole scene belongs to one field of life. At the threshold, the traveller still has to choose what their will serves.</figcaption></figure>
 <figure>
   <div class="emblems">
     <div class="emblem-plate"><img src="${asset('jedi-order-emblem.svg')}" alt="Jedi Order emblem"/>Jedi Order</div>
