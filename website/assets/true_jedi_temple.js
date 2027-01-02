@@ -51,6 +51,19 @@ export function mountTrueJediTemple(host) {
   </div>
   <figcaption>The Jedi and Sith emblems identify traditions in the story and carry equal visual weight here. Neither emblem assigns a moral verdict. The original temple seal joins two paths around a mustard seed. The star gives both paths one direction, the way of life. <a href="${sithSource}">Sith emblem source</a></figcaption>
 </figure>
+<h2>The notebook symbols in one map</h2>
+<figure>
+  <a href="${asset('temple-force-notebook-map.svg')}" target="_blank" rel="noopener noreferrer"><img class="temple-art" src="${asset('temple-force-notebook-map.svg')}" width="1200" height="900" loading="lazy" alt="The bounded sphere, two-pointing decagram, and rose over ripples form a path from attention to choice to consequences. A return arrow and Four Way Review join the three steps."/></a>
+  <figcaption>The centre is where you notice what is moving in you. The two halves of the decagram put both light and darkness under the same test, with the cross at the centre. The rose and ripples show care taking form and reaching others. The Flux Stream arrow brings their experience back into your next decision.</figcaption>
+</figure>
+<details><summary>Compare the original notebook studies</summary>
+<ul>
+<li><a href="${asset('sphere-of-potential-centre-field-return-study.html')}" target="_blank" rel="noopener noreferrer">Sphere of Potential · Centre, Field and Return</a> · The centre, bounded field, and linked points.</li>
+<li><a href="${asset('decagram-descent-and-ascent.svg')}" target="_blank" rel="noopener noreferrer">The Decagram · Descent and Ascent</a> · The two directions meet at the cross.</li>
+<li><a href="${asset('the-rose-the-ripple-and-the-stars-study.html')}" target="_blank" rel="noopener noreferrer">The Rose, the Ripple and the Stars</a> · Attention becomes care with a reach beyond the self.</li>
+<li><a href="${asset('flux-stream-notebook.svg')}" target="_blank" rel="noopener noreferrer">Flux Stream · Order and Discernment</a> · Bring the outcome back for review.</li>
+<li><a href="${asset('can-will-am-is.svg')}" target="_blank" rel="noopener noreferrer">Can · Will · Am · Is</a> · Move from capacity and intention to practice and outcome.</li>
+</ul></details>
 <h2>Light and darkness under either principle</h2>
 <figure aria-label="Four Way Review of light and darkness">
   <div class="temple-grid">${cases.map(([name, outcome, example]) => `<div><h3>${name}</h3><strong>${outcome}</strong><p>${example}</p></div>`).join('')}</div>
