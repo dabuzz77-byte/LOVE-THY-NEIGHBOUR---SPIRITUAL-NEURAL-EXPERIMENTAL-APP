@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 670" role="img" aria-labelledby="title desc">
+<title id="title">The ladder of discernment</title><desc id="desc">A delicate human figure and flower stand at the foot of a ladder. Its four rungs are listen, test fairly, speak with care, and repair. A caterpillar and butterfly share a living branch beside the ladder.</desc>
+<defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#faf4e9"/><stop offset="1" stop-color="#e8e5d5"/></linearGradient><radialGradient id="heart"><stop stop-color="#fcf9e9"/><stop offset=".5" stop-color="#ac8baa"/><stop offset="1" stop-color="#335967"/></radialGradient></defs>
+<rect width="760" height="670" rx="24" fill="url(#paper)"/><rect x="17" y="17" width="726" height="636" rx="17" fill="none" stroke="#75654d" stroke-width="2"/>
+<g text-anchor="middle" font-family="Georgia,serif" fill="#193e42">
+<text x="380" y="65" font-size="36">The ladder of discernment</text>
+<text x="380" y="100" font-size="20">Every rung begins with care for the person</text>
+</g>
+<g fill="none" stroke="#876747" stroke-width="8" stroke-linecap="round"><path d="M264 522 277 155M451 522 438 155 M267 478h181M270 395h175M273 313h168M276 232h163"/></g>
+<g fill="#faf4e9" stroke="#537374" stroke-width="1.5"><rect x="238" y="436" width="235" height="35" rx="12"/><rect x="238" y="353" width="235" height="35" rx="12"/><rect x="238" y="271" width="235" height="35" rx="12"/><rect x="238" y="190" width="235" height="35" rx="12"/></g>
+<g font-family="Georgia,serif" font-size="23" fill="#193e42" text-anchor="middle"><text x="355" y="461">Listen</text><text x="355" y="378">Test fairly</text><text x="355" y="296">Speak with care</text><text x="355" y="215">Repair</text></g>
+<g stroke="#23474a" stroke-width="3"><path d="M69 525Q74 423 123 397Q175 401 190 525Z" fill="#799595"/><circle cx="126" cy="368" r="31" fill="#cfae96"/><circle cx="126" cy="446" r="20" fill="url(#heart)"/><path d="M166 488q25-27 43-38m-1 1q-5-22-12-41" fill="none"/><path d="M196 417q-25-16-11-23q7-3 14 8q10-22 17-14q7 8-20 29" fill="#b894b1"/></g>
+<g stroke="#42695e" stroke-width="4" fill="none"><path d="M534 510q79-55 106-163q22-82 18-151"/><path d="M625 390q-90-8-98-62q74 3 98 62M649 310q49-18 60-63q-54 14-60 63" fill="#8ca894"/></g>
+<g stroke="#344746" stroke-width="2" fill="#aa936a"><circle cx="552" cy="338" r="7"/><circle cx="564" cy="341" r="7"/><circle cx="576" cy="344" r="7"/><circle cx="588" cy="345" r="8"/></g>
+<g transform="translate(626 175)" stroke="#4b3d52" stroke-width="3"><path d="M0 8Q-71-47-74-16Q-77 14-13 27Q-61 30-36 57Q-13 62 0 24Q13 62 36 57Q61 30 13 27Q77 14 74-16Q71-47 0 8Z" fill="#a18ab0"/><path d="M0 4v34M0 7l-12-20M0 7l12-20" fill="none"/><path d="M-10 20-58-13M10 20l48-33" fill="none" stroke="#e8ddc5"/></g>
+<g font-family="Georgia,serif" fill="#193e42" text-anchor="middle"><text x="128" y="555" font-size="22">Delicate body</text><text x="610" y="555" font-size="22">One life through change</text><text x="380" y="614" font-size="20">When contempt breaks a rung, repair begins by stopping the harm.</text></g>
+</svg>
